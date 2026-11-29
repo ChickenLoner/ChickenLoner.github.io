@@ -233,6 +233,8 @@ textarea::placeholder    { color: var(--soc-ink3) !important; }
 .res-take-list li { position:relative;padding-left:18px;font-size:14px;line-height:1.6;color:var(--soc-ink2); }
 .res-take-list li::before { content:'▸';position:absolute;left:0;color:var(--soc-cy); }
 .res-take-text { margin:0;font-size:14px;line-height:1.6;color:var(--soc-ink2); }
+.res-take-list li, .res-take-text { overflow-wrap:anywhere; }
+.res-take { min-width:0; }
 @media (min-width:1280px) { .soc-article > .res-take { margin-top:0;margin-bottom:24px; } }
 @media (max-width:480px) { .res-take { padding:14px; } }
 
