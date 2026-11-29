@@ -156,7 +156,13 @@
                         </div>
 
                         {/* Key takeaways (TL;DR fallback from listing JSON; pass items={[...]} for real takeaways) */}
-                        <KeyTakeaways />
+                        <KeyTakeaways items={[
+                            'I passed and finished the exam and report within 6 hours of connecting, with no technical issues.',
+                            'The CCDA costs 149 USD and includes a video course, 21 labs with write-ups, and a 30-day lab window over OpenVPN.',
+                            'The exam is not on demand: you email support to schedule it, giving your time in UK and local timezones, and the scope and scenario arrive shortly before it starts.',
+                            'Labs use TheHive, Velociraptor, Arkime and Wazuh, and the labs prepare you well enough that no extra resources are needed. Take notes from the investigation mind maps in each write-up.',
+                            'Results took until the Monday after a Saturday submission, with the certificate issued through Accredible.',
+                        ]} />
 
                                                 {/* Table of Contents */}
                         <div className="res-toc">

@@ -153,7 +153,13 @@
                         </div>
 
                         {/* Key takeaways (TL;DR fallback from listing JSON; pass items={[...]} for real takeaways) */}
-                        <KeyTakeaways />
+                        <KeyTakeaways items={[
+                            'I passed GCIA without SEC503 (about $8,900). It felt harder than GCFE and GX-FE, mostly because I am not a network person.',
+                            'Scope runs down to protocol headers at the link layer, IPv4, IPv6, TCP, UDP and ICMP, plus Wireshark, tcpdump, SiLK, Snort and Zeek.',
+                            'I built an AI-generated cheat sheet from the public SEC503 outline, then tested it on the practice test (106 questions, 4-hour window, took me 3 hours) and filled the gaps.',
+                            'Turn on explanations for every practice question, not just wrong ones. The real exam was harder, but a proper index let me finish in 2 hours.',
+                            'Zeek and NetFlow practice material is scarce, and Wireshark fundamentals still scored only 2 stars for me. Bring two bottles of water.',
+                        ]} />
 
                         <div className="res-toc">
                             <div className="res-toc-title">// TABLE OF CONTENTS</div>

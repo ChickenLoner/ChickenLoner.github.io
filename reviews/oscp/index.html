@@ -188,7 +188,13 @@
                         </div>
 
                         {/* Key takeaways (TL;DR fallback from listing JSON; pass items={[...]} for real takeaways) */}
-                        <KeyTakeaways />
+                        <KeyTakeaways items={[
+                            'I passed OSCP+ as a blue teamer and GRC analyst on a single attempt, with only about one month of real prep out of a 90-day lab window.',
+                            'Since November 2024 the AD set is assumed breach: you get starting credentials and each machine scores independently. 70 points are needed to pass.',
+                            'Challenge labs OSCP A, B and C were the most useful part for me, teaching Ligolo-ng tunneling and which tools break through a pivot.',
+                            'Take breaks when stuck, snapshot your VM before and after the exam, and do not update Kali before exam day.',
+                            'At $1,749 it is worth it if someone else pays, and in Thailand it is a requirement for government pentest contracts. Out of pocket, cheaper options teach similar methodology.',
+                        ]} />
 
                                                 {/* Table of Contents */}
                         <div className="res-toc">

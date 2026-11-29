@@ -194,7 +194,13 @@
                         </div>
 
                         {/* Key takeaways (TL;DR fallback from listing JSON; pass items={[...]} for real takeaways) */}
-                        <KeyTakeaways />
+                        <KeyTakeaways items={[
+                            'I failed my first attempt and passed the retake with 959 out of 1000. The exam is 24 hours and needs 750 to pass.',
+                            'Format is 80 MCQs (200 points, 1 hour) followed by two live SOC simulations of 400 points each, where you triage Splunk alerts as true or false positives.',
+                            'I lost the first attempt on AI-graded case reports. Cover What, Where, When, Why, Who and How in each one, and practice with the free Phishing Unfolding simulation.',
+                            'The price is 299 GBP (2 attempts and 3 months of Premium) or 255 GBP for existing premium subscribers.',
+                            'I would not call it entry level: the case report depth goes beyond what a typical SOC L1 writes, though the SOC simulation format itself is excellent.',
+                        ]} />
 
                                                 {/* Table of Contents */}
                         <div className="res-toc">

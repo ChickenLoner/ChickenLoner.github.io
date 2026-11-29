@@ -167,7 +167,13 @@
                         </div>
 
                         {/* Key takeaways (TL;DR fallback from listing JSON; pass items={[...]} for real takeaways) */}
-                        <KeyTakeaways />
+                        <KeyTakeaways items={[
+                            'The exam costs $499 and includes 12 months of SOC 201 access (25 hours of video), one attempt and one free retake. 70 out of 100 points are needed to pass.',
+                            'You get 3 days of Splunk-based threat hunting plus 2 days to write a PDF report. I passed and heard back 10 days after submitting.',
+                            'I found the exam on the light side: few events were ingested, and I pieced together the full attack chain in 1 to 2 hours.',
+                            'The Rules of Engagement shipped the PSAA report template and support said no PSAP template exists, so ask someone who has sat it. Include IOCs, a timeline and recommendations.',
+                            'The course suits beginners and SOC L1 analysts moving toward L2, and the instructor explains his thought process on screen.',
+                        ]} />
 
                                                 {/* Table of Contents */}
                         <div className="res-toc">

@@ -157,7 +157,13 @@
                         </div>
 
                         {/* Key takeaways (TL;DR fallback from listing JSON; pass items={[...]} for real takeaways) */}
-                        <KeyTakeaways />
+                        <KeyTakeaways items={[
+                            'I passed the CELMS. It is a 48-hour exam: 24 hours in the environment, then 24 hours to write the report, with one free retake if you fail.',
+                            'The course costs $149 and includes 2 exam attempts, but I bought it at 50% off during a CWL anniversary sale because the full price felt steep.',
+                            'There is no hosted lab. You build your own local one with a Windows Server 2019 domain controller, a domain-joined server and a Linux machine, so plan for 24 to 32 GB of RAM.',
+                            'I finished all objectives in 7 hours despite being a blue teamer. The course teaches Rubeus only for delegation, so practice the same attacks with Impacket and learn a pivoting tool like ligolo-ng or Chisel.',
+                            'The course is aimed at beginner to intermediate learners, yet it reaches Kerberos delegation and NTLM relay, and the result came back 9 days after submission.',
+                        ]} />
 
                                                 {/* Table of Contents */}
                         <div className="res-toc">

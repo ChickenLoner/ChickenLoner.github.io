@@ -157,7 +157,13 @@
                         </div>
 
                         {/* Key takeaways (TL;DR fallback from listing JSON; pass items={[...]} for real takeaways) */}
-                        <KeyTakeaways />
+                        <KeyTakeaways items={[
+                            'The agent installs to C:\\Windows\\Action1 as the A1Agent service (SYSTEM, auto start), with MsiInstaller events 1040, 1042, 11707, 1033 and System Event ID 7045. HKLM\\SOFTWARE\\WOW6432Node\\Action1 holds the customer ID.',
+                            'Its verbose logs in C:\\Windows\\Action1\\logs carry the Customer ID, agent ID, heartbeats and REMOTE_SESSION_CONNECT or CLOSE messages. Run Script and Deploy Software each write their own lean log.',
+                            'Remote desktop is TightVNC under the hood. The log shows when the transport came up, but the desktopserver process shows when the operator could actually see the screen, about 25 seconds later in testing.',
+                            'Run Script temp files are deleted after upload, so rely on the logs and batch_data. Deploy Software leaves package_downloads and three inbound firewall rules on ports 22551 and 6771.',
+                            'After a remote uninstall, logs and CrashDumps survive and the uninstall log still names deployed software and the IDs. package_downloads is wiped, so collect C:\\Windows\\Action1 first.',
+                        ]} />
 
                         <div className="res-toc" style={{marginTop:'20px',marginBottom:'24px'}}>
                             <div className="res-toc-title">// TABLE OF CONTENTS</div>

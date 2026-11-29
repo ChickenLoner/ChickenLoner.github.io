@@ -167,7 +167,13 @@
                         </div>
 
                         {/* Key takeaways (TL;DR fallback from listing JSON; pass items={[...]} for real takeaways) */}
-                        <KeyTakeaways />
+                        <KeyTakeaways items={[
+                            'You must complete the 15-module SOC Analyst Path before sitting the CDSA. The author compares plans at roughly $278 to $305 total including the $210 exam voucher.',
+                            'The exam runs over 7 days: investigate two incidents, submit flags, then write one report in HTB format. I passed after finishing both investigations on day one and spending two days on the report.',
+                            'Most exam time goes to SIEM work in Splunk or Elastic, followed by memory forensics with Volatility. Practice labs from BTLO, CyberDefenders or The DFIR Labs help more than Sherlocks, which have far less evidence.',
+                            'Write the report as you investigate and save every query next to its screenshot. I had to return to the environment for missing details when writing up.',
+                            'SysReptor has a ready HTB exam template, and results come in batches, so I waited about two weeks for the grade.',
+                        ]} />
 
                                                 {/* Table of Contents */}
                         <div className="res-toc">

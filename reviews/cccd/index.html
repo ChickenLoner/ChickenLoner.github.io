@@ -145,7 +145,13 @@
                         </div>
 
                         {/* Key takeaways (TL;DR fallback from listing JSON; pass items={[...]} for real takeaways) */}
-                        <KeyTakeaways />
+                        <KeyTakeaways items={[
+                            'I passed with 95/100, and the result came back automatically within about 2 minutes of clocking out.',
+                            'The exam is a 3D gamified office: 8 missions in 120 minutes, scored out of 100 with a 70 pass mark. Missions include phishing triage, firewall hardening, SIEM investigation and ransomware response.',
+                            'It costs 99 USD, though I got it free through my CompTIA Security+. The practice room only unlocks the first mission, so read the mission details in the portal beforehand.',
+                            'Time is tight if you wander the floor, and I lost points to a missed policy because a search filter hid a group. Double-check each mission before clocking out.',
+                            'The author does not expect it to help with HR screening, but finds it a fun and unusual way to test broad blue team skills.',
+                        ]} />
 
                         {/* Table of Contents */}
                         <div className="res-toc">

@@ -168,7 +168,13 @@
                         </div>
 
                         {/* Key takeaways (TL;DR fallback from listing JSON; pass items={[...]} for real takeaways) */}
-                        <KeyTakeaways />
+                        <KeyTakeaways items={[
+                            'I passed with merit on my second attempt, after the first failed because the Windows VM never became reachable. The SecOps Group traced it to an AWS fault and granted an extra attempt.',
+                            'It is a 7.5 hour practical exam with a 60% pass mark and 75% for merit. MCQs are only 5 to 10% of it and still require real analysis.',
+                            'Expect Splunk (Sysmon and AWS CloudTrail logs), malware reverse engineering in IDA, script analysis and basic Windows disk forensics in one investigation.',
+                            'The price is around 48 GBP with the 90% discount (400 GBP list), with no course. Full price is poor value for a newer, less recognised vendor.',
+                            'I would not recommend it to a SOC L1 analyst. Start with Splunk to build context, then move to the malware, since other questions often unlock a stuck one.',
+                        ]} />
 
                                                 {/* Table of Contents */}
                         <div className="res-toc">

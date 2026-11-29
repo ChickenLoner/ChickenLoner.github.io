@@ -168,7 +168,13 @@
                         </div>
 
                         {/* Key takeaways (TL;DR fallback from listing JSON; pass items={[...]} for real takeaways) */}
-                        <KeyTakeaways />
+                        <KeyTakeaways items={[
+                            'I passed with 93% without taking FOR500 (about $8,500 to $8,900), relying on three years of hands-on practice across TryHackMe, HackTheBox, CyberDefenders and BTLO.',
+                            'GIAC lets you bring printed notes. Build your own, add page numbers and tabs, and index keywords to page numbers so you can jump straight to topics.',
+                            'Scope goes beyond native Windows artifacts to email, Microsoft 365, cloud storage and browsers. A first attempt costs $999 and a retake $899.',
+                            'The practice test mirrors the real exam. I scored 94% on 82 questions in 1h10m. Set it to reveal correct answers on every question so you can fill note gaps.',
+                            'Know when each artifact was introduced and across which Windows versions, from XP to 11. CyberLive questions reward reading carefully and matching the requested output exactly.',
+                        ]} />
 
                         {/* Table of Contents */}
                         <div className="res-toc">

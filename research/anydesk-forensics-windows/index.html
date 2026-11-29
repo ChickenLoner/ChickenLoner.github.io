@@ -156,7 +156,13 @@
                         </div>
 
                         {/* Key takeaways (TL;DR fallback from listing JSON; pass items={[...]} for real takeaways) */}
-                        <KeyTakeaways />
+                        <KeyTakeaways items={[
+                            'Check where the artifacts live. A service-based install writes to C:\\ProgramData\\AnyDesk, while a portable run stays in %AppData%\\Roaming\\AnyDesk. That split hints at initial access versus persistence.',
+                            'connection_trace.txt logs incoming connections in UTC with an auth type: User (manually accepted), Passwd (unattended access) or Token (stored credentials), plus the requesting AnyDesk ID.',
+                            'ad.trace holds the detail, including profile name, OS and public and private IPs. When the service handles the session, the same events go to ad_svc.trace instead.',
+                            'file_transfer_trace.txt records transfers but not deletions, and the log direction is flipped: a file sent to the victim is a Download, a file taken from it is an Upload.',
+                            'Setting the unattended password via CLI is logged in ad.trace, and the service install gives Event ID 7045. Deleting file_transfer_trace.txt removes direct transfer evidence.',
+                        ]} />
 
                         <div className="res-toc" style={{marginTop:'20px',marginBottom:'24px'}}>
                             <div className="res-toc-title">// TABLE OF CONTENTS</div>

@@ -167,7 +167,13 @@
                         </div>
 
                         {/* Key takeaways (TL;DR fallback from listing JSON; pass items={[...]} for real takeaways) */}
-                        <KeyTakeaways />
+                        <KeyTakeaways items={[
+                            'I passed with 6 of 8 flags, but the two I missed were weighted heavily, almost half the total score between them.',
+                            'The exam runs 4 hours 15 minutes with 8 questions, each naming a vulnerability class to exploit in an app with embedded AI agents. Passing is 60%, merit is 75%.',
+                            'It costs 63 GBP after the usual discount (250 GBP list) and includes 2 attempts but no course, so you must study on your own.',
+                            'I started with almost no AI attack knowledge and prepared in about a week using the free exam-page resources and HTB Academy AI Red Teamer modules.',
+                            'Do not leave a question once you are close to a solution, because the session context is lost when you switch away.',
+                        ]} />
 
                                                 {/* Table of Contents */}
                         <div className="res-toc">

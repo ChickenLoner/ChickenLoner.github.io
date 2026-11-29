@@ -164,7 +164,13 @@
                         </div>
 
                         {/* Key takeaways (TL;DR fallback from listing JSON; pass items={[...]} for real takeaways) */}
-                        <KeyTakeaways />
+                        <KeyTakeaways items={[
+                            'You must finish the 28-module Penetration Tester job-role path first, which costs about 1,970 Cubes, before you can sit the exam.',
+                            'The exam is an enterprise network: 14 flags, at least 12 needed to pass, and a customer-ready report due within 10 days.',
+                            'I took it from a DFIR background, got all flags in about two days, and submitted a 150+ page report.',
+                            'Double pivoting and file transfers are mandatory skills, so practice Ligolo-ng in the labs. Skip RustScan because the HTB VPN cannot handle its speed.',
+                            'The standalone-machine CPTS prep path in HTB Labs did little for me. HTB ProLabs are a better match for multi-host practice.',
+                        ]} />
 
                         {/* Table of Contents */}
                         <div className="res-toc">

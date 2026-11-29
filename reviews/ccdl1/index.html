@@ -168,7 +168,13 @@
                         </div>
 
                         {/* Key takeaways (TL;DR fallback from listing JSON; pass items={[...]} for real takeaways) */}
-                        <KeyTakeaways />
+                        <KeyTakeaways items={[
+                            'I passed with 90% or more in about 3 hours of a 5 hour window, as one of ten beta testers.',
+                            'The exam is MCQ but every question needs real investigation in a lab environment, so guessing does not work. Pick the closest region, since provisioning takes 6 to 8 minutes and affects performance.',
+                            'The course costs 500 USD, on par with BTL1, and has six modules to finish within four months. Its labs and investigations were sufficient prep, with no external labs needed.',
+                            'The content goes well beyond typical SOC L1 work, including Microsoft Sentinel, AWS logs and Cobalt Strike C2 decryption, so beginners should expect to struggle.',
+                            'Build a course index with hyperlinks to labs and keep an incident timeline during the exam. Read every walkthrough even for labs you solved yourself.',
+                        ]} />
 
                                                 {/* Table of Contents */}
                         <div className="res-toc">

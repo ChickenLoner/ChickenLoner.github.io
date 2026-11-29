@@ -159,7 +159,13 @@
                         </div>
 
                         {/* Key takeaways (TL;DR fallback from listing JSON; pass items={[...]} for real takeaways) */}
-                        <KeyTakeaways />
+                        <KeyTakeaways items={[
+                            'The folder C:\\Users\\%username%\\AppData\\Local\\rustdesk shows RustDesk was run, and the install folder identifies which account installed it.',
+                            'The primary log is rustdesk_rCURRENT.log. It records the connecting public IP before a session is even accepted, but unlike AnyDesk it never logs the remote RustDesk ID.',
+                            'EXE installs produce two Event ID 7045 entries with the same service name. The MSI installer produces only one.',
+                            'Clipboard file transfers leave no file path in the logs, and there are no entries for folder creation or file deletion. Fill the gap with file creation monitoring and network analysis.',
+                            'RustDesk.toml stores the ID and password encrypted. Decrypting it needs the target machine\'s MachineGuid from HKLM\\SOFTWARE\\Microsoft\\Cryptography.',
+                        ]} />
 
                         <div className="res-toc" style={{marginTop:'20px',marginBottom:'24px'}}>
                             <div className="res-toc-title">// TABLE OF CONTENTS</div>

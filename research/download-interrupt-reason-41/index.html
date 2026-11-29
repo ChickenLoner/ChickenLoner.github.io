@@ -143,7 +143,12 @@
                         </div>
 
                         {/* Key takeaways (TL;DR fallback from listing JSON; pass items={[...]} for real takeaways) */}
-                        <KeyTakeaways />
+                        <KeyTakeaways items={[
+                            'Interrupt reason 41 means the browser was shut down mid-download, but it is not unique to that. It is saved for Edge, Chrome and Brave closures.',
+                            'On Edge and Chrome, downloads blocked by Microsoft Defender SmartScreen or Google Safe Browsing are also stored with state 2 (Cancelled) and interrupt_reason 41.',
+                            'Correlate danger_type, state and the download URL before concluding a user simply closed the browser. A blocked Mimikatz download showed danger_type 7 (Dangerous Host).',
+                            'Vanilla Chromium and Brave have no SmartScreen or Safe Browsing, so there reason 41 stays unambiguous. Windows Defender blocks show up as reason 7 instead.',
+                        ]} />
 
                         <div className="res-toc" style={{marginTop:'20px',marginBottom:'24px'}}>
                             <div className="res-toc-title">// TABLE OF CONTENTS</div>

@@ -167,7 +167,13 @@
                         </div>
 
                         {/* Key takeaways (TL;DR fallback from listing JSON; pass items={[...]} for real takeaways) */}
-                        <KeyTakeaways />
+                        <KeyTakeaways items={[
+                            'The exam deliverable is a timeline (XLSX preferred) plus technical analysis, not a report. You have 7 days and need 70% to pass, and 85% or more earns a challenge coin.',
+                            'Scoring is roughly two thirds technical analysis and one third timeline quality, so explain what the attacker did instead of only listing events.',
+                            'I passed with a strong timeline score but a weak analysis score, which cost me the coin, because I skipped practicing timelines in the FOR200 labs.',
+                            'The Analyst I package ($697) bundles the PWF course, four FOR200 scenarios, 150 lab hours and 2 exam attempts. The course is great for beginners and repetitive for experienced analysts.',
+                            'Do the FOR200 scenarios in the order FOR004, FOR001, FOR002, FOR003 for rising difficulty, and use them to rehearse timeline building.',
+                        ]} />
 
                                                 {/* Table of Contents */}
                         <div className="res-toc">

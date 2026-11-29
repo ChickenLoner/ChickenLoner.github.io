@@ -157,7 +157,13 @@
                         </div>
 
                         {/* Key takeaways (TL;DR fallback from listing JSON; pass items={[...]} for real takeaways) */}
-                        <KeyTakeaways />
+                        <KeyTakeaways items={[
+                            'The Application log source chromoting records sessions: Event ID 5 when an access code is generated, 1 and 4 on connection (with the remote Gmail), and 2 on termination.',
+                            'Remote Access (unattended) sessions produce the same chromoting events as Remote Support but no Event ID 5, since no access code is generated.',
+                            'Setup shows up as Event ID 1040 (MsiInstaller, Application log) and 7045 (System log). Setting a PIN for unattended access adds Event ID 7040, service start type changed to auto start.',
+                            'C:\\ProgramData\\Google\\Chrome Remote Desktop\\host.json holds the host_id, computer name and the Gmail authorized to connect, which can identify who set up access.',
+                            'File transfers are not logged anywhere. Uploads show as files created by remoting_desktop.exe as SYSTEM, a cancelled download leaves a .part file, and downloads need network monitoring.',
+                        ]} />
 
                         <div className="res-toc" style={{marginTop:'20px',marginBottom:'24px'}}>
                             <div className="res-toc-title">// TABLE OF CONTENTS</div>

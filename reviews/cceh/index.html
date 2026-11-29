@@ -166,7 +166,13 @@
                         </div>
 
                         {/* Key takeaways (TL;DR fallback from listing JSON; pass items={[...]} for real takeaways) */}
-                        <KeyTakeaways />
+                        <KeyTakeaways items={[
+                            'The CCEH exam costs $50 per attempt and gives you 24 hours, split into theory questions and hands-on labs on a browser-based VM. Every question is multiple choice.',
+                            'I finished in about an hour and a half after starting with no prior preparation, and found it fun and challenging.',
+                            'The hands-on part includes an Incident Response component, so basic dynamic malware analysis is needed on top of evidence acquisition with FTK Imager and knowing E01, dd and AFF formats.',
+                            'The free C5W-100 Introduction to Digital Forensics bundle is the main prep resource, though only about five of its ten courses matter for this exam.',
+                            'It suits first responders who handle evidence and chain of custody, but I would not buy it for resume value since no entry-level forensics cert carries much weight with HR.',
+                        ]} />
 
                                                 {/* Table of Contents */}
                         <div className="res-toc">

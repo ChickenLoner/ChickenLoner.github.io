@@ -159,7 +159,13 @@
                         </div>
 
                         {/* Key takeaways (TL;DR fallback from listing JSON; pass items={[...]} for real takeaways) */}
-                        <KeyTakeaways />
+                        <KeyTakeaways items={[
+                            'BAM overwrites the same FILETIME on process creation and termination, so for an exited process the stored value in the first 8 bytes is when it ended, not when it started.',
+                            'Look under HKLM\\SYSTEM\\CurrentControlSet\\Services\\bam\\State\\UserSettings\\<SID> (DAM has the same structure). RECmd or Registry Explorer will decode it, and it is on by default from Windows 10 1709.',
+                            'Pair it with Prefetch: Prefetch gives the start time, BAM gives the end, so BAM minus Prefetch last run approximates how long the process ran.',
+                            'Useful when Event ID 4689 and Sysmon Event ID 5 are missing, and when SRUM EndTime is too coarse because it is rounded to the minute.',
+                            'Caveats: entries older than 7 days are removed on reboot, deleted executables are dropped on reboot, and a process still running at capture shows its creation time.',
+                        ]} />
 
                         <div className="res-toc" style={{marginTop:'20px',marginBottom:'24px'}}>
                             <div className="res-toc-title">// TABLE OF CONTENTS</div>

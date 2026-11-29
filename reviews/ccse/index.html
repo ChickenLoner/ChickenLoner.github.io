@@ -166,7 +166,13 @@
                         </div>
 
                         {/* Key takeaways (TL;DR fallback from listing JSON; pass items={[...]} for real takeaways) */}
-                        <KeyTakeaways />
+                        <KeyTakeaways items={[
+                            'I passed the CCSE and got the result five days after submitting my report. The exam is 48 hours: 24 for hands-on hacking, then 24 for the report.',
+                            'The goal is one secret flag on the final endpoint of a given network range, reached with the highest privilege on that machine. Cloud and OSINT are out of scope.',
+                            'The course scope is huge, covering web, network, Active Directory, cloud, mobile and Wi-Fi, but the exam is far narrower than it looks. Docker escape, web exploitation, network attacks and AD are the focus.',
+                            'The VPN lab access runs 30 days and the countdown cannot be paused once you generate the config, so start it only when you are ready to use it.',
+                            'Write the report during the 24-hour lab window so you can retake screenshots, and build on the report template CWL provides, which is close to client-ready.',
+                        ]} />
 
                                                 {/* Table of Contents */}
                         <div className="res-toc">

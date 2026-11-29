@@ -169,7 +169,13 @@
                         </div>
 
                         {/* Key takeaways (TL;DR fallback from listing JSON; pass items={[...]} for real takeaways) */}
-                        <KeyTakeaways />
+                        <KeyTakeaways items={[
+                            'I passed after a one week hands-on exam and a final live interview. I was the 27th person to pass it.',
+                            'The exam costs 150 USD on its own, or you can take the 350 USD course first. Passing needs above 70%, scored on accuracy, depth of analysis and report quality.',
+                            'Grading took about 3 weeks, then a 30-minute interview on Google Meet that actually lasted under 15 minutes, with the result arriving a day later.',
+                            'You use your own machine and tools (WinHex, 010 Editor, EZ Tools, FTK Imager, Autopsy), and the course focuses on Windows, so Linux knowledge is not needed.',
+                            'Course labs give about 20 usable hours despite the advertised 40 hours of credits, so spend them carefully. Write the report as you go and keep a detailed timeline.',
+                        ]} />
 
                                                 {/* Table of Contents */}
                         <div className="res-toc">

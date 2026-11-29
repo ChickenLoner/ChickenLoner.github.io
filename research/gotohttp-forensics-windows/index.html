@@ -154,7 +154,13 @@
                         </div>
 
                         {/* Key takeaways (TL;DR fallback from listing JSON; pass items={[...]} for real takeaways) */}
-                        <KeyTakeaways />
+                        <KeyTakeaways items={[
+                            'GotoHTTP is a single signed binary that Defender blocks on download. It writes gotohttp.ini next to itself with the relay host, Computer ID and Access Code.',
+                            'Run as administrator, it installs an auto-start SYSTEM service named TTXN GotoHTTP Agent (Event ID 7045) and gives the operator unattended access with no prompt to the victim.',
+                            'Watch for DNS queries to *.gotohttp.com. Shortcut buttons spawn regedit, taskmgr or cmd as children of the binary, and SuperTerminal shows as cmd.exe running chcp.com 65001.',
+                            'No session logs, chat history or file transfer events reach disk. Chat lives in memory only, so it is lost once the process ends.',
+                            'File uploads can only be caught through the USN Journal or file integrity monitoring, which show temp files with random names renamed to the final filename.',
+                        ]} />
 
                         <div className="res-toc" style={{marginTop:'20px',marginBottom:'24px'}}>
                             <div className="res-toc-title">// TABLE OF CONTENTS</div>

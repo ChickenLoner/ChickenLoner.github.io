@@ -166,7 +166,13 @@
                         </div>
 
                         {/* Key takeaways (TL;DR fallback from listing JSON; pass items={[...]} for real takeaways) */}
-                        <KeyTakeaways />
+                        <KeyTakeaways items={[
+                            'I passed the CDEA with only one question wrong, finishing in 3 hours 40 minutes of a 24-hour window. The first result said Failed because of a rule formatting evaluation bug. The pass mark is 70%.',
+                            'The course costs 399 GBP with 2 exam attempts. Access runs 4 months from the day you start, you get 120 lab hours, and the voucher is valid for 12 months.',
+                            'You cannot hunt through artifacts in a SIEM. You write Sigma and YARA rules, and sometimes Zeek rules, and push them through a CI/CD pipeline.',
+                            'Read every threat intelligence report, because most of the score depends on turning them into detection rules. The CDEA Playground and detectionstream.com helped me practice.',
+                            'Centri suggests 1 to 3 years of experience and taking it after BTL1. The 18 text-based modules include many basics I skimmed.',
+                        ]} />
 
                                                 {/* Table of Contents */}
                         <div className="res-toc">

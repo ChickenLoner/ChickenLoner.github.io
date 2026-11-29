@@ -158,7 +158,13 @@
                         </div>
 
                         {/* Key takeaways (TL;DR fallback from listing JSON; pass items={[...]} for real takeaways) */}
-                        <KeyTakeaways />
+                        <KeyTakeaways items={[
+                            'The payload is committed, then removed in a later commit. It sits in git history while the working files look clean, so file scans and antivirus miss it.',
+                            'A trigger script (scheduled task, WMI subscription, service or Run key) runs git checkout to the malicious commit hash, executes the payload, then checks out back to the clean commit.',
+                            'Payloads can be split into base64 chunks hidden in test or config files, or appended to a PNG, so nothing in the repo looks like a loader.',
+                            'Hunt with git log --diff-filter=D, and look for git checkout to a commit hash followed by PowerShell in Sysmon Event ID 1 or Security 4688.',
+                            'Git commands other than push or pull should make no network connections, so unexpected traffic during git operations is a strong abuse indicator.',
+                        ]} />
 
                         <div className="res-toc" style={{marginTop:'20px',marginBottom:'24px'}}>
                             <div className="res-toc-title">// TABLE OF CONTENTS</div>

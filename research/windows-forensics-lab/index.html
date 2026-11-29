@@ -155,7 +155,12 @@
                         </div>
 
                         {/* Key takeaways (TL;DR fallback from listing JSON; pass items={[...]} for real takeaways) */}
-                        <KeyTakeaways />
+                        <KeyTakeaways items={[
+                            'The scenario decides which artifacts matter: an infected machine centers on execution traces such as Prefetch and Amcache, while insider threat centers on user behavior such as ShellBags, JumpLists and USB history.',
+                            'A full disk image keeps everything and is the most realistic, but it is large. KAPE triage is smaller, though an artifact you skip is gone for good.',
+                            'Every action you perform as the lab author must leave evidence an investigator can find and correlate, so plan what each step will leave behind.',
+                            'A malware hash can be left behind in several ways: the Amcache SHA-1 after deleting the binary, Defender MPLog, the certutil cryptneturlcache folder, or the Recycle Bin.',
+                        ]} />
 
                         <div className="res-toc" style={{marginTop:'20px',marginBottom:'24px'}}>
                             <div className="res-toc-title">// TABLE OF CONTENTS</div>

@@ -163,7 +163,13 @@
                         </div>
 
                         {/* Key takeaways (TL;DR fallback from listing JSON; pass items={[...]} for real takeaways) */}
-                        <KeyTakeaways />
+                        <KeyTakeaways items={[
+                            'The CJCA needs the 20-module Junior Cybersecurity Analyst path, with no new content. The cheapest route I found without student pricing is about $175 including the exam voucher.',
+                            'I am not convinced it is the best standalone buy and would aim for CPTS, CBBH or CDSA instead. Five of its modules also count toward the CDSA path.',
+                            'The exam mixes a pentest with SIEM alert triage in Elastic, plus a report. I captured all pentest flags in about 13 hours, then spent roughly a day on triage and a day on the report.',
+                            'The SIEM half is the hard part, even after passing CDSA. Pentesters should practice Elastic with varied log sources, since the path alone may not be enough.',
+                            'SysReptor has a CJCA template, so I pre-filled the project before starting. Explain why each alert is a true or false positive, and keep the SIEM URL for each alert.',
+                        ]} />
 
                                                 {/* Table of Contents */}
                         <div className="res-toc">

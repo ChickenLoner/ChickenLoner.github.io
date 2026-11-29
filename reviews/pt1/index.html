@@ -207,7 +207,13 @@
                         </div>
 
                         {/* Key takeaways (TL;DR fallback from listing JSON; pass items={[...]} for real takeaways) */}
-                        <KeyTakeaways />
+                        <KeyTakeaways items={[
+                            'I passed PT1 (TryHackMe pentest exam) in July 2025 using a free voucher. It is 48 hours across Web App, NetSec and AD sections, graded by AI from your report.',
+                            'The Web App section was the hard one for me: 6 hours of mapping a banking app to find 3 of 4 vulnerabilities.',
+                            'NetSec and AD felt easy with OSCP experience. The AD pivot past the firewall is where people usually get stuck.',
+                            'Points are weighted 40% Web App, 36% NetSec and 24% AD, so skipping one web vulnerability is survivable if you finish the rest. Read the Rules of Engagement first.',
+                            'My advice: take it only if the free voucher is still available, otherwise go for HTB CPTS, since AI grading does not build real report writing skills.',
+                        ]} />
 
                                                 {/* Table of Contents */}
                         <div className="res-toc">

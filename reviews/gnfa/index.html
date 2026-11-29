@@ -142,7 +142,13 @@
                         </div>
 
                         {/* Key takeaways (TL;DR fallback from listing JSON; pass items={[...]} for real takeaways) */}
-                        <KeyTakeaways />
+                        <KeyTakeaways items={[
+                            'I passed GNFA with 90% and a perfect CyberLive score, without taking FOR572 and without the practice test, which I could not afford.',
+                            'The exam is 66 questions in 3 hours, and the last 11 are CyberLive questions in a VM. You can skip hard questions and return later. I finished in 90 minutes.',
+                            'Objectives cover 8 areas, including NetFlow, protocol reverse engineering, network architecture and wireless. The FOR572 topic list shows what to study: nfdump, Zeek, Squid proxy logs, SOF-ELK and Arkime.',
+                            'I had Claude turn the course outline into 5 cheat sheets. Self-prep leaves gaps, and I got some answers right without knowing why.',
+                            'Taking GCIA first worked for me. GCIA goes deeper into protocol specs, GNFA leans toward evidence handling, and the two complement each other.',
+                        ]} />
 
                         <div className="res-toc">
                             <div className="res-toc-title">// TABLE OF CONTENTS</div>

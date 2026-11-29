@@ -146,7 +146,13 @@
                         </div>
 
                         {/* Key takeaways (TL;DR fallback from listing JSON; pass items={[...]} for real takeaways) */}
-                        <KeyTakeaways />
+                        <KeyTakeaways items={[
+                            'Interrupt reason 12 (FILE_SECURITY_CHECK_FAILED) means the post-download safety check errored out, not that the transfer failed. The finished file is usually already on disk.',
+                            'Unlike reasons 7 (infected) and 11 (blocked by policy), reason 12 is a fall-through for an unexpected HRESULT from IAttachmentExecute::Save(), so no verdict is made and the file is not deleted.',
+                            'Typical signature: History shows interrupted with reason 12, the complete file exists at its target path, and the Zone.Identifier stream is missing or partial.',
+                            'File size and nested zips (tested up to 50 levels and 200 MB) never triggered it. The cause is the host security stack, so you cannot reproduce it by changing the file.',
+                            'Corroborate with the file system creation time and shellbags instead of trusting the interrupted label. A zip opened in Explorer leaves a shellbag.',
+                        ]} />
 
                         <div className="res-toc" style={{marginTop:'20px',marginBottom:'24px'}}>
                             <div className="res-toc-title">// TABLE OF CONTENTS</div>

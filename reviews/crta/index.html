@@ -156,7 +156,13 @@
                         </div>
 
                         {/* Key takeaways (TL;DR fallback from listing JSON; pass items={[...]} for real takeaways) */}
-                        <KeyTakeaways />
+                        <KeyTakeaways items={[
+                            'I paid $9 with a 90% discount (regular price $99) for 150+ pages of PDFs, 6 hours of video, 30 days of lab access and 2 exam attempts.',
+                            'The single practice lab teaches pivoting with ligolo-ng and a Golden Ticket jump from child to parent domain, which maps directly onto the exam.',
+                            'The exam is a 24-hour practical scheduled by email in UK time. I finished all objectives in 9 hours, then wrote the report using an OSCP template.',
+                            'Grading was quick: I submitted on a Sunday and had my result the next day, despite the quoted 6 to 7 working days.',
+                            'Brush up on AD fundamentals and enumerate thoroughly, since there are several paths to initial access.',
+                        ]} />
 
                                                 {/* Table of Contents */}
                         <div className="res-toc">

@@ -166,7 +166,12 @@
                         </div>
 
                         {/* Key takeaways (TL;DR fallback from listing JSON; pass items={[...]} for real takeaways) */}
-                        <KeyTakeaways />
+                        <KeyTakeaways items={[
+                            'I passed. The exam is all multiple choice, with a theory part and a hands-on part using downloaded files and a VM, and it needs 80% to pass.',
+                            'It costs 50 USD per attempt with no bundled course. Finishing the C5W-100 Introduction to Digital Forensics course is enough to pass.',
+                            'Plan for 1 to 2 hours. I finished the theory in under an hour, and the hands-on part is basic, with no network forensics or Prefetch, Shellbags, UserAssist or Jump Lists.',
+                            'My session had no VM and the exam files would not download. Support fixed it and gave a reimbursement code, but this was an early-release issue that should not recur.',
+                        ]} />
 
                                                 {/* Table of Contents */}
                         <div className="res-toc">

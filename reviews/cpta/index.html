@@ -163,7 +163,13 @@
                         </div>
 
                         {/* Key takeaways (TL;DR fallback from listing JSON; pass items={[...]} for real takeaways) */}
-                        <KeyTakeaways />
+                        <KeyTakeaways items={[
+                            'I passed the CPTA v2 on the first attempt. The exam is 48 hours: 24 in the lab environment, then 24 to submit the report, with one free retake.',
+                            'This is a purple team exam, not a red team one. I compromised the domain controller in about an hour, but the real work was attacking, investigating and writing detection rules for each step.',
+                            'I did none of the 29 labs beforehand because IDS Tower was down and support was offline. I still advise doing them, since the lab walkthroughs show how to plan and write detection rules.',
+                            'The exam blue team toolset differs from the course, so explore it first. I used one of my 2 reverts to start clean, and each revert takes about 3 minutes plus time for agents to reconnect.',
+                            'My Elastic instance broke near the end and logs vanished, so contact support at once if that happens. Results came on a Friday, and the certificate arrived by email because Accredible was being updated.',
+                        ]} />
 
                                                 {/* Table of Contents */}
                         <div className="res-toc">

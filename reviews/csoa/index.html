@@ -164,7 +164,13 @@
                         </div>
 
                         {/* Key takeaways (TL;DR fallback from listing JSON; pass items={[...]} for real takeaways) */}
-                        <KeyTakeaways />
+                        <KeyTakeaways items={[
+                            'The learning path has 108 labs across 10 modules and needs a $12/month subscription. With a solid background I finished it in 2 to 3 days.',
+                            'I paid $49 for the launch-price exam voucher (full price $399), valid for 365 days with 2 attempts.',
+                            'The 24-hour exam needs no report, and answers are checked instantly. It took me roughly 45 minutes at most, and 15 minutes is realistic.',
+                            'The exam covers only a small slice of the path, which is the main weakness. At $399 it would be hard to justify.',
+                            'The certificate took about 2 weeks to arrive, issued April 27th, 2026, even though the exam is effectively auto-checked.',
+                        ]} />
 
                         {/* Table of Contents */}
                         <div className="res-toc">
