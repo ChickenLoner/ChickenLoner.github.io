@@ -128,9 +128,10 @@ If none fit, `FileText` is a safe default.
 1. **Nav** — `Chicken0248 / Reviews / <Cert Name>` breadcrumb + dark mode toggle
 2. **Hero** — cover image with `bg-gradient-to-t from-black/80`, title overlay, pill badges (provider, date, domain, Passed/Failed)
 3. **Metadata strip** — 4-column: Certification, Provider, Difficulty (from meta), Rating (from meta with `renderStars`)
-4. **Table of Contents** — one link per Section, using icon + number + label. Keep the TOC block a **direct child** of `<main className="soc-article …">` (no inline `maxWidth` on `<main>`): at ≥1280px `themes/soc.css` turns it into a sticky left sidebar
-5. **Content sections** — see rules below
-6. **Footer** — "Back to top" + "All Reviews" (`/reviews/index.html`)
+4. **Key takeaways** — `<KeyTakeaways items={[...]} />` from `window.SocComponents`, 3-5 short bullets (what the reader should know before reading: result, difficulty/effort, who it is for, one standout lesson). Written from the article, not copied from the excerpt. Without `items` it falls back to a `// TL;DR` card using the `excerpt` from `reviews.json` (looked up by page URL). Must stay a direct child of `<main>` between the metadata strip and the TOC
+5. **Table of Contents** — one link per Section, using icon + number + label. Keep the TOC block a **direct child** of `<main className="soc-article …">` (no inline `maxWidth` on `<main>`): at ≥1280px `themes/soc.css` turns it into a sticky left sidebar
+6. **Content sections** — see rules below
+7. **Footer** — "Back to top" + "All Reviews" (`/reviews/index.html`)
 
 ### 4d. Content rendering rules
 
@@ -164,6 +165,7 @@ Run these checks mentally:
 - [ ] Metadata strip uses `meta?.rating` and `meta?.difficulty`, not hardcoded values
 - [ ] Nav breadcrumb shows correct cert name
 - [ ] Hero uses the cover image (not a `<Fig>`)
+- [ ] `<KeyTakeaways items={[...]} />` has 3-5 real bullets (no `{{TAKEAWAY_N}}` left), placed between the metadata strip and the TOC
 - [ ] Humanizer audit pass run (Polishing pass), §5 checklist clean
 - [ ] `sitemap.xml` regenerated (see below)
 

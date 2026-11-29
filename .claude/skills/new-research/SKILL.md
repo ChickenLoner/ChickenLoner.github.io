@@ -120,6 +120,7 @@ Read `.claude/skills/new-research/template.html` as your starting point. Replace
 | `{{SECTION_N_ID}}` | Kebab-case anchor, e.g. `artifact-analysis` |
 | `{{SECTION_N_LABEL}}` | Section display name |
 | `{{SECTION_N_ICON}}` | Lucide icon name (see 4b below) |
+| `{{TAKEAWAY_N}}` | Key takeaway bullets (3-5), plain-text one-liners drawn from the article's findings. Delete the `items` prop to fall back to the `summary` from `research.json` as a TL;DR |
 | `{{CONTENT}}` | Replace with actual JSX content |
 | `{{ALT_TEXT}}` / `{{CAPTION}}` | Image descriptions |
 
@@ -137,6 +138,7 @@ Read `.claude/skills/new-research/template.html` as your starting point. Replace
 | `Img` | Figure with caption (pre-wired to `IMG` path) |
 | `Table` | SOC-styled table; cells support HTML strings |
 | `Callout` | Alert block — `type="info"` (cyan), `"warning"` (amber), `"tip"` (green) |
+| `KeyTakeaways` | Card above the TOC (from `window.SocComponents`). `items` = bullet list; no `items` = TL;DR from the listing JSON |
 | `B` | `<strong>` wrapper |
 | `C` | Inline code (`res-c` class) |
 
@@ -205,6 +207,7 @@ The humanizer rewrites prose nodes only. It must not touch code blocks, componen
 - [ ] SOC top bar breadcrumb and badges correct (slug, category sev color)
 - [ ] Cover image path correct (`${IMG}/cover.png`)
 - [ ] TOC links match actual section IDs
+- [ ] `<KeyTakeaways items={[...]} />` has 3-5 real bullets (no `{{TAKEAWAY_N}}` left), placed between the meta grid and the TOC
 - [ ] `<main id="main-content" className="soc-article …">` kept from the template (no inline `maxWidth`), and the TOC block stays a **direct child** of `<main>` — at ≥1280px `themes/soc.css` turns it into a sticky left sidebar
 - [ ] JetBrains Mono font link in `<head>`
 - [ ] All `<ul>` / `<ol>` lists are inside a `<Section>` so `.res-section ul` CSS applies disc bullets

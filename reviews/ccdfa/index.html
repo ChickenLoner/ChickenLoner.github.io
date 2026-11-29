@@ -69,7 +69,7 @@
     <script type="text/babel">
         const { useState, useEffect, useRef } = React;
 
-        const { SocClock, Icon, Section, Fig, resetFigCount, TipList, B, A, Code , ThemeToggle } = window.SocComponents;
+        const { SocClock, Icon, Section, Fig, resetFigCount, TipList, B, A, Code , ThemeToggle, KeyTakeaways } = window.SocComponents;
 
         /* ── Reusable Components ── */
 
@@ -167,6 +167,9 @@
                                 </div>
                             </div>
                         </div>
+
+                        {/* Key takeaways (TL;DR fallback from listing JSON; pass items={[...]} for real takeaways) */}
+                        <KeyTakeaways />
 
                                                 {/* Table of Contents */}
                         <div className="res-toc">

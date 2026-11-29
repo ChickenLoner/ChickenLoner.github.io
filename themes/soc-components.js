@@ -115,5 +115,34 @@
             )
         );
 
-    window.SocComponents = { SocClock, Icon, ThemeToggle, dedent, CodeBlock, Img, Section, Fig, resetFigCount, TipList, B, A, Code };
+    // Key takeaways card, placed above the TOC on reviews and research pages.
+    // items given  -> bullet list ("// KEY TAKEAWAYS")
+    // items absent -> falls back to the listing summary/excerpt ("// TL;DR"), looked up by page URL
+    const KeyTakeaways = ({ items }) => {
+        const [fallback, setFallback] = React.useState(null);
+        const hasItems = Array.isArray(items) && items.length > 0;
+        React.useEffect(() => {
+            if (hasItems) return;
+            const path = location.pathname.replace(/index\.html$/, '');
+            const file = path.indexOf('/reviews/') === 0 ? 'reviews' : 'research';
+            const field = file === 'reviews' ? 'excerpt' : 'summary';
+            fetch('/data/' + file + '.json')
+                .then(r => r.json())
+                .then(list => {
+                    const hit = list.find(e => (e.url || '').replace(/index\.html$/, '') === path);
+                    if (hit && hit[field]) setFallback(hit[field]);
+                })
+                .catch(() => {});
+        }, []);
+        if (!hasItems && !fallback) return null;
+        return React.createElement('div', { className: 'res-take' },
+            React.createElement('div', { className: 'res-take-title' }, hasItems ? '// KEY TAKEAWAYS' : '// TL;DR'),
+            hasItems
+                ? React.createElement('ul', { className: 'res-take-list' },
+                    ...items.map((item, i) => React.createElement('li', { key: i }, item)))
+                : React.createElement('p', { className: 'res-take-text' }, fallback)
+        );
+    };
+
+    window.SocComponents = { SocClock, Icon, ThemeToggle, dedent, CodeBlock, Img, Section, Fig, resetFigCount, TipList, B, A, Code, KeyTakeaways };
 })();

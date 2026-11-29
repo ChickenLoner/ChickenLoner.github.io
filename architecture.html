@@ -658,6 +658,7 @@
                     <div class="chip"><code>Fig</code> — auto-numbered figure</div>
                     <div class="chip"><code>resetFigCount</code> — reset counter</div>
                     <div class="chip"><code>TipList</code> — bullet list</div>
+                    <div class="chip"><code>KeyTakeaways</code> — takeaways / TL;DR card</div>
                     <div class="chip"><code>B</code> — strong</div>
                     <div class="chip"><code>A</code> — external link</div>
                     <div class="chip"><code>Code</code> — inline code</div>
@@ -676,6 +677,7 @@
                             <tr><td><code>Fig</code></td><td>19 reviews</td><td>Auto-numbered; module-level figCount</td></tr>
                             <tr><td><code>resetFigCount</code></td><td>19 reviews</td><td>Call as first line of App()</td></tr>
                             <tr><td><code>TipList</code></td><td>19 reviews</td><td>items array prop</td></tr>
+                            <tr><td><code>KeyTakeaways</code></td><td>All reviews + research</td><td>Card above the TOC (<code>.res-take</code> in <code>soc.css</code>). <code>items</code> prop = "// KEY TAKEAWAYS" bullets; no items = "// TL;DR" fallback fetched from <code>/data/reviews.json</code> (<code>excerpt</code>) or <code>/data/research.json</code> (<code>summary</code>) by page URL. IR reports skip it (they have an Executive Summary). At ≥1280px it auto-places in the article column beside the TOC rail</td></tr>
                             <tr><td><code>B / A / Code</code></td><td>19 reviews</td><td>Inline shortcuts</td></tr>
                             <tr><td><code>CodeBlock</code></td><td>10 research + 2 IR</td><td>prefix prop: <code>"res"</code> (default) or <code>"ir"</code></td></tr>
                             <tr><td><code>Img</code></td><td>9 research + 2 IR</td><td>prefix + base props; pages use thin wrapper</td></tr>

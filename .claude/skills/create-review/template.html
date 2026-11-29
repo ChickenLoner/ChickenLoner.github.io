@@ -52,7 +52,7 @@
 
     <script type="text/babel">
         const { useState, useEffect, useRef } = React;
-        const { SocClock, Icon, Section, Fig, resetFigCount, TipList, B, A, Code, ThemeToggle } = window.SocComponents;
+        const { SocClock, Icon, Section, Fig, resetFigCount, TipList, B, A, Code, ThemeToggle, KeyTakeaways } = window.SocComponents;
 
         const Callout = ({ children }) => (
             <blockquote className="bg-amber-50 border-l-4 border-amber-400 rounded-r-xl px-5 py-4 my-4 text-gray-700 italic text-sm leading-relaxed">
@@ -144,6 +144,13 @@
                                 </div>
                             </div>
                         </div>
+
+                        {/* Key takeaways: 3-5 bullets a reader should walk away with. Remove items={[...]} to fall back to the listing summary (TL;DR). */}
+                        <KeyTakeaways items={[
+                            '{{TAKEAWAY_1}}',
+                            '{{TAKEAWAY_2}}',
+                            '{{TAKEAWAY_3}}',
+                        ]} />
 
                         {/* Table of Contents */}
                         <div className="res-toc">

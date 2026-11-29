@@ -66,7 +66,7 @@
     <script type="text/babel">
         const { useState, useEffect, useRef } = React;
 
-        const { SocClock, Icon, Section, CodeBlock, Img: ImgBase , ThemeToggle } = window.SocComponents;
+        const { SocClock, Icon, Section, CodeBlock, Img: ImgBase , ThemeToggle, KeyTakeaways } = window.SocComponents;
         const Img = (props) => <ImgBase base={IMG} {...props} />;
 
         const SubSection = ({ title, children }) => (
@@ -153,6 +153,9 @@
                             <div><div className="res-meta-lbl">Originally on</div><a href="https://medium.com/system-weakness/design-your-first-windows-forensics-lab-as-a-defensive-content-engineer-523bf891fbd7" target="_blank" rel="noopener noreferrer" className="res-meta-link">Medium ↗</a></div>
                             <div><div className="res-meta-lbl">Category</div><div className="res-meta-val" style={{color:'var(--soc-cy)'}}>Lab Making</div></div>
                         </div>
+
+                        {/* Key takeaways (TL;DR fallback from listing JSON; pass items={[...]} for real takeaways) */}
+                        <KeyTakeaways />
 
                         <div className="res-toc" style={{marginTop:'20px',marginBottom:'24px'}}>
                             <div className="res-toc-title">// TABLE OF CONTENTS</div>

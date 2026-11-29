@@ -226,6 +226,16 @@ textarea::placeholder    { color: var(--soc-ink3) !important; }
 .res-meta-link { font-size:13px;font-weight:600;color:var(--soc-cy);text-decoration:none; }
 .res-meta-link:hover { text-decoration: underline; }
 
+/* ── Key takeaways (reviews & research, above TOC) ────────── */
+.res-take { background:var(--soc-bg-1);border:1px solid var(--soc-line);border-left:3px solid var(--soc-cy);border-radius:6px;padding:16px 18px;margin-top:20px; }
+.res-take-title { font-size:12px;font-weight:600;color:var(--soc-cy);font-family:'JetBrains Mono',monospace;letter-spacing:.1em;text-transform:uppercase;margin-bottom:10px; }
+.res-take-list { list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px; }
+.res-take-list li { position:relative;padding-left:18px;font-size:14px;line-height:1.6;color:var(--soc-ink2); }
+.res-take-list li::before { content:'▸';position:absolute;left:0;color:var(--soc-cy); }
+.res-take-text { margin:0;font-size:14px;line-height:1.6;color:var(--soc-ink2); }
+@media (min-width:1280px) { .soc-article > .res-take { margin-top:0;margin-bottom:24px; } }
+@media (max-width:480px) { .res-take { padding:14px; } }
+
 /* ── TOC (reviews & research) ─────────────────────────────── */
 .res-toc { background:var(--soc-bg-1);border:1px solid var(--soc-line);border-radius:6px;padding:16px 18px;margin-top:20px;margin-bottom:24px; }
 .res-toc-title { font-size:12px;font-weight:600;color:var(--soc-ink2);font-family:'JetBrains Mono',monospace;letter-spacing:.1em;text-transform:uppercase;margin-bottom:12px; }
