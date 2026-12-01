@@ -1,0 +1,432 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LuminLoader: Inside an Operator’s Loader-Builder Workshop | Chicken0248</title>
+    <meta name="description" content="An open directory at 154.94.232[.]212:9999 was serving a Linux /tmp folder holding a working loader-builder platform, a decryptable Cobalt Strike config and weeks of test builds. Nothing in it shows a victim; everything is staged." />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Chicken0248" />
+    <meta property="og:url" content="https://chicken0248.fyi/reports/luminloader-uncover/" />
+    <meta property="og:title" content="LuminLoader: Inside an Operator’s Loader-Builder Workshop" />
+    <meta property="og:description" content="An open directory at 154.94.232[.]212:9999 was serving a Linux /tmp folder holding a working loader-builder platform, a decryptable Cobalt Strike config and weeks of test builds. Nothing in it shows a victim; everything is staged." />
+    <meta property="og:image" content="https://chicken0248.fyi/assets/reports/luminloader-uncover/cover.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@Chicken_0248" />
+    <meta name="twitter:title" content="LuminLoader: Inside an Operator’s Loader-Builder Workshop" />
+    <meta name="twitter:description" content="An open directory at 154.94.232[.]212:9999 was serving a Linux /tmp folder holding a working loader-builder platform, a decryptable Cobalt Strike config and weeks of test builds. Nothing in it shows a victim; everything is staged." />
+    <meta name="twitter:image" content="https://chicken0248.fyi/assets/reports/luminloader-uncover/cover.png" />
+    <link rel="canonical" href="https://chicken0248.fyi/reports/luminloader-uncover/" />
+    <link rel="icon" href="/chicken0248.png" type="image/png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    <script src="https://unpkg.com/@babel/standalone@7.29.2/babel.min.js"></script>
+    <script src="https://unpkg.com/lucide@1.14.0/dist/umd/lucide.min.js"></script>
+    <link rel="stylesheet" href="/themes/soc.css">
+    <script src="/themes/soc-theme.js"></script>
+    <script src="/themes/soc-nav.js"></script>
+    <script src="/themes/soc-components.js"></script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BlogPosting",
+      "headline": "LuminLoader: Inside an Operator’s Loader-Builder Workshop",
+      "description": "An open directory at 154.94.232[.]212:9999 was serving a Linux /tmp folder holding a working loader-builder platform, a decryptable Cobalt Strike config and weeks of test builds. Nothing in it shows a victim; everything is staged.",
+      "image": "https://chicken0248.fyi/assets/reports/luminloader-uncover/cover.png",
+      "author": { "@type": "Person", "name": "Chicken0248", "url": "https://chicken0248.fyi/" },
+      "publisher": { "@type": "Person", "name": "Chicken0248", "url": "https://chicken0248.fyi/" },
+      "datePublished": "2026-12-01",
+      "dateModified": "2026-12-01",
+      "mainEntityOfPage": { "@type": "WebPage", "@id": "https://chicken0248.fyi/reports/luminloader-uncover/" },
+      "url": "https://chicken0248.fyi/reports/luminloader-uncover/"
+    }
+    </script>
+</head>
+<body>
+    <a href="#main-content" class="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-[100] focus:bg-white focus:px-4 focus:py-2 focus:rounded-lg focus:shadow-lg focus:text-blue-600 focus:font-semibold">Skip to content</a>
+    <noscript>
+        <style>body{font-family:system-ui,sans-serif;display:flex;align-items:center;justify-content:center;min-height:100vh;margin:0}</style>
+        <div style="text-align:center;padding:2rem"><h1>JavaScript required</h1><p>This site requires JavaScript to display content.</p><a href="https://chicken0248.fyi">chicken0248.fyi</a></div>
+    </noscript>
+    <div id="root"></div>
+
+    <script type="text/babel">
+        const { useState, useEffect, useRef } = React;
+
+        const { SocClock, Icon, ThemeToggle, CodeBlock: CB, Img: ImgBase, KeyTakeaways } = window.SocComponents;
+
+        // Auto-derived from URL, no placeholder needed
+        const IMG = '/assets/reports/' + window.location.pathname.split('/').filter(p => p && p !== 'index.html').pop();
+
+        // ── Inline components (copy verbatim, do not modify) ──
+
+        const ReportSection = ({ id, title, icon, children }) => (
+            <section id={id} className="ir-section" style={{marginBottom:'32px'}}>
+                <div className="ir-section-title">
+                    <div className="ir-section-icon"><Icon name={icon} className="w-4 h-4" style={{color:'var(--soc-rd)'}} /></div>
+                    {title}
+                </div>
+                <div style={{display:'flex',flexDirection:'column',gap:'14px'}}>{children}</div>
+            </section>
+        );
+
+        const SubSection = ({ title, children }) => (
+            <div style={{display:'flex',flexDirection:'column',gap:'10px'}}>
+                <h3 className="ir-subsection">{title}</h3>
+                {children}
+            </div>
+        );
+
+        const ReportTable = ({ headers, rows, compact }) => (
+            <div className="ir-table-wrap">
+                <table className="ir-table" style={compact ? {fontSize:'11px'} : {}}>
+                    <thead><tr>{headers.map((h, i) => <th key={i}>{h}</th>)}</tr></thead>
+                    <tbody>{rows.map((row, i) => (
+                        <tr key={i}>{row.map((cell, j) => <td key={j} dangerouslySetInnerHTML={{ __html: cell }}></td>)}</tr>
+                    ))}</tbody>
+                </table>
+            </div>
+        );
+
+        const CodeBlock = (props) => <CB prefix="ir" {...props} />;
+        const Img = (props) => <ImgBase base={IMG} prefix="ir" {...props} />;
+
+        const Finding = ({ number, title, children, variant }) => (
+            <div className="ir-finding" style={{display:'flex',flexDirection:'column',gap:'12px'}}>
+                <div className="ir-finding-header">
+                    <span className={`ir-finding-num${variant ? ' ' + variant : ''}`}>{variant === 'vi' ? 'MALWARE ANALYSIS' : `FINDING #${number}`}</span>
+                    <div className="ir-finding-title">{title}</div>
+                </div>
+                <div style={{display:'flex',flexDirection:'column',gap:'10px'}}>{children}</div>
+            </div>
+        );
+
+        const B = ({ children }) => <strong>{children}</strong>;
+        const C = ({ children }) => <code className="ir-c">{children}</code>;
+
+        // ── App ──
+
+        const App = () => {
+            // Section order follows the Zeltser CTI report template. Do not drop sections; write "None observed" instead.
+            const tocItems = [
+                { id: 'introduction',        label: 'Introduction',              icon: 'FileText'     },
+                { id: 'platform',            label: 'Inside the Platform',       icon: 'Layers'       },
+                { id: 'infrastructure',   label: 'Infrastructure and Activity',      icon: 'Server'        },
+                { id: 'defence',             label: 'Defending Against It',      icon: 'Shield'       },
+                { id: 'conclusion',          label: 'Attribution and Conclusion',icon: 'Fingerprint'  },
+                { id: 'appendix-indicators', label: 'Appendix A: Indicators',    icon: 'AlertTriangle'},
+                { id: 'appendix-attack',     label: 'Appendix B: ATT&CK',        icon: 'Crosshair'    },
+                { id: 'appendix-limitations',label: 'Appendix C: Limitations',   icon: 'AlertOctagon' },
+            ];
+
+            return (
+                <div style={{minHeight:'100vh',background:'var(--soc-bg)'}}>
+
+                    <div className="soc-tb">
+                        <div className="soc-tb-row">
+                            <a href="/" className="soc-live" style={{textDecoration:"none",color:"inherit"}}>UPLINK</a>
+                            <span className="soc-crumb hidden md:flex">
+                                SOC <span style={{color:'var(--soc-ink4)',margin:'0 4px'}}>/</span>
+                                <a href="/" style={{color:'var(--soc-ink3)',textDecoration:'none'}}>OPERATOR.PROFILE</a>
+                                <span style={{color:'var(--soc-ink4)',margin:'0 4px'}}>/</span>
+                                <a href="/reports/" style={{color:'var(--soc-ink3)',textDecoration:'none'}}>REPORTS</a>
+                                <span style={{color:'var(--soc-ink4)',margin:'0 4px'}}>/</span>
+                                <b>LUMINLOADER-UNCOVER</b>
+                            </span>
+                            <span className="hidden md:flex" style={{marginLeft:'auto',gap:'8px',alignItems:'center'}}>
+                                <span className="sev cyan"><span className="dot"></span>TLP:CLEAR</span>
+                                <span className="sev amber"><span className="dot"></span>HUNT.OPENDIR</span>
+                            </span>
+                            <span className="hidden md:block"><SocClock /></span>
+                            <span style={{flex:1}} className="md:hidden" />
+                            <ThemeToggle />
+                        </div>
+                    </div>
+
+                    <main id="main-content" className="soc-article soc-article-ir animate-fadeIn">
+
+                        {/* Cover. assets/reports/luminloader-uncover/cover.png = assets/reports/<slug>/cover.png, 1800x600, made with .claude/skills/new-threat-report/cover.py (see SKILL.md Step 3). The page crops it to about 1000x333 from the bottom and overlays the title and badges bottom-left. No IP on the image. */}
+                        <div className="ir-cover">
+                            <img src="/assets/reports/luminloader-uncover/cover.png" alt="LuminLoader: Inside an Operator’s Loader-Builder Workshop" />
+                            <div className="ir-cover-overlay" />
+                            <div className="ir-cover-content">
+                                <h1 className="ir-cover-title">LuminLoader: Inside an Operator’s Loader-Builder Workshop</h1>
+                                <div style={{display:'flex',flexWrap:'wrap',gap:'8px'}}>
+                                    <span className="sev cyan"><span className="dot"></span>Open directory</span>
+                                    <span className="sev amber"><span className="dot"></span>Nov 4 to 19, 2026</span>
+                                    <span className="sev cyan"><span className="dot"></span>TLP:CLEAR</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        {/* Meta grid. 725/939 root = files saved / files listed, e.g. 725/727 */}
+                        <div className="ir-meta-grid" style={{marginBottom:'20px'}}>
+                            <div><div className="ir-meta-lbl">Platform</div><div className="ir-meta-val">LuminLoader</div></div>
+                            <div><div className="ir-meta-lbl">Date of Report</div><div className="ir-meta-val">December 1, 2026</div></div>
+                            <div><div className="ir-meta-lbl">Prepared By</div><div className="ir-meta-val">Warawut Manosong (Chicken0248)</div></div>
+                            <div><div className="ir-meta-lbl">Classification</div><div className="ir-meta-val" style={{color:'var(--soc-cy)'}}>TLP:CLEAR</div></div>
+                        </div>
+
+                        {/* Key takeaways: 3-5 bullets. */}
+                        <KeyTakeaways items={["The directory is an operator’s loader-builder workshop. It holds LuminLoader (UI title 免杀载荷打包平台, “evasion payload packaging platform”), a tool built with Go and Vue that turns C templates into Windows and Linux loaders, plus test builds, listener logs and deploy scripts.", "Every payload decodes to the same server, 154.94.232[.]212. The main one is a Cobalt Strike beacon whose traffic imitates the WeChat Official Account API. The rest are VShell stagers that point at ports 31140, 34201, 443, 21212 and 21128.", "The platform relies heavily on DLL side-loading. Its 24 side-load packs each pair a signed vendor program with a small unsigned DLL, mostly 17 to 21 KB, and nine of the packs also include a renamed copy of the genuine DLL. Both patterns can be hunted on an endpoint.", "No victim appears anywhere. The deploy scripts appear to target the operator’s own test machines, and the credential-theft and webshell tooling shows no sign of use. The operator works in Chinese on UTC+8 hours. Attribution to one operator is low to medium confidence, and no group is named."]} />
+
+                        <div className="ir-toc" style={{marginTop:'20px',marginBottom:'28px'}}>
+                            <div className="ir-toc-title">Table of Contents</div>
+                            <div style={{display:'grid',gridTemplateColumns:'repeat(auto-fill,minmax(200px,1fr))',gap:'2px'}}>
+                                {tocItems.map((item, i) => (
+                                    <a key={item.id} href={`#${item.id}`} className="ir-toc-item">
+                                        <Icon name={item.icon} className="w-3.5 h-3.5" style={{color:'var(--soc-ink4)'}} />
+                                        <span className="ir-toc-num">{i + 1}.</span>
+                                        <span>{item.label}</span>
+                                    </a>
+                                ))}
+                            </div>
+                        </div>
+
+                        {/* Narrative body (Hunt.io style): one event per paragraph, report voice, real evidence figures. Reference implementation: reports/luminloader-uncover/index.html */}
+
+                        <ReportSection id="introduction" title="Introduction" icon="FileText">
+                        <p className="ir-p">An open directory at <B>154.94.232[.]212:9999</B> exposed the <C>/tmp</C> folder of a Linux server (Figure 1). It held the source and builds of LuminLoader, a web platform that packs payloads into evasive loaders, plus test builds, listener logs and deploy scripts.</p>
+                        <Img src="fig-listing.png" alt="Reconstruction of the directory listing" caption="Figure 1: The directory listing, reconstructed from the saved directory page (20 of 962 entries)." />
+                        <p className="ir-p">Nothing in the directory confirms a victim or links to one directly. No file names a victim organisation, and there is no command output, session list or harvested data. Nothing ties the tooling to a known threat actor group either. The activity is assessed as one operator developing and testing tools.</p>
+                        <p className="ir-p">The Cobalt Strike configuration decrypts from files in the directory and calls back to this same IP address, so the tooling belongs to this server. The deploy scripts push builds to a few Windows machines. Going by their naming and the two administrator passwords reused across them, these are probably the operator&apos;s own test VMs, but that is inference. Nothing in the directory says who the operator is.</p>
+
+                        </ReportSection>
+                        <ReportSection id="platform" title="Inside the Platform" icon="Layers">
+                        <p className="ir-p">LuminLoader is a tool built with Go on the backend and Vue on the frontend. It lets the operator upload a shellcode file, choose a loader template, an encryption mode and an output format, and compiles a loader for one of four targets (Table 1). The directory also holds eight built copies of the backend, seven for Linux and one for Windows. Figure 2 shows the build and test flow, and Figure 3 shows the components.</p>
+                        <figure className="ir-figure">
+                            <div style={{overflowX:'auto'}}>
+                                <img src={IMG + '/workshop-diagram.svg'} alt="Diagram of the LuminLoader workshop: operator, web UI, Go backend, templates, compiler, loader output, open directory, proxy, VShell and Cobalt Strike listeners, lab test VMs and internet scanners" style={{minWidth:'860px',width:'100%'}} loading="lazy" />
+                            </div>
+                            <figcaption>Figure 2: The workshop flow, steps 1 to 8. Everything shown is staged tooling or listener traffic found in the directory. <a href={IMG + '/workshop-diagram.svg'} target="_blank" rel="noopener noreferrer" style={{color:'var(--soc-cy)'}}>Open full size</a>.</figcaption>
+                        </figure>
+                        <figure className="ir-figure">
+                            <div style={{overflowX:'auto'}}>
+                                <img src={IMG + '/component-diagram.svg'} alt="Component diagram of LuminLoader: Vue web UI, HTTP API, task manager, build step, file store, output folder, side-load host list, C loader templates and cross-compilers" style={{minWidth:'860px',width:'100%'}} loading="lazy" />
+                            </div>
+                            <figcaption>Figure 3: LuminLoader components, steps 1 to 5. Read from the backend source and the web interface. <a href={IMG + '/component-diagram.svg'} target="_blank" rel="noopener noreferrer" style={{color:'var(--soc-cy)'}}>Open full size</a>.</figcaption>
+                        </figure>
+                        <p className="ir-p">载荷打包 (&quot;pack payload&quot;, Figure 4) is the main page. The operator uploads raw shellcode (<C>.bin</C>, <C>.sc</C>, <C>.shellcode</C>, <C>.raw</C> or <C>.payload</C>, 50 MB at most), deduplicated by SHA-256, then sets an output format, a loader template, an encryption mode and the side-load switch. Encryption includes multi-round XOR, RC4, AES plus RC4 and a dual-layer mode that only the second side-load template supports. With side-loading on, the backend picks a signed host program and its hijack DLL from a built-in list.</p>
+                        <Img src="fig-webui.png" alt="LuminLoader upload and configure page" caption="Figure 4: The 载荷打包 page, rendered from the operator&apos;s own frontend build with a stubbed API. Layout, labels, hints and the platform-description panel are the operator&apos;s. The template dropdown entries are written from the analysis, not taken from the operator." />
+                        <p className="ir-p">Even though the panel on the right advertises other bypass capabilities such as ETW patching, AMSI bypass and NTDLL unhooking, none of them (at least in the current version) actually apply to the output. We dug into the template source code, including a shared file of common evasion code, and found a note saying that version 1.x had them, along with anti-debug and anti-sandbox checks, but version 2.0 removed them. The note&apos;s reasoning is that each of these actions is itself something security tools can pick up, so the loader should probe nothing and run quietly. Of the 17 templates the backend can build, none calls any patching code. One of them, <C>win_aegis</C>, still defines <C>patch_etw</C>, <C>patch_amsi</C> and <C>unhook_ntdll</C> but never calls them. Patch code appears only in templates the UI cannot reach, such as <C>advanced</C>, <C>apex</C>, <C>killer</C> and <C>phantom</C>. This is from reading the source and nothing was run, so runtime behaviour is unproven, and the panel reads as marketing.</p>
+                        <p className="ir-p">文件管理 (file manager, Figure 5) is the library of uploaded payloads, searchable by file name or SHA-256. The operator selects one or more files and a single button builds a loader for each, giving one loader for a single file or one zip for several. With side-loading on, the backend rotates through its library of host programs so each file gets a different signed host, according to a comment in the backend source.</p>
+                        <Img src="fig-webui-files-batch.png" alt="LuminLoader file manager with batch generation panel" caption="Figure 5: The 文件管理 page with two files selected and the batch panel, rendered with synthetic example data. File names and hashes are placeholders." />
+                        <p className="ir-p">任务列表 (task list, Figure 6) tracks the builds. Each row shows the task ID, source file, template, encryption mode and a status of success, compiling, failed or queued, with a download button on finished builds and a log on failed ones. The backend configuration sets three compile workers, so at most three builds run at once.</p>
+                        <Img src="fig-webui-tasks.png" alt="LuminLoader task list showing success, compiling, failed and queued states" caption="Figure 6: The 任务列表 page, rendered with synthetic example data (example-task-001 to 005)." />
+                        <p className="ir-p">The output format decides what the backend builds, as Table 1 shows. There is no Windows x86 target: the configuration names an x86 compiler, but nothing uses it.</p>
+                        <p className="ir-p"><B>Table 1.</B> Output formats, the four build targets and what each build produces.</p>
+                        <ReportTable compact headers={["Output format", "Target", "Delivered as", "Templates"]} rows={[["Windows EXE", "x64", "A standalone <code class=\"ir-c\">.exe</code>", "<code class=\"ir-c\">win_min</code> (minimal decrypt-and-run), <code class=\"ir-c\">win_ipfus</code> (payload as IPv4 strings), <code class=\"ir-c\">win_aegis</code> (scan resistance, self-wipe)"], ["Windows DLL, side-load", "x64", "<code class=\"ir-c\">&lt;id&gt;_sideload.zip</code>: host exe, hijack DLL, README", "<code class=\"ir-c\">win_dll</code>, <code class=\"ir-c\">win_dll_v2</code> (a <code class=\"ir-c\">version.dll</code> proxy)"], ["Windows DLL, two-file", "x64", "<code class=\"ir-c\">&lt;id&gt;_fdl.zip</code>: stub DLL, <code class=\"ir-c\">ns.dat</code>, README", "<code class=\"ir-c\">win_fdl_dll</code>, <code class=\"ir-c\">win_slow_dll</code>, <code class=\"ir-c\">win_slowapc_dll</code>, <code class=\"ir-c\">win_kavsvchost_dll</code>, <code class=\"ir-c\">win_pspe_dll</code>"], ["Windows DLL, runner", "x64", "A standalone <code class=\"ir-c\">.dll</code>", "<code class=\"ir-c\">win_fiber_dll</code>, <code class=\"ir-c\">win_inject_dll</code>, <code class=\"ir-c\">win_svchost_dll</code>, <code class=\"ir-c\">win_stomp_dll</code>, <code class=\"ir-c\">win_threadless_dll</code>, <code class=\"ir-c\">win_atom_dll</code>"], ["Linux BIN", "x64, arm64", "An ELF loader, named <code class=\"ir-c\">_x64.bin</code> or <code class=\"ir-c\">_arm64.bin</code>", "<code class=\"ir-c\">linux_x64</code> and <code class=\"ir-c\">linux_arm64</code> (one shared file)"], ["Batch", "any", "<code class=\"ir-c\">&lt;id&gt;_batch.zip</code>: one loader per selected file", "any of the above"]]} />
+                        <p className="ir-p">Delivery relies on DLL side-loading, which the operator calls 白加黑, &quot;white plus black&quot;. A signed program loads a DLL by name from its own folder, so a malicious DLL with the same name placed beside it gets loaded. The program&apos;s signature stays valid, so the pair can pass some allow-lists.</p>
+                        <p className="ir-p">The directory holds 24 such packs, 17 in one delivery bundle (v4) and 7 in the other (v5), and Table 2 lists the host programs. Each v4 pack also contains a test record the operator kept, which marks the Notepad++ packs for <C>dwmapi.dll</C>, <C>version.dll</C> and <C>uxtheme.dll</C>, the Sysinternals <C>handle64.exe</C> and <C>winobj64.exe</C> packs, and the Bilibili pack as tested and working. It does not mark Edge, ilasm, WPS, Defender, WeChat or <C>tcpview64.exe</C> as working.</p>
+                        <p className="ir-p"><B>Table 2.</B> Side-load packs by host program. The signer is read from the embedded signature. Signature chains were not validated.</p>
+                        <ReportTable compact headers={["Host program (signer)", "Hijack DLL names", "Operator test record"]} rows={[["<code class=\"ir-c\">notepad++.exe</code> 8.7.5 (Notepad++)", "<code class=\"ir-c\">version.dll</code>, <code class=\"ir-c\">dwmapi.dll</code>, <code class=\"ir-c\">crypt32.dll</code>, <code class=\"ir-c\">uxtheme.dll</code>", "version, dwmapi, uxtheme working; crypt32 recorded as not working"], ["<code class=\"ir-c\">tcpview64.exe</code>, <code class=\"ir-c\">handle64.exe</code>, <code class=\"ir-c\">winobj64.exe</code> (Microsoft)", "<code class=\"ir-c\">version.dll</code>", "handle64 and winobj64 working; tcpview64 not verified"], ["<code class=\"ir-c\">bililive_browser.exe</code> (Bilibili Live)", "<code class=\"ir-c\">libcef.dll</code> (71,680 bytes, unsigned)", "working"], ["<code class=\"ir-c\">identity_helper.exe</code> (Microsoft Edge)", "<code class=\"ir-c\">msedge_elf.dll</code> + <code class=\"ir-c\">msedge_elfOrg.dll</code>", "not verified"], ["<code class=\"ir-c\">ilasm.exe</code> (Microsoft .NET)", "<code class=\"ir-c\">fusion.dll</code> + <code class=\"ir-c\">fusionOrg.dll</code>", "not verified"], ["<code class=\"ir-c\">kvpins64.exe</code> (Zhuhai Kingsoft Office Software, WPS)", "<code class=\"ir-c\">kvpvbsext64.dll</code> + <code class=\"ir-c\">kvpvbsext64Org.dll</code>", "not verified"], ["<code class=\"ir-c\">MipDlp.exe</code>, <code class=\"ir-c\">MpCmdRun.exe</code>, <code class=\"ir-c\">MpCopyAccelerator_*.exe</code>, <code class=\"ir-c\">NisSrv.exe</code> (Microsoft Defender)", "<code class=\"ir-c\">MpClient.dll</code> / <code class=\"ir-c\">mpclient.dll</code> (+ <code class=\"ir-c\">MpClientOrg.dll</code> on MipDlp)", "not verified"], ["<code class=\"ir-c\">WeChatAppEx.exe</code> (Tencent)", "<code class=\"ir-c\">xweb_elf.dll</code> + <code class=\"ir-c\">xweb_elfOrg.dll</code>", "not verified"]]} />
+
+                        <p className="ir-p">Every side-load pack ships with a short Chinese <C>README_SIDELOAD.txt</C>, filled in from one template. The file below is the one for the Notepad++ pack, which pairs the signed <C>notepad++.exe</C> (version 8.7.5) with a hijack <C>version.dll</C>. The directory holds it as a loose file. An English translation follows it.</p>
+                        <CodeBlock language="README_SIDELOAD.txt (Notepad++ pack, dashes changed to hyphens)">{String.raw`LuminLoader 白加黑 (DLL Side-Loading) - 交付与使用说明
+                        ====================================================
+                        组合: Notepad++ 8.7.5 (Don Ho / Notepad++ 开源项目) (Notepad++ (Saint Cloud, France))
+
+                        本压缩包包含:
+                          1. notepad++.exe  - 白名单程序 (真实厂商数字签名正版 exe)
+                          2. version.dll - 劫持 DLL (内含载荷, 含导出转发保证原程序功能正常)
+
+                        使用方法:
+                          1. 将两个文件解压到同一目录
+                          2. 直接运行白 exe - 程序加载同目录的劫持 DLL, 载荷随之执行
+                          3. 白 exe 的签名仍在, 可过部分签名白名单检查
+
+                        备注: 导入表 VERSION.dll 按名导入 3 函数; version.dll 不在 KnownDLLs, 应用目录劫持生效; 签名 Valid (CN=Notepad++). 2026-11-13 本机实测: 命中+进程存活+转发链路通+平台打包产物运行验证
+
+                        注意: 仅用于授权渗透测试。劫持 DLL 会被杀软标记属预期行为。
+                        白 exe 请保持原名与原签名, 不要改动。`}</CodeBlock>
+                        <CodeBlock language="English translation">{String.raw`LuminLoader "white-plus-black" (DLL Side-Loading) - delivery and usage notes
+                        ====================================================
+                        Combination: Notepad++ 8.7.5 (Don Ho / Notepad++ open-source project)
+                        (Notepad++ (Saint Cloud, France))
+
+                        This archive contains:
+                          1. notepad++.exe - whitelisted program (genuine vendor-signed exe)
+                          2. version.dll   - hijack DLL (payload inside, export forwarding keeps
+                                             the original program working)
+
+                        Usage:
+                          1. Extract both files to the same folder
+                          2. Run the white exe directly - it loads the hijack DLL from the same
+                             folder, and the payload runs
+                          3. The white exe keeps its signature, which can pass some signature
+                             allow-list checks
+
+                        Remarks: the import table imports 3 functions from VERSION.dll by name;
+                        version.dll is not in KnownDLLs, so application-folder hijacking works;
+                        signature Valid (CN=Notepad++). Tested on this machine 2026-11-13: hit +
+                        process alive + forwarding chain OK + platform-built output verified to run
+
+                        Note: for authorised penetration testing only. The hijack DLL being
+                        flagged by antivirus is expected.
+                        Keep the white exe's original name and signature; do not modify it.`}</CodeBlock>
+                        <p className="ir-p">The remarks line says why the hijack works: <C>notepad++.exe</C> loads <C>VERSION.dll</C> by name, and <C>version.dll</C> is not on the KnownDLLs list, so Windows picks up the copy sitting next to the exe. The 2026-11-13 test result is the operator&apos;s own claim and was not re-verified.</p>
+                        <p className="ir-p">Two-file DLL builds are delivered as a zip with their own README, <C>README_FDL.txt</C>. The directory holds no such zip, so there is no copy of the file itself. The text survives only inside the backend source, which writes it into every <C>&lt;id&gt;_fdl.zip</C> the platform builds. It is shown below, followed by an English translation.</p>
+                        <CodeBlock language="README_FDL.txt (text embedded in the backend source, dashes changed to hyphens)">{String.raw`双文件延迟加载载体 - 交付与使用说明
+                        ========================================
+                        本压缩包包含:
+                          1. <stub>.dll  - 存根 DLL (不嵌载荷, 仅内置 RC4 密钥)
+                          2. ns.dat      - RC4 加密载荷 (落盘密文体, 由存根读取解密执行)
+
+                        载体类型:
+                          - FDL   (win_fdl_dll):   延迟分段解密, 反沙箱检测链
+                          - Fiber (win_fiber_dll): 纤程回调执行, 不创建新线程, 绕过线程行为检测 ⭐KAV 突破
+                          - Inject(win_inject_dll): 进程注入白进程(explorer), 绕过本地检测 ⭐360 VShell 突破
+
+                        铁律 (交付顺序必须遵守):
+                          - 必须先启动 stub, 后投放 ns.dat。stub 轮询 C:\Windows\Temp\ns.dat (30s 窗口, 500ms 间隔)。
+                          - 扫描期 ns.dat 不存在 → 载荷明文不可达 → 安全软件模拟器/云查放行。
+                          - ns.dat 必须投放到 C:\Windows\Temp\ns.dat (勿放用户可写目录, Defender 有路径信誉拦截)。
+
+                        各杀软环境启动方式 (2026-11 授权内网实测):
+                          - 卡巴 / 火绒 (通用):
+                              schtasks 创建并启动 rundll32 <stub>.dll,EntryPoint
+                              (卡巴应用联网管控拦截未知 EXE 出站, 必须用系统宿主)
+                          - 360:
+                              UNC 直执行 (异步, 勿阻塞): rundll32 \\<C2>\drop\<stub>.dll,EntryPoint
+                              随后 copy ns.dat 到 C:\Windows\Temp\ns.dat
+                          - Defender:
+                              将 stub.dll 放 C:\Windows\Temp\, 然后 regsvr32 /s C:\Windows\Temp\<stub>.dll
+                              (避开 rundll32 行为规则 RunDllExec.SA 与 Public 路径信誉)
+                              再投放 ns.dat
+
+                        结构说明:
+                          - P1 结构: DllMain 起工作线程 (360 结构判据放行);
+                            EntryPoint / DllRegisterServer / DllUnregisterServer 均 INFINITE 等待保活。
+                          - 落盘加密: RC4 (铁则)。解密与执行均在 RWX 内存中完成。
+                          - 输出为双文件交付物: stub 与 ns.dat 缺一不可。`}</CodeBlock>
+                        <CodeBlock language="English translation">{String.raw`Two-file delayed-loading carrier - delivery and usage notes
+                        ========================================
+                        This archive contains:
+                          1. <stub>.dll - stub DLL (carries no payload, only a built-in RC4 key)
+                          2. ns.dat     - RC4-encrypted payload (ciphertext on disk, read and
+                                          decrypted by the stub)
+
+                        Carrier types:
+                          - FDL    (win_fdl_dll):    delayed staged decryption, anti-sandbox check chain
+                          - Fiber  (win_fiber_dll):  runs via a fiber callback, creates no new thread,
+                                                     evades thread-behaviour detection (star) KAV breakthrough
+                          - Inject (win_inject_dll): injects into a white process (explorer), evades
+                                                     local detection (star) 360 VShell breakthrough
+
+                        Iron rule (delivery order must be followed):
+                          - Start the stub first, then drop ns.dat. The stub polls
+                            C:\Windows\Temp\ns.dat (30 s window, 500 ms interval).
+                          - While scanning, ns.dat does not exist -> the plaintext payload is
+                            unreachable -> security-software emulators and cloud lookups let it pass.
+                          - ns.dat must be dropped at C:\Windows\Temp\ns.dat (not a user-writable
+                            folder; Defender has path-reputation blocking).
+
+                        Launch method per antivirus environment (tested 2026-11 on an authorised intranet):
+                          - Kaspersky / Huorong (common):
+                              schtasks creates and starts rundll32 <stub>.dll,EntryPoint
+                              (Kaspersky application network control blocks outbound traffic from
+                              unknown EXEs, so a system host must be used)
+                          - 360:
+                              direct UNC execution (async, do not block): rundll32 \\<C2>\drop\<stub>.dll,EntryPoint
+                              then copy ns.dat to C:\Windows\Temp\ns.dat
+                          - Defender:
+                              put stub.dll in C:\Windows\Temp\, then regsvr32 /s C:\Windows\Temp\<stub>.dll
+                              (avoids the rundll32 behaviour rule RunDllExec.SA and Public-path reputation)
+                              then drop ns.dat
+
+                        Structure notes:
+                          - P1 structure: DllMain starts a worker thread (passes 360 structure checks);
+                            EntryPoint / DllRegisterServer / DllUnregisterServer all wait INFINITE to stay alive.
+                          - On-disk encryption: RC4 (iron law). Decryption and execution both happen
+                            in RWX memory.
+                          - Output is a two-file deliverable: the stub and ns.dat are both required.`}</CodeBlock>
+                        <p className="ir-p">The launch methods are separate workarounds for Kaspersky, Huorong, 360 and Defender. The file says they were tested in 2026-11 on an &quot;authorised intranet&quot;, which nothing else in the directory confirms or contradicts.</p>
+
+                        <p className="ir-p">The templates hold 36 loader files (17 for Windows EXE, 18 for Windows DLL, 1 for Linux) and 2 shared header files (C files of common code that the templates include). The backend uses only 17 of the 36 files, which map to 18 template IDs because the Linux x64 and arm64 templates share one file, so the other 19 cannot be reached from the web UI or the API.</p>
+                        <p className="ir-p">Most templates are named after a red-team technique for loading shellcode or hiding it in memory, and the comment at the top of each source file says the same, for example <C>stomp</C> for module stomping and <C>hollow</C> for process hollowing. Table 3 starts from those names and checks them against the Windows API calls the code makes. Nothing was run, so each row says what the template is consistent with, not what it is confirmed to do. The one clear mismatch is <C>herpaderp</C>. Process herpaderping rewrites the payload file on disk after it is mapped, and no such step was found. The calls look like process hollowing plus an APC instead.</p>
+                        <p className="ir-p"><B>Table 3.</B> Loader templates, the technique each is consistent with, and what its source shows.</p>
+                        <ReportTable compact headers={["Template", "Technique", "What the source shows"]} rows={[["<code class=\"ir-c\" style=\"white-space:nowrap;overflow-wrap:normal\">ekko</code>", "Sleep encryption", "A timer-queue callback and an APC. It is an Ekko-style variant, because the usual markers of the public Ekko tool were not found."], ["<code class=\"ir-c\" style=\"white-space:nowrap;overflow-wrap:normal\">stomp</code>", "Module stomping", "The payload is written over the code of a legitimate system DLL (<code class=\"ir-c\">userenv.dll</code> in the EXE template). The DLL variant also names Module Overloading."], ["<code class=\"ir-c\" style=\"white-space:nowrap;overflow-wrap:normal\">hollow</code>", "Process hollowing", "Starts a process suspended, replaces its image and resumes it. Its top comment calls it a Doppelg&auml;nging variant, but no transaction APIs were found, so it is treated as hollowing."], ["<code class=\"ir-c\" style=\"white-space:nowrap;overflow-wrap:normal\">ghost</code>", "File disguise, not process ghosting", "Its top comment describes making the file look legitimate: version info, manifest, icon, few imports, shellcode in a resource section, and random padding so each build hashes differently."], ["<code class=\"ir-c\" style=\"white-space:nowrap;overflow-wrap:normal\">herpaderp</code>", "Hollowing plus an APC", "Its top comment says process herpaderping, which rewrites the payload file on disk after it is mapped. No such step was found, and the calls match hollowing plus an APC, so herpaderping is unproven despite the name."], ["<code class=\"ir-c\" style=\"white-space:nowrap;overflow-wrap:normal\">phantom</code>", "Several techniques", "Per its top comment: light hollowing, module stomping, Ekko-style sleep encryption, parent-PID spoofing, indirect syscalls, AMSI and ETW patching, fibers and self-wipe."], ["<code class=\"ir-c\" style=\"white-space:nowrap;overflow-wrap:normal\">threadless</code>", "Inline hook", "A hook on the host process&apos;s exit path runs the payload. Per its top comment, no thread, fiber or APC is created. DLL carrier only."], ["<code class=\"ir-c\" style=\"white-space:nowrap;overflow-wrap:normal\">fiber</code>", "Fibers", "Runs the payload through Windows fibers instead of threads. DLL carrier only."], ["<code class=\"ir-c\" style=\"white-space:nowrap;overflow-wrap:normal\">atom</code>", "AtomBombing-style", "Passes the payload through the global atom table and an APC. Both EXE and DLL versions exist."], ["<code class=\"ir-c\" style=\"white-space:nowrap;overflow-wrap:normal\">syscall</code>", "Direct system calls", "Direct system calls instead of the normal Windows API. The same handling appears in the <code class=\"ir-c\">advanced</code> and <code class=\"ir-c\">killer</code> templates."], ["<code class=\"ir-c\" style=\"white-space:nowrap;overflow-wrap:normal\">aegis</code>", "Memory-scan resistance", "24-hour survival per its top comment, using Ekko-style sleep encryption and self-wipe."], ["<code class=\"ir-c\" style=\"white-space:nowrap;overflow-wrap:normal\">ipfus</code>", "IPv4-string encoding", "Re-encodes the payload ciphertext as a table of dotted IPv4 strings, per its top comment."]]} />
+                        <p className="ir-p">The <C>ipfus</C> template turns the payload into a list of strings that look like IP addresses, with one address for every four payload bytes, so a build carrying a payload the size of the 309,264-byte beacon described later would hold about 77,000 of them. Those addresses are the payload bytes, not servers. Do not add them to a blocklist or treat them as infrastructure indicators.</p>
+                        <p className="ir-p">PE timestamps in the samples are useless for dating, because the build step randomises the PE timestamp, checksum and Rich header.</p>
+                        <p className="ir-p">The loaders carry two payload families. Cobalt Strike is the main one. The other is VShell, a remote-access tool with an agent written in Go. VShell shows up in two files: a PowerShell stager (a small first-step script that loads the next stage) that allocates memory, decodes the next stage with XOR key 0x99 and starts a thread, and a captured agent that uses the same key. The agent decodes into a Go executable, with a small loader in front that runs it from memory, marked by the bytes <C>MZER</C>.</p>
+                        <p className="ir-p">Most of the side-load DLLs carry a small VShell downloader of 1,388 bytes. It connects to <C>154.94.232[.]212</C> and sends a 40-byte hello message. The server replies with the next stage, preceded by its length and encoded with the same XOR key, 0x99.</p>
+                        </ReportSection>
+                        <ReportSection id="infrastructure" title="Infrastructure and Activity" icon="Server">
+                        <p className="ir-p">The Cobalt Strike beacon is stored in the directory as a C array of 309,264 bytes, next to a second array holding its 32-byte key. Decrypting it with RC4 gives shellcode that carries a standard Cobalt Strike configuration, masked with a single-byte XOR of 0x2e. A test log on the host prints <C>decrypted 309264 bytes</C>, the same size. Figure 7 shows the decoded configuration.</p>
+                        <Img src="fig-beacon-config.png" alt="Decrypted Cobalt Strike beacon configuration and one beacon check-in request with its headers" caption="Figure 7: The decrypted beacon config, and below it one check-in request as seen on the wire in the beacon check-in log. The RC4 key is not shown." />
+                        <p className="ir-p">The beacon calls back to <C>154.94.232[.]212</C> on port 33697 over HTTP. Its profile imitates the WeChat Official Account API, so the requests are meant to look like ones from a WeChat service: <C>GET /cgi-bin/token?query=</C> and <C>POST /cgi-bin/message/custom/send</C>, with <C>Origin: https://mp.weixin.qq.com</C> and <C>Accept-Language: zh-CN</C>. The user agent in the configuration is Firefox 128, but the request headers seen on the wire say <C>Chrome/107.0.0.0</C>, as the lower half of Figure 7 shows.</p>
+                        <p className="ir-p">The sleep time is 23 seconds with 41% jitter, and the beacon runs its jobs inside <C>mcbuilder.exe</C> (32-bit) and <C>svchost.exe</C> (64-bit). The watermark is 666666666, which is common in cracked Cobalt Strike builds, so it is too weak to link this host to others.</p>
+                        <p className="ir-p">The check-in requests all follow one pattern. The beacon check-in log holds 2,489 of them, and every one carries a <C>query</C> value of exactly 256 characters. It is a nibble-encoded blob, so it uses only the letters a to p.</p>
+                        <p className="ir-p">The host <C>154.94.232[.]212</C> listens on the ports in Table 4, according to the logs and scripts.</p>
+                        <p className="ir-p"><B>Table 4.</B> Ports on the host and what each one does.</p>
+                        <ReportTable compact headers={["Port", "Role", "Notes"]} rows={[["<code class=\"ir-c\">9999</code>", "Open directory", "The Python web server that exposed the files."], ["<code class=\"ir-c\">21212</code>", "Proxy", "Called herpa by the operator. Forwards VShell sessions and serves the Cobalt Strike stage."], ["<code class=\"ir-c\">21128</code>", "VShell listener", ""], ["<code class=\"ir-c\">21213</code>", "Log listener", ""], ["<code class=\"ir-c\">33697</code>", "HTTP beacon listener", "Sits behind the proxy."], ["<code class=\"ir-c\">60091</code>", "Beacon listener", "Uses an HTTPS profile."], ["<code class=\"ir-c\">31140</code>, <code class=\"ir-c\">34201</code>", "VShell", "Named in the decoded stagers. No proxy log mentions them, so they probably run directly on the VShell server. This is inferred."], ["<code class=\"ir-c\">443</code>", "VShell", "Named in the decoded stagers."]]} />
+
+                        <p className="ir-p">A watchdog log on the host (Figure 8) has 35 entries, from a web server restart on port 9999 at 10:38 on 2026-11-14 to a listener API start at 13:24 on 2026-11-19 because port 21128 was unbound. The log&apos;s time zone is unknown.</p>
+                        <Img src="fig-logs.png" alt="Excerpts from keepalive.log and beacon_tap2.log" caption="Figure 8: Watchdog restarts and one beacon check-in request, from keepalive.log and beacon_tap2.log." />
+                        <p className="ir-p">The beacon request log shows who contacted port 60091. It records 525 requests from 120 source addresses, and every one received a 200 response. These look like internet scanners, not victims: 208 of the requests copy the shape of a beacon request, and a few POSTs look like beacon emulators run by third parties.</p>
+                        <p className="ir-p">The check-in log also holds 1,155 errors. The Cobalt Strike team server mostly refused the connections the proxy forwarded to it.</p>
+                        <p className="ir-p">Everything on the host is staged tooling, and nothing shows it being used against anyone. The directory holds no command output, session list, dumped data or success marker. The closest thing to exploit preparation is a set of Docker pulls for vulnerable WebLogic, WildFly and PHP test images, most of which failed with &quot;not found&quot; errors; the WebLogic tags include 2020-14882.</p>
+                        <p className="ir-p">The credential decryptors (for Firefox, Chromium, Navicat, Xmanager and SecureCRT) and the PHP, JSP and ASP.NET webshell stubs show no sign of use either. The deploy scripts push builds to lab VMs over WinRM and run them with <C>regsvr32 /s</C>, and the only execution output is loader debug text from a single test host.</p>
+                        <p className="ir-p">The WinRM scripts also target <C>154.201.81[.]123</C>, a public address, using an administrator password that is also used on the internal lab VMs. That makes it probably the operator&apos;s own test machine, though this is not proven.</p>
+                        <p className="ir-p">The proxy logs and the beacon check-in log together hold 10,767 records from 232 source addresses. Five of the addresses behave like the operator&apos;s own test machines or test egress points: one is the VM above, and another makes real beacon check-ins. The other 227 are low-volume scanners or unknown. No address-owner lookup was made.</p>
+                        </ReportSection>
+                        <ReportSection id="defence" title="Defending Against It" icon="Shield">
+                        <p className="ir-p">The directory shows no use against a victim, so the detections in Table 5 apply when a copy of these builds appears elsewhere. They mostly rely on behaviour that survives recompilation.</p>
+                        <p className="ir-p"><B>Table 5.</B> Detections, what to look for, and where.</p>
+                        <ReportTable compact headers={["Detection", "What to look for", "Data source"]} rows={[["Beacon check-in", "A GET to a bare IP address on <code class=\"ir-c\">/cgi-bin/token</code> with a <code class=\"ir-c\">query</code> of exactly 256 characters, letters a to p only. Or a POST to <code class=\"ir-c\">/cgi-bin/message/custom/send</code> on a host that is not Tencent.", "Proxy logs, Zeek <code class=\"ir-c\">http.log</code>, NDR"], ["Side-loaded DLL", "A host program from Table 2 loading its hijack DLL from outside System32, Program Files and the Defender platform folder. For example, <code class=\"ir-c\">notepad++.exe</code> 8.7.5 loading <code class=\"ir-c\">version.dll</code> from a user folder.", "Sysmon 7, EDR image-load"], ["Signed program in a writable folder", "One of those host programs starting from <code class=\"ir-c\">%TEMP%</code>, <code class=\"ir-c\">C:\\Users\\Public</code> or <code class=\"ir-c\">C:\\Windows\\Temp</code> with an unsigned DLL beside it.", "Sysmon 1, 4688, EDR"], ["Side-load pair on disk", "An unsigned DLL of about 17 to 21 KB beside a signed vendor executable, with the DLL named for the host, for example <code class=\"ir-c\">version.dll</code> or <code class=\"ir-c\">xweb_elf.dll</code>. In 9 of the 24 packs there is also a same-name <code class=\"ir-c\">&lt;name&gt;Org.dll</code> copy of the genuine DLL, such as <code class=\"ir-c\">MpClientOrg.dll</code> or <code class=\"ir-c\">msedge_elfOrg.dll</code>.", "File creation and image-load, EDR"], ["Spawn-to process", "<code class=\"ir-c\">svchost.exe</code> started without <code class=\"ir-c\">-k</code> or with a parent other than <code class=\"ir-c\">services.exe</code>, or any start of <code class=\"ir-c\">syswow64\\mcbuilder.exe</code>.", "Sysmon 1, 4688"], ["Test-build deployment", "<code class=\"ir-c\">regsvr32.exe /s</code> loading a DLL from <code class=\"ir-c\">C:\\Windows\\Temp</code> with a <code class=\"ir-c\">WmiPrvSE.exe</code> parent, or WinRM on port 5985 from hosts that do not normally administer.", "Sysmon 1 and 11, WinRM logs, firewall"], ["PowerShell stager", "A script block with <code class=\"ir-c\">VirtualAlloc</code> and <code class=\"ir-c\">CreateThread</code> through <code class=\"ir-c\">Add-Type</code>, plus a <code class=\"ir-c\">-bxor 0x99</code> loop.", "PowerShell 4104"], ["Exposed platform UI", "The page title <code class=\"ir-c\">LuminLoader - 免杀载荷打包平台</code>, <code class=\"ir-c\">GET /api/ping</code> returning <code class=\"ir-c\">{\"status\":\"ok\",\"app\":\"LuminLoader\"}</code>, the <code class=\"ir-c\">lumin_session</code> cookie, and output files named <code class=\"ir-c\">*_fdl.zip</code> or <code class=\"ir-c\">*_sideload.zip</code>.", "Web and file telemetry"], ["Beacon in memory", "The XOR 0x2e config header bytes <code class=\"ir-c\">2e 2f 2e 2f 2e 2c</code>.", "EDR memory scan, YARA"]]} />
+                        <p className="ir-p"><C>154.94.232[.]212</C> should be blocked at egress on tcp 9999, 21128, 21212, 21213, 31140, 33697, 34201, 60091 and 443.</p>
+                        </ReportSection>
+                        <ReportSection id="conclusion" title="Attribution and Conclusion" icon="Fingerprint">
+                        <p className="ir-p">All activity on the host points to a single operator: one Go backend, one beacon configuration, and one set of listeners and test scripts. The operator works in Chinese, as the READMEs and template comments show. The Docker build log sets <C>TZ=Asia/Shanghai</C>, cookie expiry times carry +08:00, and ZIP member times are UTC+8. Together these suggest a Chinese-language operator working UTC+8 hours. That is a working-hours and locale indicator, held with moderate confidence, and says nothing about nationality or physical location.</p>
+                        <p className="ir-p">Attribution to a single operator or small team is low to medium confidence, since it rests on one infrastructure, one build pipeline and one test lab. Confidence in any wider identity is low.</p>
+                        <p className="ir-p">Nothing on the host ties it to a known group, so none is named. Cobalt Strike and VShell are widely available and do not narrow attribution. The platform&apos;s own text claims authorised red-team use. The evidence, no victim and only the operator&apos;s own test VMs, fits that claim as well as it fits a developer preparing to sell or deploy the platform.</p>
+
+                        </ReportSection>
+                        <ReportSection id="appendix-indicators" title="Appendix A: Indicators" icon="AlertTriangle">
+                        <div className="ir-ioc-panel">
+                            <div className="ir-ioc-title"><Icon name="Globe" className="w-3.5 h-3.5" style={{color:'var(--soc-rd)'}} />Network (defanged)</div>
+                            <div className="ir-ioc-row"><C>154.94.232[.]212</C>, tcp 9999, 21128, 21212, 21213, 31140, 33697, 34201, 60091, 443</div>
+                            <div className="ir-ioc-row"><C>/cgi-bin/token?query=</C> (256 characters, a to p), <C>POST /cgi-bin/message/custom/send</C></div>
+                            <div className="ir-ioc-row">Related, assessed only: <C>154.201.81[.]123</C> (WinRM test host, tcp 5985)</div>
+                            <div className="ir-ioc-row">Not infrastructure: the IPv4 strings in <C>ipfus_probe_big.c</C> encode payload bytes.</div>
+                        </div>
+                        </ReportSection>
+                        <ReportSection id="appendix-attack" title="Appendix B: MITRE ATT&amp;CK" icon="Crosshair">
+                        <ReportTable headers={["Tactic", "ID", "Technique", "Evidence (found on the host)"]} rows={[["Resource Development", "T1587.001", "Develop Capabilities: Malware", "LuminLoader backend source and 8 built binaries"], ["Resource Development", "T1588.002", "Obtain Capabilities: Tool", "Cobalt Strike beacon and VShell agent as payloads"], ["Defense Evasion", "T1574.002", "DLL Side-Loading", "24 side-load packs; Notepad++ <code class=\"ir-c\">version.dll</code> README"], ["Defense Evasion", "T1055", "Process Injection", "Templates named hollow, stomp, herpaderp, phantom, threadless and atom (consistent with, not confirmed); beacon spawn-to config"], ["Defense Evasion", "T1027.013", "Encrypted/Encoded File", "RC4 and XOR-wrapped payload blobs; shellcode as IP strings (ipfus)"], ["Defense Evasion", "T1036", "Masquerading", "Spawn-to <code class=\"ir-c\">svchost.exe</code>; helper modules headed &quot;System Component&quot;"], ["Execution", "T1059.001", "PowerShell", "<code class=\"ir-c\">s46_stager.ps1</code>"], ["Execution", "T1620", "Reflective Code Loading", "VShell agent with a reflective <code class=\"ir-c\">MZER</code> stub"], ["Lateral Movement", "T1021.006", "Windows Remote Management", "Deploy scripts to lab VMs, launching <code class=\"ir-c\">regsvr32 /s</code>"], ["Command and Control", "T1071.001", "Web Protocols", "HTTP beacon to <code class=\"ir-c\">/cgi-bin/token</code>"], ["Command and Control", "T1090", "Proxy", "herpa proxy fronting VShell and Cobalt Strike"], ["Credential Access", "T1555.003", "Credentials from Web Browsers", "Decryptor modules for Firefox and Chromium stores"], ["Persistence", "T1505.003", "Web Shell", "Webshell stubs in PHP, JSP and ASP.NET"]]} />
+                        <p className="ir-p">Every row is a capability found on the host. None was observed being used against a third party.</p>
+                        </ReportSection>
+                        <ReportSection id="appendix-limitations" title="Appendix C: Limitations" icon="AlertOctagon">
+                        <ul style={{paddingLeft:'20px',margin:'0'}}>
+                            <li className="ir-li"><B>Scope.</B> Analysis was static and read-only; nothing was executed or uploaded to a public scanner. Of the 939 root files, 725 were saved (about 77%), with the <C>sl_*</C> and <C>wh_*</C> side-load builds and payload builds such as <C>thrless_fusion.dll</C> among the missing files. The 23 subdirectories were not crawled. <C>agent_capture2.bin</C> is cut at 128 MiB and its hash does not match, so nothing rests on it.</li>
+                            <li className="ir-li"><B>Independently re-verified against the samples:</B> the SHA-256 of the saved files (724 of 725 match their manifest value), the decryption of <C>payload.inc</C> and its beacon configuration, the cookie-derived login times and the UTC+8 handling of ZIP times, the template archive count (36 loader files plus 2 headers), and that <C>kvpins64.exe</C> is a Kingsoft WPS binary with no Kaspersky program in the v4 pack.</li>
+                            <li className="ir-li"><B>Taken from the analysis pass and not re-derived:</B> the build target, template-reachability and output-pack details (read from the backend source), the decoded VShell stub tables (ports 34201 and 443, the roughly 170 carrier files), the source-address classification counts, and the values derived from decoded configurations.</li>
+                            <li className="ir-li"><B>Web UI screenshots.</B> Figures 4 to 6 show the operator&apos;s own <C>frontend.tar.gz</C> Vue and Element Plus build, served as static files from a local HTTP server and rendered in a headless browser. Every non-local request was blocked; none was attempted. No operator binary, loader, sample or backend was run or built. The API was stubbed and login bypassed with a placeholder username. The interface text is the operator&apos;s, while the template dropdown entries, file rows and task rows are synthetic illustrative data. No credentials, cookies or victim data appear in any image.</li>
+                            <li className="ir-li"><B>Template techniques.</B> The descriptions in Table 3 come from the comment at the top of each template&apos;s source file and a check for characteristic Windows API calls. The implementations were not dissected, so they are &quot;consistent with&quot;, not confirmed.</li>
+                            <li className="ir-li">About 64 <C>.dat</C> builds and about 70 stub DLLs are undecoded, so any C2 they carry is inferred from siblings. Signer names on host programs were read, but signature chains were not validated.</li>
+                            <li className="ir-li">The files contain plaintext passwords, a session cookie and webshell keys, none reproduced here. No victim data was found, and ownership of the WinRM targets by the operator is inferred.</li>
+                            <li className="ir-li">Server-clock log times have no known zone, and file times are whatever the host recorded. The directory is a point-in-time snapshot, and the operator may have changed it since 2026-11-19.</li>
+                        </ul>
+                        <p className="ir-p"><B>Table 6.</B> Source files behind claims in the body.</p>
+                        <ReportTable compact headers={["File", "What it supports"]} rows={[["<code class=\"ir-c\">s42_backend.tar.gz</code>", "Backend source: routes, build targets, task workers, batch route and the two-file DLL README text"], ["<code class=\"ir-c\">s42_templates.tar.gz</code>", "Loader templates and shared headers, including the evasion header and the herpaderp template"], ["<code class=\"ir-c\">frontend.tar.gz</code>", "The web interface"], ["<code class=\"ir-c\">deliver_v4_all.zip</code>, <code class=\"ir-c\">deliver_v5_all.zip</code>", "The 24 side-load packs, the operator test record and the Notepad++ README"], ["<code class=\"ir-c\">s46_stager.ps1</code>", "VShell PowerShell stager"], ["<code class=\"ir-c\">agent_capture.bin</code>", "Captured VShell agent"], ["<code class=\"ir-c\">payload.inc</code>, <code class=\"ir-c\">key.inc</code>", "Beacon shellcode array and key"], ["<code class=\"ir-c\">t360c.log</code>", "Decrypted payload size"], ["<code class=\"ir-c\">keepalive.log</code>", "Watchdog restarts and listener start"], ["<code class=\"ir-c\">beacon_tap2.log</code>, <code class=\"ir-c\">beacon_req.log</code>", "Beacon check-ins, errors and port 60091 requests"], ["<code class=\"ir-c\">cj</code>, <code class=\"ir-c\">lumin_cookies.txt</code>", "Cookie expiry times"], ["<code class=\"ir-c\">pull_wl.sh</code>", "WebLogic image tags"], ["<code class=\"ir-c\">gx-build.log</code>", "Docker build time zone"], ["<code class=\"ir-c\">index.html</code>", "Saved listing behind Figure 1"]]} />
+                        </ReportSection>
+
+
+                        <div className="soc-ft">
+                            <a href="#" style={{color:'var(--soc-ink3)',textDecoration:'none',marginRight:'16px'}}>↑ Back to top</a>
+                            <a href="/reports/" style={{color:'var(--soc-ink3)',textDecoration:'none'}}>← All Reports</a>
+                            <span style={{margin:'0 16px',color:'var(--soc-line2)'}}>|</span>
+                            Structure adapted from the <a href="https://zeltser.com/cyber-threat-intel-report-template" target="_blank" rel="noopener noreferrer" style={{color:'var(--soc-ink3)'}}>CTI report template</a> by Lenny Zeltser (CC BY 4.0) · SOC · REPORTS · CHICKEN0248
+                        </div>
+
+                    </main>
+                </div>
+            );
+        };
+
+        ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+    </script>
+</body>
+</html>

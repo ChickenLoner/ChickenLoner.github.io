@@ -1,0 +1,250 @@
+{
+ "nodes": [
+  {
+   "id": "n1",
+   "kind": "title",
+   "label": "LuminLoader components",
+   "sub": "Go backend, Vue web UI and the C build toolchain, as read from the source | nothing was run",
+   "icon": "title",
+   "role": "infra",
+   "w": 1560,
+   "h": 70,
+   "tag": "TLP:CLEAR",
+   "x": 40,
+   "y": 30
+  },
+  {
+   "id": "n2",
+   "kind": "zone",
+   "label": "Browser",
+   "sub": "",
+   "icon": "zone",
+   "role": "external",
+   "w": 280,
+   "h": 300,
+   "tag": "",
+   "x": 40,
+   "y": 130
+  },
+  {
+   "id": "n3",
+   "kind": "zone",
+   "label": "Go backend (one binary)",
+   "sub": "",
+   "icon": "zone",
+   "role": "infra",
+   "w": 920,
+   "h": 300,
+   "tag": "",
+   "x": 360,
+   "y": 130
+  },
+  {
+   "id": "n4",
+   "kind": "zone",
+   "label": "Build toolchain",
+   "sub": "",
+   "icon": "zone",
+   "role": "attack",
+   "w": 280,
+   "h": 300,
+   "tag": "",
+   "x": 1320,
+   "y": 130
+  },
+  {
+   "id": "n5",
+   "kind": "node",
+   "label": "Vue web UI",
+   "sub": "pack, files, tasks",
+   "icon": "window",
+   "role": "infra",
+   "w": 220,
+   "h": 60,
+   "tag": "",
+   "x": 70,
+   "y": 200
+  },
+  {
+   "id": "n6",
+   "kind": "node",
+   "label": "HTTP API",
+   "sub": "login, upload, tasks",
+   "icon": "server",
+   "role": "infra",
+   "w": 220,
+   "h": 60,
+   "tag": "",
+   "x": 390,
+   "y": 200
+  },
+  {
+   "id": "n7",
+   "kind": "node",
+   "label": "Task manager",
+   "sub": "queue, 3 workers",
+   "icon": "list",
+   "role": "infra",
+   "w": 220,
+   "h": 60,
+   "tag": "",
+   "x": 710,
+   "y": 200
+  },
+  {
+   "id": "n8",
+   "kind": "node",
+   "label": "Build step",
+   "sub": "template, encrypt, pack",
+   "icon": "gear",
+   "role": "attack",
+   "w": 220,
+   "h": 60,
+   "tag": "",
+   "x": 1030,
+   "y": 200
+  },
+  {
+   "id": "n9",
+   "kind": "node",
+   "label": "C loader templates",
+   "sub": "36 files, 17 reachable",
+   "icon": "code",
+   "role": "attack",
+   "w": 220,
+   "h": 60,
+   "tag": "",
+   "x": 1350,
+   "y": 200
+  },
+  {
+   "id": "n10",
+   "kind": "node",
+   "label": "File store",
+   "sub": "dedupe by SHA-256",
+   "icon": "db",
+   "role": "normal",
+   "w": 220,
+   "h": 60,
+   "tag": "",
+   "x": 390,
+   "y": 330
+  },
+  {
+   "id": "n11",
+   "kind": "node",
+   "label": "Output folder",
+   "sub": "loaders and zips",
+   "icon": "box",
+   "role": "normal",
+   "w": 220,
+   "h": 60,
+   "tag": "",
+   "x": 710,
+   "y": 330
+  },
+  {
+   "id": "n12",
+   "kind": "node",
+   "label": "Side-load host list",
+   "sub": "signed exe, hijack DLL",
+   "icon": "key",
+   "role": "attack",
+   "w": 220,
+   "h": 60,
+   "tag": "",
+   "x": 1030,
+   "y": 330
+  },
+  {
+   "id": "n13",
+   "kind": "node",
+   "label": "Cross-compilers",
+   "sub": "Windows and Linux",
+   "icon": "chip",
+   "role": "attack",
+   "w": 220,
+   "h": 60,
+   "tag": "",
+   "x": 1350,
+   "y": 330
+  }
+ ],
+ "edges": [
+  {
+   "id": "e14",
+   "from": "n5",
+   "to": "n6",
+   "step": "1",
+   "label": "HTTP",
+   "role": "attack",
+   "shape": "elbow"
+  },
+  {
+   "id": "e15",
+   "from": "n6",
+   "to": "n7",
+   "step": "2",
+   "label": "submit",
+   "role": "attack",
+   "shape": "elbow"
+  },
+  {
+   "id": "e16",
+   "from": "n7",
+   "to": "n8",
+   "step": "3",
+   "label": "run",
+   "role": "attack",
+   "shape": "elbow"
+  },
+  {
+   "id": "e17",
+   "from": "n8",
+   "to": "n9",
+   "step": "4",
+   "label": "fill",
+   "role": "attack",
+   "shape": "elbow"
+  },
+  {
+   "id": "e18",
+   "from": "n6",
+   "to": "n10",
+   "step": "",
+   "label": "files",
+   "role": "normal",
+   "shape": "elbow"
+  },
+  {
+   "id": "e19",
+   "from": "n7",
+   "to": "n11",
+   "step": "",
+   "label": "results",
+   "role": "normal",
+   "shape": "elbow"
+  },
+  {
+   "id": "e20",
+   "from": "n12",
+   "to": "n8",
+   "step": "",
+   "label": "pair",
+   "role": "normal",
+   "shape": "elbow"
+  },
+  {
+   "id": "e21",
+   "from": "n9",
+   "to": "n13",
+   "step": "5",
+   "label": "compile",
+   "role": "attack",
+   "shape": "elbow"
+  }
+ ],
+ "seq": 22,
+ "theme": "dark",
+ "style": "card"
+}

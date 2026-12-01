@@ -112,16 +112,14 @@
         const App = () => {
             // Section order follows the Zeltser CTI report template. Do not drop sections; write "None observed" instead.
             const tocItems = [
-                { id: 'executive-summary',      label: 'Executive Summary',            icon: 'FileText'     },
-                { id: 'discovery-methodology',  label: 'Discovery and Methodology',    icon: 'Search'       },
-                { id: 'platform-overview',      label: 'Platform Overview',            icon: 'Layers'       },
-                { id: 'operator-activity',      label: 'Operator Activity',            icon: 'Clock'        },
-                { id: 'infrastructure',         label: 'Infrastructure',               icon: 'Network'      },
-                { id: 'techniques',             label: 'Techniques (MITRE ATT&CK)',    icon: 'Crosshair'    },
-                { id: 'indicators',             label: 'Indicators',                   icon: 'AlertTriangle'},
-                { id: 'defensive-implications', label: 'Defensive Implications',       icon: 'Shield'       },
-                { id: 'attribution-analysis',   label: 'Attribution Analysis',         icon: 'Fingerprint'  },
-                { id: 'limitations',            label: 'Limitations',                  icon: 'AlertOctagon' },
+                { id: 'introduction',        label: 'Introduction',              icon: 'FileText'     },
+                { id: 'platform',            label: 'Inside the Platform',       icon: 'Layers'       },
+                { id: 'infrastructure',      label: 'Infrastructure and Activity',icon: 'Server'       },
+                { id: 'defence',             label: 'Defending Against It',      icon: 'Shield'       },
+                { id: 'conclusion',          label: 'Attribution and Conclusion',icon: 'Fingerprint'  },
+                { id: 'appendix-indicators', label: 'Appendix A: Indicators',    icon: 'AlertTriangle'},
+                { id: 'appendix-attack',     label: 'Appendix B: ATT&CK',        icon: 'Crosshair'    },
+                { id: 'appendix-limitations',label: 'Appendix C: Limitations',   icon: 'AlertOctagon' },
             ];
 
             return (
@@ -150,34 +148,26 @@
 
                     <main id="main-content" className="soc-article soc-article-ir animate-fadeIn">
 
-                        {/* Cover. {{COVER_PATH}} e.g. assets/reports/<slug>/cover.png (no cover yet? reuse a platform image, never a screenshot with victim data) */}
+                        {/* Cover. {{COVER_PATH}} = assets/reports/<slug>/cover.png, 1800x600, made with .claude/skills/new-threat-report/cover.py (see SKILL.md Step 3). The page crops it to about 1000x333 from the bottom and overlays the title and badges bottom-left. No IP on the image. */}
                         <div className="ir-cover">
                             <img src="/{{COVER_PATH}}" alt="{{TITLE}}" />
                             <div className="ir-cover-overlay" />
                             <div className="ir-cover-content">
                                 <h1 className="ir-cover-title">{{TITLE}}</h1>
                                 <div style={{display:'flex',flexWrap:'wrap',gap:'8px'}}>
-                                    <span className="sev cyan"><span className="dot"></span>{{TARGET_DEFANGED}}</span>
+                                    <span className="sev cyan"><span className="dot"></span>Open directory</span>
                                     <span className="sev amber"><span className="dot"></span>{{DATE_RANGE}}</span>
                                     <span className="sev cyan"><span className="dot"></span>TLP:CLEAR</span>
-                                    <span className="sev red"><span className="dot"></span>Live infrastructure</span>
                                 </div>
                             </div>
                         </div>
 
                         {/* Meta grid. {{COLLECTED}}/{{TOTAL}} = files saved / files listed, e.g. 725/727 */}
                         <div className="ir-meta-grid" style={{marginBottom:'20px'}}>
-                            <div><div className="ir-meta-lbl">Target</div><div className="ir-meta-val">{{TARGET_DEFANGED}}</div></div>
-                            <div><div className="ir-meta-lbl">Collection</div><div className="ir-meta-val">{{COLLECTED}} / {{TOTAL}} files saved</div></div>
-                            <div><div className="ir-meta-lbl">Analysis</div><div className="ir-meta-val">Read-only, nothing executed</div></div>
+                            <div><div className="ir-meta-lbl">Platform</div><div className="ir-meta-val">{{PLATFORM_NAME}}</div></div>
                             <div><div className="ir-meta-lbl">Date of Report</div><div className="ir-meta-val">{{REPORT_DATE}}</div></div>
                             <div><div className="ir-meta-lbl">Prepared By</div><div className="ir-meta-val">Warawut Manosong (Chicken0248)</div></div>
                             <div><div className="ir-meta-lbl">Classification</div><div className="ir-meta-val" style={{color:'var(--soc-cy)'}}>TLP:CLEAR</div></div>
-                        </div>
-
-                        {/* Live-infrastructure notice: keep. State the C2/host IP defanged and tell readers not to browse or scan it. */}
-                        <div style={{border:'1px solid var(--soc-am-tint-bdr)',background:'var(--soc-am-tint-lo)',borderLeft:'3px solid var(--soc-am)',borderRadius:'6px',padding:'12px 16px',marginBottom:'20px',fontSize:'13px',lineHeight:1.6}}>
-                            <B>Live infrastructure.</B> {{TARGET_DEFANGED}} was reachable when collected and may still be. Indicators below are defanged. Do not browse, scan or probe it; block and detect instead.
                         </div>
 
                         {/* Key takeaways: 3-5 bullets. */}
@@ -207,89 +197,72 @@
                             4. Write "staged", not "exploited", unless result files exist. Cite the file.
                             5. Say "operator", not "APT"/actor name, without confirmed attribution.
                             6. Every claim cites the evidence path or says it is inferred.
-                            7. Indicators: full 64-char SHA-256 only. hash_scope "partial" files go in the "not searchable" table, never as IOCs.
+                            7. Indicators: network only (defanged). No file-hash list. No "live infrastructure" banner.
                             8. Components: same as IR pages (ReportSection, SubSection, ReportTable, Finding, CodeBlock, Img, B, C).
                             ════════════════════════════════════════════════════════════════════ */}
 
-                        <ReportSection id="executive-summary" title="Executive Summary" icon="FileText">
-                            <p className="ir-p">{{WHAT_IT_IS_AND_WHY_IT_MATTERS}}</p>
-                            <SubSection title="Confidence">
-                                <p className="ir-p"><B>{{HIGH_MEDIUM_LOW}} confidence</B> in {{JUDGEMENT}}. {{BASIS_FOR_CONFIDENCE}}</p>
-                            </SubSection>
+                        {/* Narrative body (Hunt.io style): one event per paragraph, report voice, real evidence figures. Reference implementation: reports/luminloader-uncover/index.html */}
+
+                        <ReportSection id="introduction" title="Introduction" icon="FileText">
+                            <p className="ir-p">{{WHAT_THE_DIRECTORY_HELD_AND_WHY_IT_MATTERS}}</p>
+                            <p className="ir-p">{{WHAT_THE_DIRECTORY_DOES_NOT_CONFIRM_VICTIM_KNOWN_GROUP_AND_THE_CONFIDENCE_STATEMENT}}</p>
                         </ReportSection>
 
-                        <ReportSection id="discovery-methodology" title="Discovery and Methodology" icon="Search">
-                            <SubSection title="How it was found">
-                                <p className="ir-p">{{DISCOVERY_SOURCE_AND_DATE}}</p>
-                            </SubSection>
-                            <SubSection title="Collection coverage">
-                                <ReportTable
-                                    headers={['Listed', 'Saved', 'Not saved', 'Why']}
-                                    rows={[['{{TOTAL}}', '{{COLLECTED}}', '{{MISSING}}', '{{MISSING_REASON}}']]}
-                                />
-                            </SubSection>
-                            <SubSection title="Handling">
-                                <ul style={{paddingLeft:'20px',margin:'0'}}>
-                                    <li className="ir-li">Analysis was read-only. No sample was executed, made executable or opened with anything that runs it.</li>
-                                    <li className="ir-li">No hash or file was submitted to VirusTotal or any public scanner.</li>
-                                    <li className="ir-li">Victim data is summarised, not reproduced. Credentials and session cookies are noted as present, never shown.</li>
-                                </ul>
-                            </SubSection>
+                        <ReportSection id="platform" title="Inside the Platform" icon="Layers">
+                            {/* Order: plain description, workshop diagram (Fig 2), component diagram (Fig 3), main page + figure, other pages, output formats table,
+                                how the delivery technique works, packs table, README shown in full + English translation block, template table, payload families.
+                                Plain words; no archive, module or log file names in prose (they go in the Appendix C table). */}
+                            <p className="ir-p">{{PLATFORM_IS_A_TOOL_BUILT_WITH_X_IT_LETS_THE_OPERATOR_Y}}</p>
+                            {/* Diagrams from the lab diagram editor (see SKILL.md):
+                            <figure className="ir-figure"><div style={{overflowX:'auto'}}>
+                                <img src={IMG + '/workshop-diagram.svg'} alt="..." style={{minWidth:'860px',width:'100%'}} loading="lazy" />
+                            </div><figcaption>Figure 2: ...</figcaption></figure>
+                            (same block for component-diagram.svg as Figure 3) */}
+                            <p className="ir-p"><B>Table 1.</B> {{OUTPUT_FORMATS_TARGETS_AND_WHAT_EACH_PRODUCES}}</p>
+                            <ReportTable compact headers={['Output format', 'Target', 'Delivered as', 'Templates']} rows={[['{{FORMAT}}', '{{TARGET}}', '{{DELIVERED_AS_ESCAPE_LT_ID_GT}}', '<code class="ir-c" style="white-space:nowrap;overflow-wrap:normal">{{TEMPLATE}}</code>']]} />
+                            {/* README or help text: whole file first, then the translation, then one short paragraph of comment.
+                            <CodeBlock language="README_X.txt (dashes changed to hyphens)">{String.raw`...`}</CodeBlock>
+                            <CodeBlock language="English translation">{String.raw`...`}</CodeBlock> */}
                         </ReportSection>
 
-                        <ReportSection id="platform-overview" title="Platform Overview" icon="Layers">
-                            <p className="ir-p">{{WHAT_THE_PLATFORM_DOES}}</p>
-                            <ReportTable headers={['Component', 'Role', 'Evidence']} rows={[['{{COMPONENT}}', '{{ROLE}}', '<code class="ir-c">{{PATH}}</code>']]} />
+                        <ReportSection id="infrastructure" title="Infrastructure and Activity" icon="Server">
+                            {/* Start with the C2 payload and its decoded configuration (figure shows every value the text cites), then the ports table, logs, scanners and test machines. No dates timeline. */}
+                            <p className="ir-p">{{C2_PAYLOAD_STORED_HOW_AND_WHAT_IT_DECODES_TO}}</p>
+                            <Img src="fig-NAME.png" alt="{{ALT}}" caption="Figure N: {{CAPTION}}" />
+                            <p className="ir-p"><B>Table N.</B> Ports on the host and what each one does.</p>
+                            <ReportTable compact headers={['Port', 'Role', 'Notes']} rows={[['<code class="ir-c">{{PORT}}</code>', '{{ROLE}}', '{{NOTES_OR_INFERRED}}']]} />
+                            <p className="ir-p">{{STAGED_NOT_EXPLOITED_WHAT_RESULT_FILES_EXIST_OR_DO_NOT}}</p>
                         </ReportSection>
 
-                        <ReportSection id="operator-activity" title="Operator Activity" icon="Clock">
-                            <ReportTable
-                                headers={['Date', 'Evidence', 'Meaning']}
-                                rows={[
-                                    ['{{YYYY-MM-DD}}', '<code class="ir-c">{{PATH}}</code>', '{{MEANING_STAGED_NOT_EXPLOITED_UNLESS_RESULT_FILES}}'],
-                                ]}
-                            />
+                        <ReportSection id="defence" title="Defending Against It" icon="Shield">
+                            <p className="ir-p"><B>Table N.</B> Detections, what to look for, and where.</p>
+                            {/* Order: network first, then host. Point to the packs table instead of repeating host and DLL lists; keep each cell to one or two sentences. */}
+                            <ReportTable headers={['Detection', 'What to look for', 'Data source']} rows={[['{{DETECTION}}', '{{CONCRETE_LOGIC}}', '{{LOG_SOURCE}}']]} />
                         </ReportSection>
 
-                        <ReportSection id="infrastructure" title="Infrastructure" icon="Network">
-                            <ReportTable headers={['Item', 'Value (defanged)', 'Notes']} rows={[['{{ITEM}}', '{{VALUE}}', '{{NOTES}}']]} />
+                        <ReportSection id="conclusion" title="Attribution and Conclusion" icon="Fingerprint">
+                            <p className="ir-p">{{ONE_OPERATOR_BASIS_AND_CALIBRATED_CONFIDENCE_NO_APT_WITHOUT_CONFIRMATION}}</p>
                         </ReportSection>
 
-                        <ReportSection id="techniques" title="Techniques (MITRE ATT&amp;CK)" icon="Crosshair">
-                            <ReportTable headers={['Tactic', 'ID', 'Technique', 'Evidence']} rows={[['{{TACTIC}}', '{{T1234.001}}', '{{TECHNIQUE}}', '<code class="ir-c">{{PATH}}</code>']]} />
-                        </ReportSection>
-
-                        <ReportSection id="indicators" title="Indicators" icon="AlertTriangle">
+                        <ReportSection id="appendix-indicators" title="Appendix A: Indicators" icon="AlertTriangle">
                             <div className="ir-ioc-panel">
                                 <div className="ir-ioc-title"><Icon name="Globe" className="w-3.5 h-3.5" style={{color:'var(--soc-rd)'}} />Network (defanged)</div>
-                                <div className="ir-ioc-row"><C>{{IP_OR_DOMAIN_DEFANGED}}</C> — {{ROLE}}</div>
+                                <div className="ir-ioc-row"><C>{{IP_OR_DOMAIN_DEFANGED}}</C>, {{PORTS}}</div>
                             </div>
-                            <div className="ir-ioc-panel">
-                                <div className="ir-ioc-title"><Icon name="Hash" className="w-3.5 h-3.5" style={{color:'var(--soc-vi)'}} />File hashes (SHA-256, full 64 characters)</div>
-                                <div className="ir-ioc-row" style={{wordBreak:'break-all'}}><C>{{SHA256_64_HEX}}</C> — <C>{{FILENAME}}</C></div>
-                            </div>
-                            <SubSection title="Not searchable">
-                                <p className="ir-p">These files were only partially hashed (<C>hash_scope: partial</C>), so their digests will not match a full-file lookup. They are listed for completeness, not as IOCs.</p>
-                                <ReportTable compact headers={['File', 'hash_scope', 'Why it is listed']} rows={[['<code class="ir-c">{{FILENAME}}</code>', 'partial', '{{REASON}}']]} />
-                            </SubSection>
                         </ReportSection>
 
-                        <ReportSection id="defensive-implications" title="Defensive Implications" icon="Shield">
-                            <ReportTable headers={['Detection', 'Logic', 'Data source']} rows={[['{{DETECTION}}', '{{CONCRETE_LOGIC}}', '{{LOG_SOURCE}}']]} />
+                        <ReportSection id="appendix-attack" title="Appendix B: MITRE ATT&amp;CK" icon="Crosshair">
+                            <ReportTable headers={['Tactic', 'ID', 'Technique', 'Evidence (found on the host)']} rows={[['{{TACTIC}}', '{{T1234.001}}', '{{TECHNIQUE}}', '<code class="ir-c">{{PATH}}</code>']]} />
                         </ReportSection>
 
-                        <ReportSection id="attribution-analysis" title="Attribution Analysis" icon="Fingerprint">
-                            <p className="ir-p">The evidence supports tracking this as one <B>operator</B>. {{WHAT_TIES_THE_ARTEFACTS_TOGETHER}}</p>
-                            <ReportTable headers={['Link', 'Evidence', 'Confidence']} rows={[['{{LINK}}', '{{EVIDENCE}}', '{{LOW_MEDIUM_HIGH}}']]} />
-                            <p className="ir-p">No confirmed attribution to a named group exists, so this report names none.</p>
-                        </ReportSection>
-
-                        <ReportSection id="limitations" title="Limitations" icon="AlertOctagon">
+                        <ReportSection id="appendix-limitations" title="Appendix C: Limitations" icon="AlertOctagon">
                             <ul style={{paddingLeft:'20px',margin:'0'}}>
-                                <li className="ir-li">{{COLLECTION_GAPS}}</li>
+                                <li className="ir-li"><B>Scope.</B> Read-only, nothing executed or uploaded to a public scanner. {{SAVED_OF_TOTAL_ROOT_FILES_AND_WHAT_IS_MISSING}}</li>
+                                <li className="ir-li">Secrets in the files are present but not reproduced. {{VICTIM_DATA_FOUND_OR_NOT}}</li>
                                 <li className="ir-li">{{WHAT_WAS_NOT_VERIFIED}}</li>
-                                <li className="ir-li">The directory is a point-in-time snapshot; the operator may have changed or removed files since.</li>
                             </ul>
+                            <p className="ir-p"><B>Table N.</B> Source files behind claims in the body.</p>
+                            <ReportTable compact headers={['File', 'What it supports']} rows={[['<code class="ir-c">{{FILE}}</code>', '{{CLAIM_IT_SUPPORTS}}']]} />
                         </ReportSection>
 
                         <div className="soc-ft">

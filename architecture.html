@@ -411,7 +411,7 @@
 ├── <span class="dir">assets/</span>
 │   ├── <span class="dir">badges/</span>                       <span class="note"># Cert badge PNGs</span>
 │   ├── <span class="dir">labs/</span>                         <span class="note"># Lab cover images</span>
-│   ├── <span class="dir">reports/[slug]/</span>               <span class="note"># Report figures (IR + threat reports)</span>
+│   ├── <span class="dir">reports/[slug]/</span>               <span class="note"># Report figures (IR + threat reports): cover.png (3:1 for threat reports), fig-*.png, workshop-diagram.svg, component-diagram.svg (+ .json from the diagram editor)</span>
 │   ├── <span class="dir">research/[slug]/</span>              <span class="note"># Research figures (cover.png + img-NN)</span>
 │   ├── <span class="dir">achievements/</span>                 <span class="note"># Talk cover images only (competition images archived)</span>
 │   ├── <span class="dir">firstbloods/</span>                  <span class="note"># First blood cover images (btlo_NNN.png, htb_NNN.png, etc.)</span>
@@ -448,8 +448,9 @@
 │   │   ├── SKILL.md
 │   │   └── template.html             <span class="note"># Placeholder-based page template</span>
 │   ├── <span class="dir">new-threat-report/</span>
-│   │   ├── SKILL.md                  <span class="note"># Open-directory threat report (Zeltser CTI structure) + hard rules</span>
-│   │   └── template.html             <span class="note"># Placeholder-based page template (TLP:CLEAR, /reports/ URLs)</span>
+│   │   ├── SKILL.md                  <span class="note"># Open-directory threat report: hard rules, section order, writing rules, diagram limits</span>
+│   │   ├── cover.py                  <span class="note"># Cover banner generator (uv run, Pillow): 1800x600, wordmark top-right, bottom-left kept clear for the page overlay</span>
+│   │   └── template.html             <span class="note"># Placeholder-based page template (TLP:CLEAR, /reports/ URLs, no live-infrastructure banner, no hash list)</span>
 │   └── <span class="dir">new-research/</span>
 │       ├── SKILL.md
 │       └── template.html             <span class="note"># Placeholder-based page template</span>
@@ -1283,7 +1284,8 @@ node scripts/generate_sitemap.mjs --check   # exit 1 if the committed file is st
                 <ol>
                     <li>Run <code>/new-threat-report</code>; check the pipeline <code>report.md</code> against the samples read-only</li>
                     <li>Add entry to <code>data/reports.json</code> with <code>"kind": "threat-opendir"</code></li>
-                    <li>Create <code>reports/&lt;slug&gt;/index.html</code> from <code>.claude/skills/new-threat-report/template.html</code> (TLP:CLEAR, defanged indicators, no victim data)</li>
+                    <li>Create <code>reports/&lt;slug&gt;/index.html</code> from <code>.claude/skills/new-threat-report/template.html</code> (narrative body + appendices, TLP:CLEAR, defanged indicators, no victim data)</li>
+                    <li>Optional: flow diagram built with the lab diagram editor (<code>~/Documents/labs/agentic-DFIR-labs/lab-ops/diagrams/</code>), saved as <code>assets/reports/&lt;slug&gt;/workshop-diagram.svg</code> plus its <code>.json</code></li>
                 </ol>
             </div>
         </section>
