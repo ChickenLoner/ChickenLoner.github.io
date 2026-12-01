@@ -22,7 +22,7 @@ try {
 
 # Only lint article output pages.
 $norm = ($fp -replace '\\', '/')
-if ($norm -notmatch '/(research|reviews|ir-reports)/[^/]+/index\.html$') { exit 0 }
+if ($norm -notmatch '/(research|reviews|ir-reports|reports)/[^/]+/index\.html$') { exit 0 }
 if (-not (Test-Path -LiteralPath $fp)) { exit 0 }
 
 $lines = Get-Content -LiteralPath $fp

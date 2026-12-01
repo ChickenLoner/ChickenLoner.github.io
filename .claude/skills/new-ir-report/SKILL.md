@@ -33,14 +33,15 @@ If the user has images for the report, copy them to `assets/reports/<slug>/`. Na
 
 If a cover image exists at `assets/labs/<slug>.*`, note its path — it will be used in the listing card.
 
-## Step 3 — Add entry to ir-reports.json
+## Step 3 — Add entry to reports.json
 
-1. Read `data/ir-reports.json`.
+1. Read `data/reports.json`.
 2. Prepend a new entry (most recent first):
 
 ```json
 {
   "slug": "<slug>",
+  "kind": "ir",
   "title": "<title>",
   "subtitle": "<subtitle>",
   "date": "<date>",
@@ -141,7 +142,7 @@ The humanizer rewrites prose nodes only. It must not touch code blocks, componen
 - [ ] Humanizer audit pass run (Step 4b), §5 checklist clean
 - [ ] No `{{PLACEHOLDER}}` markers left in the output file
 - [ ] Meta tags present with correct slug URLs
-- [ ] `data/ir-reports.json` has the new entry prepended
+- [ ] `data/reports.json` has the new entry prepended with `"kind": "ir"`
 - [ ] `ir-reports/<slug>/index.html` created
 - [ ] SOC top bar breadcrumb shows correct slug
 - [ ] TOC links match actual section IDs
@@ -162,7 +163,7 @@ It rebuilds the file from the page directories on disk and prints the page count
 ## Step 6 — Commit
 
 ```bash
-git add ir-reports/<slug>/ data/ir-reports.json assets/reports/<slug>/ sitemap.xml
+git add ir-reports/<slug>/ data/reports.json assets/reports/<slug>/ sitemap.xml
 git commit -m "add IR report: <title>"
 git push origin main
 ```
@@ -170,5 +171,5 @@ git push origin main
 ## Reference files
 
 - `.claude/skills/new-ir-report/template.html` — page template with `{{PLACEHOLDER}}` markers (start here)
-- `data/ir-reports.json` — report listing metadata
-- `ir-reports/index.html` — listing page (for card rendering context)
+- `data/reports.json` — report listing metadata (shared with threat reports; IR entries carry `"kind": "ir"`)
+- `reports/index.html` — listing page (for card rendering context). `ir-reports/index.html` is only a redirect stub; IR pages keep their `/ir-reports/<slug>/` URLs.

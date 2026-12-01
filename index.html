@@ -4,17 +4,17 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Chicken0248: DFIR &amp; Blue Team Security</title>
-    <meta name="description" content="Chicken0248: Cybersecurity professional specializing in DFIR, SOC, and Blue Team. Sharing IR reports, security research, certification reviews, and lab writeups." />
+    <meta name="description" content="Chicken0248: Cybersecurity professional specializing in DFIR, SOC, and Blue Team. Sharing incident and threat reports, security research, certification reviews, and lab writeups." />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Chicken0248" />
     <meta property="og:url" content="https://chicken0248.fyi/" />
     <meta property="og:title" content="Chicken0248: DFIR &amp; Blue Team Security" />
-    <meta property="og:description" content="Cybersecurity professional specializing in DFIR, SOC, and Blue Team. Sharing IR reports, security research, certification reviews, and lab writeups." />
+    <meta property="og:description" content="Cybersecurity professional specializing in DFIR, SOC, and Blue Team. Sharing incident and threat reports, security research, certification reviews, and lab writeups." />
     <meta property="og:image" content="https://chicken0248.fyi/chicken0248.png" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:site" content="@Chicken_0248" />
     <meta name="twitter:title" content="Chicken0248: DFIR &amp; Blue Team Security" />
-    <meta name="twitter:description" content="Cybersecurity professional specializing in DFIR, SOC, and Blue Team. Sharing IR reports, security research, certification reviews, and lab writeups." />
+    <meta name="twitter:description" content="Cybersecurity professional specializing in DFIR, SOC, and Blue Team. Sharing incident and threat reports, security research, certification reviews, and lab writeups." />
     <meta name="twitter:image" content="https://chicken0248.fyi/chicken0248.png" />
     <link rel="canonical" href="https://chicken0248.fyi/" />
     <link rel="icon" href="/chicken0248.png" type="image/png">
@@ -1168,7 +1168,7 @@
           "url": "https://chicken0248.fyi/",
           "image": "https://chicken0248.fyi/chicken0248.png",
           "jobTitle": "DFIR & Blue Team Security Professional",
-          "description": "Chicken0248: Cybersecurity professional specializing in DFIR, SOC, and Blue Team. Sharing IR reports, security research, certification reviews, and lab writeups.",
+          "description": "Chicken0248: Cybersecurity professional specializing in DFIR, SOC, and Blue Team. Sharing incident and threat reports, security research, certification reviews, and lab writeups.",
           "sameAs": [
             "https://github.com/ChickenLoner",
             "https://www.linkedin.com/in/warawut-manosong",
@@ -1181,7 +1181,7 @@
           "@id": "https://chicken0248.fyi/#website",
           "url": "https://chicken0248.fyi/",
           "name": "Chicken0248",
-          "description": "Chicken0248: Cybersecurity professional specializing in DFIR, SOC, and Blue Team. Sharing IR reports, security research, certification reviews, and lab writeups.",
+          "description": "Chicken0248: Cybersecurity professional specializing in DFIR, SOC, and Blue Team. Sharing incident and threat reports, security research, certification reviews, and lab writeups.",
           "publisher": {
             "@id": "https://chicken0248.fyi/#person"
           }
@@ -1301,7 +1301,7 @@
                     fetch('./data/skills.json').then(r => r.json()),
                     fetch('./data/social.json').then(r => r.json()),
                     fetch('./data/achievements.json').then(r => r.json()),
-                    fetch('./data/ir-reports.json').then(r => r.json()),
+                    fetch('./data/reports.json').then(r => r.json()),
                     fetch('./data/research.json').then(r => r.json()),
                     fetch('./data/firstbloods.json').then(r => r.json()),
                 ]).then(([certs, reviews, labsRaw, skillsData, social, achievementsData, irData, research, fbRaw]) => {
@@ -1341,7 +1341,7 @@
                 { id: 'stats', label: 'Stats', icon: 'BarChart2' },
                 // N1: external links are grouped — writing, lab hubs, then off-site links (a divider between groups)
                 { id: 'research', label: 'Research', icon: 'ScrollText', external: true, group: 'writing', url: '/research/index.html' },
-                { id: 'ir-reports', label: 'IR Reports', icon: 'FileText', external: true, group: 'writing', url: '/ir-reports/index.html' },
+                { id: 'reports', label: 'Reports', icon: 'FileText', external: true, group: 'writing', url: '/reports/index.html' },
                 { id: 'reviews', label: 'Reviews', icon: 'Star', external: true, group: 'writing', url: '/reviews/index.html' },
                 { id: 'cloud-labs', label: 'Cloud Labs', icon: 'Cloud', external: true, group: 'labs', url: '/cloud-labs/index.html' },
                 { id: 'siem-labs', label: 'SIEM Labs', icon: 'ScanSearch', external: true, group: 'labs', url: '/siem-labs/index.html' },
@@ -1357,7 +1357,7 @@
                         const cert = certifications.find(c => c.latest) || certifications[certifications.length - 1];
                         return { type:'CERT', sev:'cyan', label:'Verify ↗', url: cert.url || '#', title: cert.name, detail: cert.issuer, external: true };
                     })()] : []),
-                    ...(irReports.length > 0 ? [{ type:'IR-REPORT', sev:'red', label:'Read ↗', url: irReports[0].url, title: irReports[0].title, detail: irReports[0].platform, external: true }] : []),
+                    ...(irReports.length > 0 ? [{ type:'REPORT', sev:'red', label:'Read ↗', url: irReports[0].url, title: irReports[0].title, detail: irReports[0].platform, external: true }] : []),
                     ...(researchData.length > 0 ? [{ type:'RESEARCH', sev:'violet sev-res', label:'Read ↗', url: researchData[0].url, title: researchData[0].title, detail: researchData[0].category }] : []),
                     ...(fbData ? (() => {
                         const all = [
@@ -1588,7 +1588,7 @@
                                 { k:'labs', one:'lab',     n: hits(labOnly,  ev.labs,     ['tags','skills','tools_used']), go: () => setActivePage('labs') },
                                 { k:'projects', one:'project', n: hits(projOnly, ev.projects, ['tags']), go: () => setActivePage('labs') },
                                 { k:'research', one:'research', n: hits(researchData, ev.research, ['tags']), href: '/research/' },
-                                { k:'IR reports', one:'IR report', n: hits(irReports, ev.reports, ['tags']), href: '/ir-reports/' },
+                                { k:'Reports', one:'Report', n: hits(irReports, ev.reports, ['tags']), href: '/reports/' },
                                 { k:'reviews', one:'review',  n: hits(certificationReviews, ev.reviews, ['tags']), href: '/reviews/' },
                                 { k:'talks', one:'talk',    n: ev.talks ? talksOnly.length : 0, go: () => setActivePage('achievements') },
                             ].filter(x => x.n > 0);
@@ -2050,7 +2050,7 @@
                                         {comp>0 && <div className="act-seg s-comp" style={{width:`${Math.round(comp/actMax*100)}%`}} title={`competitions: ${comp}`}>{comp}</div>}
                                         {talk>0 && <div className="act-seg s-talk" style={{width:`${Math.round(talk/actMax*100)}%`}} title={`talks: ${talk}`}>{talk}</div>}
                                         {res>0  && <div className="act-seg s-res"  style={{width:`${Math.round(res/actMax*100)}%`}} title={`research: ${res}`}>{res}</div>}
-                                        {ir>0   && <div className="act-seg s-ir"   style={{width:`${Math.round(ir/actMax*100)}%`}} title={`IR reports: ${ir}`}>{ir}</div>}
+                                        {ir>0   && <div className="act-seg s-ir"   style={{width:`${Math.round(ir/actMax*100)}%`}} title={`Reports: ${ir}`}>{ir}</div>}
                                     </div>
                                     <div className="act-tot">{tot}</div>
                                 </div>
@@ -2060,7 +2060,7 @@
                                 <span className="lg-comp">Competitions</span>
                                 <span className="lg-talk">Talks</span>
                                 <span className="lg-res">Research</span>
-                                <span className="lg-ir">IR Reports</span>
+                                <span className="lg-ir">Reports</span>
                             </div>
                         </div>
 
@@ -2295,13 +2295,13 @@
                                 <a className="co-cta" href="/research/"><span>All Research</span><span>›</span></a>
                             </div>
                             <div className="co-card t-vi">
-                                <div className="co-cat">IR Reports</div>
+                                <div className="co-cat">Reports</div>
                                 <div className="co-val">{irReports.length}</div>
-                                <div className="co-sub">incident reports</div>
+                                <div className="co-sub">IR &amp; threat reports</div>
                                 <div className="co-list">
                                     {recentIR.map((r,i)=><a key={i} href={r.url}>{r.title}</a>)}
                                 </div>
-                                <a className="co-cta" href="/ir-reports/"><span>All Reports</span><span>›</span></a>
+                                <a className="co-cta" href="/reports/"><span>All Reports</span><span>›</span></a>
                             </div>
                         </div>
 

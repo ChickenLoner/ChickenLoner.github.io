@@ -7,7 +7,7 @@ description: Rewrites prose so it stops reading like AI output. Strips filler ph
 
 Rewrites prose to read like a practitioner wrote it. Facts and opinions survive untouched; only phrasing changes.
 
-The rule-set lives in `.claude/skills/humanizer/RULES.md`. **Read it first.** It is the single source of truth for prose style across this site, and the `new-research`, `new-ir-report`, and `create-review` skills reference the same file.
+The rule-set lives in `.claude/skills/humanizer/RULES.md`. **Read it first.** It is the single source of truth for prose style across this site, and the `new-research`, `new-ir-report`, `new-threat-report`, and `create-review` skills reference the same file.
 
 ## Step 1 — Get the target
 
@@ -62,7 +62,7 @@ git push origin main
 
 Three layers, so you rarely invoke it by hand:
 
-1. **While drafting** — `new-research`, `new-ir-report`, and `create-review` read `RULES.md` before writing, so the first draft already follows the rules.
+1. **While drafting** — `new-research`, `new-ir-report`, `new-threat-report`, and `create-review` read `RULES.md` before writing, so the first draft already follows the rules.
 2. **Audit pass** — each of those skills invokes this skill over the generated page before its verify step (draft-then-audit).
 3. **Lint backstop** — `.claude/hooks/prose-lint.ps1` runs on every Write/Edit to an article page and flags em dashes + banned phrases deterministically. It can detect but not rewrite; a flag means come back here.
 
@@ -74,4 +74,5 @@ Invoke manually (`/humanizer`) mainly to retrofit an article that shipped before
 - `.claude/hooks/prose-lint.ps1` — deterministic lint backstop (em dashes + banned phrases)
 - `.claude/skills/new-research/SKILL.md` — reads these rules, runs this skill as an audit pass
 - `.claude/skills/new-ir-report/SKILL.md` — reads these rules, runs this skill as an audit pass
+- `.claude/skills/new-threat-report/SKILL.md` — same, for open-directory threat reports
 - `.claude/skills/create-review/SKILL.md` — reads these rules, runs this skill as an audit pass

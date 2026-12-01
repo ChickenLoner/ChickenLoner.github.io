@@ -30,8 +30,11 @@ const SKIP_DIRS = new Set([
 ]);
 
 // Section hubs rank above their detail pages. Anything unlisted is a detail page.
-const PRIORITY = { '/': '1.0', '/reviews/': '0.9', '/research/': '0.9', '/ir-reports/': '0.9', '/siem-labs/': '0.8', '/cloud-labs/': '0.8' };
+const PRIORITY = { '/': '1.0', '/reviews/': '0.9', '/research/': '0.9', '/reports/': '0.9', '/siem-labs/': '0.8', '/cloud-labs/': '0.8' };
 const DETAIL_PRIORITY = '0.7';
+
+// Redirect stubs (meta refresh to a new hub). Kept on disk so old links work, never listed.
+const REDIRECT_STUBS = new Set(['/ir-reports/']);
 
 function findPages(dir = ROOT, found = []) {
   for (const entry of readdirSync(dir, { withFileTypes: true })) {
@@ -48,7 +51,7 @@ function findPages(dir = ROOT, found = []) {
   return found;
 }
 
-const paths = findPages().sort((a, b) => {
+const paths = findPages().filter(p => !REDIRECT_STUBS.has(p)).sort((a, b) => {
   const pa = PRIORITY[a] ?? DETAIL_PRIORITY;
   const pb = PRIORITY[b] ?? DETAIL_PRIORITY;
   if (pa !== pb) return Number(pb) - Number(pa);   // hubs before detail pages

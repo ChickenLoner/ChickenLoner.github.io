@@ -107,7 +107,7 @@
     /* ── Reading progress: card in the info rail (≥1440) + thin bar under the topbar ── */
     var article = document.querySelector('.soc-article');
     var meta = article.querySelector(':scope > .res-meta-grid, :scope > .ir-meta-grid');
-    var hub = /^\/ir-reports\//.test(location.pathname) ? ['/ir-reports/', 'All IR reports']
+    var hub = /^\/(ir-reports|reports)\//.test(location.pathname) ? ['/reports/', 'All reports']
             : /^\/reviews\//.test(location.pathname) ? ['/reviews/', 'All reviews']
             : ['/research/', 'All research'];
     var fills = [], pct = null, now = null;

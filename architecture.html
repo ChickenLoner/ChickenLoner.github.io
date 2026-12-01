@@ -389,16 +389,19 @@
 ├── <span class="dir">research/</span>
 │   ├── index.html                    <span class="note"># Research hub</span>
 │   └── <span class="dir">[slug]/</span>index.html             <span class="note"># 10 research articles</span>
+├── <span class="dir">reports/</span>
+│   ├── index.html                    <span class="note"># Reports hub (IR + threat research, kind filter, ?kind=ir)</span>
+│   └── <span class="dir">[slug]/</span>index.html             <span class="note"># threat-research reports (kind: threat-opendir)</span>
 ├── <span class="dir">ir-reports/</span>
-│   ├── index.html                    <span class="note"># IR hub</span>
-│   └── <span class="dir">[slug]/</span>index.html             <span class="note"># 2 IR report pages</span>
+│   ├── index.html                    <span class="note"># Redirect stub → /reports/?kind=ir (kept so old links work; excluded from sitemap)</span>
+│   └── <span class="dir">[slug]/</span>index.html             <span class="note"># 2 IR report pages (URLs unchanged, kind: ir)</span>
 ├── cloud-labs/index.html             <span class="note"># Cloud security labs hub (tabs per provider)</span>
 ├── siem-labs/index.html              <span class="note"># SIEM labs hub (tabs per SIEM)</span>
 ├── <span class="dir">data/</span>                             <span class="note"># JSON — single source of truth</span>
 │   ├── certifications.json
 │   ├── reviews.json
 │   ├── research.json
-│   ├── ir-reports.json
+│   ├── reports.json                  <span class="note"># All reports; "kind": "ir" | "threat-opendir"</span>
 │   ├── labs.json
 │   ├── labs_metadata.json            <span class="note"># Auto-updated daily by GitHub Actions (no ratings)</span>
 │   ├── achievements.json
@@ -408,7 +411,7 @@
 ├── <span class="dir">assets/</span>
 │   ├── <span class="dir">badges/</span>                       <span class="note"># Cert badge PNGs</span>
 │   ├── <span class="dir">labs/</span>                         <span class="note"># Lab cover images</span>
-│   ├── <span class="dir">reports/[slug]/</span>               <span class="note"># IR report figures</span>
+│   ├── <span class="dir">reports/[slug]/</span>               <span class="note"># Report figures (IR + threat reports)</span>
 │   ├── <span class="dir">research/[slug]/</span>              <span class="note"># Research figures (cover.png + img-NN)</span>
 │   ├── <span class="dir">achievements/</span>                 <span class="note"># Talk cover images only (competition images archived)</span>
 │   ├── <span class="dir">firstbloods/</span>                  <span class="note"># First blood cover images (btlo_NNN.png, htb_NNN.png, etc.)</span>
@@ -444,6 +447,9 @@
 │   ├── <span class="dir">new-ir-report/</span>
 │   │   ├── SKILL.md
 │   │   └── template.html             <span class="note"># Placeholder-based page template</span>
+│   ├── <span class="dir">new-threat-report/</span>
+│   │   ├── SKILL.md                  <span class="note"># Open-directory threat report (Zeltser CTI structure) + hard rules</span>
+│   │   └── template.html             <span class="note"># Placeholder-based page template (TLP:CLEAR, /reports/ URLs)</span>
 │   └── <span class="dir">new-research/</span>
 │       ├── SKILL.md
 │       └── template.html             <span class="note"># Placeholder-based page template</span>
@@ -465,10 +471,11 @@
                     <thead><tr><th>Type</th><th>Count</th><th>Location</th><th>Data Source</th></tr></thead>
                     <tbody>
                         <tr><td>Main portfolio</td><td>1</td><td><code>/index.html</code></td><td>All 9 JSON files</td></tr>
-                        <tr><td>Section hubs</td><td>5</td><td><code>/reviews/</code>, <code>/research/</code>, <code>/ir-reports/</code>, <code>/cloud-labs/</code>, <code>/siem-labs/</code></td><td>Respective JSON</td></tr>
+                        <tr><td>Section hubs</td><td>5</td><td><code>/reviews/</code>, <code>/research/</code>, <code>/reports/</code>, <code>/cloud-labs/</code>, <code>/siem-labs/</code></td><td>Respective JSON</td></tr>
                         <tr><td>Cert review detail</td><td>24</td><td><code>/reviews/[slug]/</code></td><td><code>/data/reviews.json</code></td></tr>
                         <tr><td>Research article</td><td>10</td><td><code>/research/[slug]/</code></td><td><code>/data/research.json</code></td></tr>
-                        <tr><td>IR report</td><td>2</td><td><code>/ir-reports/[slug]/</code></td><td><code>/data/ir-reports.json</code></td></tr>
+                        <tr><td>IR report</td><td>2</td><td><code>/ir-reports/[slug]/</code></td><td><code>/data/reports.json</code> (<code>kind: ir</code>)</td></tr>
+                        <tr><td>Threat report</td><td>0</td><td><code>/reports/[slug]/</code></td><td><code>/data/reports.json</code> (<code>kind: threat-opendir</code>)</td></tr>
                         <tr><td>Architecture doc</td><td>1</td><td><code>/architecture.html</code></td><td>—</td></tr>
                     </tbody>
                 </table>
@@ -621,16 +628,16 @@
                             <tr><td><code>.featured-latest.rd</code></td><td>Red accent variant — used for latest first blood</td></tr>
                             <tr><td><code>.fl-pair</code></td><td>2-column responsive grid for side-by-side <code>.featured-latest</code> banners. Stacks to 1-col below 600px.</td></tr>
                             <tr><td><code>.soc-main</code></td><td>Fluid page shell, defined in <code>themes/soc.css</code>. Used by the SPA <code>&lt;main&gt;</code> in <code>index.html</code> and by all 5 hub pages (IR Reports, Research, Reviews, Cloud Labs, SIEM Labs). <code>width:100%</code>, no max-width; 22px side padding so content edges line up with the topbar (16px at ≤768px). Large monitors scale the whole page instead of stretching: <code>zoom</code> 1.125 at ≥1800px, 1.25 at ≥2300px, 1.5 at ≥3000px (same steps as <code>.soc-article</code>). Replaced the old fixed 1152px / 1920px caps — do not reintroduce a fixed cap.</td></tr>
-                            <tr><td><code>.soc-select</code></td><td>Filter dropdown on the Research, IR Reports and Reviews hubs, defined in <code>themes/soc.css</code>. Native <code>&lt;select&gt;</code> with <code>appearance:none</code> and an inline-SVG chevron (<code>background-position:right 14px center</code>; separate light-theme SVG colour), 38px tall to match <code>.soc-search-bar</code>, <code>min-width:190px</code>, cyan border on hover/focus. The open list is still the OS-native menu.</td></tr>
+                            <tr><td><code>.soc-select</code></td><td>Filter dropdown on the Research, Reports and Reviews hubs, defined in <code>themes/soc.css</code>. Native <code>&lt;select&gt;</code> with <code>appearance:none</code> and an inline-SVG chevron (<code>background-position:right 14px center</code>; separate light-theme SVG colour), 38px tall to match <code>.soc-search-bar</code>, <code>min-width:190px</code>, cyan border on hover/focus. The open list is still the OS-native menu.</td></tr>
                             <tr><td><code>.soc-article</code></td><td>Detail-page shell (research, reviews, IR reports), defined in <code>themes/soc.css</code>. &lt;1280px: single column, <code>max-width:860px</code> (<code>.soc-article-ir</code> = 896px). ≥1280px: full-width CSS grid (no max-width, 22px side padding to line up with the topbar) — cover + meta grid span both columns as a header; the <code>.res-toc</code>/<code>.ir-toc</code> becomes a sticky rail (no card, thin left line) starting beside the first section (<code>grid-row:3</code>, relies on cover &gt; meta &gt; toc being the first three children). Columns share width by ratio: rail <code>minmax(230px,.3fr)</code> : article <code>1fr</code>. ≥1440px: three columns — TOC <code>minmax(230px,.3fr)</code> | article <code>1fr</code> | info rail <code>minmax(260px,.3fr)</code>; the <code>.res-meta-grid</code>/<code>.ir-meta-grid</code> leaves the header and becomes a sticky right rail (its auto-fit grid collapses to one column). Zoom on <code>.soc-article</code>: ≥1800px 1.125, ≥2300px 1.25, ≥3000px 1.5 — keeps line length readable on large monitors. <code>themes/soc-nav.js</code> runs a scroll-spy that adds <code>.is-active</code> to the TOC link of the section being read (cyan text + glowing left bar on the rail), and injects reading progress: <code>.soc-read-card</code> appended inside the meta grid (≥1440px: percent bar, current section, "↑ Back to top", "← All research / IR reports / reviews" picked from the URL) and <code>.soc-read-bar</code>, a 2px fixed bar under <code>.soc-tb</code> shown below 1440px. Tables, code and figures stay inside the article column. Requires the TOC to be a <strong>direct child</strong> of <code>&lt;main&gt;</code>. Skill templates use it, so new pages inherit the layout.</td></tr>
                             <tr><td><code>.home-split</code></td><td>HomePage 2-col grid (≥1280px): <code>.home-split-main</code> = Recent Activity Feed, <code>.home-split-side</code> = Operator Brief + Established Channels (O3). Columns stretch to equal height (feed rows flex to fill; brief's platform chips pinned to bottom). Stacks to 1-col below 1280px.</td></tr>
                             <tr><td><code>.soc-opnote</code></td><td>Operator Brief card on HomePage (About the Operator bio, written in first person). Bio <code>p</code> is justified with <code>hyphens:auto</code> above 768px only; at 768px and below it stays left-aligned, because justify leaves wide word gaps on narrow phone lines.</td></tr>
                             <tr><td><code>.soc-ch-grid.home-channels</code></td><td>Established Channels on HomePage — lives inside <code>.home-split-side</code> under the Operator Brief; 2×2 grid (2 cols ≥769px, 1 col ≤768px). Below 1280px it simply follows the brief in the stacked layout.</td></tr>
                             <tr><td><code>.soc-hs-bar</code> (in <code>.soc-page-hero</code>)</td><td>Cloud Labs / SIEM Labs hero stats strip, defined in <code>themes/soc.css</code>. ≥1440px: the hero becomes a 2-col grid and the strip moves up beside the title (left border, centred cells) — fills the hero's empty right side the same way the search bar does on the Research / IR / Reviews hubs.</td></tr>
-                            <tr><td><code>.hub-bar</code> / <code>.hub-chips</code> / <code>.hub-controls</code></td><td>Research, IR Reports and Reviews hub header (R3), defined in <code>themes/soc.css</code>. One slim bar inside <code>.soc-page-hero</code>: icon, title, description and <code>.hub-chips</code> (inline stats: Research = articles · RMM deep-dives · latest month; IR = reports · platforms · latest report month; Reviews = reviews · avg rating · rated 4.5+) on the left, the search box + filter <code>&lt;select&gt;</code> (<code>.hub-controls</code>) on the right. Wraps to stacked on narrow screens; ≤768px the chips drop their "·" separators and the controls go full width.</td></tr>
+                            <tr><td><code>.hub-bar</code> / <code>.hub-chips</code> / <code>.hub-controls</code></td><td>Research, Reports and Reviews hub header (R3), defined in <code>themes/soc.css</code>. One slim bar inside <code>.soc-page-hero</code>: icon, title, description and <code>.hub-chips</code> (inline stats: Research = articles · RMM deep-dives · latest month; IR = reports · platforms · latest report month; Reviews = reviews · avg rating · rated 4.5+) on the left, the search box + filter <code>&lt;select&gt;</code> (<code>.hub-controls</code>) on the right. Wraps to stacked on narrow screens; ≤768px the chips drop their "·" separators and the controls go full width.</td></tr>
                             <tr><td><code>.is-featured</code> / <code>.hub-feat-badge</code></td><td>R2: the first card of each hub index is featured when no search or filter is active (<code>i === 0 &amp;&amp; !search &amp;&amp; !filter</code>) and gets a "Latest" badge at the top of its body. ≥1000px (F1): <code>.res-card</code> / <code>.ir-card</code> span 2 columns and keep the cover-on-top layout with a 21:9 cover and an 18px title; the other cards' summaries fill the row height (F1b: <code>flex:1 1 0</code>, 3-line minimum, bottom fade) so the cards beside the featured one have no empty gap. All research / IR cover images (cards and article-page <code>.res-cover</code> / <code>.ir-cover</code>) use <code>object-position:center top</code> (C1), so crops cut the bottom and keep the cover title. Hover (H1): cards get a faint tint + accent border via <code>--hc</code> (cyan / red / amber), the trailing arrow of the "Read …" row is a round button that fills and glows like the Labs row buttons, and the global <code>a:hover</code> underline is suppressed on the card. ≥900px: <code>.rev-card</code> spans 2 columns with a 72px badge. The index order is the JSON order, so keep the newest entry first in <code>research.json</code>, <code>ir-reports.json</code> and <code>reviews.json</code>.</td></tr>
                             <tr><td><code>.soc-ttp-grid</code></td><td>Generic TTP card grid — <code>auto-fill, minmax(min(100%,420px),1fr)</code>. (The Home Capability Matrix now uses <code>.cap-matrix</code>.)</td></tr>
-                            <tr><td><code>.cap-matrix</code> / <code>.cap-lane</code></td><td>Home Capability Matrix (M2 + M3). Tracks from <code>data/skills.json</code> are grouped by <code>group</code> into three lanes — Offense (<code>.rd</code>), Defense (cyan), Enablement (<code>.vi</code>) — each with a header (<code>.cap-lane-hd</code>) and a 3-col <code>.cap-lane-grid</code> (2 cols ≤1023px, 1 col ≤768px). Each <code>.soc-ttp</code> card ends with <code>.soc-ttp-ev</code>: evidence counts computed at render time from the track's <code>evidence</code> map — <code>certs</code> = cert codes (name before " - ") or full names; <code>labs</code> = lab tags / skills / tools_used (type <code>lab</code>); <code>projects</code> = project tags; <code>research</code> / <code>reports</code> / <code>reviews</code> = tags; <code>["*"]</code> counts everything; <code>talks: ["*"]</code> counts talks. Matching is case-insensitive exact. Counts link to the Certifications / Labs / Achievements tabs or the Research / IR Reports / Reviews hubs (not filtered). Zero counts are hidden. <strong>When adding a cert, lab or article, check it is covered by a track's evidence map.</strong></td></tr>
+                            <tr><td><code>.cap-matrix</code> / <code>.cap-lane</code></td><td>Home Capability Matrix (M2 + M3). Tracks from <code>data/skills.json</code> are grouped by <code>group</code> into three lanes — Offense (<code>.rd</code>), Defense (cyan), Enablement (<code>.vi</code>) — each with a header (<code>.cap-lane-hd</code>) and a 3-col <code>.cap-lane-grid</code> (2 cols ≤1023px, 1 col ≤768px). Each <code>.soc-ttp</code> card ends with <code>.soc-ttp-ev</code>: evidence counts computed at render time from the track's <code>evidence</code> map — <code>certs</code> = cert codes (name before " - ") or full names; <code>labs</code> = lab tags / skills / tools_used (type <code>lab</code>); <code>projects</code> = project tags; <code>research</code> / <code>reports</code> / <code>reviews</code> = tags; <code>["*"]</code> counts everything; <code>talks: ["*"]</code> counts talks. Matching is case-insensitive exact. Counts link to the Certifications / Labs / Achievements tabs or the Research / Reports / Reviews hubs (not filtered). Zero counts are hidden. <strong>When adding a cert, lab or article, check it is covered by a track's evidence map.</strong></td></tr>
                             <tr><td><code>.labs-page-wrap .comp-list</code></td><td>Labs &amp; Projects rows flow into 2 columns at ≥1500px (odd rows get a right border). Single column below. Description clamp defaults to 2 lines (<code>TWEAKS_DEF.descLines:2</code>, storage key <code>soc-labs-tweaks-v4</code>; full text via About button or ⚙ tweaks → Full).</td></tr>
                         </tbody>
                     </table>
@@ -794,9 +801,10 @@ useEffect(() => {
             </div>
 
             <div class="subsec">
-                <div class="subsec-title">ir-reports.json</div>
+                <div class="subsec-title">reports.json</div>
                 <div class="code-block"><div class="code-lang">JSON</div><div class="code-body"><pre>[{
     "slug": "btlo-halloween-2025",
+    "kind": "ir",   // or "threat-opendir"
     "title": "Zeta-9 Security Incident Report",
     "subtitle": "BTLO Halloween 2025 Challenge",
     "date": "2025-11-01",
@@ -1060,7 +1068,7 @@ const ratingLabel = l =&gt; ... "&#9733; 4.8"  on a 5-point scale
                 (<code>external: true</code>, opened in a new tab): <b>Write-Ups</b> → <code>writeups.chicken0248.fyi</code>
                 and <b>CTF</b> → <code>ctf.chicken0248.fyi</code>. The CTF platform is a separate project
                 (Astro + Cloudflare Pages, private repo) and is not built from this repository.</p>
-            <p>External nav entries carry a <code>group</code> (<code>writing</code> → Research, IR Reports, Reviews; <code>labs</code> → Cloud Labs, SIEM Labs; <code>offsite</code> → Write-Ups, CTF). <code>NAV_GROUPS</code> sets the group order and the mobile-menu section titles (Writing / Lab Hubs / Elsewhere); the desktop tab bar draws a <code>.soc-nav-sep</code> divider before each group. A new external link needs a <code>group</code> or it will not render.</p>
+            <p>External nav entries carry a <code>group</code> (<code>writing</code> → Research, Reports, Reviews; <code>labs</code> → Cloud Labs, SIEM Labs; <code>offsite</code> → Write-Ups, CTF). <code>NAV_GROUPS</code> sets the group order and the mobile-menu section titles (Writing / Lab Hubs / Elsewhere); the desktop tab bar draws a <code>.soc-nav-sep</code> divider before each group. A new external link needs a <code>group</code> or it will not render.</p>
             <div class="tbl-wrap">
                 <table>
                     <thead><tr><th>URL</th><th>File</th></tr></thead>
@@ -1070,7 +1078,8 @@ const ratingLabel = l =&gt; ... "&#9733; 4.8"  on a 5-point scale
                         <tr><td><code>/reviews/oscp/</code></td><td><code>/reviews/oscp/index.html</code></td></tr>
                         <tr><td><code>/research/</code></td><td><code>/research/index.html</code></td></tr>
                         <tr><td><code>/research/anydesk-forensics-windows/</code></td><td><code>/research/anydesk-forensics-windows/index.html</code></td></tr>
-                        <tr><td><code>/ir-reports/</code></td><td><code>/ir-reports/index.html</code></td></tr>
+                        <tr><td><code>/reports/</code></td><td><code>/reports/index.html</code></td></tr>
+                        <tr><td><code>/ir-reports/</code></td><td><code>/ir-reports/index.html</code> (redirect stub → <code>/reports/?kind=ir</code>)</td></tr>
                         <tr><td><code>/ir-reports/btlo-halloween-2025/</code></td><td><code>/ir-reports/btlo-halloween-2025/index.html</code></td></tr>
                     </tbody>
                 </table>
@@ -1146,7 +1155,7 @@ const ratingLabel = l =&gt; ... "&#9733; 4.8"  on a 5-point scale
                     <li>Mobile breakpoints: <code>@media(max-width:768px)</code> and <code>@media(max-width:480px)</code> in <code>index.html</code> inline styles for SPA-specific layout (toolbar stacking, crow cards, stat grids)</li>
                     <li>Wide-screen breakpoints (SPA, <code>index.html</code> inline styles): <code>@media(min-width:1280px)</code> enables <code>.home-split</code>; <code>@media(min-width:1500px)</code> makes Labs <code>.comp-list</code> 2-column. Content width is fluid via <code>.soc-main</code> (full width, zoom 1.125 / 1.25 / 1.5 at ≥1800 / 2300 / 3000px).</li>
                     <li>Inline code (<code>.res-c</code>, <code>.ir-c</code>, <code>p/li/td &gt; code</code>) uses <code>overflow-wrap:anywhere</code> so long identifiers wrap on phones instead of widening the page. Block code keeps <code>white-space:pre</code> and scrolls inside its own body.</li>
-                    <li>Hub page head (Research / IR Reports / Reviews): <code>.hub-bar</code> inside <code>.soc-page-hero</code> — title + description + <code>.hub-chips</code> stats on the left, search + filter (<code>.hub-controls</code>) on the right; the newest index card is featured (<code>.is-featured</code>). The old <code>.soc-hero-inner</code> / <code>.soc-hero-stats</code> rules remain in soc.css but these pages no longer use them. On mobile: <code>.soc-page-hero-strap .seg</code> items hidden, only ACTIVE badge shown.</li>
+                    <li>Hub page head (Research / Reports / Reviews): <code>.hub-bar</code> inside <code>.soc-page-hero</code> — title + description + <code>.hub-chips</code> stats on the left, search + filter (<code>.hub-controls</code>) on the right; the newest index card is featured (<code>.is-featured</code>). The old <code>.soc-hero-inner</code> / <code>.soc-hero-stats</code> rules remain in soc.css but these pages no longer use them. On mobile: <code>.soc-page-hero-strap .seg</code> items hidden, only ACTIVE badge shown.</li>
                     <li>Global dark scrollbar styling</li>
                     <li>All <code>.res-*</code> and <code>.ir-*</code> component classes</li>
                     <li>Lab pages (siem-labs + cloud-labs), U2 layout, shared CSS in the "Lab hubs" block of <code>themes/soc.css</code>: <code>.lab-hub</code> root (sets accent <code>--hc</code>: Cloud violet, <code>.siem</code> amber); slim <code>.hub-bar</code> header with <code>.hub-chips</code> stats and search; <code>.lab-tabs</code> / <code>.lab-tab</code> (one tab per group: AWS / Azure / GCP from the README section title, or one per SIEM README section; tab counts follow the filters); <code>.lab-plats</code> / <code>.lab-plat</code> platform pills with counts; <code>.lab-seg</code> difficulty segmented control; <code>.lab-toggle</code> (Free only, Active Directory); <code>.lab-rows</code> of clickable <code>.lab-row</code> links (two columns at &ge;1100px) with <code>.lab-mark</code> platform icon, <code>.lab-tag</code> (free / paid / ad) and <code>.lab-row-go</code>. Platform icons come from <code>PLAT_ICON</code> in each page: reuses <code>assets/issuers/</code> (CyberDefenders, HackTheBox, TryHackMe, CWL) plus <code>assets/platforms/</code> (btlo.png, xintra.png, dfirlabs.png, aceresponder.svg, pwnedlabs.svg; all but BTLO are <code>paper</code> icons on a white tile). Unknown platforms fall back to a monogram tile, so add a new platform's square icon to <code>PLAT_ICON</code> in both pages. The header strap carries a <code>.lab-switch</code> (Cloud Labs &#8644; SIEM Labs) linking the two pages; the current page is highlighted with its live count. SIEM uses the lucide <code>ScanSearch</code> icon (hero, switcher and home nav). Data fetched live from the GitHub READMEs at runtime.</li>
@@ -1204,7 +1213,7 @@ const ratingLabel = l =&gt; ... "&#9733; 4.8"  on a 5-point scale
                 </div>
                 Adding New Content
             </div>
-            <div class="callout info"><p><strong>Use Claude Code skills</strong> — <code>/add-cert</code>, <code>/create-review</code>, <code>/new-research</code>, <code>/new-ir-report</code> automate these workflows.</p></div>
+            <div class="callout info"><p><strong>Use Claude Code skills</strong> — <code>/add-cert</code>, <code>/create-review</code>, <code>/new-research</code>, <code>/new-ir-report</code>, <code>/new-threat-report</code> automate these workflows.</p></div>
 
             <div class="subsec">
                 <div class="subsec-title">Sitemap</div>
@@ -1233,7 +1242,7 @@ node scripts/generate_sitemap.mjs --check   # exit 1 if the committed file is st
                 needs nothing.</p>
                 <p><strong>Two layers keep it honest.</strong> <code>static.yml</code> runs the generator before
                 the Pages upload, so the deployed sitemap is correct even if a skill was skipped; and the
-                <code>create-review</code>, <code>new-research</code> and <code>new-ir-report</code> skills run it
+                <code>create-review</code>, <code>new-research</code>, <code>new-ir-report</code> and <code>new-threat-report</code> skills run it
                 so the committed file matches too. This replaced pure manual upkeep, under which
                 <code>/research/action1-forensics-windows/</code> shipped without ever being indexed.</p>
             </div>
@@ -1263,9 +1272,18 @@ node scripts/generate_sitemap.mjs --check   # exit 1 if the committed file is st
             <div class="subsec">
                 <div class="subsec-title">New IR Report</div>
                 <ol>
-                    <li>Add entry to <code>data/ir-reports.json</code></li>
+                    <li>Add entry to <code>data/reports.json</code> with <code>"kind": "ir"</code></li>
                     <li>Add cover → <code>assets/labs/&lt;slug&gt;.jpg</code></li>
                     <li>Create <code>ir-reports/&lt;slug&gt;/index.html</code> using <code>.claude/skills/new-ir-report/template.html</code> as template</li>
+                </ol>
+            </div>
+
+            <div class="subsec">
+                <div class="subsec-title">New Threat Report (open directory)</div>
+                <ol>
+                    <li>Run <code>/new-threat-report</code>; check the pipeline <code>report.md</code> against the samples read-only</li>
+                    <li>Add entry to <code>data/reports.json</code> with <code>"kind": "threat-opendir"</code></li>
+                    <li>Create <code>reports/&lt;slug&gt;/index.html</code> from <code>.claude/skills/new-threat-report/template.html</code> (TLP:CLEAR, defanged indicators, no victim data)</li>
                 </ol>
             </div>
         </section>
