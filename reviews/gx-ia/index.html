@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GX-IA Exam Review: A Network Certification for the IDS Analyst | Chicken0248</title>
+    <meta name="description" content="A review of the GIAC Experienced Intrusion Analyst (GX-IA), my fifth GIAC certification and the one that unlocked the GSP. Covers the all-CyberLive exam format, the tools to master, the 39 USD demo set and my exam day." />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Chicken0248" />
+    <meta property="og:url" content="https://chicken0248.fyi/reviews/gx-ia/" />
+    <meta property="og:title" content="GX-IA Exam Review: A Network Certification for the IDS Analyst" />
+    <meta property="og:description" content="A review of the GIAC Experienced Intrusion Analyst (GX-IA), my fifth GIAC certification and the one that unlocked the GSP. Covers the all-CyberLive exam format, the tools to master, the 39 USD demo set and my exam day." />
+    <meta property="og:image" content="https://chicken0248.fyi/reviews/gx-ia/cover.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@Chicken_0248" />
+    <meta name="twitter:title" content="GX-IA Exam Review: A Network Certification for the IDS Analyst" />
+    <meta name="twitter:description" content="A review of the GIAC Experienced Intrusion Analyst (GX-IA), my fifth GIAC certification and the one that unlocked the GSP. Covers the all-CyberLive exam format, the tools to master, the 39 USD demo set and my exam day." />
+    <meta name="twitter:image" content="https://chicken0248.fyi/reviews/gx-ia/cover.jpg" />
+    <link rel="canonical" href="https://chicken0248.fyi/reviews/gx-ia/" />
+    <link rel="icon" href="/chicken0248.png" type="image/png">
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    <script src="https://unpkg.com/@babel/standalone@7.29.2/babel.min.js"></script>
+    <script src="https://unpkg.com/lucide@1.14.0/dist/umd/lucide.min.js"></script>
+    <link rel="stylesheet" href="/themes/soc.css">
+    <script src="/themes/soc-theme.js"></script>
+    <script src="/themes/soc-nav.js"></script>
+    <script src="/themes/soc-components.js"></script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BlogPosting",
+      "headline": "GX-IA Exam Review: A Network Certification for the IDS Analyst",
+      "description": "A review of the GIAC Experienced Intrusion Analyst (GX-IA), my fifth GIAC certification and the one that unlocked the GSP. Covers the all-CyberLive exam format, the tools to master, the 39 USD demo set and my exam day.",
+      "image": "https://chicken0248.fyi/reviews/gx-ia/cover.jpg",
+      "author": { "@type": "Person", "name": "Chicken0248", "url": "https://chicken0248.fyi/" },
+      "publisher": { "@type": "Person", "name": "Chicken0248", "url": "https://chicken0248.fyi/" },
+      "datePublished": "2026-12-01",
+      "dateModified": "2026-12-01",
+      "mainEntityOfPage": { "@type": "WebPage", "@id": "https://chicken0248.fyi/reviews/gx-ia/" },
+      "url": "https://chicken0248.fyi/reviews/gx-ia/"
+    }
+    </script>
+</head>
+<body>
+    <a href="#main-content" class="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-[100] focus:bg-white focus:px-4 focus:py-2 focus:rounded-lg focus:shadow-lg focus:text-blue-600 focus:font-semibold">Skip to content</a>
+    <noscript>
+      <style>body{font-family:system-ui,sans-serif;display:flex;align-items:center;justify-content:center;min-height:100vh;margin:0}</style>
+      <div style="text-align:center;padding:2rem"><h1>JavaScript required</h1><p>This site requires JavaScript to display content. Please enable it in your browser settings.</p><a href="https://chicken0248.fyi">chicken0248.fyi</a></div>
+    </noscript>
+    <div id="root"></div>
+
+    <script type="text/babel">
+        const { useState, useEffect, useRef } = React;
+        const { SocClock, Icon, Section, Fig, resetFigCount, TipList, B, A, Code, ThemeToggle, KeyTakeaways } = window.SocComponents;
+
+        const Callout = ({ children }) => (
+            <blockquote className="bg-amber-50 border-l-4 border-amber-400 rounded-r-xl px-5 py-4 my-4 text-gray-700 italic text-sm leading-relaxed">
+                {children}
+            </blockquote>
+        );
+
+        const renderStars = (rating) => {
+            const full = Math.floor(rating);
+            const half = rating - full >= 0.5;
+            return '★'.repeat(full) + (half ? '½' : '') + '☆'.repeat(5 - full - (half ? 1 : 0));
+        };
+
+        const App = () => {
+            const [meta, setMeta] = useState(null);
+
+            useEffect(() => {
+                fetch('/data/reviews.json')
+                    .then(r => r.json())
+                    .then(data => {
+                        const entry = data.find(r => r.url === '/reviews/gx-ia/index.html');
+                        if (entry) setMeta(entry);
+                    })
+                    .catch(() => {});
+            }, []);
+
+            resetFigCount();
+
+            // GX-IA = SLUG in uppercase, used in breadcrumb
+            const tocItems = [
+                { id: 'introduction', label: 'Introduction', icon: 'BookOpen' },
+                { id: 'exam-preparation', label: 'Exam Preparation', icon: 'ClipboardList' },
+                { id: 'exam-experience', label: 'Exam Experience', icon: 'FlaskConical' },
+                { id: 'final-review', label: 'Final Review', icon: 'Star' },
+                { id: 'special-thanks', label: 'Special Thanks', icon: 'FileText' },
+            ];
+
+            return (
+                <div style={{background:'var(--soc-bg)',minHeight:'100vh'}}>
+
+                    {/* SOC Topbar */}
+                    <nav className="soc-tb" aria-label="Site navigation">
+                        <div className="soc-tb-row">
+                            <a href="/" className="soc-live" style={{textDecoration:"none",color:"inherit"}}>UPLINK</a>
+                            <div className="soc-crumb hidden md:flex">
+                                <a href="/" style={{color:'var(--soc-ink3)',textDecoration:'none'}}>SOC</a>
+                                <span>/</span>
+                                <a href="/" style={{color:'var(--soc-ink3)',textDecoration:'none'}}>OPERATOR.PROFILE</a>
+                                <span>/</span>
+                                <a href="/reviews/index.html" style={{color:'var(--soc-ink3)',textDecoration:'none'}}>REVIEWS</a>
+                                <span>/</span>
+                                <b>GX-IA</b>
+                            </div>
+                            <div style={{flex:1}} />
+                            <span className="sev cyan hidden md:inline-flex"><span className="dot"></span>TLP:CLEAR</span>
+                            <span className="sev amber hidden md:inline-flex"><span className="dot"></span>CERT.REVIEW</span>
+                            <span className="hidden md:block"><SocClock /></span><ThemeToggle />
+                        </div>
+                    </nav>
+
+                    <main id="main-content" className="soc-article animate-fadeIn">
+
+                        {/* Cover — hero image, NOT a Fig */}
+                        <div className="res-cover">
+                            <img src="cover.jpg" alt="GX-IA Exam Review: A Network Certification for the IDS Analyst" />
+                            <div className="res-cover-overlay" />
+                            <div className="res-cover-content">
+                                <h1 className="res-cover-title">GX-IA Exam Review: A Network Certification for the IDS Analyst</h1>
+                                <div className="res-cover-badges">
+                                    <span className="sev cyan"><span className="dot"></span>December 2026</span>
+                                    <span className="sev amber"><span className="dot"></span>GIAC</span>
+                                    <span className="sev green"><span className="dot"></span>Passed</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        {/* Metadata strip — difficulty and rating always from meta, never hardcoded */}
+                        <div className="res-meta-grid">
+                            <div><div className="res-meta-lbl">Certification</div><div className="res-meta-val">GX-IA</div></div>
+                            <div><div className="res-meta-lbl">Provider</div><div className="res-meta-val">GIAC</div></div>
+                            <div><div className="res-meta-lbl">Difficulty</div><div className="res-meta-val" style={{color:'var(--soc-am)'}}>{meta?.difficulty ?? '—'}</div></div>
+                            <div><div className="res-meta-lbl">Rating</div>
+                                <div className="res-meta-val">
+                                    {meta?.rating ? (
+                                        <span style={{display:'flex',alignItems:'center',gap:'4px'}}>
+                                            <span style={{color:'var(--soc-am)'}}>{renderStars(meta.rating)}</span>
+                                            <span style={{color:'var(--soc-ink3)',fontSize:'11px'}}>{meta.rating.toFixed(1)}/5.0</span>
+                                        </span>
+                                    ) : <span style={{color:'var(--soc-ink4)'}}>—</span>}
+                                </div>
+                            </div>
+                        </div>
+
+                        {/* Key takeaways */}
+                        <KeyTakeaways items={[
+                            'GX-IA is fully CyberLive: 25 hands-on questions across 7 domains, solved on provided VMs with Wireshark, tcpdump, SiLK, Scapy, Zeek and Snort.',
+                            'GCIA holders can buy one attempt for 499 USD instead of 1,299 USD, so take GCIA first.',
+                            'There is no practice exam. I bought one 39 USD demo set and solved 1 of its 3 questions a week before the exam, which was the wake-up call I needed.',
+                            'I passed on 2 December 2026 after 3 hours, skipping 5 to 6 questions and guessing at the ones I could not solve.',
+                            'People with a daily network job call it the easiest Applied Knowledge exam. If you are not one of them, spend your lab time on Scapy and SiLK.',
+                        ]} />
+
+                        {/* Table of Contents */}
+                        <div className="res-toc">
+                            <div className="res-toc-title">// TABLE OF CONTENTS</div>
+                            <div className="res-toc-grid">
+                                {tocItems.map((item, i) => (
+                                    <a key={item.id} href={`#${item.id}`} className="res-toc-item">
+                                        <span className="res-toc-num">{String(i+1).padStart(2,'0')}.</span>
+                                        <Icon name={item.icon} className="w-3.5 h-3.5" style={{color:'var(--soc-ink4)',flexShrink:0}} />
+                                        <span>{item.label}</span>
+                                    </a>
+                                ))}
+                            </div>
+                        </div>
+
+                        {/* ═══════════ INTRODUCTION ═══════════ */}
+                        <Section id="introduction" title="Introduction" icon="BookOpen">
+                            <p className="text-gray-700 leading-relaxed">Hello everyone! It's Chicken0248 again. This is my review of the GX-IA (GIAC Experienced Intrusion Analyst), my fifth GIAC certification and the one that got me the GSP (GIAC Security Professional). It is my second Applied Knowledge certification from GIAC, and the natural next step after GCIA, which I had already passed.</p>
+                            <p className="text-gray-700 leading-relaxed">I have little to no experience with network analysis in real incidents. I mostly work with SIEM, disk images and memory dumps, so this exam does not reflect what I do day to day. I took it anyway, because why not? The point is to keep learning.</p>
+                            <p className="text-gray-700 leading-relaxed">GX-IA is one of the 6 Applied Knowledge exams SANS currently offers, and it is fully CyberLive: you get VMs and a set of questions to solve. No theory, all hands-on.</p>
+                            <p className="text-gray-700 leading-relaxed">Like the other Applied Knowledge exams, it is paired with a base certification. If you hold GCIA, you can buy one exam attempt for 499 USD instead of 1,299 USD, so take GCIA before this one.</p>
+                            <p className="text-gray-700 leading-relaxed">Here is how my journey went.</p>
+                        </Section>
+
+                        {/* ═══════════ EXAM PREPARATION ═══════════ */}
+                        <Section id="exam-preparation" title="Exam Preparation" icon="ClipboardList">
+                            <Fig src="image-1.png" alt="GX-IA certification page on the GIAC website" />
+                            <Callout>The GIAC Experienced Intrusion Analyst (GX-IA) certification validates that a practitioner is qualified to solve the complex and unique challenges that Intrusion Analysts encounter. GX-IA certification holders are prepared to solve multi-step problems by leveraging an extensive array of concepts and methodologies to identify malicious activity.</Callout>
+                            <p className="text-gray-700 leading-relaxed">That is the introduction on the official GIAC exam page. It says very little about what is tested, but "multi-step problems" is the core idea of the Applied Knowledge certifications.</p>
+
+                            <Fig src="image-2.png" alt="GX-IA exam details on the GIAC website" />
+                            <p className="text-gray-700 leading-relaxed">GCIA focuses on the network side, down to the protocol specifications covered in SEC503, because the goal is to make you a better intrusion detection analyst. I assumed GX-IA follows the same idea: use the tools taught in that course to analyze the provided evidence and prove the intrusion.</p>
+
+                            <Fig src="image-3.png" alt="GX-IA certification objectives" />
+                            <p className="text-gray-700 leading-relaxed">Here are the exam objectives. They are also shown on the exam result, and on GX-FE there were 25 questions aligned to the objectives, so this section deserves close attention.</p>
+
+                            <Fig src="image-4.png" alt="Tools named in the GX-IA objectives" />
+                            <p className="text-gray-700 leading-relaxed">The objectives name specific tools. Note them down and add them to what SEC503 teaches, since it is the primary course for this certification.</p>
+
+                            <Fig src="image-5.png" alt="GX-IA demo questions product page" />
+                            <p className="text-gray-700 leading-relaxed">As far as I know, Applied Knowledge certifications have no practice exam. The closest thing is the demo questions at 39 USD per set. I bought one set. I was not after as many questions as possible, because the real exam will be very different. I wanted to see the exam environment and learn which tools actually exist in it. Guessing and knowing are different things.</p>
+
+                            <Fig src="image-6.png" alt="ChatGPT summary of exam results shared by other candidates" />
+                            <p className="text-gray-700 leading-relaxed">I am not a network forensics expert, and plenty of people have already taken this exam. Some passed, some failed, and many posted useful insight anyway, so I had ChatGPT research it. It found many blogs and posts, which I list in the last section. ChatGPT's read of the shared result summaries was that about half of the available stars means a pass, which put me at roughly 13 correct answers out of 25. How the stars are calculated is not confirmed. But with about 25 questions spread over 7 domains, I assumed at least 3 questions per domain, and my worry about Scapy and SiLK settled down. (Spoiler: it came back.)</p>
+                            <p className="text-gray-700 leading-relaxed">Some of the reviews I found came from people who took GX-IA last to complete their GSE. They called it the easiest of the Applied Knowledge exams they had taken. I read their backgrounds again, and sure enough, they work with networks every day. No wonder they found it easy.</p>
+                            <p className="text-gray-700 leading-relaxed">From the official page and those blogs, these are the tools to master:</p>
+                            <ul className="list-disc list-outside ml-5 space-y-1 text-gray-700">
+                                <li>Wireshark &amp; tshark</li>
+                                <li>tcpdump</li>
+                                <li>SiLK (rwfilter and its friends)</li>
+                                <li>Scapy</li>
+                                <li>Zeek</li>
+                                <li>Snort</li>
+                            </ul>
+                            <p className="text-gray-700 leading-relaxed">I was about to add nfdump, Arkime and SOF-ELK, then remembered this is the practical certification after GCIA, which focuses on the tools taught in that course. I left out the tools that only appear in FOR572.</p>
+                            <p className="text-gray-700 leading-relaxed">I planned to cram until exam day, then got distracted. I love Digimon, and when <B>Digimon Story: Time Stranger</B>, <B>Digimon World: Next Order</B> and <B>Digimon Story: Cyber Sleuth Complete Edition</B> all went 87% off, I bought them all and spent my time in Cyber Sleuth. That lasted until I remembered the exam was a week away.</p>
+                            <p className="text-gray-700 leading-relaxed">On the Wednesday before the exam, almost at midnight, I finally sat down with the demo questions, just to learn the exam environment.</p>
+                            <p className="text-gray-700 leading-relaxed">It was a complete disaster. I solved 1 of the 3 questions. That was the wake-up call that showed my weak spots again, so I had ChatGPT build a list of labs for the tools I was weak on or had never used.</p>
+                        </Section>
+
+                        {/* ═══════════ EXAM EXPERIENCE ═══════════ */}
+                        <Section id="exam-experience" title="Exam Experience" icon="FlaskConical">
+                            <Fig src="image-7.png" alt="GX-IA exam appointment details" />
+                            <p className="text-gray-700 leading-relaxed">I originally planned to take the exam in November. At the test center I always use (I follow my senior), the only date available was 11 November, which was too soon. I wanted something around 23 to 27 November, but that center is popular. I heard people sit AWS, CompTIA and Anthropic certification exams there, so I booked 2 December instead.</p>
+                            <p className="text-gray-700 leading-relaxed">In the last week before the exam, I told my boss and colleagues that my GIAC exam was coming. They hold a few GIAC certifications themselves, and they gave me time to prepare with no rush on my work. I'm very grateful for that. (And yes, I paid for the exam voucher out of my own pocket. Nobody sponsored it.)</p>
+                            <p className="text-gray-700 leading-relaxed">On exam day I woke up late, which is not ideal when you need a fresh mind and enough rest. I ate leftover butter bread from the night before (I had ordered it with my favorite noodles to cheer myself up), took a shower, checked what needed doing after the exam, and my ride arrived. I got to the test center around 12:30, which gave me 30 to 45 minutes to relax. I did not read any more cheat sheets or material. I figured I had read them enough to know where to find things if I needed them. All I wanted was a clear mind (insert Yu-Gi-Oh! 5D's OST here) until I finally sat down for the exam.</p>
+                            <p className="text-gray-700 leading-relaxed">Around 13:15, 15 minutes before the scheduled time, I told the proctor I was ready to check in. It went smoothly. I had brought 2 bottles of water, since my earlier exams taught me I would need them. Then the first question hit, and it used a tool I did not know. I spent a while on it, could not figure it out, and skipped it. (Applied Knowledge exams let you skip up to 10 questions, almost half of the exam.) I'm glad I did: the same tool came back in a later question, an easy one this time, and that is when I finally learned how it works.</p>
+                            <p className="text-gray-700 leading-relaxed">Many questions felt easy, and I could see why people with a network background call GX-IA the easiest Applied Knowledge exam. If you have used these tools before and know your network protocols and attacks, you will be fine.</p>
+                            <p className="text-gray-700 leading-relaxed">There was one unexpected moment. The computer I was using lost its connection to the internet. I looked up and saw everyone else still working, so it was only mine. My first thought was, is it this computer, or did someone nuke the GIAC server? I rushed to tell the proctor. Luckily one computer was vacant, so the proctor moved me to it, and all my progress was saved. Kudos to the proctor for sorting it out.</p>
+                            <p className="text-gray-700 leading-relaxed">Back to the exam. I skipped around 5 to 6 questions and managed to solve 2 of them on my second pass over all 25. For the rest I said "YOLO" and guessed. I also felt the questions were clearer than on GX-FE, which I think is better.</p>
+
+                            <Fig src="image-8.png" alt="GX-IA exam result showing Passed with per-domain star ratings" />
+                            <p className="text-gray-700 leading-relaxed">The exam took me 3 hours. After I submitted every answer, the result showed I had passed. My YOLO guesses clearly did not work out, but a pass is a pass, and it was my fifth GIAC certification.</p>
+
+                            <Fig src="image-9.png" alt="GIAC email about co-terminated certifications" />
+                            <p className="text-gray-700 leading-relaxed">GX-IA is my second Applied Knowledge certification, which met the requirements for the GSP, so I received the GSP at the same time. The benefit is an extra certification and co-termination of all my other GIAC certifications: if I renew one, I renew them all. The email shows GCFE, GCIA, GNFA and GX-FE all moving to 31 December 2030. That is a nice perk, and I can see why people go for GSE.</p>
+
+                            <Fig src="image-10.png" alt="GIAC email confirming the GSP and offering a certificate and coin" />
+                            <p className="text-gray-700 leading-relaxed">With the GSP I can also request a coin. I forgot to mention that GIAC lets you order a physical copy of your certification for free, for every one of them.</p>
+                            <p className="text-gray-700 leading-relaxed">Looking back, I took my first GIAC certification in May 2026 and got my GSP in December 2026, so I made my goal of having the GSP before 2027. It would have been a smoother ride with GCFA and GX-FA instead, since they are closer to my job. But hey, this one should reduce my headache on the way to GSE.</p>
+                        </Section>
+
+                        {/* ═══════════ FINAL REVIEW ═══════════ */}
+                        <Section id="final-review" title="Final Review" icon="Star">
+                            <p className="text-gray-700 leading-relaxed">GX-IA is the certification for network intrusion. You use Wireshark, IDS tools and Scapy to solve a set of questions, and it gets easy once you know your tools, the network protocols, and the attacks and evasions that come with them. The flip side is that it gets harder if you are not a network person and do not know the tools in the exam. If you can take the SEC503 course, spend time on its labs to learn the different ways to use each tool.</p>
+                            <p className="text-gray-700 leading-relaxed">I got full marks in 3 domains, thanks to my experience and all the DFIR labs I have played since I started in this field. That is clearly not enough if you aim for a full score.</p>
+                        </Section>
+
+                        {/* ═══════════ SPECIAL THANKS ═══════════ */}
+                        <Section id="special-thanks" title="Special Thanks" icon="FileText">
+                            <p className="text-gray-700 leading-relaxed">These posts and resources helped me prepare:</p>
+                            <ul className="list-disc list-outside ml-5 space-y-1 text-gray-700">
+                                <li><A href="https://qiita.com/beardog/items/122574e2467df5ca43d0">Qiita post by beardog</A></li>
+                                <li><A href="https://www.reddit.com/r/GIAC/comments/1whnyth/passed_gcia_gxia_and_earnt_gse/">r/GIAC: Passed GCIA, GX-IA and earnt GSE</A></li>
+                                <li><A href="https://drive.google.com/drive/folders/173B1q0ioarmKQWH1iHg2Anopnj6_a2Qu">Shared Google Drive folder</A></li>
+                                <li><A href="https://www.reddit.com/r/GIAC/comments/1ai0dl7/failed_gxia/">r/GIAC: Failed GX-IA</A></li>
+                            </ul>
+                        </Section>
+
+                        {/* Footer */}
+                        <div className="soc-ft">
+                            <a href="/reviews/index.html" style={{color:'var(--soc-ink4)',textDecoration:'none'}}>← ALL REVIEWS</a>
+                            <span style={{margin:'0 12px'}}>|</span>
+                            <a href="#" style={{color:'var(--soc-ink4)',textDecoration:'none'}}>↑ BACK TO TOP</a>
+                        </div>
+
+                    </main>
+                </div>
+            );
+        };
+
+        ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+    </script>
+</body>
+</html>
