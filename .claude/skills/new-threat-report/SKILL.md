@@ -53,7 +53,7 @@ uv run .claude/skills/new-threat-report/cover.py \
   --out assets/reports/<slug>/cover.png
 ```
 
-It writes a 1800x600 (3:1) card. The page shows covers about 1000x333 and crops from the bottom, then draws the report title and three badges over the bottom-left, so the generator keeps the bottom-left empty and puts the wordmark top-right. A square or 1.9:1 card gets cut through the middle and hides the wordmark. No IP, hash or victim detail on the cover; the badges come from the page, not the image.
+It writes a 1800x600 (3:1) card. The page shows covers about 1000x333 and crops from the bottom, then draws the report title and three badges over the bottom-left, so the generator keeps the bottom-left empty and puts the wordmark top-right. A square or 1.9:1 card gets cut through the middle and hides the wordmark. On phones (≤768px) the page drops the overlay and stacks the title and badges below the full image (soc.css), so the whole 3:1 card is visible there. No IP, hash or victim detail on the cover; the badges come from the page, not the image.
 
 **Evidence figures** (listing, config, log excerpt): render them with Pillow as labelled reconstructions from the real files (dark panel, window dots, monospace, a footer line saying what it is and that secrets are not shown). Rules that cost rounds on the first report:
 - Every value the text cites must be visible in the figure it points at. If a claim comes from a second source (e.g. a request header from a wire log, while the figure is a decoded config), put both in the figure with a divider and a heading naming each source, or cut the claim.
