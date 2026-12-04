@@ -391,7 +391,7 @@
 │   └── <span class="dir">[slug]/</span>index.html             <span class="note"># 10 research articles</span>
 ├── <span class="dir">reports/</span>
 │   ├── index.html                    <span class="note"># Reports hub (IR + threat research, kind filter, ?kind=ir)</span>
-│   └── <span class="dir">[slug]/</span>index.html             <span class="note"># threat-research reports (kind: threat-opendir)</span>
+│   └── <span class="dir">[slug]/</span>index.html             <span class="note"># threat-research reports (kind: threat; threat-opendir is still read as threat)</span>
 ├── <span class="dir">ir-reports/</span>
 │   ├── index.html                    <span class="note"># Redirect stub → /reports/?kind=ir (kept so old links work; excluded from sitemap)</span>
 │   └── <span class="dir">[slug]/</span>index.html             <span class="note"># 2 IR report pages (URLs unchanged, kind: ir)</span>
@@ -401,7 +401,7 @@
 │   ├── certifications.json
 │   ├── reviews.json
 │   ├── research.json
-│   ├── reports.json                  <span class="note"># All reports; "kind": "ir" | "threat-opendir"</span>
+│   ├── reports.json                  <span class="note"># All reports; "kind": "ir" | "threat" (threat-opendir accepted as threat)</span>
 │   ├── labs.json
 │   ├── labs_metadata.json            <span class="note"># Auto-updated daily by GitHub Actions (no ratings)</span>
 │   ├── achievements.json
@@ -411,7 +411,7 @@
 ├── <span class="dir">assets/</span>
 │   ├── <span class="dir">badges/</span>                       <span class="note"># Cert badge PNGs</span>
 │   ├── <span class="dir">labs/</span>                         <span class="note"># Lab cover images</span>
-│   ├── <span class="dir">reports/[slug]/</span>               <span class="note"># Report figures (IR + threat reports): cover.png (3:1 for threat reports), fig-*.png, workshop-diagram.svg, component-diagram.svg (+ .json from the diagram editor)</span>
+│   ├── <span class="dir">reports/[slug]/</span>               <span class="note"># Report figures (IR + threat reports): cover.png (16:9 CTF-style banner for threat reports, same .ir-cover as IR reports), fig-*.png, workshop-diagram.svg, component-diagram.svg (+ .json from the diagram editor)</span>
 │   ├── <span class="dir">research/[slug]/</span>              <span class="note"># Research figures (cover.png + img-NN)</span>
 │   ├── <span class="dir">achievements/</span>                 <span class="note"># Talk cover images only (competition images archived)</span>
 │   ├── <span class="dir">firstbloods/</span>                  <span class="note"># First blood cover images (btlo_NNN.png, htb_NNN.png, etc.)</span>
@@ -448,8 +448,8 @@
 │   │   ├── SKILL.md
 │   │   └── template.html             <span class="note"># Placeholder-based page template</span>
 │   ├── <span class="dir">new-threat-report/</span>
-│   │   ├── SKILL.md                  <span class="note"># Open-directory threat report: hard rules, section order, writing rules, diagram limits</span>
-│   │   ├── cover.py                  <span class="note"># Cover banner generator (uv run, Pillow): 1800x600, wordmark top-right, bottom-left kept clear for the page overlay</span>
+│   │   ├── SKILL.md                  <span class="note"># Threat report, two forms (platform write-up, DFIR-layout case report): hard rules, voice, diagram limits; helpers template-dfir.html, diagram_bright.py, evidence_panel.py, render_diagram.mjs</span>
+│   │   ├── banner.py                 <span class="note"># Cover banner generator in the CTF template style (uv run, Playwright): 1600x900, tags top-left and top-right, short glowing name and divider kept in the top band so the standard cover crop shows them, AUTHOR at the bottom</span>
 │   │   └── template.html             <span class="note"># Placeholder-based page template (TLP:CLEAR, /reports/ URLs, no live-infrastructure banner, no hash list)</span>
 │   └── <span class="dir">new-research/</span>
 │       ├── SKILL.md
@@ -476,7 +476,7 @@
                         <tr><td>Cert review detail</td><td>24</td><td><code>/reviews/[slug]/</code></td><td><code>/data/reviews.json</code></td></tr>
                         <tr><td>Research article</td><td>10</td><td><code>/research/[slug]/</code></td><td><code>/data/research.json</code></td></tr>
                         <tr><td>IR report</td><td>2</td><td><code>/ir-reports/[slug]/</code></td><td><code>/data/reports.json</code> (<code>kind: ir</code>)</td></tr>
-                        <tr><td>Threat report</td><td>0</td><td><code>/reports/[slug]/</code></td><td><code>/data/reports.json</code> (<code>kind: threat-opendir</code>)</td></tr>
+                        <tr><td>Threat report</td><td>0</td><td><code>/reports/[slug]/</code></td><td><code>/data/reports.json</code> (<code>kind: threat</code>)</td></tr>
                         <tr><td>Architecture doc</td><td>1</td><td><code>/architecture.html</code></td><td>—</td></tr>
                     </tbody>
                 </table>
@@ -805,7 +805,7 @@ useEffect(() => {
                 <div class="subsec-title">reports.json</div>
                 <div class="code-block"><div class="code-lang">JSON</div><div class="code-body"><pre>[{
     "slug": "btlo-halloween-2025",
-    "kind": "ir",   // or "threat-opendir"
+    "kind": "ir",   // or "threat"
     "title": "Zeta-9 Security Incident Report",
     "subtitle": "BTLO Halloween 2025 Challenge",
     "date": "2025-11-01",
@@ -1280,11 +1280,11 @@ node scripts/generate_sitemap.mjs --check   # exit 1 if the committed file is st
             </div>
 
             <div class="subsec">
-                <div class="subsec-title">New Threat Report (open directory)</div>
+                <div class="subsec-title">New Threat Report</div>
                 <ol>
                     <li>Run <code>/new-threat-report</code>; check the pipeline <code>report.md</code> against the samples read-only</li>
-                    <li>Add entry to <code>data/reports.json</code> with <code>"kind": "threat-opendir"</code></li>
-                    <li>Create <code>reports/&lt;slug&gt;/index.html</code> from <code>.claude/skills/new-threat-report/template.html</code> (narrative body + appendices, TLP:CLEAR, defanged indicators, no victim data)</li>
+                    <li>Add entry to <code>data/reports.json</code> with <code>"kind": "threat"</code></li>
+                    <li>Create <code>reports/&lt;slug&gt;/index.html</code> from <code>.claude/skills/new-threat-report/template.html</code> (platform write-up) or <code>template-dfir.html</code> (DFIR-layout case report: Key Takeaways, Case Summary, one section per ATT&amp;CK tactic, Timeline, Indicators, Detections; TLP:CLEAR, defanged indicators, no victim data, source concealed)</li>
                     <li>Optional: flow diagram built with the lab diagram editor (<code>~/Documents/labs/agentic-DFIR-labs/lab-ops/diagrams/</code>), saved as <code>assets/reports/&lt;slug&gt;/workshop-diagram.svg</code> plus its <code>.json</code></li>
                 </ol>
             </div>

@@ -77,8 +77,10 @@
             const [activeTag, setActiveTag] = useState(null);
             // kind filter; ?kind=ir keeps the old /ir-reports/ hub link meaningful
             const [activeKind, setActiveKind] = useState(() => new URLSearchParams(window.location.search).get('kind') || '');
-            const KINDS = { 'ir': 'Incident Response', 'threat-opendir': 'Threat Research' };
-            const kindsPresent = useMemo(() => Object.keys(KINDS).filter(k => reports.some(r => (r.kind || 'ir') === k)), [reports]);
+            const KINDS = { 'ir': 'Incident Response', 'threat': 'Threat Research' };
+            // 'threat-opendir' is the older kind value for the same category
+            const kindOf = (r) => { const k = r.kind || 'ir'; return k === 'threat-opendir' ? 'threat' : k; };
+            const kindsPresent = useMemo(() => Object.keys(KINDS).filter(k => reports.some(r => kindOf(r) === k)), [reports]);
 
             const allTags = useMemo(() =>
                 [...new Set(reports.flatMap(r => r.tags))].sort(),
@@ -96,7 +98,7 @@
                     );
                 }
                 if (activeTag) result = result.filter(r => r.tags.includes(activeTag));
-                if (activeKind) result = result.filter(r => (r.kind || 'ir') === activeKind);
+                if (activeKind) result = result.filter(r => kindOf(r) === activeKind);
                 return result;
             }, [reports, search, activeTag, activeKind]);
 
@@ -233,7 +235,7 @@
                                                 <div className="ir-card-meta">
                                                     <Icon name="Calendar" className="w-3.5 h-3.5" />
                                                     <span>{new Date(report.report_date || report.date).toLocaleDateString('en-US', { year:'numeric', month:'short', day:'numeric', timeZone:'UTC' })}</span>
-                                                    <span className={'sev ' + ((report.kind || 'ir') === 'ir' ? 'red' : 'amber')} style={{fontSize:'9px',padding:'1px 6px'}}><span className="dot"></span>{(report.kind || 'ir') === 'ir' ? report.platform : KINDS[report.kind] || report.kind}</span>
+                                                    <span className={'sev ' + (kindOf(report) === 'ir' ? 'red' : 'amber')} style={{fontSize:'9px',padding:'1px 6px'}}><span className="dot"></span>{kindOf(report) === 'ir' ? report.platform : KINDS[kindOf(report)] || report.kind}</span>
                                                 </div>
                                                 <div className="ir-card-title">{report.title}</div>
                                                 <p className="ir-card-summary">{report.summary}</p>

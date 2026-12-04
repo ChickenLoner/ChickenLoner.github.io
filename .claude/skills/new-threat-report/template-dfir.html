@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{TITLE}} | Chicken0248</title>
+    <meta name="description" content="{{DESCRIPTION}}" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Chicken0248" />
+    <meta property="og:url" content="https://chicken0248.fyi/reports/{{SLUG}}/" />
+    <meta property="og:title" content="{{TITLE}}" />
+    <meta property="og:description" content="{{DESCRIPTION}}" />
+    <meta property="og:image" content="https://chicken0248.fyi/assets/reports/{{SLUG}}/cover.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@Chicken_0248" />
+    <meta name="twitter:title" content="{{TITLE}}" />
+    <meta name="twitter:description" content="{{DESCRIPTION}}" />
+    <meta name="twitter:image" content="https://chicken0248.fyi/assets/reports/{{SLUG}}/cover.png" />
+    <link rel="canonical" href="https://chicken0248.fyi/reports/{{SLUG}}/" />
+    <link rel="icon" href="/chicken0248.png" type="image/png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    <script src="https://unpkg.com/@babel/standalone@7.29.2/babel.min.js"></script>
+    <script src="https://unpkg.com/lucide@1.14.0/dist/umd/lucide.min.js"></script>
+    <link rel="stylesheet" href="/themes/soc.css">
+    <script src="/themes/soc-theme.js"></script>
+    <script src="/themes/soc-nav.js"></script>
+    <script src="/themes/soc-components.js"></script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BlogPosting",
+      "headline": "{{TITLE}}",
+      "description": "{{DESCRIPTION}}",
+      "image": "https://chicken0248.fyi/assets/reports/{{SLUG}}/cover.png",
+      "author": { "@type": "Person", "name": "Chicken0248", "url": "https://chicken0248.fyi/" },
+      "publisher": { "@type": "Person", "name": "Chicken0248", "url": "https://chicken0248.fyi/" },
+      "datePublished": "{{DATE_ISO}}",
+      "dateModified": "{{DATE_ISO}}",
+      "mainEntityOfPage": { "@type": "WebPage", "@id": "https://chicken0248.fyi/reports/{{SLUG}}/" },
+      "url": "https://chicken0248.fyi/reports/{{SLUG}}/"
+    }
+    </script>
+</head>
+<body>
+    <a href="#main-content" class="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-[100] focus:bg-white focus:px-4 focus:py-2 focus:rounded-lg focus:shadow-lg focus:text-blue-600 focus:font-semibold">Skip to content</a>
+    <noscript>
+        <style>body{font-family:system-ui,sans-serif;display:flex;align-items:center;justify-content:center;min-height:100vh;margin:0}</style>
+        <div style="text-align:center;padding:2rem"><h1>JavaScript required</h1><p>This site requires JavaScript to display content.</p><a href="https://chicken0248.fyi">chicken0248.fyi</a></div>
+    </noscript>
+    <div id="root"></div>
+
+    <script type="text/babel">
+        const { useState, useEffect, useRef } = React;
+
+        const { SocClock, Icon, ThemeToggle, CodeBlock: CB, Img: ImgBase, KeyTakeaways } = window.SocComponents;
+
+        // Auto-derived from URL, no placeholder needed
+        const IMG = '/assets/reports/' + window.location.pathname.split('/').filter(p => p && p !== 'index.html').pop();
+
+        // ── Inline components (copy verbatim, do not modify) ──
+
+        const ReportSection = ({ id, title, icon, children }) => (
+            <section id={id} className="ir-section" style={{marginBottom:'32px'}}>
+                <div className="ir-section-title">
+                    <div className="ir-section-icon"><Icon name={icon} className="w-4 h-4" style={{color:'var(--soc-rd)'}} /></div>
+                    {title}
+                </div>
+                <div style={{display:'flex',flexDirection:'column',gap:'14px'}}>{children}</div>
+            </section>
+        );
+
+        const SubSection = ({ title, children }) => (
+            <div style={{display:'flex',flexDirection:'column',gap:'10px'}}>
+                <h3 className="ir-subsection">{title}</h3>
+                {children}
+            </div>
+        );
+
+        const ReportTable = ({ headers, rows, compact }) => (
+            <div className="ir-table-wrap">
+                <table className="ir-table" style={compact ? {fontSize:'11px'} : {}}>
+                    <thead><tr>{headers.map((h, i) => <th key={i}>{h}</th>)}</tr></thead>
+                    <tbody>{rows.map((row, i) => (
+                        <tr key={i}>{row.map((cell, j) => <td key={j} dangerouslySetInnerHTML={{ __html: cell }}></td>)}</tr>
+                    ))}</tbody>
+                </table>
+            </div>
+        );
+
+        const CodeBlock = (props) => <CB prefix="ir" {...props} />;
+        const Img = (props) => <ImgBase base={IMG} prefix="ir" {...props} />;
+
+        const B = ({ children }) => <strong>{children}</strong>;
+        const C = ({ children }) => <code className="ir-c">{children}</code>;
+
+        // ── App ──
+
+        const App = () => {
+            const tocItems = [
+                { id: 'summary',         label: 'Case Summary',   icon: 'FileText'     },
+                { id: 'initial-access',  label: 'Initial Access', icon: 'Globe'        },
+                { id: 'timeline',        label: 'Timeline',       icon: 'Clock'        },
+                { id: 'indicators',      label: 'Indicators',     icon: 'AlertTriangle'},
+                { id: 'detections',      label: 'Detections',     icon: 'Shield'       },
+                { id: 'appendix-attack', label: 'MITRE ATT&CK',   icon: 'Crosshair'    },
+                { id: 'scope',           label: 'Scope',          icon: 'AlertOctagon' },
+                /* one entry per tactic section you keep: execution, persistence, defense-impairment, stealth, credential-access, discovery, lateral-movement, collection, command-and-control, exfiltration, impact */
+            ];
+
+            return (
+                <div style={{minHeight:'100vh',background:'var(--soc-bg)'}}>
+
+                    <div className="soc-tb">
+                        <div className="soc-tb-row">
+                            <a href="/" className="soc-live" style={{textDecoration:"none",color:"inherit"}}>UPLINK</a>
+                            <span className="soc-crumb hidden md:flex">
+                                SOC <span style={{color:'var(--soc-ink4)',margin:'0 4px'}}>/</span>
+                                <a href="/" style={{color:'var(--soc-ink3)',textDecoration:'none'}}>OPERATOR.PROFILE</a>
+                                <span style={{color:'var(--soc-ink4)',margin:'0 4px'}}>/</span>
+                                <a href="/reports/" style={{color:'var(--soc-ink3)',textDecoration:'none'}}>REPORTS</a>
+                                <span style={{color:'var(--soc-ink4)',margin:'0 4px'}}>/</span>
+                                <b>{{SLUG_UPPER}}</b>
+                            </span>
+                            <span className="hidden md:flex" style={{marginLeft:'auto',gap:'8px',alignItems:'center'}}>
+                                <span className="sev cyan"><span className="dot"></span>TLP:CLEAR</span>
+                                <span className="sev amber"><span className="dot"></span>{{BADGE}}</span>
+                            </span>
+                            <span className="hidden md:block"><SocClock /></span>
+                            <span style={{flex:1}} className="md:hidden" />
+                            <ThemeToggle />
+                        </div>
+                    </div>
+
+                    <main id="main-content" className="soc-article soc-article-ir animate-fadeIn">
+
+                        <div className="ir-cover">
+                            <img src="/assets/reports/{{SLUG}}/cover.png" alt="{{TITLE}}" />
+                            <div className="ir-cover-overlay" />
+                            <div className="ir-cover-content">
+                                <h1 className="ir-cover-title">{{TITLE}}</h1>
+                                <div style={{display:'flex',flexWrap:'wrap',gap:'8px'}}>
+                                    <span className="sev cyan"><span className="dot"></span>{{BADGE_TITLE}}</span>
+                                    <span className="sev amber"><span className="dot"></span>{{MONTH_YEAR}}</span>
+                                    <span className="sev cyan"><span className="dot"></span>TLP:CLEAR</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div className="ir-meta-grid" style={{marginBottom:'20px'}}>
+                            <div><div className="ir-meta-lbl">Platform</div><div className="ir-meta-val">{{PLATFORM}}</div></div>
+                            <div><div className="ir-meta-lbl">Date of Report</div><div className="ir-meta-val">{{DATE_LONG}}</div></div>
+                            <div><div className="ir-meta-lbl">Prepared By</div><div className="ir-meta-val">Warawut Manosong (Chicken0248)</div></div>
+                            <div><div className="ir-meta-lbl">Classification</div><div className="ir-meta-val" style={{color:'var(--soc-cy)'}}>TLP:CLEAR</div></div>
+                        </div>
+
+                        <KeyTakeaways items={[
+                            "{{TAKEAWAY_1}}",
+                            "{{TAKEAWAY_2}}",
+                            "{{TAKEAWAY_3}}",
+                            "{{TAKEAWAY_4}}",
+                            "{{TAKEAWAY_5}}",
+                        ]} />
+
+                        <div className="ir-toc" style={{marginTop:'20px',marginBottom:'28px'}}>
+                            <div className="ir-toc-title">Table of Contents</div>
+                            <div style={{display:'grid',gridTemplateColumns:'repeat(auto-fill,minmax(200px,1fr))',gap:'2px'}}>
+                                {tocItems.map((item, i) => (
+                                    <a key={item.id} href={`#${item.id}`} className="ir-toc-item">
+                                        <Icon name={item.icon} className="w-3.5 h-3.5" style={{color:'var(--soc-ink4)'}} />
+                                        <span className="ir-toc-num">{i + 1}.</span>
+                                        <span>{item.label}</span>
+                                    </a>
+                                ))}
+                            </div>
+                        </div>
+
+                        {/* DFIR Report layout. Sections run in this order. Keep only the tactics the case has. Each tactic section is 2 to 4 flat sentences, then one evidence figure or code block. */}
+                        <ReportSection id="summary" title="Case Summary" icon="FileText">
+                            <p className="ir-p">{{SUMMARY_P1_ACCESS_AND_HOW_THE_CREDENTIAL_IS_UNKNOWN}}</p>
+                            <p className="ir-p">{{SUMMARY_P2_WHAT_THE_ACTOR_DID_NEXT_INTRODUCE_EVERY_TERM_BEFORE_USING_IT}}</p>
+                            <p className="ir-p">{{SUMMARY_P3_IMPACT}}</p>
+                            <p className="ir-p">{{SUMMARY_P4_WHAT_FAILED_AND_HOW_IT_ENDED. End with: Figure 1 shows the intrusion at a glance and Figure N the timeline.}}</p>
+                            <figure className="ir-figure">
+                                <div style={{overflowX:'auto'}}>
+                                    <img src={IMG + '/workshop-diagram.svg'} alt="{{DIAGRAM_ALT}}" style={{minWidth:'1100px',width:'100%'}} loading="lazy" />
+                                </div>
+                                <figcaption>Figure 1: {{DIAGRAM_CAPTION}} <a href={IMG + '/workshop-diagram.svg'} target="_blank" rel="noopener noreferrer" style={{color:'var(--soc-cy)'}}>Open full size</a>.</figcaption>
+                            </figure>
+                        </ReportSection>
+
+                        <ReportSection id="initial-access" title="Initial Access" icon="Globe">
+                            <p className="ir-p">{{FLAT_FACTS}}</p>
+                            <Img src="fig-{{NAME}}.png" alt="{{ALT}}" caption="Figure 2: {{CAPTION. Say it is a reconstruction and what is replaced.}}" />
+                        </ReportSection>
+
+                        {/* Add Execution, Persistence, Defense Impairment, Stealth, Credential Access, Discovery, Lateral Movement, Collection, Command and Control, Exfiltration, Impact here, same shape. */}
+
+                        <ReportSection id="timeline" title="Timeline" icon="Clock">
+                            <ReportTable compact headers={['When', 'What happened']} rows={[
+                                ['{{WHEN, in words relative to the first event}}', '{{WHAT HAPPENED}}'],
+                            ]} />
+                        </ReportSection>
+
+                        <ReportSection id="indicators" title="Indicators" icon="AlertTriangle">
+                            <div className="ir-ioc-panel">
+                                <div className="ir-ioc-title"><Icon name="Globe" className="w-3.5 h-3.5" style={{color:'var(--soc-rd)'}} />Atomic (defanged)</div>
+                                <div className="ir-ioc-row"><C>{{IP_DEFANGED}}</C>:{{PORT}}, {{ROLE}}</div>
+                            </div>
+                            <p className="ir-p">No file hashes are published, and no sample was submitted to a public scanner.</p>
+                        </ReportSection>
+
+                        <ReportSection id="detections" title="Detections" icon="Shield">
+                            <ul style={{paddingLeft:'20px',margin:'0'}}>
+                                <li className="ir-li"><B>{{BEHAVIOUR}}.</B> {{WHAT_TO_LOOK_FOR}}. Source: {{LOG_SOURCE_AND_EVENT_IDS}}.</li>
+                            </ul>
+                        </ReportSection>
+
+                        <ReportSection id="appendix-attack" title="MITRE ATT&amp;CK" icon="Crosshair">
+                            <ReportTable compact headers={['Tactic', 'ID', 'Technique', 'Evidence']} rows={[
+                                ['{{TACTIC}}', '{{T####}}', '{{NAME}}', '{{EVIDENCE}}'],
+                            ]} />
+                        </ReportSection>
+
+                        <ReportSection id="scope" title="Scope" icon="AlertOctagon">
+                            <ul style={{paddingLeft:'20px',margin:'0'}}>
+                                <li className="ir-li">Read-only analysis of files from the threat actor’s staging server. Nothing was executed, and nothing was submitted to a public scanner.</li>
+                                <li className="ir-li">Secrets in the files are present and not reproduced. Victim data appears only as counts.</li>
+                                <li className="ir-li">Not established: {{WHAT_THE_FILES_DO_NOT_SHOW}}.</li>
+                                <li className="ir-li">Time: {{WHICH_CLOCKS_ARE_UTC_AND_WHICH_ARE_LOCAL}}.</li>
+                            </ul>
+                        </ReportSection>
+
+                        <div className="soc-ft">
+                            <a href="#" style={{color:'var(--soc-ink3)',textDecoration:'none',marginRight:'16px'}}>↑ Back to top</a>
+                            <a href="/reports/" style={{color:'var(--soc-ink3)',textDecoration:'none'}}>← All Reports</a>
+                            <span style={{margin:'0 16px',color:'var(--soc-line2)'}}>|</span>
+                            SOC · REPORTS · CHICKEN0248
+                        </div>
+
+                    </main>
+                </div>
+            );
+        };
+
+        ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+    </script>
+</body>
+</html>
