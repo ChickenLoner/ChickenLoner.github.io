@@ -9,6 +9,9 @@ If there is any change that affects skill located at ./.claude/skills then make 
 Let user experience and when he "satisfied" then commit and push to github.
 
 If there is any problem that keep repeating, put them here to prevent the same problem occurs in the future
+- Long generation scripts (figures, diagrams, batch image work): write the script to a file with the write tool first, then run it with a short bash command (`python3 /tmp/x.py`). Never inline long heredocs packed with quotes/backslashes into a single bash -c string — it corrupts the tool-call JSON ("Unterminated string") and wastes turns. Keep figure generators as named files so they can be re-run and tweaked.
+- Report/banner figures: after generating, screenshot through headless Chrome in page context before calling it done — cropping, missing glyphs, colliding labels and dead whitespace only show up rendered. Keep figures compact (crop to content); style them like an analyst's work product (terminal dumps, hand-drawn layouts), not templated neon card grids. Captions must use <figcaption>; raw <img caption="..."> renders nothing.
+- New public reports/covers: copy the structure of the existing ones (reports/qilin-affiliate-uncover, luminloader-uncover) — title placement, badges, corner brackets — instead of inventing a variant. Template drift is noticed immediately.
 -
 
 ## Responsive Design
