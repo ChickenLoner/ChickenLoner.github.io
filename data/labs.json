@@ -485,9 +485,11 @@
     "image": "./assets/labs/jobapplicant.png",
     "difficulty": "hard",
     "player_difficulty": "hard",
-    "rating": 4.5,
+    "rating": 4.6,
     "rating_scale": 5,
-    "is_retired": false
+    "is_retired": true,
+    "highlights": "Reconstruct a Windows domain compromise that starts with a resume upload and IIS configuration abuse, turning a PDF into a webshell. Correlate IIS logs, Windows events and NTFS artifacts to trace Kerberoasting, AD CS certificate template abuse, DCSync, Golden Ticket persistence and the attacker's cleanup.",
+    "skills": ["IIS log analysis", "MFT and USN journal analysis", "Kerberoasting investigation", "AD CS abuse investigation", "DCSync detection", "Golden Ticket investigation", "Timeline reconstruction"]
   },
   {
     "title": "SHAW",
