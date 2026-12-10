@@ -39,7 +39,7 @@
       "author": { "@type": "Person", "name": "Chicken0248", "url": "https://chicken0248.fyi/" },
       "publisher": { "@type": "Person", "name": "Chicken0248", "url": "https://chicken0248.fyi/" },
       "datePublished": "2026-12-10",
-      "dateModified": "2026-12-10",
+      "dateModified": "2026-12-11",
       "mainEntityOfPage": { "@type": "WebPage", "@id": "https://chicken0248.fyi/reports/github-c2-fleet-uncover/" },
       "url": "https://chicken0248.fyi/reports/github-c2-fleet-uncover/"
     }
@@ -299,9 +299,9 @@
                                 ['Command and Control', 'T1102', 'Web Service', 'GitHub Contents API used as the C2 channel'],
                                 ['Command and Control', 'T1071.001', 'Web Protocols', 'HTTPS 443 to api.github.com'],
                                 ['Command and Control', 'T1573', 'Encrypted Channel', 'TLS to GitHub; garble-obfuscated implant'],
-                                ['Defense Evasion', 'T1027', 'Obfuscated Files', 'garble symbol/string obfuscation of the Go agents'],
-                                ['Defense Evasion', 'T1036', 'Masquerading', 'Binaries named as update services'],
-                                ['Defense Evasion', 'T1562.001', 'Impair Defenses', 'Defender exclusion added for dropped payload'],
+                                ['Stealth', 'T1027', 'Obfuscated Files or Information', 'garble symbol/string obfuscation of the Go agents'],
+                                ['Stealth', 'T1036', 'Masquerading', 'Binaries named as update services'],
+                                ['Defense Impairment', 'T1685', 'Disable or Modify Tools', 'Defender exclusion added for dropped payload'],
                                 ['Execution', 'T1059', 'Command Scripting', 'cmd /c and PowerShell commands run on hosts'],
                                 ['Discovery', 'T1082', 'System Information Discovery', 'systeminfo, ipconfig, ps aux, ip a'],
                                 ['Credential Access', 'T1003.002', 'SAM', 'reg save HKLM\\SAM'],
