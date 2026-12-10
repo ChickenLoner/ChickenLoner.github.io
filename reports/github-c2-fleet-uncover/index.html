@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inside a Banking-Sector Botnet That Used GitHub as Its C2 | Chicken0248</title>
+    <meta name="description" content="An open directory leaked two live GitHub personal-access tokens. They unlocked the operator's entire command-and-control: 76 private repos, one per infected host, a command file, a result file and a 10-minute heartbeat. A banking-sector intrusion analysed end to end." />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Chicken0248" />
+    <meta property="og:url" content="https://chicken0248.fyi/reports/github-c2-fleet-uncover/" />
+    <meta property="og:title" content="Inside a Banking-Sector Botnet That Used GitHub as Its C2" />
+    <meta property="og:description" content="An open directory leaked two live GitHub personal-access tokens. They unlocked the operator's entire command-and-control: 76 private repos, one per infected host, a command file, a result file and a 10-minute heartbeat." />
+    <meta property="og:image" content="https://chicken0248.fyi/assets/reports/github-c2-fleet-uncover/cover.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@Chicken_0248" />
+    <meta name="twitter:title" content="Inside a Banking-Sector Botnet That Used GitHub as Its C2" />
+    <meta name="twitter:description" content="An open directory leaked two live GitHub personal-access tokens. They unlocked the operator's entire command-and-control: 76 private repos, one per infected host, a command file, a result file and a 10-minute heartbeat." />
+    <meta name="twitter:image" content="https://chicken0248.fyi/assets/reports/github-c2-fleet-uncover/cover.png" />
+    <link rel="canonical" href="https://chicken0248.fyi/reports/github-c2-fleet-uncover/" />
+    <link rel="icon" href="/chicken0248.png" type="image/png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    <script src="https://unpkg.com/@babel/standalone@7.29.2/babel.min.js"></script>
+    <script src="https://unpkg.com/lucide@1.14.0/dist/umd/lucide.min.js"></script>
+    <link rel="stylesheet" href="/themes/soc.css">
+    <script src="/themes/soc-theme.js"></script>
+    <script src="/themes/soc-nav.js"></script>
+    <script src="/themes/soc-components.js"></script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BlogPosting",
+      "headline": "Inside a Banking-Sector Botnet That Used GitHub as Its C2",
+      "description": "An open directory leaked two live GitHub personal-access tokens. They unlocked the operator's entire command-and-control: 76 private repos, one per infected host, a command file, a result file and a 10-minute heartbeat.",
+      "image": "https://chicken0248.fyi/assets/reports/github-c2-fleet-uncover/cover.png",
+      "author": { "@type": "Person", "name": "Chicken0248", "url": "https://chicken0248.fyi/" },
+      "publisher": { "@type": "Person", "name": "Chicken0248", "url": "https://chicken0248.fyi/" },
+      "datePublished": "2026-12-10",
+      "dateModified": "2026-12-10",
+      "mainEntityOfPage": { "@type": "WebPage", "@id": "https://chicken0248.fyi/reports/github-c2-fleet-uncover/" },
+      "url": "https://chicken0248.fyi/reports/github-c2-fleet-uncover/"
+    }
+    </script>
+</head>
+<body>
+    <a href="#main-content" class="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-[100] focus:bg-white focus:px-4 focus:py-2 focus:rounded-lg focus:shadow-lg focus:text-blue-600 focus:font-semibold">Skip to content</a>
+    <noscript>
+        <style>body{font-family:system-ui,sans-serif;display:flex;align-items:center;justify-content:center;min-height:100vh;margin:0}</style>
+        <div style="text-align:center;padding:2rem"><h1>JavaScript required</h1><p>This site requires JavaScript to display content.</p><a href="https://chicken0248.fyi">chicken0248.fyi</a></div>
+    </noscript>
+    <div id="root"></div>
+
+    <script type="text/babel">
+        const { useState, useEffect, useRef } = React;
+
+        const { SocClock, Icon, ThemeToggle, CodeBlock: CB, Img: ImgBase, KeyTakeaways } = window.SocComponents;
+
+        const IMG = '/assets/reports/' + window.location.pathname.split('/').filter(p => p && p !== 'index.html').pop();
+
+        const ReportSection = ({ id, title, icon, children }) => (
+            <section id={id} className="ir-section" style={{marginBottom:'32px'}}>
+                <div className="ir-section-title">
+                    <div className="ir-section-icon"><Icon name={icon} className="w-4 h-4" style={{color:'var(--soc-rd)'}} /></div>
+                    {title}
+                </div>
+                <div style={{display:'flex',flexDirection:'column',gap:'14px'}}>{children}</div>
+            </section>
+        );
+
+        const SubSection = ({ title, children }) => (
+            <div style={{display:'flex',flexDirection:'column',gap:'10px'}}>
+                <h3 className="ir-subsection">{title}</h3>
+                {children}
+            </div>
+        );
+
+        const ReportTable = ({ headers, rows, compact }) => (
+            <div className="ir-table-wrap">
+                <table className="ir-table" style={compact ? {fontSize:'11px'} : {}}>
+                    <thead><tr>{headers.map((h, i) => <th key={i}>{h}</th>)}</tr></thead>
+                    <tbody>{rows.map((row, i) => (
+                        <tr key={i}>{row.map((cell, j) => <td key={j} dangerouslySetInnerHTML={{ __html: cell }}></td>)}</tr>
+                    ))}</tbody>
+                </table>
+            </div>
+        );
+
+        const CodeBlock = (props) => <CB prefix="ir" {...props} />;
+        const Img = (props) => <ImgBase base={IMG} prefix="ir" {...props} />;
+
+        const B = ({ children }) => <strong>{children}</strong>;
+        const C = ({ children }) => <code className="ir-c">{children}</code>;
+
+        const App = () => {
+            const tocItems = [
+                { id: 'summary',       label: 'Case Summary',        icon: 'FileText'     },
+                { id: 'discovery',     label: 'The Leak',            icon: 'Key'          },
+                { id: 'c2',            label: 'How the C2 Works',     icon: 'Radio'        },
+                { id: 'fleet',         label: 'The Fleet',            icon: 'Server'       },
+                { id: 'commands',      label: 'What Was Run',         icon: 'Terminal'     },
+                { id: 'payloads',      label: 'Secondary Payloads',   icon: 'Download'     },
+                { id: 'victims',       label: 'Target Victim',        icon: 'Users'        },
+                { id: 'timeline',      label: 'Timeline',             icon: 'Clock'        },
+                { id: 'indicators',    label: 'Indicators',           icon: 'AlertTriangle'},
+                { id: 'detections',    label: 'Detections',           icon: 'Shield'       },
+                { id: 'appendix-attack', label: 'MITRE ATT&CK',       icon: 'Crosshair'    },
+                { id: 'scope',         label: 'Scope',                icon: 'AlertOctagon' },
+            ];
+
+            return (
+                <div style={{minHeight:'100vh',background:'var(--soc-bg)'}}>
+
+                    <div className="soc-tb">
+                        <div className="soc-tb-row">
+                            <a href="/" className="soc-live" style={{textDecoration:"none",color:"inherit"}}>UPLINK</a>
+                            <span className="soc-crumb hidden md:flex">
+                                SOC <span style={{color:'var(--soc-ink4)',margin:'0 4px'}}>/</span>
+                                <a href="/" style={{color:'var(--soc-ink3)',textDecoration:'none'}}>OPERATOR.PROFILE</a>
+                                <span style={{color:'var(--soc-ink4)',margin:'0 4px'}}>/</span>
+                                <a href="/reports/" style={{color:'var(--soc-ink3)',textDecoration:'none'}}>REPORTS</a>
+                                <span style={{color:'var(--soc-ink4)',margin:'0 4px'}}>/</span>
+                                <b>GITHUB-C2-FLEET</b>
+                            </span>
+                            <span className="hidden md:flex" style={{marginLeft:'auto',gap:'8px',alignItems:'center'}}>
+                                <span className="sev cyan"><span className="dot"></span>TLP:CLEAR</span>
+                                <span className="sev red"><span className="dot"></span>C2 / INTRUSION</span>
+                            </span>
+                            <span className="hidden md:block"><SocClock /></span>
+                            <span style={{flex:1}} className="md:hidden" />
+                            <ThemeToggle />
+                        </div>
+                    </div>
+
+                    <main id="main-content" className="soc-article soc-article-ir animate-fadeIn">
+
+                        <div className="ir-cover">
+                            <img src="/assets/reports/github-c2-fleet-uncover/cover.png" alt="Inside a Banking-Sector Botnet That Used GitHub as Its C2" />
+                            <div className="ir-cover-overlay" />
+                            <div className="ir-cover-content">
+                                <h1 className="ir-cover-title">Inside a Banking-Sector Botnet That Used GitHub as Its C2</h1>
+                                <div style={{display:'flex',flexWrap:'wrap',gap:'8px'}}>
+                                    <span className="sev cyan"><span className="dot"></span>Threat research</span>
+                                    <span className="sev amber"><span className="dot"></span>Jan to Dec 2026</span>
+                                    <span className="sev cyan"><span className="dot"></span>TLP:CLEAR</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div className="ir-meta-grid" style={{marginBottom:'20px'}}>
+                            <div><div className="ir-meta-lbl">Platform</div><div className="ir-meta-val">GitHub Contents API C2</div></div>
+                            <div><div className="ir-meta-lbl">Date of Report</div><div className="ir-meta-val">December 10, 2026</div></div>
+                            <div><div className="ir-meta-lbl">Prepared By</div><div className="ir-meta-val">Warawut Manosong (Chicken0248)</div></div>
+                            <div><div className="ir-meta-lbl">Classification</div><div className="ir-meta-val" style={{color:'var(--soc-cy)'}}>TLP:CLEAR</div></div>
+                        </div>
+
+                        <KeyTakeaways items={[
+                            "An exposed open directory leaked two live GitHub personal-access tokens. They were not dev tokens: they were the command-and-control credentials of an active intrusion.",
+                            "The tokens unlocked 76 private repositories, one per infected host. Each repo is a C2 channel: the operator commits a command to arguments.txt, the implant on the host runs it and commits the output back, with a heartbeat every 10 minutes.",
+                            "410 commands were recovered from the commit history, spanning January to November 2026. They show root and SYSTEM shells on banking-sector and ISP infrastructure, a SAM hive dump, SSH key planting and history clearing.",
+                            "The implants are garble-obfuscated Go binaries masquerading as a \"5-minute update\" service. Traffic is normal HTTPS to github.com, so the only indicator is the leaked token.",
+                            "The fleet was still beaconing on the day of this analysis. The two tokens were reported to GitHub, which confirmed ToS violations and suspended both accounts — cutting the C2 channel for the whole fleet.",
+                        ]} />
+
+                        <div className="ir-toc" style={{marginTop:'20px',marginBottom:'28px'}}>
+                            <div className="ir-toc-title">Table of Contents</div>
+                            <div style={{display:'grid',gridTemplateColumns:'repeat(auto-fill,minmax(200px,1fr))',gap:'2px'}}>
+                                {tocItems.map((item, i) => (
+                                    <a key={item.id} href={`#${item.id}`} className="ir-toc-item">
+                                        <Icon name={item.icon} className="w-3.5 h-3.5" style={{color:'var(--soc-ink4)'}} />
+                                        <span className="ir-toc-num">{i + 1}.</span>
+                                        <span>{item.label}</span>
+                                    </a>
+                                ))}
+                            </div>
+                        </div>
+
+                        <ReportSection id="summary" title="Case Summary" icon="FileText">
+                            <p className="ir-p">This case starts with an open directory: a Linux server serving its own root home over HTTP, holding an attacker's toolkit. Buried in it were two compiled Go binaries that at first look like harmless update agents. They are not. Each one embeds a GitHub personal access token, and those tokens are the keys to a live command-and-control fleet.</p>
+                            <p className="ir-p">The trick is simple and effective. Instead of renting a C2 server, the operator uses GitHub as the C2. Every infected host gets its own private repository named after the host. The operator writes a command into a file in that repo. The implant on the host polls the repo over normal HTTPS, runs the command, and commits the result back. A heartbeat file is updated every ten minutes so the operator can see which hosts are alive. There is no custom infrastructure to block and no inbound port on the victim; the only thing that gives the operation away is the token itself.</p>
+                            <p className="ir-p">Validating the two leaked tokens against the GitHub API showed both were live and each mapped to a real account holding dozens of private repositories. Together the two accounts held 76 repositories, one per infected host, across 47 Windows and 29 Linux machines. The commit history is a command log: 410 recovered commands from January to November 2026. They show interactive root and SYSTEM shells, a security-account-manager hive dump, SSH keys planted for persistence, and shell history being cleared to hide tracks.</p>
+                            <p className="ir-p">The hostnames point at banking and ISP infrastructure, which is why this is written up as a banking-sector intrusion. The implants deploy secondary payloads that connect back to a separate set of operator servers. The whole operation was still beaconing on the day this analysis ran; the two tokens were then reported to GitHub, which suspended both accounts and cut the channel.</p>
+                            <p className="ir-p">Figure 1 shows how the channel works, and the timeline and indicators are at the end.</p>
+                        </ReportSection>
+
+                        <ReportSection id="discovery" title="The Leak" icon="Key">
+                            <p className="ir-p">The open directory was a Kali Linux root home served over HTTP. It held the usual attacker toolkit: privilege-escalation exploit sources, a custom SMTP command-injection client, two PHP webshells, tunnelling tools, and a shell history full of scanning and spraying commands. Two files stood out: <C>centUPdate5MinOld</C> and <C>ubUpdate5Min</C>, both roughly 7 MB statically-linked Go ELF binaries with names dressed up as update services.</p>
+                            <p className="ir-p">Both are obfuscated with garble, which randomises symbol names and encrypts string literals, so a plain strings pass shows almost nothing. But three strings survived in the clear: the GitHub API endpoints <C>https://api.github.com/user/repos</C>, <C>https://api.github.com/repos/%s/%s</C> and <C>https://api.github.com/repos/%s/%s/contents/%s</C>, plus a personal access token embedded in each binary. The contents endpoint is the giveaway: the agent reads and writes files inside a repository, which is exactly a file-based C2.</p>
+                            <p className="ir-p">Testing the tokens against <C>GET /user</C> confirmed both were live and resolved to two burner GitHub accounts. That turned a suspicious binary into a confirmed C2 credential, and the accounts into a map of the infected fleet.</p>
+                        </ReportSection>
+
+                        <ReportSection id="c2" title="How the C2 Works" icon="Radio">
+                            <p className="ir-p">The channel is a loop over the GitHub Contents API, and Figure 1 walks through it. The operator commits a command to <C>arguments.txt</C> in the host's repo. The implant polls that file over HTTPS, executes the command, and commits the result to <C>output.txt</C>. A <C>status.txt</C> heartbeat is refreshed about every ten minutes. Because every request is ordinary TLS to <C>api.github.com</C>, the traffic blends with normal developer usage and there is nothing to block at the network edge short of disabling GitHub.</p>
+                            <figure className="ir-figure">
+                                <div style={{overflowX:'auto'}}>
+                                    <img src={IMG + '/c2-flow.png'} alt="Diagram of the GitHub C2 channel: the operator commits a task to the GitHub API, it is stored in a per-host repo, the implant polls and executes it on the host, and the output is committed back in a ten-minute loop." style={{minWidth:'1100px',width:'100%'}} loading="lazy" />
+                                </div>
+                                <figcaption>Figure 1: From delivery to C2. Steps 1 to 3 drop the implant on the victim host; steps 4 to 9 are the command-and-control callback loop over the GitHub Contents API, re-polled about every ten minutes. <a href={IMG + '/c2-flow.png'} target="_blank" rel="noopener noreferrer" style={{color:'var(--soc-cy)'}}>Open full size</a>.</figcaption>
+                            </figure>
+                            <p className="ir-p">The design has three properties that make it durable. First, there is no server to take down: GitHub is the infrastructure, and the operator can issue commands from any machine with the token. Second, the repo name encodes the hostname, so the operator can see at a glance which machines are reporting. Third, the only secret is the token, and a single revocation cuts the entire fleet's channel at once. That last point is also the operator's biggest risk, which is why the tokens were reported.</p>
+                        </ReportSection>
+
+                        <ReportSection id="fleet" title="The Fleet" icon="Server">
+                            <p className="ir-p">The two accounts hold 76 private repositories between them. Each repository is one infected host, named <C>&lt;account&gt;-&lt;hostname&gt;</C>. The hostnames fall into recognizable families: Linux service accounts (<C>root-…</C>), Windows service and domain machines (<C>SYSTEM-…</C>, <C>app…-…</C>), and desktop workstations under user names. Figure 2 shows the account structure and a sample of the recovered command log.</p>
+                            <figure className="ir-figure">
+                                <img src={IMG + '/fig-fleet.png'} alt="Terminal-style figure listing the two C2 GitHub accounts with their repository counts and naming patterns, and a selected sample of recovered commands with dates." />
+                                <figcaption>Figure 2: The two C2 accounts, the per-host repo naming pattern, and selected commands recovered from the commit history. Hostnames and outputs are redacted.</figcaption>
+                            </figure>
+                            <p className="ir-p"><B>Table 1.</B> The two C2 accounts.</p>
+                            <ReportTable compact headers={["Account", "Created", "Repos", "Repo description"]} rows={[
+                                ["<code class=\"ir-c\">krishnaphullarone-rgb</code>", "2026-01-19", "64 private", "To Update Error Report / Error Report"],
+                                ["<code class=\"ir-c\">jackreese6968-hub</code>", "2026-07-27", "12 private", "To Update Error Report / Created by Cloudflare Worker"],
+                            ]} />
+                            <p className="ir-p">The repo descriptions are templated (<C>Error Report</C>, <C>To Update Error Report</C>, <C>Created from Agent</C>, <C>Created by Cloudflare Worker</C>) to blend into a normal account. Some repos are written by a Cloudflare Worker rather than the Go implant, a second variant of the same channel using <C>args.txt</C> and <C>main.txt</C> instead of <C>arguments.txt</C>.</p>
+                            <p className="ir-p"><B>Update (2026-12-10).</B> Both accounts were reported to GitHub Trust &amp; Safety as active malware / C2 infrastructure. GitHub confirmed Terms-of-Service violations and took action: as of this update both profiles return 404 and the embedded personal access tokens now fail with &quot;Your account was suspended&quot;, so the C2 channel for the whole fleet is cut. Figures 3 and 4 capture the accounts as they appeared before suspension.</p>
+                            <p className="ir-p">Both accounts are throwaway: no public repositories, no profile information, each with a single contribution (the day it was created). Figures 3 and 4 show the public profiles as they appear on GitHub.</p>
+                            <figure className="ir-figure">
+                                <img src={IMG + '/fig-profile-krishna.png'} alt="Public GitHub profile of krishnaphullarone-rgb showing no public repositories, one contribution in 2026, and joined date January 19 2026." />
+                                <figcaption>Figure 3: The public profile of the first C2 account, krishnaphullarone-rgb. No public repos, one contribution, joined 2026-01-19.</figcaption>
+                            </figure>
+                            <figure className="ir-figure">
+                                <img src={IMG + '/fig-profile-jackreese.png'} alt="Public GitHub profile of jackreese6968-hub showing no public repositories, one contribution in 2026, and joined date July 27 2026." />
+                                <figcaption>Figure 4: The public profile of the second C2 account, jackreese6968-hub. No public repos, one contribution, joined 2026-07-27.</figcaption>
+                            </figure>
+                        </ReportSection>
+
+                        <ReportSection id="commands" title="What Was Run" icon="Terminal">
+                            <p className="ir-p">Because the commit history is the command log, the recovered <C>arguments.txt</C> revisions are a direct record of what the operator did on each host. 410 command versions were recovered across the fleet, from 2026-01-19 to 2026-11-30. The committed <C>output.txt</C> files confirm the commands actually ran: <C>whoami</C> returns <C>root</C> on the Linux hosts and <C>nt authority\system</C> on the Windows ones.</p>
+                            <p className="ir-p"><B>Table 2.</B> Representative commands from the recovered log, grouped by activity. Full per-host history is available on request.</p>
+                            <ReportTable compact headers={["Activity", "Example command", "What it shows"]} rows={[
+                                ["Discovery", "<code class=\"ir-c\">whoami</code>, <code class=\"ir-c\">systeminfo</code>, <code class=\"ir-c\">ipconfig</code>, <code class=\"ir-c\">ps aux</code>, <code class=\"ir-c\">ip a</code>", "Confirming access and mapping the host"],
+                                ["Credential access", "<code class=\"ir-c\">reg save HKLM\\SAM …</code>", "Dumping the local account database"],
+                                ["Persistence", "<code class=\"ir-c\">echo … &gt;&gt; /root/.ssh/authorized_keys</code>, <code class=\"ir-c\">PermitRootLogin yes</code>, cron files", "Planting SSH keys and scheduled jobs"],
+                                ["Anti-forensics", "<code class=\"ir-c\">history -c</code>", "Clearing the shell history"],
+                                ["Backup awareness", "<code class=\"ir-c\">ls -la /tmp/.veeam</code>", "Inspecting Veeam backup folders"],
+                                ["Lateral / C2", "perl / python / nc reverse shells to the operator IP", "Opening interactive shells back to the attacker"],
+                            ]} />
+                            <p className="ir-p">The pattern is a methodical post-exploitation sweep: confirm the shell, harvest credentials, establish persistence, then clean up. The presence of Veeam inspection and a SAM dump on the same fleet that targets banking hosts is consistent with a financially-motivated intrusion, though the files alone do not prove the motive.</p>
+                        </ReportSection>
+
+                        <ReportSection id="payloads" title="Secondary Payloads" icon="Download">
+                            <p className="ir-p">The Go implants are the stable channel, but the operator also pushes secondary payloads through it. The recovered commands show downloads of <C>WindowsHttps.exe</C>, <C>sysconf.exe</C>, <C>update.exe</C> and <C>rmobss.exe</C> into <C>C:\Windows\Tasks\</C> and user AppData folders, fetched from a file-hosting service and from operator-controlled subdomains. Once run, these connect back to a separate set of operator IPs on ports including 25, 443, 8085, 8086, 11600 and 11601, giving the operator interactive shells in addition to the GitHub channel.</p>
+                            <p className="ir-p">One recovered command is a Defender exclusion added for the dropped binary, and another is a PowerShell reverse-shell one-liner. The staging server in the open directory also held the tooling to build and serve these payloads, which ties the whole operation to a single actor.</p>
+                            <p className="ir-p"><B>Note on payload recovery.</B> The secondary binaries are no longer retrievable. The file-hosting service auto-deletes uploads after one hour, so every <C>1hourfiles.com</C> link now returns an expired-link page; the direct-IP servers accept connections but no longer serve the files over HTTP. Their SHA-256 hashes are therefore absent from the indicator tables, which list only the two Go implants that were captured intact from the open directory.</p>
+                        </ReportSection>
+
+                        <ReportSection id="victims" title="Target Victim" icon="Users">
+                            <p className="ir-p">The repo naming points at two Iranian organisations by convention: a server family consistent with a large bank's infrastructure, and hosts consistent with a national ISP and data processor. The naming also references a BI server and backup infrastructure. These are assessed from naming only; no public domain, TLS certificate or exfiltrated content was matched to confirm the organisations, so they are treated as unverified in the underlying analysis and are not named here.</p>
+                            <p className="ir-p">What is proven is the scope of access: interactive root and SYSTEM shells on at least 76 machines, credential harvesting, and persistence. What is not proven is data exfiltration volume or domain-wide compromise; no exfil artifacts were collected. The banking-sector framing comes from the targeting pattern, and the operator's focus on financial and ISP infrastructure is the clearest signal in the fleet.</p>
+                        </ReportSection>
+
+                        <ReportSection id="timeline" title="Timeline" icon="Clock">
+                            <p className="ir-p"><B>Table 3.</B> Key dates, all UTC, from the artefacts.</p>
+                            <ReportTable compact headers={["Date", "Event", "Evidence"]} rows={[
+                                ["2026-01-19", "First C2 account created; first infected host repo", "GitHub account + first repo"],
+                                ["2026-01 → 2026-05", "Early fleet expansion (Linux and Windows hosts onboarded)", "Repo creation + first tasks"],
+                                ["2026-07-27", "Second C2 account created; banking-family hosts appear", "GitHub account + KBL repos"],
+                                ["2026-09-07", "Mass Windows enumeration, reverse shells and payload deployment", "Command log"],
+                                ["2026-10-23", "Open directory captured (discovery)", "Collection manifest"],
+                                ["2026-11-30", "Last recorded operator task", "Command log"],
+                                ["2026-12-10", "Fleet still beaconing; tokens validated live; reported to GitHub", "Heartbeats + API validation"],
+                                ["2026-12-10", "GitHub confirmed ToS violations and suspended both accounts; C2 channel cut", "Profiles 404, tokens return &quot;suspended&quot;"],
+                            ]} />
+                        </ReportSection>
+
+                        <ReportSection id="indicators" title="Indicators" icon="AlertTriangle">
+                            <p className="ir-p"><B>Table 4.</B> Network indicators (defanged).</p>
+                            <ReportTable compact headers={["Type", "Value", "Role"]} rows={[
+                                ["IP", "<code class=\"ir-c\">104.200.73[.]97</code>", "Staging server, :8000/:8080/:8888"],
+                                ["IP", "<code class=\"ir-c\">194.238.19[.]215</code>", "Secondary server"],
+                                ["IP", "<code class=\"ir-c\">104.238.57[.]25</code>, <code class=\"ir-c\">104.238.57[.]209</code>", "Reverse-shell / payload C2"],
+                                ["IP", "<code class=\"ir-c\">104.194.215[.]10</code>, <code class=\"ir-c\">148.113.3[.]24</code>", "Reverse-shell targets"],
+                                ["Domain", "<code class=\"ir-c\">1hourfiles[.]com</code>", "Payload hosting"],
+                                ["Domain", "<code class=\"ir-c\">dra.mpez.co[.]in</code>, <code class=\"ir-c\">uatsb.mpez.co[.]in</code>", "Payload sources"],
+                            ]} />
+                            <p className="ir-p"><B>Table 5.</B> File indicators (SHA-256).</p>
+                            <ReportTable compact headers={["File", "SHA-256"]} rows={[
+                                ["<code class=\"ir-c\">centUPdate5MinOld</code>", "<code class=\"ir-c\">2e0f52ca6e28e4b2c285d52a3c50bc953a1f08532d59adafb67e88a8e981e34e</code>"],
+                                ["<code class=\"ir-c\">ubUpdate5Min</code>", "<code class=\"ir-c\">f43f7227501b6c862f37c95f71e92e335bed38a10d92391f56e1e0f4c5d77335</code>"],
+                            ]} />
+                            <p className="ir-p">The two C2 GitHub accounts (<code class="ir-c">krishnaphullarone-rgb</code> id 255860086, <code class="ir-c">jackreese6968-hub</code> id 309707166) and their personal access tokens were reported to GitHub Trust &amp; Safety; GitHub confirmed Terms-of-Service violations and suspended both accounts (profiles now return 404, tokens fail with &quot;account was suspended&quot;). Full token values are withheld here.</p>
+                        </ReportSection>
+
+                        <ReportSection id="detections" title="Detections" icon="Shield">
+                            <ul style={{paddingLeft:'20px',margin:'0'}}>
+                                <li className="ir-li"><B>Token-as-C2.</B> Outbound GitHub Contents API traffic from a server or workstation that has no developer reason to use it, especially <C>GET/PUT /repos/…/contents/</C> on a schedule. Source: proxy logs, EDR network events.</li>
+                                <li className="ir-li"><B>Update-service masquerade.</B> A process named like an update agent (<C>*Update*5Min*</C>, <C>centkernel</C>) making HTTPS calls to <C>api.github.com</C> and writing/reading small text files. Source: Sysmon 1/3, EDR.</li>
+                                <li className="ir-li"><B>Repo-per-host naming.</B> Many private repos named <C>&lt;user&gt;-&lt;hostname&gt;</C> with templated descriptions. Source: GitHub audit / org admin, where available.</li>
+                                <li className="ir-li"><B>Payload drop + Defender exclusion.</B> <C>WindowsHttps.exe</C> or similar in <C>C:\Windows\Tasks\</C>, plus <C>Add-MpPreference -ExclusionPath</C> for that path. Source: Sysmon 1, PowerShell 4104, Defender events.</li>
+                                <li className="ir-li"><B>Anti-forensics.</B> <C>history -c</C> or <C>rm ~/.bash_history</C> shortly after interactive access. Source: auditd / EDR.</li>
+                            </ul>
+                            <p className="ir-p">The single highest-value control is token hygiene: a leaked PAT for an account with repo write access is a C2 credential. Monitor for unexpected Contents API writes and revoke on sight.</p>
+                        </ReportSection>
+
+                        <ReportSection id="appendix-attack" title="MITRE ATT&amp;CK" icon="Crosshair">
+                            <ReportTable compact headers={["Tactic", "ID", "Technique", "Evidence"]} rows={[
+                                ['Command and Control', 'T1102', 'Web Service', 'GitHub Contents API used as the C2 channel'],
+                                ['Command and Control', 'T1071.001', 'Web Protocols', 'HTTPS 443 to api.github.com'],
+                                ['Command and Control', 'T1573', 'Encrypted Channel', 'TLS to GitHub; garble-obfuscated implant'],
+                                ['Defense Evasion', 'T1027', 'Obfuscated Files', 'garble symbol/string obfuscation of the Go agents'],
+                                ['Defense Evasion', 'T1036', 'Masquerading', 'Binaries named as update services'],
+                                ['Defense Evasion', 'T1562.001', 'Impair Defenses', 'Defender exclusion added for dropped payload'],
+                                ['Execution', 'T1059', 'Command Scripting', 'cmd /c and PowerShell commands run on hosts'],
+                                ['Discovery', 'T1082', 'System Information Discovery', 'systeminfo, ipconfig, ps aux, ip a'],
+                                ['Credential Access', 'T1003.002', 'SAM', 'reg save HKLM\\SAM'],
+                                ['Persistence', 'T1098', 'Account Manipulation', 'SSH key planted, PermitRootLogin enabled'],
+                                ['Persistence', 'T1053.003', 'Cron', '/etc/cron.d entries for the agent'],
+                                ['Lateral Movement', 'T1021', 'Remote Services', 'reverse shells and SSH tooling to operator IP'],
+                                ['Collection', 'T1119', 'Automated Collection', 'per-host tasking via arguments.txt'],
+                            ]} />
+                        </ReportSection>
+
+                        <ReportSection id="scope" title="Scope" icon="AlertOctagon">
+                            <ul style={{paddingLeft:'20px',margin:'0'}}>
+                                <li className="ir-li">Read-only analysis. Nothing was executed, nothing was uploaded to a public scanner, and no victim host was contacted. The two tokens were validated against the GitHub API (a read-only <C>GET /user</C> and repo listing) and then reported for revocation.</li>
+                                <li className="ir-li">Victim organisations are assessed from repo hostnames only and are not named or confirmed here. No public domain, TLS subject or exfiltrated content was matched to them. Hostnames and command outputs are redacted in the figures.</li>
+                                <li className="ir-li">Not established: the initial entry vector for each host, data exfiltration volume, domain-wide compromise, and the operator's real identity (the GitHub account names are burner-style and unconfirmed).</li>
+                                <li className="ir-li">Time: repo and heartbeat timestamps are GitHub UTC times; the open-directory capture is a point-in-time snapshot from 2026-10-23.</li>
+                            </ul>
+                        </ReportSection>
+
+                        <div className="soc-ft">
+                            <a href="#" style={{color:'var(--soc-ink3)',textDecoration:'none',marginRight:'16px'}}>↑ Back to top</a>
+                            <a href="/reports/" style={{color:'var(--soc-ink3)',textDecoration:'none'}}>← All Reports</a>
+                            <span style={{margin:'0 16px',color:'var(--soc-line2)'}}>|</span>
+                            SOC · REPORTS · CHICKEN0248
+                        </div>
+
+                    </main>
+                </div>
+            );
+        };
+
+        ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+    </script>
+</body>
+</html>

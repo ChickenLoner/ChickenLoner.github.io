@@ -1,5 +1,25 @@
 [
   {
+    "slug": "github-c2-fleet-uncover",
+    "kind": "threat",
+    "title": "Inside a Banking-Sector Botnet That Used GitHub as Its C2",
+    "subtitle": "76 private repos, one per infected host · Contents-API file C2 · leaked PATs",
+    "date": "2026-12-10",
+    "report_date": "2026-12-10",
+    "platform": "Threat research",
+    "cover": "/assets/reports/github-c2-fleet-uncover/cover.png",
+    "tags": [
+      "Threat Research",
+      "Open Directory",
+      "C2",
+      "GitHub",
+      "Banking",
+      "Go implant"
+    ],
+    "summary": "An open directory leaked two live GitHub personal-access tokens that turned out to be the C2 credentials of an active 76-host agent fleet. Each infected host has a private repo: the operator commits a command, the implant runs it and commits the output back, with a 10-minute heartbeat. Banking-sector and ISP infrastructure was hit.",
+    "url": "/reports/github-c2-fleet-uncover/index.html"
+  },
+  {
     "slug": "qilin-affiliate-uncover",
     "kind": "threat",
     "title": "Inside a Qilin Affiliate’s Intrusion Toolkit: From VPN Login to Locker",
