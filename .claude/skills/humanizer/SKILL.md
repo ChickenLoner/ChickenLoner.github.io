@@ -50,7 +50,7 @@ Run the §5 checklist from RULES.md. Then report to the user:
 
 ## Step 5 — Commit
 
-Only if the rewrite targeted a file in the repo:
+Only if the rewrite targeted a file in the repo. Follow the repository `AGENTS.md` publishing gate: commit only after the user confirms satisfaction; push only when explicitly requested. The commands below are examples, not authorization:
 
 ```bash
 git add <path>

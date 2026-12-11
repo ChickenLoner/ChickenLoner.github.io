@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
@@ -436,23 +436,34 @@
 │   ├── settings.json                 <span class="note"># enabledPlugins + PostToolUse prose-lint hook</span>
 │   └── <span class="dir">hooks/</span>
 │       └── prose-lint.ps1            <span class="note"># Advisory lint: flags em dashes + banned phrases in article HTML on Write/Edit</span>
-├── <span class="dir">.claude/skills/</span>                   <span class="note"># Claude Code skill definitions</span>
+├── <span class="dir">.claude/skills/</span>                   <span class="note"># Reusable skill instructions; main workflows load references as needed</span>
 │   ├── add-cert/
+│   ├── add-firstblood/
+│   ├── <span class="dir">add-lab/</span>
+│   │   ├── SKILL.md
+│   │   └── SCENARIO-FETCHING.md        <span class="note"># Read when obtaining official platform scenario text</span>
 │   ├── <span class="dir">create-review/</span>
 │   │   ├── SKILL.md
+│   │   ├── PAGE-REFERENCE.md           <span class="note"># Read before filling placeholders or building page components</span>
 │   │   └── template.html             <span class="note"># Placeholder-based page template (avoids reading full review page)</span>
 │   ├── <span class="dir">humanizer/</span>
 │   │   ├── SKILL.md                  <span class="note"># Rewrites prose that reads like AI output</span>
 │   │   └── RULES.md                  <span class="note"># Shared prose rules — single source of truth, read by all writing skills</span>
 │   ├── <span class="dir">new-ir-report/</span>
 │   │   ├── SKILL.md
+│   │   ├── PAGE-REFERENCE.md           <span class="note"># Placeholder, component, rendering and icon reference</span>
 │   │   └── template.html             <span class="note"># Placeholder-based page template</span>
 │   ├── <span class="dir">new-threat-report/</span>
-│   │   ├── SKILL.md                  <span class="note"># Threat report, two forms (platform write-up, DFIR-layout case report): hard rules, voice, diagram limits; helpers template-dfir.html, diagram_bright.py, evidence_panel.py, render_diagram.mjs</span>
+│   │   ├── SKILL.md                  <span class="note"># Shared safety rules, inputs, cover generation, workflow and checks</span>
+│   │   ├── PLATFORM-REPORT.md         <span class="note"># Form A only: platform structure, voice and assets</span>
+│   │   ├── CASE-REPORT.md             <span class="note"># Form B only: case structure, voice, evidence and timeline</span>
+│   │   ├── DIAGRAMS.md                <span class="note"># Read before drawing; editor, routing and rendering limits</span>
+│   │   ├── LESSONS.md                 <span class="note"># Read before report visuals; recurring visual failures and checks</span>
 │   │   ├── banner.py                 <span class="note"># Cover banner generator in the CTF template style (uv run, Playwright): 1600x900, tags top-left and top-right, short glowing name and divider kept in the top band so the standard cover crop shows them, AUTHOR at the bottom</span>
 │   │   └── template.html             <span class="note"># Placeholder-based page template (TLP:CLEAR, /reports/ URLs, no live-infrastructure banner, no hash list)</span>
 │   └── <span class="dir">new-research/</span>
 │       ├── SKILL.md
+│       ├── PAGE-REFERENCE.md           <span class="note"># Placeholder, component, rendering and icon reference</span>
 │       └── template.html             <span class="note"># Placeholder-based page template</span>
 └── chicken0248.png                   <span class="note"># Favicon + avatar</span>
 </pre></div>
@@ -1214,7 +1225,7 @@ const ratingLabel = l =&gt; ... "&#9733; 4.8"  on a 5-point scale
                 </div>
                 Adding New Content
             </div>
-            <div class="callout info"><p><strong>Use Claude Code skills</strong> — <code>/add-cert</code>, <code>/create-review</code>, <code>/new-research</code>, <code>/new-ir-report</code>, <code>/new-threat-report</code> automate these workflows.</p></div>
+            <div class="callout info"><p><strong>Agent workflow entry point.</strong> <a href="/AGENTS.md"><code>AGENTS.md</code></a> is the canonical shared policy and task-to-skill index; <code>CLAUDE.md</code> directs Claude agents there without duplicating policy. Local skill instructions, templates, and generators live under <code>.claude/skills/</code>. Use the runtime's skill loader when available, or read the relevant <code>SKILL.md</code> and follow it directly. Load references only at the relevant step: <code>PAGE-REFERENCE.md</code> before page construction, <code>SCENARIO-FETCHING.md</code> when obtaining a lab scenario, and the selected threat-report form (<code>PLATFORM-REPORT.md</code> or <code>CASE-REPORT.md</code>) before assets or prose. Read <code>DIAGRAMS.md</code> only when creating or changing diagrams. Main skills retain safety rules and verification checklists. Claude-specific settings, plugins, and hooks are not automatically portable; run verification explicitly when hooks are unavailable. Commit only after the user confirms satisfaction, and push only on explicit request.</p><p><strong>Matching report banners.</strong> Read Step 3 of <code>.claude/skills/new-threat-report/SKILL.md</code>, reuse <code>banner.py</code>, and inspect both the generated image and the rendered report/header-card crops at desktop, phone, and tablet widths. Banner-only work does not require report scaffolding or metadata edits. Read <code>.claude/skills/new-threat-report/LESSONS.md</code> before generating report visuals. Cross-task lessons and lesson-maintenance guidance live in the root <code>LESSONS.md</code>; task-specific lessons live beside their skill. <code>AGENTS.md</code> keeps stable policy and read triggers rather than a growing lesson log.</p></div>
 
             <div class="subsec">
                 <div class="subsec-title">Sitemap</div>

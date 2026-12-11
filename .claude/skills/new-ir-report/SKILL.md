@@ -57,69 +57,7 @@ If a cover image exists at `assets/labs/<slug>.*`, note its path — it will be 
 
 Read `.claude/skills/new-ir-report/template.html` as your starting point. Replace every `{{PLACEHOLDER}}` with the real value, then fill in the content sections. Do not diverge from the template structure without a reason.
 
-### Placeholder reference
-
-| Placeholder | Value |
-|---|---|
-| `{{SLUG}}` | URL folder name, e.g. `htb-tinsel-trace-1` |
-| `{{SLUG_UPPER}}` | Uppercased with hyphens for breadcrumb, e.g. `TINSEL-TRACE-1` |
-| `{{TITLE}}` | Full report title |
-| `{{DESCRIPTION}}` | Meta description (1–2 sentences) |
-| `{{COVER_PATH}}` | Path from site root, e.g. `assets/labs/htb-tinsel-trace-1.jpg` |
-| `{{INCIDENT_ID}}` | Incident identifier, e.g. `HTB-OpTinselTrace-2023` |
-| `{{DATE_RANGE}}` | Incident period, e.g. `November – December 2023` |
-| `{{REPORT_DATE}}` | Date report was written, e.g. `April 7, 2026` |
-| `{{DATE_ISO}}` | ISO form of the report date for JSON-LD `datePublished`, e.g. `2026-04-07` |
-| `{{CONTENT}}` | Replace with actual JSX content |
-| `{{FINDING_TITLE}}` | Finding title text |
-| `{{IOC}}` / `{{HASH}}` / `{{FILENAME}}` | IOC values |
-| `{{REC_TITLE}}` / `{{REC_DETAIL}}` | Recommendation items |
-| `{{APPENDIX_SECTION}}` | Appendix subsection title |
-
-**`IMG` is auto-derived from the URL** — no placeholder needed, already in the template.
-
-### 4a. Components (all in template)
-
-| Component | Purpose |
-|---|---|
-| `ReportSection` | H2 section with red icon box and scroll anchor |
-| `SubSection` | H3 subheading with red left border |
-| `ReportTable` | SOC-styled table; cells support HTML strings via `dangerouslySetInnerHTML` |
-| `Finding` | Red-badged finding card; use `variant="vi"` for malware analysis blocks |
-| `CodeBlock` | Dark code block with language label (pre-wrapped with `prefix="ir"`) |
-| `Img` | Figure with caption (pre-wired to `IMG` path) |
-| `B` | `<strong>` wrapper |
-| `C` | Inline code (`ir-c` class) |
-
-### 4b. Content rendering rules
-
-| Writeup element | Output |
-|---|---|
-| Main heading | `<ReportSection id="..." title="..." icon="...">` |
-| Subheading | `<SubSection title="...">` |
-| Paragraph | `<p className="ir-p">` |
-| Bullet list | `<ul style={{paddingLeft:'20px',margin:'0'}}><li className="ir-li">` |
-| Code / command | `<CodeBlock language="...">` or inline `<C>` |
-| Table | `<ReportTable headers={[...]} rows={[[...]]} />` |
-| Image | `<Img src="img-NN.png" alt="..." caption="..." />` |
-| Key finding | `<Finding number={N} title="...">` |
-| IOC block | `<div className="ir-ioc-panel">` with `ir-ioc-title` + `ir-ioc-row` divs |
-
-### 4c. Section icon suggestions
-
-| Section | Icon |
-|---|---|
-| Executive Summary | `FileText` |
-| Timeline | `Clock` |
-| Scope & Evidence | `Database` |
-| Findings | `Search` |
-| IOCs | `AlertTriangle` |
-| Recommendations | `Shield` |
-| Appendix | `Paperclip` |
-| Lateral Movement | `Network` |
-| Persistence | `Lock` |
-| Exfiltration | `Upload` |
-| Credentials | `Key` |
+Before filling placeholders or building page content, read [page reference](PAGE-REFERENCE.md) for placeholder values, components, rendering rules, and icon suggestions.
 
 ## Writing style rules
 
@@ -131,7 +69,7 @@ Voice for this skill specifically: an analyst writing up what happened. Active v
 
 After all prose is drafted and every `{{PLACEHOLDER}}` is filled, run a dedicated audit pass over `ir-reports/<slug>/index.html` before verifying. The draft was written to the rules; this pass catches what the draft missed. Do not skip it because the draft looks clean.
 
-1. Invoke the `humanizer` skill (Skill tool, `skill: humanizer`), pointing it at `ir-reports/<slug>/index.html`.
+1. Load the `humanizer` skill using the current runtime's skill tool if available; otherwise read `.claude/skills/humanizer/SKILL.md` and follow it directly. Target `ir-reports/<slug>/index.html`.
 2. It applies RULES.md §2 → §1 → §3 in order (structure, phrases, concreteness), then the §5 self-check.
 3. If it flags a section as too thin to make concrete, surface that to the user. Never invent an artifact path, timestamp, or IOC to fill the gap.
 
@@ -161,6 +99,8 @@ node scripts/generate_sitemap.mjs
 It rebuilds the file from the page directories on disk and prints the page count. The Pages workflow runs the same script before deploying, so a missed run does not break the live sitemap — but the committed file should still match.
 
 ## Step 6 — Commit
+
+Follow the repository `AGENTS.md` publishing gate: commit only after the user confirms satisfaction; push only when explicitly requested. The commands below are examples, not authorization.
 
 ```bash
 git add ir-reports/<slug>/ data/reports.json assets/reports/<slug>/ sitemap.xml
