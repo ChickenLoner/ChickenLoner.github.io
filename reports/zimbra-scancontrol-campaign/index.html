@@ -30,11 +30,15 @@
     <script src="/themes/soc-nav.js"></script>
     <script src="/themes/soc-components.js"></script>
     <style>
+      .campaign-diagram { width:100%; height:auto; display:block; }
       @media (min-width:769px) and (max-width:1100px) {
         .ir-cover-content { padding:18px; }
         .ir-cover-title { display:none; }
         .ir-cover img { max-height:none; height:auto; object-fit:contain; }
         .ir-cover-overlay { display:none; }
+      }
+      @media (max-width:768px) {
+        .campaign-diagram { min-width:900px; }
       }
     </style>
     <script type="application/ld+json">
@@ -135,7 +139,7 @@
                             <p className="ir-p">The preserved run contains 2,783 target entries. The SMTP client recorded 2,558 as delivered. Here, “delivered” only means the server answered the <code className="ir-c">RCPT TO</code> command. Even a rejection can still write the crafted address to the log. A later callback is needed to show that the embedded command actually ran.</p>
                             <p className="ir-p">The first downloaded script ran as the Unix account <code className="ir-c">zimbra</code>. It abused passwordless sudo and Postfix’s debugger setting to create <code className="ir-c">/opt/zimbra/.rbash</code>, a setuid copy of Bash. After the attempt, the script checked the new file. If the rootdoor was ready, it reported success to the campaign server. If the file was missing or could not run, it reported failure. The next script used successful rootdoors to run the ScanControl installer as root.</p>
                             <p className="ir-p">ScanControl is a stripped, static Go agent for x86-64 Linux. Its installer includes Nmap, Masscan and NSE scripts. It survives reboot as <code className="ir-c">fmwud</code> on systemd hosts or through a restart loop on older SysV systems. The agent can accept shell and scanning tasks. I found no panel data, task output, shell transcript or scan result showing that those features were used.</p>
-                            <figure className="ir-figure"><div style={{overflowX:'auto'}}><img src={IMG + '/workshop-diagram.svg'} alt="Attack chain from SMTP injection through Zimbra service-account execution, setuid rootdoor creation, ScanControl installation and persistent agent control traffic" style={{minWidth:'1100px',width:'100%'}} loading="lazy" /></div><figcaption>Figure 1: The campaign chain reconstructed from the exploit, rootdoor scripts, installer and callbacks. Remote shell and scanning are capabilities, not observed activity. <a href={IMG + '/workshop-diagram.svg'} target="_blank" rel="noopener noreferrer" style={{color:'var(--soc-cy)'}}>Open full size</a>.</figcaption></figure>
+                            <figure className="ir-figure"><div style={{overflowX:'auto'}}><img className="campaign-diagram" src={IMG + '/workshop-diagram.svg?v=3'} alt="Attack chain from SMTP injection through Zimbra service-account execution, setuid rootdoor creation, ScanControl installation and persistent agent control traffic" loading="lazy" /></div><figcaption>Figure 1: The campaign chain reconstructed from the exploit, rootdoor scripts, installer and callbacks. Remote shell and scanning are capabilities, not observed activity. <a href={IMG + '/workshop-diagram.svg'} target="_blank" rel="noopener noreferrer" style={{color:'var(--soc-cy)'}}>Open full size</a>.</figcaption></figure>
                         </ReportSection>
 
                         <ReportSection id="initial-access" title="Initial Access" icon="Globe">
