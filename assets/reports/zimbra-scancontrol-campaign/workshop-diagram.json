@@ -1,0 +1,31 @@
+{
+  "nodes": [
+    {"id":"n1","kind":"title","label":"Zimbra CVE-2026-73570 mass exploitation to ScanControl backdoor and persistence","sub":"Solid arrows are observed by callbacks | agent tasking is capability only","icon":"title","role":"infra","w":1760,"h":80,"tag":"TLP:CLEAR","x":40,"y":30},
+    {"id":"n2","kind":"zone","label":"Threat actor infrastructure","sub":"","icon":"zone","role":"attack","w":420,"h":720,"tag":"","x":40,"y":150},
+    {"id":"n3","kind":"zone","label":"Target mail servers","sub":"","icon":"zone","role":"victim","w":820,"h":720,"tag":"","x":500,"y":150},
+    {"id":"n4","kind":"zone","label":"ScanControl services","sub":"","icon":"zone","role":"external","w":440,"h":720,"tag":"","x":1360,"y":150},
+    {"id":"n5","kind":"node","label":"SMTP injection client","sub":"2,783 targets | 2,558 delivered attempts","icon":"mail","role":"attack","w":320,"h":80,"tag":"","x":90,"y":220},
+    {"id":"n6","kind":"node","label":"Payload and installer host","sub":"scripts, agent chunks, callbacks","icon":"server","role":"attack","w":320,"h":80,"tag":"","x":90,"y":410},
+    {"id":"n7","kind":"legend","label":"Key","sub":"","icon":"legend","role":"infra","w":280,"h":60,"tag":"","x":110,"y":650},
+    {"id":"n8","kind":"node","label":"Zimbra SMTP service","sub":"crafted RCPT address is logged","icon":"mail","role":"victim","w":300,"h":80,"tag":"","x":560,"y":220},
+    {"id":"n9","kind":"node","label":"Zimbra service account","sub":"fetches and runs the root script","icon":"user","role":"victim","w":300,"h":80,"tag":"","x":950,"y":220},
+    {"id":"n10","kind":"node","label":"Setuid rootdoor","sub":"/opt/zimbra/.rbash","icon":"key","role":"attack","w":300,"h":80,"tag":"","x":560,"y":410},
+    {"id":"n11","kind":"node","label":"ScanControl installer","sub":"root execution through the rootdoor","icon":"download","role":"attack","w":300,"h":80,"tag":"","x":950,"y":410},
+    {"id":"n12","kind":"node","label":"Persistent root agent","sub":"fmwud service or SysV watchdog","icon":"bug","role":"attack","w":300,"h":80,"tag":"","x":950,"y":610},
+    {"id":"n14","kind":"node","label":"HTTPS control endpoints","sub":"registration, heartbeat and task APIs","icon":"cloud","role":"external","w":340,"h":80,"tag":"","x":1410,"y":410},
+    {"id":"n15","kind":"node","label":"MQTT rendezvous","sub":"public brokers on TCP 1883","icon":"radio","role":"external","w":340,"h":80,"tag":"","x":1410,"y":610}
+  ],
+  "edges": [
+    {"id":"e1","from":"n5","to":"n8","step":"1","label":"crafted RCPT","role":"attack","shape":"straight"},
+    {"id":"e2","from":"n8","to":"n9","step":"2","label":"command runs","role":"attack","shape":"straight"},
+    {"id":"e3","from":"n6","to":"n9","step":"","label":"fetch script","role":"attack","shape":"straight"},
+    {"id":"e4","from":"n9","to":"n10","step":"3","label":"privilege escalation","role":"attack","shape":"straight"},
+    {"id":"e5","from":"n10","to":"n11","step":"4","label":"run as root","role":"attack","shape":"straight"},
+    {"id":"e6","from":"n11","to":"n12","step":"5","label":"persist","role":"attack","shape":"straight"},
+    {"id":"e7","from":"n12","to":"n14","step":"6","label":"agent traffic","role":"c2","shape":"straight"},
+    {"id":"e8","from":"n12","to":"n15","step":"","label":"rendezvous","role":"c2","shape":"straight"}
+  ],
+  "seq": 26,
+  "theme": "light",
+  "style": "card"
+}

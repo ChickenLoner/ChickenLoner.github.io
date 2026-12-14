@@ -1,5 +1,18 @@
 [
   {
+    "slug": "zimbra-scancontrol-campaign",
+    "kind": "threat",
+    "title": "Inside a Zimbra Mass-Exploitation Campaign: From SMTP Injection to the ScanControl Root Agent",
+    "subtitle": "SMTP injection, root escalation and persistent Go agent deployment",
+    "date": "2026-11-17",
+    "report_date": "2026-12-15",
+    "platform": "Threat research",
+    "cover": "/assets/reports/zimbra-scancontrol-campaign/cover.png",
+    "tags": ["Threat Research", "Zimbra", "Mass Exploitation", "Linux", "Go Implant"],
+    "summary": "A mass SMTP-injection run led to confirmed execution as the Zimbra service account, setuid-root persistence and active installations of a custom Go agent. The implant can run shell and scanning tasks, but no task-result telemetry proves those capabilities were used.",
+    "url": "/reports/zimbra-scancontrol-campaign/index.html"
+  },
+  {
     "slug": "github-c2-fleet-uncover",
     "kind": "threat",
     "title": "Inside a Banking-Sector Botnet That Used GitHub as Its C2",
