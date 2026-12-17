@@ -22,7 +22,7 @@ Ask for any missing fields not provided in the user's message:
 | `category` | Broad topic — see accent color table below |
 | `tags` | Array of tags, e.g. `["Digital Forensics", "RMM", "Windows"]` |
 | `summary` | 1–2 sentence description for the listing card |
-| `cover` | Cover image — default `"/assets/research/<slug>/cover.png"` or `cover.jpg` |
+| `cover` | Cover image — default `"/assets/research/<slug>/cover.png"` or `cover.jpg`; use a 16:9 image because the home Reports card displays it |
 | `content` | User's notes/writeup — ask them to paste or point to a file |
 
 ### Category → accent color mapping
@@ -44,7 +44,7 @@ mkdir -p assets/research/<slug>
 ```
 
 2. If the user provides images, copy them to `assets/research/<slug>/`:
-   - Cover/hero → `cover.png` or `cover.jpg`
+   - Cover/hero → `cover.png` or `cover.jpg` (16:9; the home Reports card uses this image)
    - Article images → `img-01.png`, `img-02.png`, etc. in order of appearance
 
 ## Step 3 — Add entry to research.json
@@ -83,7 +83,7 @@ a research article no longer needs a `labs.json` entry. Optionally add a `resear
 ```
 
 Without an override the generator uses `summary`, the article tags and the slug. The home Reports tab
-shows the latest research article, and the /research/ list is rebuilt from the same JSON.
+shows the latest research article using its `cover` image as the card banner, and the /research/ list is rebuilt from the same JSON.
 
 ## Step 4 — Scaffold research/<slug>/index.html
 
@@ -118,7 +118,7 @@ The humanizer rewrites prose nodes only. It must not touch code blocks, HTML mar
 - [ ] `data/research.json` has the new entry prepended
 - [ ] `research/<slug>/index.html` created from the plain-HTML template
 - [ ] Hero shows the RESEARCH / category / TLP:CLEAR pills, title, dek, date, Artifact (if any) and reading time
-- [ ] Cover image path is the `/assets/research/<slug>/cover.*` file
+- [ ] Cover image path is the `/assets/research/<slug>/cover.*` file in 16:9 (the home Reports card uses it)
 - [ ] Mobile and sidebar TOC links match the actual section ids
 - [ ] `aside.takeaways` has 3-5 real bullets (no `{{TAKEAWAY_N}}` left), before the sections
 - [ ] Every section h2 is numbered, has `aria-labelledby`, and every code block uses

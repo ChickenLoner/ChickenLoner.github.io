@@ -20,7 +20,7 @@ Ask for any missing fields not provided in the user's message:
 | `date` | ISO date `"YYYY-MM-DD"` |
 | `tags` | Array of relevant tags, e.g. `["Incident Response", "Ransomware", "Active Directory"]` |
 | `summary` | 1–2 sentence description of the incident investigated |
-| `cover` | Cover image path — default `"/assets/labs/<slug>.jpg"` if not specified |
+| `cover` | Cover image path — default `"/assets/labs/<slug>.jpg"` if not specified; use 16:9 because the home Reports card may display it |
 | `writeup` | The user's notes/writeup content — ask them to paste it or point to a file |
 
 ## Step 2 — Prepare assets directory
@@ -31,7 +31,7 @@ mkdir -p assets/reports/<slug>
 
 If the user has images for the report, copy them to `assets/reports/<slug>/`. Name them `img-01.png`, `img-02.png`, etc. in the order they appear.
 
-If a cover image exists at `assets/labs/<slug>.*`, note its path — it will be used in the listing card.
+If a cover image exists at `assets/labs/<slug>.*`, note its path — it will be used in the listing card and, when the report is the newest, as the home Reports card banner. Keep it 16:9 so that banner is not cropped.
 
 ## Step 3 — Add entry to reports.json
 

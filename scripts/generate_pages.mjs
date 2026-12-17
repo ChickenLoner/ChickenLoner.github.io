@@ -297,32 +297,6 @@ function heroCert(cert, index) {
   return `<a class="btn btn-ghost${index === 0 ? ' is-main' : ''}" href="${esc(href)}">${esc(label)}</a>`;
 }
 
-function thumbMarkup(config, fallbackCover) {
-  if (!config) {
-    return `<div class="thumb thumb-cover"><img src="${esc(assetUrl(fallbackCover))}" alt="" loading="lazy"></div>`;
-  }
-  if (config.type === 'chain') {
-    return `<div class="thumb thumb-chain"><p class="thumb-label">${esc(config.label)}</p><ol>${(config.steps ?? []).map((s) => `<li>${esc(s)}</li>`).join('')}</ol></div>`;
-  }
-  if (config.type === 'net') {
-    const nodes = [[50, 40], [90, 165], [35, 110], [270, 45], [285, 125], [230, 170], [150, 25], [210, 22], [120, 180]];
-    const lines = nodes.map(([x, y]) => `<line x1="160" y1="100" x2="${x}" y2="${y}"/>`).join('');
-    const circles = nodes.map(([x, y]) => `<circle cx="${x}" cy="${y}" r="6"/>`).join('');
-    return `<div class="thumb thumb-net"><svg viewBox="0 0 320 200" width="100%" height="100%" aria-hidden="true">
-            <g stroke="#94a3b8" stroke-width="1.2" opacity=".8">${lines}</g>
-            <g class="node">${circles}</g>
-            <circle cx="160" cy="100" r="26" class="hub"/>
-            <text x="160" y="105" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700" fill="#fff">C2</text>
-          </svg><span class="count-badge">${esc(config.badge ?? '')}</span></div>`;
-  }
-  if (config.type === 'time') {
-    return `<div class="thumb thumb-time"><p class="thumb-label">${esc(config.label)}</p>
-            <div class="track" aria-hidden="true"><div class="rail"></div><div class="run"></div><div class="dot start"></div><div class="dot end"></div><span class="lbl start">${esc(config.start)}</span><span class="lbl end">${esc(config.end)}</span></div>
-            <p class="note">${esc(config.note)}</p></div>`;
-  }
-  return `<div class="thumb thumb-cover"><img src="${esc(assetUrl(fallbackCover))}" alt="" loading="lazy"></div>`;
-}
-
 function homeReportCard(item, isReport) {
   const slug = item.slug || slugFromUrl(item.url);
   const cfg = display.home?.reportCards?.[slug] ?? {};
@@ -330,8 +304,12 @@ function homeReportCard(item, isReport) {
   const blurb = cfg.blurb || item.subtitle || item.summary || '';
   const date = isReport ? (item.report_date || item.date) : item.date;
   const kicker = `${isReport ? 'REPORT' : 'RESEARCH'} · ${formatDMY(date)}`;
+  if (!item.cover) console.warn(`warning: ${slug} has no cover image; the home card uses a text fallback`);
+  const cover = item.cover
+    ? `<img src="${esc(assetUrl(item.cover))}" alt="" loading="lazy">`
+    : `<span class="thumb-fallback">${isReport ? 'REPORT' : 'RESEARCH'}</span>`;
   return `<a class="card" href="${esc(item.url)}">
-          ${thumbMarkup(cfg.thumb, item.cover)}
+          <div class="thumb thumb-cover">${cover}</div>
           <p class="kicker">${esc(kicker)}</p>
           <h3>${esc(title)}</h3>
           <p>${esc(blurb)}</p>

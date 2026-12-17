@@ -181,28 +181,10 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--navy);outline-offse
 .mono-tile{flex:none;width:64px;height:64px;border-radius:14px;display:flex;align-items:center;justify-content:center;font:700 18px var(--mono);background:var(--accent);color:#fff}
 .mono-tile.alt{background:#fff;color:var(--navy)}
 /* card thumbnails */
-.thumb{border-radius:12px;height:200px;overflow:hidden;position:relative;color:var(--text);box-sizing:border-box}
-.thumb-label{font:11px var(--mono);letter-spacing:.06em;color:var(--muted-2)}
-.thumb-chain{background:linear-gradient(135deg,#eef2ff,#fdf2f8);padding:18px}
-.thumb-chain ol{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:8px}
-.thumb-chain li{background:#fff;border-radius:8px;padding:8px 10px;font-size:13px;font-weight:500;box-shadow:0 1px 3px rgba(0,0,0,.08)}
-.thumb-chain li:nth-child(2){margin-left:14px}.thumb-chain li:nth-child(3){margin-left:28px}
-.thumb-chain li:last-child{margin-left:42px;background:var(--accent);color:#fff;font-weight:600}
-.thumb-net{background:linear-gradient(135deg,#f8fafc,#eef2ff)}
-.thumb-net svg{display:block;width:100%;height:100%}
-.thumb-net .hub{fill:var(--accent)}
-.thumb-net .count-badge{position:absolute;left:14px;bottom:12px;font:700 12px var(--mono);background:#fff;color:var(--navy);padding:4px 8px;border-radius:6px}
-.thumb-time{background:linear-gradient(135deg,#fff7ed,#eef2ff);padding:22px 18px}
-.thumb-time .track{position:relative;height:70px;margin-top:26px}
-.thumb-time .rail{position:absolute;left:0;right:0;top:30px;height:4px;border-radius:4px;background:var(--line-2)}
-.thumb-time .run{position:absolute;left:14%;right:22%;top:30px;height:4px;border-radius:4px;background:var(--accent)}
-.thumb-time .dot{position:absolute;top:22px;width:20px;height:20px;margin-left:-10px;border-radius:50%;border:3px solid #fff}
-.thumb-time .dot.start{left:14%;background:var(--navy)}.thumb-time .dot.end{left:78%;background:var(--accent)}
-.thumb-time .lbl{position:absolute;top:52px;font-size:12px;font-weight:600}
-.thumb-time .lbl.start{left:4%}.thumb-time .lbl.end{right:2%}
-.thumb-time .note{margin-top:22px;font-size:13px;color:var(--muted)}
+.thumb{border-radius:12px;aspect-ratio:16/9;overflow:hidden;position:relative;color:var(--text);box-sizing:border-box}
 .thumb-cover{background:var(--soft)}
 .thumb-cover img{display:block;width:100%;height:100%;object-fit:cover}
+.thumb-fallback{display:flex;align-items:center;justify-content:center;height:100%;font:700 14px var(--mono);letter-spacing:.08em;color:var(--faint)}
 /* light item card (lists, labs, talks) */
 .item{display:flex;flex-direction:column;gap:10px;text-decoration:none;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:18px;color:var(--text);transition:transform .2s,box-shadow .2s,border-color .2s}
 a.item:hover{transform:translateY(-3px);border-color:var(--line-2);box-shadow:var(--shadow)}

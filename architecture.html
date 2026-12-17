@@ -392,7 +392,8 @@
             styled by <code>assets/css/site.css</code> and enhanced by <code>assets/js/site.js</code> (tabs, filters, reading
             bar, TOC highlight, copy buttons, review facts from <code>data/reviews.json</code>, optional blue accent).
             There is no dark/light toggle. The shell is a shared header with Reports / Research / Reviews / Labs /
-            Certifications links; the home page has the dark hero, stats strip and five tab panels.</p>
+            Certifications links; the home page has the dark hero, stats strip and five tab panels.
+            The newest report and research cards in the Reports panel use each item’s own <code>cover</code> image, so new entries need no card artwork.</p>
             <div class="tbl-wrap">
                 <table>
                     <thead><tr><th>Area</th><th>Current behaviour</th></tr></thead>
@@ -400,7 +401,7 @@
                         <tr><td><strong>Assets</strong></td><td><code>assets/img/face.jpg</code> (hero portrait) and <code>assets/img/logo.png</code> (logo badge). Cert badges stay in their original <code>assets/badges/</code> files.</td></tr>
                         <tr><td><strong>Data-driven pages</strong></td><td><code>/index.html</code>, <code>/reviews/index.html</code>, <code>/research/index.html</code>, <code>/reports/index.html</code> are generated. Never hand-edit them.</td></tr>
                         <tr><td><strong>Article pages</strong></td><td>Plain HTML built from the shared review, research and report markup. URLs are unchanged, including <code>/ir-reports/&lt;slug&gt;/</code>.</td></tr>
-                        <tr><td><strong>Display overrides</strong></td><td><code>data/display.json</code> → certifications (order, featured, no-link, issuer labels), reviews (issuer/badge/label/tags), research/reports (card summary, tags, title, breadcrumb), home (report card thumbs, tools, lab order/topics, win/podium/talk copy). Missing entries fall back to the source JSON.</td></tr>
+                        <tr><td><strong>Display overrides</strong></td><td><code>data/display.json</code> → certifications (order, featured, no-link, issuer labels), reviews (issuer/badge/label/tags), research/reports (card summary, tags, title, breadcrumb), home (report card title/blurb, tools, lab order/topics, win/podium/talk copy). Missing entries fall back to the source JSON.</td></tr>
                         <tr><td><strong>Skills</strong></td><td><code>create-review</code>, <code>new-research</code>, <code>new-threat-report</code> and <code>new-ir-report</code> carry plain-HTML templates copied from the approved preview. All seven data-editing skills run the generator.</td></tr>
                         <tr><td><strong>Lab hubs</strong></td><td><code>/cloud-labs/</code> and <code>/siem-labs/</code> still use the SOC Console React theme and <code>themes/soc.css</code>; sections below this point describe that legacy system.</td></tr>
                     </tbody>
@@ -464,7 +465,7 @@ node scripts/generate_sitemap.mjs     # rebuild sitemap.xml from page directorie
 │   ├── firstbloods.json              <span class="note"># First blood data per platform (btlo/htb_sherlock/cd)</span>
 │   ├── skills.json                   <span class="note"># Home "Capability Matrix" — [{id,group:offense|defense|support,title,chips:[[colorClass,label]],evidence:{certs,labs,projects,research,reports,reviews,talks}}]</span>
 │   ├── social.json
-│   └── display.json                  <span class="note"># Design E ordering, short labels, card copy and thumbnails; overrides only, with fallbacks</span>
+│   └── display.json                  <span class="note"># Design E ordering, short labels and card copy; overrides only, with fallbacks</span>
 ├── <span class="dir">assets/</span>
 │   ├── <span class="dir">css/site.css</span>                   <span class="note"># Shared Design E stylesheet (home, lists, articles, architecture)</span>
 │   ├── <span class="dir">js/site.js</span>                     <span class="note"># Shared Design E script: tabs, filters, progress, TOC, copy, review facts</span>

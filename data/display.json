@@ -151,36 +151,15 @@
     "reportCards": {
       "zimbra-scancontrol-campaign": {
         "title": "Zimbra ScanControl campaign",
-        "blurb": "2,783 targets, 1,054 rootdoors across 150 IPs, traced end to end.",
-        "thumb": {
-          "type": "chain",
-          "label": "ATTACK CHAIN",
-          "steps": [
-            "1 · SMTP command injection",
-            "2 · Shell as service account",
-            "3 · Setuid rootdoor",
-            "4 · ScanControl agent"
-          ]
-        }
+        "blurb": "2,783 targets, 1,054 rootdoors across 150 IPs, traced end to end."
       },
       "github-c2-fleet-uncover": {
         "title": "A botnet run from GitHub",
-        "blurb": "Uncovering a C2 fleet that took its orders from GitHub, 76 hosts in all.",
-        "thumb": {
-          "type": "net",
-          "badge": "76 hosts"
-        }
+        "blurb": "Uncovering a C2 fleet that took its orders from GitHub, 76 hosts in all."
       },
       "bam-process-termination": {
         "title": "When did a process stop? Ask BAM",
-        "blurb": "Using BAM to tell when a program finished running, not only when it started.",
-        "thumb": {
-          "type": "time",
-          "label": "PROCESS TIMELINE",
-          "start": "Prefetch: start",
-          "end": "BAM: exit",
-          "note": "Tested on Windows 10 build 19041"
-        }
+        "blurb": "Using BAM to tell when a program finished running, not only when it started."
       }
     },
     "tools": [
