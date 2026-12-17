@@ -68,17 +68,26 @@ If the image doesn't exist yet, use an empty placeholder path and remind the use
 3. Remove `"latest": true` from the previously latest entry across all platform arrays (btlo, htb_sherlock, cd).
 4. Write the updated file. Preserve all existing entries exactly.
 
-## Step 4 — Commit
+## Step 4 — Regenerate the data-driven pages
+
+The current design deliberately omits first-blood counts from the home page, so this entry stays in
+the data for reference and does not add a card. Still run the generator so the committed generated
+pages stay in step with `data/`:
 
 ```bash
-git add data/firstbloods.json assets/firstbloods/<filename>
+node scripts/generate_pages.mjs
+```
+
+## Step 5 — Commit
+
+```bash
+git add data/firstbloods.json assets/firstbloods/<filename> index.html
 git commit -m "add first blood: <name> (<platform>)"
 git push origin main
 ```
 
-## Step 5 — Confirm
+## Step 6 — Confirm
 
 Tell the user:
-- Which platform panel it appears in on the Achievements page (First Bloods tab)
-- The total blood count for that platform after adding
+- That first bloods are not shown in the current design (the record stays in `data/firstbloods.json`)
 - Whether the cover image was copied or still needs to be added

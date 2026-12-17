@@ -1,35 +1,24 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Action1 RMM Forensics Artifacts for Windows | Chicken0248</title>
-    <meta name="description" content="Forensic walkthrough of the Action1 agent on Windows: install artifacts under C:\Windows\Action1, the A1Agent service, TightVNC-based remote desktop, Run Script and Deploy Software behavior, libtorrent P2P distribution and its firewall tells, and which artifacts survive a remote uninstall." />
-    <meta property="og:type" content="article" />
-    <meta property="og:site_name" content="Chicken0248" />
-    <meta property="og:url" content="https://chicken0248.fyi/research/action1-forensics-windows/" />
-    <meta property="og:title" content="Action1 RMM Forensics Artifacts for Windows" />
-    <meta property="og:description" content="Forensic walkthrough of the Action1 agent on Windows: install artifacts, the A1Agent service, TightVNC remote desktop, Run Script and Deploy Software, libtorrent P2P distribution, and what survives a remote uninstall." />
-    <meta property="og:image" content="https://chicken0248.fyi/assets/research/action1-forensics-windows/social.png" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:site" content="@Chicken_0248" />
-    <meta name="twitter:title" content="Action1 RMM Forensics Artifacts for Windows" />
-    <meta name="twitter:description" content="Forensic walkthrough of the Action1 agent on Windows: install artifacts, the A1Agent service, TightVNC remote desktop, Run Script and Deploy Software, libtorrent P2P distribution, and what survives a remote uninstall." />
-    <meta name="twitter:image" content="https://chicken0248.fyi/assets/research/action1-forensics-windows/social.png" />
-    <link rel="canonical" href="https://chicken0248.fyi/research/action1-forensics-windows/" />
-    <link rel="icon" href="/chicken0248.png" type="image/png">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
-    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
-    <script src="https://unpkg.com/@babel/standalone@7.29.2/babel.min.js"></script>
-    <script src="https://unpkg.com/lucide@1.14.0/dist/umd/lucide.min.js"></script>
-    <link rel="stylesheet" href="/themes/soc.css">
-    <script src="/themes/soc-theme.js"></script>
-    <script src="/themes/soc-nav.js"></script>
-    <script src="/themes/soc-components.js"></script>
-    <script type="application/ld+json">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Action1 RMM Forensics Artifacts for Windows · Chicken0248</title>
+<meta name="description" content="How the Action1 agent installs.">
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="Chicken0248" />
+<meta property="og:url" content="https://chicken0248.fyi/research/action1-forensics-windows/" />
+<meta property="og:title" content="Action1 RMM Forensics Artifacts for Windows" />
+<meta property="og:description" content="Forensic walkthrough of the Action1 agent on Windows: install artifacts, the A1Agent service, TightVNC remote desktop, Run Script and Deploy Software, libtorrent P2P distribution, and what survives a remote uninstall." />
+<meta property="og:image" content="https://chicken0248.fyi/assets/research/action1-forensics-windows/social.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:site" content="@Chicken_0248" />
+<meta name="twitter:title" content="Action1 RMM Forensics Artifacts for Windows" />
+<meta name="twitter:description" content="Forensic walkthrough of the Action1 agent on Windows: install artifacts, the A1Agent service, TightVNC remote desktop, Run Script and Deploy Software, libtorrent P2P distribution, and what survives a remote uninstall." />
+<meta name="twitter:image" content="https://chicken0248.fyi/assets/research/action1-forensics-windows/social.png" />
+<link rel="canonical" href="https://chicken0248.fyi/research/action1-forensics-windows/" />
+<link rel="icon" href="/chicken0248.png" type="image/png">
+<script type="application/ld+json">
     {
       "@context": "https://schema.org",
       "@type": "BlogPosting",
@@ -55,682 +44,106 @@
       "dateModified": "2026-07-18"
     }
     </script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500;700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/site.css">
+<script src="/assets/js/site.js" defer></script>
 </head>
 <body>
-    <a href="#main-content" class="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-[100] focus:bg-white focus:px-4 focus:py-2 focus:rounded-lg focus:shadow-lg focus:text-blue-600 focus:font-semibold">Skip to content</a>
-    <noscript>
-        <style>body{font-family:system-ui,sans-serif;display:flex;align-items:center;justify-content:center;min-height:100vh;margin:0}</style>
-        <div style="text-align:center;padding:2rem"><h1>JavaScript required</h1><p>This site requires JavaScript to display content.</p><a href="https://chicken0248.fyi">chicken0248.fyi</a></div>
-    </noscript>
-    <div id="root"></div>
-    <script type="text/babel">
-        const { useState, useEffect, useRef } = React;
+<a class="skip" href="#main">Skip to content</a>
+<div class="progress" aria-hidden="true"></div>
+<header class="dark hero-band">
+  <div class="glow glow-article" aria-hidden="true"></div>
+  <div class="wrap">
+    <header class="site-header">
+      <a class="brand" href="/">Chicken0248<span>.</span></a>
+      <div class="header-right">
+        <nav class="navlinks" aria-label="Main"><a href="/reports/index.html">Reports</a><a href="/research/index.html" aria-current="page">Research</a><a href="/reviews/index.html">Reviews</a><a href="/#labs">Labs</a><a href="/#certifications">Certifications</a></nav>
+        <a class="btn btn-ink" href="mailto:mr.warawut@chicken0248.fyi">Contact</a>
+        <details class="menu">
+          <summary class="icon-btn" aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg></summary>
+          <nav class="menu-panel" aria-label="Main (mobile)"><a href="/reports/index.html">Reports</a><a href="/research/index.html" aria-current="page">Research</a><a href="/reviews/index.html">Reviews</a><a href="/#labs">Labs</a><a href="/#certifications">Certifications</a></nav>
+        </details>
+      </div>
+    </header>
+    <div class="art-hero">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/research/index.html">Research</a> / <span aria-current="page">Action1</span></nav>
+      <div class="kind"><span class="pill pill-ink">RESEARCH</span><span class="pill pill-dark">Digital Forensics</span><span class="pill pill-tlp">TLP:CLEAR</span></div>
+      <h1>Action1 RMM Forensics Artifacts for Windows</h1>
+      <p class="dek">How the Action1 agent installs, runs remote control and scripts, deploys software over its P2P channel, and what survives an uninstall</p>
+      <div class="art-meta"><span><b>July 18, 2026</b></span><span>20 min read</span><span>Chicken0248</span></div>
+    </div>
+  </div>
+</header>
+<main id="main">
+<div class="cover-band"><div class="wrap"><figure class="cover"><img src="/assets/research/action1-forensics-windows/cover.png" alt="Action1 RMM Forensics Artifacts for Windows" width="1200" height="630"></figure></div></div>
+<div class="wrap">
+  <div class="art-body">
+    <article class="prose">
+<details class="toc-mobile"><summary>On this page</summary><ol><li><a href="#introduction">Introduction</a></li><li><a href="#installation">Installation &amp; Persistent Artifacts</a></li><li><a href="#remote-desktop">Remote Desktop (VNC)</a></li><li><a href="#run-script">Run Script</a></li><li><a href="#deploy-software">Deploy Software &amp; P2P Distribution</a></li><li><a href="#other-features">A Few Other Features</a></li><li><a href="#removal">Removal: What Survives</a></li><li><a href="#summary">Forensic Artifact Summary</a></li></ol></details>
 
-        const { SocClock, Icon, Section, CodeBlock, Img: ImgBase, ThemeToggle, KeyTakeaways } = window.SocComponents;
+<aside class="takeaways" aria-labelledby="kt"><p class="lbl" id="kt">Key takeaways</p><ul><li>The agent installs to C:\Windows\Action1 as the A1Agent service (SYSTEM, auto start), with MsiInstaller events 1040, 1042, 11707, 1033 and System Event ID 7045. HKLM\SOFTWARE\WOW6432Node\Action1 holds the customer ID.</li><li>Its verbose logs in C:\Windows\Action1\logs carry the Customer ID, agent ID, heartbeats and REMOTE_SESSION_CONNECT or CLOSE messages. Run Script and Deploy Software each write their own lean log.</li><li>Remote desktop is TightVNC under the hood. The log shows when the transport came up, but the desktopserver process shows when the operator could actually see the screen, about 25 seconds later in testing.</li><li>Run Script temp files are deleted after upload, so rely on the logs and batch_data. Deploy Software leaves package_downloads and three inbound firewall rules on ports 22551 and 6771.</li><li>After a remote uninstall, logs and CrashDumps survive and the uninstall log still names deployed software and the IDs. package_downloads is wiped, so collect C:\Windows\Action1 first.</li></ul></aside>
+<section id="introduction" aria-labelledby="introduction-h">
+<h2 id="introduction-h"><span class="num">01</span>Introduction</h2>
+<p>Hello everyone, it&#x27;s Chicken0248, back with the RMM research series. From the header you already know which one we&#x27;re digging into today: <strong>Action1</strong>.</p><p>Action1 is sold as vulnerability management software, but it also has remote control and can run scripts on any endpoint with its agent installed. Pair that with a dead-simple sign-up and a free tier covering up to 200 endpoints, and you have something useful. Useful for you, and for your friendly local (or international) threat actor too. That&#x27;s why it keeps turning up in ransomware intrusions and as a way to push <strong>other</strong> RMMs through 2026.</p><figure><img src="/assets/research/action1-forensics-windows/img-01.png" alt="Action1 abused in ransomware intrusions" loading="lazy"><figcaption><b>Figure 1</b>Action1 abused in ransomware intrusions</figcaption></figure><p>So this post is about how it works: which files it drops, which processes it spawns, and the forensic artifacts that help us reconstruct what an operator did on the box.</p><p>Action1 supports a few operating systems. Once you have an account and hit &quot;getting started,&quot; you can grab an MSI for Windows, an SH bootstrapper (it fetches and installs a <code>.pkg</code>) for macOS, and <code>.deb</code> / <code>.rpm</code> for Linux. However it&#x27;s packaged, the goal is the same: the agent runs as <strong>SYSTEM</strong> on Windows (or <strong>root</strong> on macOS/Linux) so it can inventory installed software, flag vulnerabilities (mostly by version), and carry out actions like remote desktop, run script, deploy or update software, and remediation.</p><div class="callout callout-warn"><b>Caveat</b><p>Everything below was captured on <strong>Windows</strong>, and that is the focus of this post. The macOS/Linux details come from Action1&#x27;s docs and the console UI, not my own captures, so treat those cross-platform bits as reference rather than verified findings.</p></div><figure><img src="/assets/research/action1-forensics-windows/img-02.png" alt="Action1 download options per platform" loading="lazy"><figcaption><b>Figure 2</b>Action1 download options per platform</figcaption></figure><p>The <strong>&quot;Other Options…&quot;</strong> button under each platform opens the download options, which are mostly install commands. On Windows you get three:</p><ul><li><strong>Interactive Installation</strong> downloads the MSI to the current folder and runs it.</li><li><strong>Unattended Installation</strong> is the one I&#x27;d expect an IT department to use, or a threat actor who doesn&#x27;t want to host the MSI on their own infra.</li><li><strong>Direct Download</strong> is just the MSI file, nothing else.</li></ul><figure><img src="/assets/research/action1-forensics-windows/img-03.png" alt="Windows install command options" loading="lazy"><figcaption><b>Figure 3</b>Windows install command options</figcaption></figure><p>Notice the installer filename also carries the <strong>organization name</strong>. A brand-new account is called &quot;My Organization&quot; by default. I renamed mine to <strong>&quot;WowzaEnc,&quot;</strong> and a threat actor can just download the plain MSI and rename it for better opsec.</p><figure><img src="/assets/research/action1-forensics-windows/img-04.png" alt="Installer filename embeds the organization name" loading="lazy"><figcaption><b>Figure 4</b>Installer filename embeds the organization name</figcaption></figure><p>Looking at the file properties and digital signature, &quot;Action1 Agent&quot; is right there, with the version number sitting in the comment field.</p><figure><img src="/assets/research/action1-forensics-windows/img-05.png" alt="Action1 Agent MSI file properties" loading="lazy"><figcaption><b>Figure 5</b>Action1 Agent MSI file properties</figcaption></figure><p>The signature is issued by <strong>Sectigo Public Code Signing CA</strong>, and the signer is <strong>Action1 Corporation</strong>.</p><figure><img src="/assets/research/action1-forensics-windows/img-06.png" alt="Digital signature by Action1 Corporation via Sectigo" loading="lazy"><figcaption><b>Figure 6</b>Digital signature by Action1 Corporation via Sectigo</figcaption></figure><p>Next we&#x27;ll walk through the install itself: what gets created, what drops to disk, which event logs to look for, and the Action1 files worth your attention.</p>
+</section>
 
-        const IMG = '/assets/research/' + window.location.pathname.split('/').filter(p => p && p !== 'index.html').pop();
-        const Img = (props) => <ImgBase base={IMG} {...props} />;
+<section id="installation" aria-labelledby="installation-h">
+<h2 id="installation-h"><span class="num">02</span>Installation &amp; Persistent Artifacts</h2>
+<p>Like I said, the agent runs as SYSTEM, so whoever installs it has to be in the local <strong>Administrators</strong> group (or <strong>Domain Admins</strong>).</p><figure><img src="/assets/research/action1-forensics-windows/img-07.png" alt="Administrator privileges required to install" loading="lazy"><figcaption><b>Figure 7</b>Administrator privileges required to install</figcaption></figure><p>Once the install finishes, the endpoint shows up on the <strong>Endpoints</strong> page in the console.</p><figure><img src="/assets/research/action1-forensics-windows/img-08.png" alt="Endpoint appears on the Action1 console" loading="lazy"><figcaption><b>Figure 8</b>Endpoint appears on the Action1 console</figcaption></figure><h3 id="files-registry-network">Files, Registry &amp; Network</h3><p>Let&#x27;s rewind and look at what actually happened during the install. An <strong>Action1</strong> folder gets created under <code>C:\Windows</code>, and the binaries it needs drop inside. We&#x27;ll focus on <code>action1_agent.exe</code> and <code>action1_remote.exe</code>, because those two EXEs are the heart of the agent, and they&#x27;re easy to spot and alert on with a decent rule.</p><figure><img src="/assets/research/action1-forensics-windows/img-09.png" alt="C:\Windows\Action1 folder created during install" loading="lazy"><figcaption><b>Figure 9</b>C:\Windows\Action1 folder created during install</figcaption></figure><p>The MSI also writes a registry key holding the agent&#x27;s certificate, public key, <strong>customer ID</strong> (grab this one; you can hand it to Action1 for takedown and legal action), the MSI package ID, and the path to the Action1 install folder:</p><pre class="has-copy"><span class="code-label">text</span><code>HKLM\SOFTWARE\WOW6432Node\Action1</code></pre><figure><img src="/assets/research/action1-forensics-windows/img-10.png" alt="Action1 registry key contents 1" loading="lazy"><figcaption><b>Figure 10</b>Action1 registry key contents 1</figcaption></figure><figure><img src="/assets/research/action1-forensics-windows/img-11.png" alt="Action1 registry key contents 2" loading="lazy"><figcaption><b>Figure 11</b>Action1 registry key contents 2</figcaption></figure><figure><img src="/assets/research/action1-forensics-windows/img-12.png" alt="Action1 registry key contents 3" loading="lazy"><figcaption><b>Figure 12</b>Action1 registry key contents 3</figcaption></figure><p>At the end of the install, the MSI registers a service called <strong>A1Agent</strong> and starts it, so the agent comes up as SYSTEM, reaches the Action1 server, and starts sending heartbeats.</p><figure><img src="/assets/research/action1-forensics-windows/img-13.png" alt="A1Agent service registered by the MSI" loading="lazy"><figcaption><b>Figure 13</b>A1Agent service registered by the MSI</figcaption></figure><p>The service&#x27;s display name is <strong>&quot;Action1 Agent,&quot;</strong> it starts automatically at boot, and it runs as SYSTEM. The process it launches is <code>action1_agent.exe</code> with the <code>service</code> flag:</p><figure><img src="/assets/research/action1-forensics-windows/img-14.png" alt="Action1 Agent service auto-start as SYSTEM" loading="lazy"><figcaption><b>Figure 14</b>Action1 Agent service auto-start as SYSTEM</figcaption></figure><figure><img src="/assets/research/action1-forensics-windows/img-15.png" alt="action1_agent.exe launched with service flag" loading="lazy"><figcaption><b>Figure 15</b>action1_agent.exe launched with service flag</figcaption></figure><p>From a network angle: during install, the MSI reaches out to <code>104.18.38.233</code>, which belongs to <strong>Cloudflare (AS13335)</strong>. Best not to blanket-block that range. Once the agent is installed and running, it opens its persistent channel to <code>server.eu.action1.com</code> (hosted on AWS in eu-central-1). I created my account in the EU, so I got the EU endpoint; other regions get their own (<code>server.&lt;region&gt;.action1.com</code>).</p><figure><img src="/assets/research/action1-forensics-windows/img-16.png" alt="Install-time connection to Cloudflare" loading="lazy"><figcaption><b>Figure 16</b>Install-time connection to Cloudflare</figcaption></figure><figure><img src="/assets/research/action1-forensics-windows/img-17.png" alt="Persistent channel to server.eu.action1.com" loading="lazy"><figcaption><b>Figure 17</b>Persistent channel to server.eu.action1.com</figcaption></figure><p>Right after it starts, the agent fires off a burst of PowerShell commands to collect information and send it back to the server for display on the console:</p><figure><img src="/assets/research/action1-forensics-windows/img-18.png" alt="Agent fires a burst of PowerShell inventory commands" loading="lazy"><figcaption><b>Figure 18</b>Agent fires a burst of PowerShell inventory commands</figcaption></figure><h3 id="event-logs">Event Logs</h3><p>The MSI is the only supported way to get the agent onto Windows, so expect <strong>MsiInstaller</strong> events in the <strong>Application</strong> log. The ones to watch:</p><ul><li><strong>1040, Beginning a Windows Installer transaction:</strong> shows the full path to the MSI and the first PID that kicked off the install (it spawns more <code>msiexec</code> processes later).</li></ul><figure><img src="/assets/research/action1-forensics-windows/img-19.png" alt="MsiInstaller Event ID 1040" loading="lazy"><figcaption><b>Figure 19</b>MsiInstaller Event ID 1040</figcaption></figure><ul><li><strong>1042, Ending a Windows Installer transaction:</strong> shows up after 1040 and also carries the full MSI path.</li></ul><figure><img src="/assets/research/action1-forensics-windows/img-20.png" alt="MsiInstaller Event ID 1042" loading="lazy"><figcaption><b>Figure 20</b>MsiInstaller Event ID 1042</figcaption></figure><ul><li><strong>11707, Product installation completed successfully:</strong> the product reads <strong>&quot;Action1 Agent.&quot;</strong></li></ul><figure><img src="/assets/research/action1-forensics-windows/img-21.png" alt="MsiInstaller Event ID 11707" loading="lazy"><figcaption><b>Figure 21</b>MsiInstaller Event ID 11707</figcaption></figure><ul><li><strong>1033, Installation success:</strong> &quot;Action1 Agent&quot; as the product name again, alongside manufacturer <strong>&quot;Action1 Corporation.&quot;</strong></li></ul><figure><img src="/assets/research/action1-forensics-windows/img-22.png" alt="MsiInstaller Event ID 1033" loading="lazy"><figcaption><b>Figure 22</b>MsiInstaller Event ID 1033</figcaption></figure><p>Because it installs and starts as a service, you also get <strong>Event ID 7045</strong> (System log) with the service name <strong>&quot;Action1 Agent.&quot;</strong></p><figure><img src="/assets/research/action1-forensics-windows/img-23.png" alt="System Event ID 7045 service install" loading="lazy"><figcaption><b>Figure 23</b>System Event ID 7045 service install</figcaption></figure><h3 id="files-inside-the-install-folder">Files Inside the Install Folder</h3><p>There&#x27;s a lot living in the install folder. In my capture it was <strong>10 folders, 2 EXEs, and 2 DLLs</strong>:</p><figure><img src="/assets/research/action1-forensics-windows/img-24.png" alt="Contents of C:\Windows\Action1" loading="lazy"><figcaption><b>Figure 24</b>Contents of C:\Windows\Action1</figcaption></figure><p>Both EXEs, <code>action1_agent.exe</code> and <code>action1_remote.exe</code>, share the same version number, product name, and signature. Their descriptions differ, and so do their jobs:</p><ul><li><code>action1_agent.exe</code> is the always-running agent that talks to the cloud and executes every command (scripts, deploys, inventory). If this is running, the box is Action1-managed. Full stop.</li><li><code>action1_remote.exe</code> only fires up when someone remote-controls the box.</li></ul><p>And <code>action1_remote.exe</code> is built on top of <strong>TightVNC</strong>, so the remote session is really <strong>VNC</strong> under the hood.</p><figure><img src="/assets/research/action1-forensics-windows/img-25.png" alt="action1_remote.exe built on TightVNC" loading="lazy"><figcaption><b>Figure 25</b>action1_remote.exe built on TightVNC</figcaption></figure><p><code>previousUser.txt</code> holds a username in <code>WORKSTATION\user</code> format, most likely the admin who installed the agent.</p><figure><img src="/assets/research/action1-forensics-windows/img-26.png" alt="previousUser.txt contents" loading="lazy"><figcaption><b>Figure 26</b>previousUser.txt contents</figcaption></figure><p><code>first_install</code>, you guessed it, contains the first-install timestamp in <strong>UTC</strong>.</p><figure><img src="/assets/research/action1-forensics-windows/img-27.png" alt="first_install timestamp file" loading="lazy"><figcaption><b>Figure 27</b>first_install timestamp file</figcaption></figure><p>The fun one is <code>what_is_this.txt</code>. It&#x27;s a warning aimed at whoever stumbles onto this folder. It explains what Action1 is and says that if nobody in your org authorized this install (or it landed on the wrong machine), you can note the <strong>organization ID</strong> tied to the agent and contact Action1&#x27;s legal team.</p><figure><img src="/assets/research/action1-forensics-windows/img-28.png" alt="what_is_this.txt warning file" loading="lazy"><figcaption><b>Figure 28</b>what_is_this.txt warning file</figcaption></figure><p>Here&#x27;s the part I love as a DFIR analyst: <strong>Action1&#x27;s logging is extremely verbose.</strong> It logs from the moment the agent starts, every interaction with the server, right down to the heartbeats.</p><figure><img src="/assets/research/action1-forensics-windows/img-29.png" alt="Verbose Action1 log output 1" loading="lazy"><figcaption><b>Figure 29</b>Verbose Action1 log output 1</figcaption></figure><figure><img src="/assets/research/action1-forensics-windows/img-30.png" alt="Verbose Action1 log output 2" loading="lazy"><figcaption><b>Figure 30</b>Verbose Action1 log output 2</figcaption></figure><p>Inside those logs we can pull the identity of the org (or the threat actor): the <strong>Customer ID</strong>, which is the same value you&#x27;ll see in <code>what_is_this.txt</code>, and the <strong>service ID</strong>, which is the <strong>agent ID</strong> for the org that deployed it. The agent also reports endpoint details to the server (MAC address, OS version, PowerShell status, agent time, hardware ID, and more), all of which surface in the management console.</p><figure><img src="/assets/research/action1-forensics-windows/img-31.png" alt="Customer ID and service ID in the logs" loading="lazy"><figcaption><b>Figure 31</b>Customer ID and service ID in the logs</figcaption></figure><p>From the console, the operator can hunt vulnerable services, inventory installed software, spot missing updates, and run automation or remote desktop. That&#x27;s what we&#x27;re covering next.</p><figure><img src="/assets/research/action1-forensics-windows/img-32.png" alt="Action1 console operator view" loading="lazy"><figcaption><b>Figure 32</b>Action1 console operator view</figcaption></figure>
+</section>
 
-        const SubSection = ({ title, children }) => (
-            <div style={{display:'flex',flexDirection:'column',gap:'10px'}}>
-                <h3 className="res-subsection">{title}</h3>
-                {children}
-            </div>
-        );
+<section id="remote-desktop" aria-labelledby="remote-desktop-h">
+<h2 id="remote-desktop-h"><span class="num">03</span>Remote Desktop (VNC)</h2>
+<p>There&#x27;s a whole menu of things you can do to an agent from the console: deploy updates, deploy software, reboot, run scripts, uninstall software, remote desktop, and uninstall the agent itself.</p><figure><img src="/assets/research/action1-forensics-windows/img-33.png" alt="Console action menu for an endpoint" loading="lazy"><figcaption><b>Figure 33</b>Console action menu for an endpoint</figcaption></figure><p>But before any of that, Action1 makes you <strong>verify your account</strong>. Why? Because they <strong>know</strong> their product gets abused in attacks, so they put a third-party identity check (<strong>Onfido</strong>) in front of these features. It wants a government ID (national ID, passport, or driver&#x27;s license) <strong>and</strong> your face.</p><figure><img src="/assets/research/action1-forensics-windows/img-34.png" alt="Onfido identity verification prompt 1" loading="lazy"><figcaption><b>Figure 34</b>Onfido identity verification prompt 1</figcaption></figure><figure><img src="/assets/research/action1-forensics-windows/img-35.png" alt="Onfido identity verification prompt 2" loading="lazy"><figcaption><b>Figure 35</b>Onfido identity verification prompt 2</figcaption></figure><p>I went ahead and verified mine, so let&#x27;s start with remote desktop.</p><p>When an admin (or a threat actor) opens a remote-desktop connection, a prompt pops up on the endpoint by default to tell the user someone&#x27;s about to take control. The logo and prompt duration are configurable in the console (Advanced Settings). Out of the box, the user gets <strong>15 seconds</strong> to reject the session, and if the timer runs out, Action1 <strong>auto-accepts</strong>.</p><figure><img src="/assets/research/action1-forensics-windows/img-36.png" alt="Remote desktop consent prompt settings" loading="lazy"><figcaption><b>Figure 36</b>Remote desktop consent prompt settings</figcaption></figure><figure><img src="/assets/research/action1-forensics-windows/img-37.png" alt="Default 15-second consent prompt" loading="lazy"><figcaption><b>Figure 37</b>Default 15-second consent prompt</figcaption></figure><p>The whole session runs <strong>inside the browser</strong>, and as far as I can tell that&#x27;s the only option. There&#x27;s <strong>no file-transfer utility</strong> exposed; it&#x27;s pure remote control with a small shortcut menu in the top-left. (The underlying TightVNC code does support clipboard and file transfer. Action1 just doesn&#x27;t surface it in their client.) The endpoint&#x27;s wallpaper also gets swapped to a plain dark background by default.</p><figure><img src="/assets/research/action1-forensics-windows/img-38.png" alt="Browser-based remote session with wallpaper swapped" loading="lazy"><figcaption><b>Figure 38</b>Browser-based remote session with wallpaper swapped</figcaption></figure><p>An operator can shrink that consent prompt too. The default is 15 seconds, but the range is <strong>1 to 180 seconds</strong>. So if I wanted the smoothest possible takeover, I&#x27;d set it to <strong>1 second</strong>: the prompt barely blinks before it auto-accepts.</p><figure><img src="/assets/research/action1-forensics-windows/img-39.png" alt="Consent prompt range 1 to 180 seconds" loading="lazy"><figcaption><b>Figure 39</b>Consent prompt range 1 to 180 seconds</figcaption></figure><figure><img src="/assets/research/action1-forensics-windows/img-40.png" alt="Consent prompt set to 1 second" loading="lazy"><figcaption><b>Figure 40</b>Consent prompt set to 1 second</figcaption></figure><p>The connection-request prompt text is customizable as well.</p><figure><img src="/assets/research/action1-forensics-windows/img-41.png" alt="Customizable connection-request prompt text" loading="lazy"><figcaption><b>Figure 41</b>Customizable connection-request prompt text</figcaption></figure><p>Now let&#x27;s look at the processes and artifacts this feature leaves behind. When the server sends a connection request, <code>action1_agent.exe</code> spawns a <code>monitorcount</code> instance that enumerates the endpoint&#x27;s displays via WMI (<code>Win32_DesktopMonitor</code>) so the session knows how many screens to serve. It re-runs roughly every <strong>60 seconds</strong> during the session to track display changes. Then the <code>action1_remote.exe</code> chain kicks off:</p><ul><li><code>controlservice -slave</code> is the TightVNC control worker.</li><li><code>queryconnection -peer 127.0.0.1 -accept -timeout 15</code> is the 15-second consent prompt, default-accept, auto-accepting on timeout.</li><li><code>desktopserver -logdir &quot;C:\Windows\Action1\logs&quot; -loglevel 0 -shmemname Global\&lt;id&gt;</code> is the RFB screen server. This is when the session goes live, and <code>logdir</code> points this process&#x27;s own log back into <code>C:\Windows\Action1\logs</code>.</li></ul><figure><img src="/assets/research/action1-forensics-windows/img-42.png" alt="monitorcount and action1_remote.exe process chain" loading="lazy"><figcaption><b>Figure 42</b>monitorcount and action1_remote.exe process chain</figcaption></figure><p>We can line all of this up against the agent&#x27;s own logs. First, a word on the logs. If the agent&#x27;s been running for days, you&#x27;ll find a pile of files named <code>action1_log_YYYY-MM-DD_HH-MM-SS~&lt;pid&gt;.log</code>. The one carrying the <strong>heartbeat</strong> is easy to pick out; it&#x27;s the big one by file size. Or just search for <code>HEARTBEAT_ACK</code> to confirm.</p><figure><img src="/assets/research/action1-forensics-windows/img-43.png" alt="Action1 log file naming and heartbeat log" loading="lazy"><figcaption><b>Figure 43</b>Action1 log file naming and heartbeat log</figcaption></figure><p>To find where the remote connection started, look for the <code>REMOTE_SESSION_CONNECT</code> message:</p><figure><img src="/assets/research/action1-forensics-windows/img-44.png" alt="REMOTE_SESSION_CONNECT log message" loading="lazy"><figcaption><b>Figure 44</b>REMOTE_SESSION_CONNECT log message</figcaption></figure><p>The log shows the connection established at <strong>23:08:32</strong>. That&#x27;s <strong>not</strong> the moment the operator actually sees the screen. Procmon shows the <code>desktopserver</code> process spawning at <strong>23:08:57</strong>, about <strong>25 seconds later</strong>. That gap is the 15-second consent auto-accept plus spawn latency, and my other attempts lined up the same way.</p><div class="callout callout-key"><b>Key point</b><p>The takeaway: <strong>more telemetry gives you a more accurate timeline.</strong> The log tells you when the transport came up; the process tells you when the operator could actually start working.</p></div><figure><img src="/assets/research/action1-forensics-windows/img-45.png" alt="Procmon shows desktopserver spawning 25 seconds after log connect" loading="lazy"><figcaption><b>Figure 45</b>Procmon shows desktopserver spawning 25 seconds after log connect</figcaption></figure><p>What about session teardown? Both the process view and the log answer this one. On the process side you&#x27;ll see <code>action1_remote.exe -controlservice -shutdown</code> kick off the shutdown. Simple as that.</p><figure><img src="/assets/research/action1-forensics-windows/img-46.png" alt="action1_remote.exe controlservice shutdown" loading="lazy"><figcaption><b>Figure 46</b>action1_remote.exe controlservice shutdown</figcaption></figure><p>In the log, teardown starts with <strong>&quot;Relay closed connection, closing the session.&quot;</strong> About 15 seconds later the agent receives a <code>REMOTE_SESSION_CLOSE</code> message from the server, runs <code>action1_remote.exe -controlservice -shutdown</code>, stops the VNC server, cleans up its threads, and settles back into normal heartbeats.</p><figure><img src="/assets/research/action1-forensics-windows/img-47.png" alt="REMOTE_SESSION_CLOSE teardown in the log" loading="lazy"><figcaption><b>Figure 47</b>REMOTE_SESSION_CLOSE teardown in the log</figcaption></figure><p>Because the remote session is just VNC, it doesn&#x27;t have the bells and whistles of a full remote-support suite. That&#x27;s why I&#x27;d bet <strong>Run Script</strong> and <strong>Deploy Software</strong>, not remote desktop, are the features ransomware operators actually lean on to drop <strong>other</strong> RMMs (like ScreenConnect), exactly like in <a href="https://www.huntress.com/blog/daisy-chaining-rogue-rmm-tools" target="_blank" rel="noopener noreferrer">this Huntress blog post</a>.</p><figure><img src="/assets/research/action1-forensics-windows/img-48.png" alt="Huntress daisy-chaining rogue RMM tools reference" loading="lazy"><figcaption><b>Figure 48</b>Huntress daisy-chaining rogue RMM tools reference</figcaption></figure>
+</section>
 
-        const Callout = ({ type = "info", children }) => {
-            const icons = { info: "Info", warning: "AlertTriangle", tip: "Lightbulb" };
-            const cols  = { info: 'var(--soc-cy)', warning: 'var(--soc-am)', tip: 'var(--soc-gn)' };
-            return (
-                <div className={`res-callout ${type}`}>
-                    <span className="res-callout-icon"><Icon name={icons[type]} className="w-4 h-4" style={{color:cols[type]}} /></span>
-                    <div>{children}</div>
-                </div>
-            );
-        };
-
-        const Table = ({ headers, rows }) => (
-            <div className="res-table-wrap">
-                <table className="res-table">
-                    <thead><tr>{headers.map((h, i) => <th key={i}>{h}</th>)}</tr></thead>
-                    <tbody>{rows.map((row, i) => (
-                        <tr key={i}>{row.map((cell, j) => <td key={j} dangerouslySetInnerHTML={{ __html: cell }}></td>)}</tr>
-                    ))}</tbody>
-                </table>
-            </div>
-        );
-
-        const B = ({ children }) => <strong>{children}</strong>;
-        const C = ({ children }) => <code className="res-c">{children}</code>;
-
-        const App = () => {
-            const tocItems = [
-                { id: 'introduction',    label: 'Introduction',                 icon: 'BookOpen'    },
-                { id: 'installation',    label: 'Installation & Persistence',   icon: 'Package'     },
-                { id: 'remote-desktop',  label: 'Remote Desktop (VNC)',         icon: 'Monitor'     },
-                { id: 'run-script',      label: 'Run Script',                   icon: 'Terminal'    },
-                { id: 'deploy-software', label: 'Deploy Software & P2P',        icon: 'FolderOpen'  },
-                { id: 'other-features',  label: 'Other Features',               icon: 'Server'      },
-                { id: 'removal',         label: 'Removal: What Survives',       icon: 'Search'      },
-                { id: 'summary',         label: 'Forensic Artifact Summary',    icon: 'Database'    },
-            ];
-
-            return (
-                <div style={{background:'var(--soc-bg)',minHeight:'100vh'}}>
-                    <nav className="soc-tb" aria-label="Site navigation">
-                        <div className="soc-tb-row">
-                            <a href="/" className="soc-live" style={{textDecoration:"none",color:"inherit"}}>UPLINK</a>
-                            <div className="soc-crumb hidden md:flex">
-                                <a href="/" style={{color:'var(--soc-ink3)',textDecoration:'none'}}>SOC</a>
-                                <span>/</span>
-                                <a href="/" style={{color:'var(--soc-ink3)',textDecoration:'none'}}>OPERATOR.PROFILE</a>
-                                <span>/</span>
-                                <a href="/research/index.html" style={{color:'var(--soc-ink3)',textDecoration:'none'}}>RESEARCH</a>
-                                <span>/</span>
-                                <b>ACTION1.FORENSICS.WINDOWS</b>
-                            </div>
-                            <div style={{flex:1}} />
-                            <span className="sev cyan hidden md:inline-flex"><span className="dot"></span>TLP:CLEAR</span>
-                            <span className="sev cyan hidden md:inline-flex"><span className="dot"></span>DIGITAL FORENSICS</span>
-                            <span className="hidden md:block"><SocClock /></span><ThemeToggle />
-                        </div>
-                    </nav>
-
-                    <main id="main-content" className="soc-article animate-fadeIn">
-
-                        <div className="res-cover">
-                            <img src={`${IMG}/cover.png`} alt="Action1 RMM Forensics Artifacts for Windows" />
-                            <div className="res-cover-overlay" />
-                            <div className="res-cover-content">
-                                <h1 className="res-cover-title">Action1 RMM Forensics Artifacts for Windows</h1>
-                                <div className="res-cover-badges">
-                                    <span className="sev cyan"><span className="dot"></span>July 18, 2026</span>
-                                    <span className="sev cyan"><span className="dot"></span>Digital Forensics</span>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div className="res-meta-grid">
-                            <div><div className="res-meta-lbl">Author</div><div className="res-meta-val">Chicken0248</div></div>
-                            <div><div className="res-meta-lbl">Published</div><div className="res-meta-val">July 18, 2026</div></div>
-                            <div><div className="res-meta-lbl">Category</div><div className="res-meta-val" style={{color:'var(--soc-cy)'}}>Digital Forensics</div></div>
-                        </div>
-
-                        {/* Key takeaways (TL;DR fallback from listing JSON; pass items={[...]} for real takeaways) */}
-                        <KeyTakeaways items={[
-                            'The agent installs to C:\\Windows\\Action1 as the A1Agent service (SYSTEM, auto start), with MsiInstaller events 1040, 1042, 11707, 1033 and System Event ID 7045. HKLM\\SOFTWARE\\WOW6432Node\\Action1 holds the customer ID.',
-                            'Its verbose logs in C:\\Windows\\Action1\\logs carry the Customer ID, agent ID, heartbeats and REMOTE_SESSION_CONNECT or CLOSE messages. Run Script and Deploy Software each write their own lean log.',
-                            'Remote desktop is TightVNC under the hood. The log shows when the transport came up, but the desktopserver process shows when the operator could actually see the screen, about 25 seconds later in testing.',
-                            'Run Script temp files are deleted after upload, so rely on the logs and batch_data. Deploy Software leaves package_downloads and three inbound firewall rules on ports 22551 and 6771.',
-                            'After a remote uninstall, logs and CrashDumps survive and the uninstall log still names deployed software and the IDs. package_downloads is wiped, so collect C:\\Windows\\Action1 first.',
-                        ]} />
-
-                        <div className="res-toc" style={{marginTop:'20px',marginBottom:'24px'}}>
-                            <div className="res-toc-title">// TABLE OF CONTENTS</div>
-                            <div className="res-toc-grid">
-                                {tocItems.map((item, i) => (
-                                    <a key={item.id} href={`#${item.id}`} className="res-toc-item">
-                                        <span className="res-toc-num">{String(i+1).padStart(2,'0')}.</span>
-                                        <Icon name={item.icon} className="w-3.5 h-3.5" style={{color:'var(--soc-ink4)',flexShrink:0}} />
-                                        <span>{item.label}</span>
-                                    </a>
-                                ))}
-                            </div>
-                        </div>
-
-                        {/* ═══ INTRODUCTION ═══ */}
-                        <Section id="introduction" title="Introduction" icon="BookOpen">
-                            <p className="text-gray-700 leading-relaxed">
-                                Hello everyone, it's Chicken0248, back with the RMM research series. From the header you already know which one we're digging into today: <B>Action1</B>.
-                            </p>
-                            <p className="text-gray-700 leading-relaxed">
-                                Action1 is sold as vulnerability management software, but it also has remote control and can run scripts on any endpoint with its agent installed. Pair that with a dead-simple sign-up and a free tier covering up to 200 endpoints, and you have something useful. Useful for you, and for your friendly local (or international) threat actor too. That's why it keeps turning up in ransomware intrusions and as a way to push <B>other</B> RMMs through 2026.
-                            </p>
-                            <Img src="img-01.png" alt="Action1 abused in ransomware intrusions" caption="Figure 1" />
-                            <p className="text-gray-700 leading-relaxed">
-                                So this post is about how it works: which files it drops, which processes it spawns, and the forensic artifacts that help us reconstruct what an operator did on the box.
-                            </p>
-                            <p className="text-gray-700 leading-relaxed">
-                                Action1 supports a few operating systems. Once you have an account and hit "getting started," you can grab an MSI for Windows, an SH bootstrapper (it fetches and installs a <C>.pkg</C>) for macOS, and <C>.deb</C> / <C>.rpm</C> for Linux. However it's packaged, the goal is the same: the agent runs as <B>SYSTEM</B> on Windows (or <B>root</B> on macOS/Linux) so it can inventory installed software, flag vulnerabilities (mostly by version), and carry out actions like remote desktop, run script, deploy or update software, and remediation.
-                            </p>
-                            <Callout type="warning">
-                                <p>Everything below was captured on <B>Windows</B>, and that is the focus of this post. The macOS/Linux details come from Action1's docs and the console UI, not my own captures, so treat those cross-platform bits as reference rather than verified findings.</p>
-                            </Callout>
-                            <Img src="img-02.png" alt="Action1 download options per platform" caption="Figure 2" />
-                            <p className="text-gray-700 leading-relaxed">
-                                The <B>"Other Options…"</B> button under each platform opens the download options, which are mostly install commands. On Windows you get three:
-                            </p>
-                            <ul className="list-disc list-outside ml-5 space-y-1 text-gray-700">
-                                <li><B>Interactive Installation</B> downloads the MSI to the current folder and runs it.</li>
-                                <li><B>Unattended Installation</B> is the one I'd expect an IT department to use, or a threat actor who doesn't want to host the MSI on their own infra.</li>
-                                <li><B>Direct Download</B> is just the MSI file, nothing else.</li>
-                            </ul>
-                            <Img src="img-03.png" alt="Windows install command options" caption="Figure 3" />
-                            <p className="text-gray-700 leading-relaxed">
-                                Notice the installer filename also carries the <B>organization name</B>. A brand-new account is called "My Organization" by default. I renamed mine to <B>"WowzaEnc,"</B> and a threat actor can just download the plain MSI and rename it for better opsec.
-                            </p>
-                            <Img src="img-04.png" alt="Installer filename embeds the organization name" caption="Figure 4" />
-                            <p className="text-gray-700 leading-relaxed">
-                                Looking at the file properties and digital signature, "Action1 Agent" is right there, with the version number sitting in the comment field.
-                            </p>
-                            <Img src="img-05.png" alt="Action1 Agent MSI file properties" caption="Figure 5" />
-                            <p className="text-gray-700 leading-relaxed">
-                                The signature is issued by <B>Sectigo Public Code Signing CA</B>, and the signer is <B>Action1 Corporation</B>.
-                            </p>
-                            <Img src="img-06.png" alt="Digital signature by Action1 Corporation via Sectigo" caption="Figure 6" />
-                            <p className="text-gray-700 leading-relaxed">
-                                Next we'll walk through the install itself: what gets created, what drops to disk, which event logs to look for, and the Action1 files worth your attention.
-                            </p>
-                        </Section>
-
-                        {/* ═══ INSTALLATION & PERSISTENCE ═══ */}
-                        <Section id="installation" title="Installation & Persistent Artifacts" icon="Package">
-                            <p className="text-gray-700 leading-relaxed">
-                                Like I said, the agent runs as SYSTEM, so whoever installs it has to be in the local <B>Administrators</B> group (or <B>Domain Admins</B>).
-                            </p>
-                            <Img src="img-07.png" alt="Administrator privileges required to install" caption="Figure 7" />
-                            <p className="text-gray-700 leading-relaxed">
-                                Once the install finishes, the endpoint shows up on the <B>Endpoints</B> page in the console.
-                            </p>
-                            <Img src="img-08.png" alt="Endpoint appears on the Action1 console" caption="Figure 8" />
-
-                            <SubSection title="Files, Registry & Network">
-                                <p className="text-gray-700 leading-relaxed">
-                                    Let's rewind and look at what actually happened during the install. An <B>Action1</B> folder gets created under <C>C:\Windows</C>, and the binaries it needs drop inside. We'll focus on <C>action1_agent.exe</C> and <C>action1_remote.exe</C>, because those two EXEs are the heart of the agent, and they're easy to spot and alert on with a decent rule.
-                                </p>
-                                <Img src="img-09.png" alt="C:\Windows\Action1 folder created during install" caption="Figure 9" />
-                                <p className="text-gray-700 leading-relaxed">
-                                    The MSI also writes a registry key holding the agent's certificate, public key, <B>customer ID</B> (grab this one; you can hand it to Action1 for takedown and legal action), the MSI package ID, and the path to the Action1 install folder:
-                                </p>
-                                <CodeBlock language="text">HKLM\SOFTWARE\WOW6432Node\Action1</CodeBlock>
-                                <Img src="img-10.png" alt="Action1 registry key contents 1" caption="Figure 10" />
-                                <Img src="img-11.png" alt="Action1 registry key contents 2" caption="Figure 11" />
-                                <Img src="img-12.png" alt="Action1 registry key contents 3" caption="Figure 12" />
-                                <p className="text-gray-700 leading-relaxed">
-                                    At the end of the install, the MSI registers a service called <B>A1Agent</B> and starts it, so the agent comes up as SYSTEM, reaches the Action1 server, and starts sending heartbeats.
-                                </p>
-                                <Img src="img-13.png" alt="A1Agent service registered by the MSI" caption="Figure 13" />
-                                <p className="text-gray-700 leading-relaxed">
-                                    The service's display name is <B>"Action1 Agent,"</B> it starts automatically at boot, and it runs as SYSTEM. The process it launches is <C>action1_agent.exe</C> with the <C>service</C> flag:
-                                </p>
-                                <Img src="img-14.png" alt="Action1 Agent service auto-start as SYSTEM" caption="Figure 14" />
-                                <Img src="img-15.png" alt="action1_agent.exe launched with service flag" caption="Figure 15" />
-                                <p className="text-gray-700 leading-relaxed">
-                                    From a network angle: during install, the MSI reaches out to <C>104.18.38.233</C>, which belongs to <B>Cloudflare (AS13335)</B>. Best not to blanket-block that range. Once the agent is installed and running, it opens its persistent channel to <C>server.eu.action1.com</C> (hosted on AWS in eu-central-1). I created my account in the EU, so I got the EU endpoint; other regions get their own (<C>server.&lt;region&gt;.action1.com</C>).
-                                </p>
-                                <Img src="img-16.png" alt="Install-time connection to Cloudflare" caption="Figure 16" />
-                                <Img src="img-17.png" alt="Persistent channel to server.eu.action1.com" caption="Figure 17" />
-                                <p className="text-gray-700 leading-relaxed">
-                                    Right after it starts, the agent fires off a burst of PowerShell commands to collect information and send it back to the server for display on the console:
-                                </p>
-                                <Img src="img-18.png" alt="Agent fires a burst of PowerShell inventory commands" caption="Figure 18" />
-                            </SubSection>
-
-                            <SubSection title="Event Logs">
-                                <p className="text-gray-700 leading-relaxed">
-                                    The MSI is the only supported way to get the agent onto Windows, so expect <B>MsiInstaller</B> events in the <B>Application</B> log. The ones to watch:
-                                </p>
-                                <ul className="list-disc list-outside ml-5 space-y-1 text-gray-700">
-                                    <li><B>1040, Beginning a Windows Installer transaction:</B> shows the full path to the MSI and the first PID that kicked off the install (it spawns more <C>msiexec</C> processes later).</li>
-                                </ul>
-                                <Img src="img-19.png" alt="MsiInstaller Event ID 1040" caption="Figure 19" />
-                                <ul className="list-disc list-outside ml-5 space-y-1 text-gray-700">
-                                    <li><B>1042, Ending a Windows Installer transaction:</B> shows up after 1040 and also carries the full MSI path.</li>
-                                </ul>
-                                <Img src="img-20.png" alt="MsiInstaller Event ID 1042" caption="Figure 20" />
-                                <ul className="list-disc list-outside ml-5 space-y-1 text-gray-700">
-                                    <li><B>11707, Product installation completed successfully:</B> the product reads <B>"Action1 Agent."</B></li>
-                                </ul>
-                                <Img src="img-21.png" alt="MsiInstaller Event ID 11707" caption="Figure 21" />
-                                <ul className="list-disc list-outside ml-5 space-y-1 text-gray-700">
-                                    <li><B>1033, Installation success:</B> "Action1 Agent" as the product name again, alongside manufacturer <B>"Action1 Corporation."</B></li>
-                                </ul>
-                                <Img src="img-22.png" alt="MsiInstaller Event ID 1033" caption="Figure 22" />
-                                <p className="text-gray-700 leading-relaxed">
-                                    Because it installs and starts as a service, you also get <B>Event ID 7045</B> (System log) with the service name <B>"Action1 Agent."</B>
-                                </p>
-                                <Img src="img-23.png" alt="System Event ID 7045 service install" caption="Figure 23" />
-                            </SubSection>
-
-                            <SubSection title="Files Inside the Install Folder">
-                                <p className="text-gray-700 leading-relaxed">
-                                    There's a lot living in the install folder. In my capture it was <B>10 folders, 2 EXEs, and 2 DLLs</B>:
-                                </p>
-                                <Img src="img-24.png" alt="Contents of C:\Windows\Action1" caption="Figure 24" />
-                                <p className="text-gray-700 leading-relaxed">
-                                    Both EXEs, <C>action1_agent.exe</C> and <C>action1_remote.exe</C>, share the same version number, product name, and signature. Their descriptions differ, and so do their jobs:
-                                </p>
-                                <ul className="list-disc list-outside ml-5 space-y-1 text-gray-700">
-                                    <li><C>action1_agent.exe</C> is the always-running agent that talks to the cloud and executes every command (scripts, deploys, inventory). If this is running, the box is Action1-managed. Full stop.</li>
-                                    <li><C>action1_remote.exe</C> only fires up when someone remote-controls the box.</li>
-                                </ul>
-                                <p className="text-gray-700 leading-relaxed">
-                                    And <C>action1_remote.exe</C> is built on top of <B>TightVNC</B>, so the remote session is really <B>VNC</B> under the hood.
-                                </p>
-                                <Img src="img-25.png" alt="action1_remote.exe built on TightVNC" caption="Figure 25" />
-                                <p className="text-gray-700 leading-relaxed">
-                                    <C>previousUser.txt</C> holds a username in <C>WORKSTATION\user</C> format, most likely the admin who installed the agent.
-                                </p>
-                                <Img src="img-26.png" alt="previousUser.txt contents" caption="Figure 26" />
-                                <p className="text-gray-700 leading-relaxed">
-                                    <C>first_install</C>, you guessed it, contains the first-install timestamp in <B>UTC</B>.
-                                </p>
-                                <Img src="img-27.png" alt="first_install timestamp file" caption="Figure 27" />
-                                <p className="text-gray-700 leading-relaxed">
-                                    The fun one is <C>what_is_this.txt</C>. It's a warning aimed at whoever stumbles onto this folder. It explains what Action1 is and says that if nobody in your org authorized this install (or it landed on the wrong machine), you can note the <B>organization ID</B> tied to the agent and contact Action1's legal team.
-                                </p>
-                                <Img src="img-28.png" alt="what_is_this.txt warning file" caption="Figure 28" />
-                                <p className="text-gray-700 leading-relaxed">
-                                    Here's the part I love as a DFIR analyst: <B>Action1's logging is extremely verbose.</B> It logs from the moment the agent starts, every interaction with the server, right down to the heartbeats.
-                                </p>
-                                <Img src="img-29.png" alt="Verbose Action1 log output 1" caption="Figure 29" />
-                                <Img src="img-30.png" alt="Verbose Action1 log output 2" caption="Figure 30" />
-                                <p className="text-gray-700 leading-relaxed">
-                                    Inside those logs we can pull the identity of the org (or the threat actor): the <B>Customer ID</B>, which is the same value you'll see in <C>what_is_this.txt</C>, and the <B>service ID</B>, which is the <B>agent ID</B> for the org that deployed it. The agent also reports endpoint details to the server (MAC address, OS version, PowerShell status, agent time, hardware ID, and more), all of which surface in the management console.
-                                </p>
-                                <Img src="img-31.png" alt="Customer ID and service ID in the logs" caption="Figure 31" />
-                                <p className="text-gray-700 leading-relaxed">
-                                    From the console, the operator can hunt vulnerable services, inventory installed software, spot missing updates, and run automation or remote desktop. That's what we're covering next.
-                                </p>
-                                <Img src="img-32.png" alt="Action1 console operator view" caption="Figure 32" />
-                            </SubSection>
-                        </Section>
-
-                        {/* ═══ REMOTE DESKTOP ═══ */}
-                        <Section id="remote-desktop" title="Remote Desktop (VNC)" icon="Monitor">
-                            <p className="text-gray-700 leading-relaxed">
-                                There's a whole menu of things you can do to an agent from the console: deploy updates, deploy software, reboot, run scripts, uninstall software, remote desktop, and uninstall the agent itself.
-                            </p>
-                            <Img src="img-33.png" alt="Console action menu for an endpoint" caption="Figure 33" />
-                            <p className="text-gray-700 leading-relaxed">
-                                But before any of that, Action1 makes you <B>verify your account</B>. Why? Because they <B>know</B> their product gets abused in attacks, so they put a third-party identity check (<B>Onfido</B>) in front of these features. It wants a government ID (national ID, passport, or driver's license) <B>and</B> your face.
-                            </p>
-                            <Img src="img-34.png" alt="Onfido identity verification prompt 1" caption="Figure 34" />
-                            <Img src="img-35.png" alt="Onfido identity verification prompt 2" caption="Figure 35" />
-                            <p className="text-gray-700 leading-relaxed">
-                                I went ahead and verified mine, so let's start with remote desktop.
-                            </p>
-                            <p className="text-gray-700 leading-relaxed">
-                                When an admin (or a threat actor) opens a remote-desktop connection, a prompt pops up on the endpoint by default to tell the user someone's about to take control. The logo and prompt duration are configurable in the console (Advanced Settings). Out of the box, the user gets <B>15 seconds</B> to reject the session, and if the timer runs out, Action1 <B>auto-accepts</B>.
-                            </p>
-                            <Img src="img-36.png" alt="Remote desktop consent prompt settings" caption="Figure 36" />
-                            <Img src="img-37.png" alt="Default 15-second consent prompt" caption="Figure 37" />
-                            <p className="text-gray-700 leading-relaxed">
-                                The whole session runs <B>inside the browser</B>, and as far as I can tell that's the only option. There's <B>no file-transfer utility</B> exposed; it's pure remote control with a small shortcut menu in the top-left. (The underlying TightVNC code does support clipboard and file transfer. Action1 just doesn't surface it in their client.) The endpoint's wallpaper also gets swapped to a plain dark background by default.
-                            </p>
-                            <Img src="img-38.png" alt="Browser-based remote session with wallpaper swapped" caption="Figure 38" />
-                            <p className="text-gray-700 leading-relaxed">
-                                An operator can shrink that consent prompt too. The default is 15 seconds, but the range is <B>1 to 180 seconds</B>. So if I wanted the smoothest possible takeover, I'd set it to <B>1 second</B>: the prompt barely blinks before it auto-accepts.
-                            </p>
-                            <Img src="img-39.png" alt="Consent prompt range 1 to 180 seconds" caption="Figure 39" />
-                            <Img src="img-40.png" alt="Consent prompt set to 1 second" caption="Figure 40" />
-                            <p className="text-gray-700 leading-relaxed">
-                                The connection-request prompt text is customizable as well.
-                            </p>
-                            <Img src="img-41.png" alt="Customizable connection-request prompt text" caption="Figure 41" />
-                            <p className="text-gray-700 leading-relaxed">
-                                Now let's look at the processes and artifacts this feature leaves behind. When the server sends a connection request, <C>action1_agent.exe</C> spawns a <C>monitorcount</C> instance that enumerates the endpoint's displays via WMI (<C>Win32_DesktopMonitor</C>) so the session knows how many screens to serve. It re-runs roughly every <B>60 seconds</B> during the session to track display changes. Then the <C>action1_remote.exe</C> chain kicks off:
-                            </p>
-                            <ul className="list-disc list-outside ml-5 space-y-1 text-gray-700">
-                                <li><C>controlservice -slave</C> is the TightVNC control worker.</li>
-                                <li><C>queryconnection -peer 127.0.0.1 -accept -timeout 15</C> is the 15-second consent prompt, default-accept, auto-accepting on timeout.</li>
-                                <li><C>desktopserver -logdir "C:\Windows\Action1\logs" -loglevel 0 -shmemname Global\&lt;id&gt;</C> is the RFB screen server. This is when the session goes live, and <C>logdir</C> points this process's own log back into <C>C:\Windows\Action1\logs</C>.</li>
-                            </ul>
-                            <Img src="img-42.png" alt="monitorcount and action1_remote.exe process chain" caption="Figure 42" />
-                            <p className="text-gray-700 leading-relaxed">
-                                We can line all of this up against the agent's own logs. First, a word on the logs. If the agent's been running for days, you'll find a pile of files named <C>action1_log_YYYY-MM-DD_HH-MM-SS~&lt;pid&gt;.log</C>. The one carrying the <B>heartbeat</B> is easy to pick out; it's the big one by file size. Or just search for <C>HEARTBEAT_ACK</C> to confirm.
-                            </p>
-                            <Img src="img-43.png" alt="Action1 log file naming and heartbeat log" caption="Figure 43" />
-                            <p className="text-gray-700 leading-relaxed">
-                                To find where the remote connection started, look for the <C>REMOTE_SESSION_CONNECT</C> message:
-                            </p>
-                            <Img src="img-44.png" alt="REMOTE_SESSION_CONNECT log message" caption="Figure 44" />
-                            <p className="text-gray-700 leading-relaxed">
-                                The log shows the connection established at <B>23:08:32</B>. That's <B>not</B> the moment the operator actually sees the screen. Procmon shows the <C>desktopserver</C> process spawning at <B>23:08:57</B>, about <B>25 seconds later</B>. That gap is the 15-second consent auto-accept plus spawn latency, and my other attempts lined up the same way.
-                            </p>
-                            <Callout type="tip">
-                                <p>The takeaway: <B>more telemetry gives you a more accurate timeline.</B> The log tells you when the transport came up; the process tells you when the operator could actually start working.</p>
-                            </Callout>
-                            <Img src="img-45.png" alt="Procmon shows desktopserver spawning 25 seconds after log connect" caption="Figure 45" />
-                            <p className="text-gray-700 leading-relaxed">
-                                What about session teardown? Both the process view and the log answer this one. On the process side you'll see <C>action1_remote.exe -controlservice -shutdown</C> kick off the shutdown. Simple as that.
-                            </p>
-                            <Img src="img-46.png" alt="action1_remote.exe controlservice shutdown" caption="Figure 46" />
-                            <p className="text-gray-700 leading-relaxed">
-                                In the log, teardown starts with <B>"Relay closed connection, closing the session."</B> About 15 seconds later the agent receives a <C>REMOTE_SESSION_CLOSE</C> message from the server, runs <C>action1_remote.exe -controlservice -shutdown</C>, stops the VNC server, cleans up its threads, and settles back into normal heartbeats.
-                            </p>
-                            <Img src="img-47.png" alt="REMOTE_SESSION_CLOSE teardown in the log" caption="Figure 47" />
-                            <p className="text-gray-700 leading-relaxed">
-                                Because the remote session is just VNC, it doesn't have the bells and whistles of a full remote-support suite. That's why I'd bet <B>Run Script</B> and <B>Deploy Software</B>, not remote desktop, are the features ransomware operators actually lean on to drop <B>other</B> RMMs (like ScreenConnect), exactly like in <a href="https://www.huntress.com/blog/daisy-chaining-rogue-rmm-tools" target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:underline">this Huntress blog post</a>.
-                            </p>
-                            <Img src="img-48.png" alt="Huntress daisy-chaining rogue RMM tools reference" caption="Figure 48" />
-                        </Section>
-
-                        {/* ═══ RUN SCRIPT ═══ */}
-                        <Section id="run-script" title="Run Script" icon="Terminal">
-                            <p className="text-gray-700 leading-relaxed">
-                                Run Script is one of the two features that do the real damage here (Deploy Software being the other). It's simple: run any command or script on any endpoint with a live agent, either as native Command Prompt or as PowerShell.
-                            </p>
-                            <Img src="img-49.png" alt="Run Script feature in the console" caption="Figure 49" />
-                            <p className="text-gray-700 leading-relaxed">
-                                For testing I split it into three cases: a command via <B>Command Prompt</B>, a basic command via <B>PowerShell</B> (something that calls another binary, like <C>whoami</C>), and a real <B>PowerShell cmdlet/script</B>. That way I could see what Action1 leaves behind in each case and what it cleans up.
-                            </p>
-
-                            <SubSection title="Command Prompt on Windows">
-                                <p className="text-gray-700 leading-relaxed">
-                                    I ran <C>whoami</C>. The flow is straightforward: drop your command in the box, and if it's something you'll reuse, there's a <B>"Save in Script Library"</B> button (more on the library later).
-                                </p>
-                                <Img src="img-50.png" alt="Entering a whoami command with Save in Script Library" caption="Figure 50" />
-                                <p className="text-gray-700 leading-relaxed">
-                                    Next you add endpoints, name the automation, and click finish. The operator gets scheduling options ranging from "now" to a specific time, with frequencies from daily to monthly.
-                                </p>
-                                <Img src="img-51.png" alt="Adding endpoints and naming the automation" caption="Figure 51" />
-                                <Img src="img-52.png" alt="Scheduling options from now to monthly" caption="Figure 52" />
-                                <p className="text-gray-700 leading-relaxed">
-                                    Once it runs, it shows up under <B>Automation</B>, and the command output lands here:
-                                </p>
-                                <Img src="img-53.png" alt="Command output shown in the console" caption="Figure 53" />
-                                <p className="text-gray-700 leading-relaxed">
-                                    Now the process view. <C>action1_agent.exe</C> spawns a child with <C>schedule:</C> and <C>runaction:</C> arguments. You can read the UNIX timestamp and the automation name straight off the command line. Then <C>whoami</C> runs from a <C>.cmd</C> script the agent dropped in <C>C:\Windows\Action1\scripts</C>.
-                                </p>
-                                <Img src="img-54.png" alt="action1_agent.exe schedule and runaction arguments" caption="Figure 54" />
-                                <p className="text-gray-700 leading-relaxed">
-                                    That script is created by <C>action1_agent.exe</C> and <B>deleted the moment it finishes executing.</B>
-                                </p>
-                                <Img src="img-55.png" alt="Temp .cmd script deleted after execution" caption="Figure 55" />
-                                <p className="text-gray-700 leading-relaxed">
-                                    <C>cmd.exe</C> handles execution (spawned as a child of <C>action1_agent.exe</C>), then <C>action1_agent.exe</C> captures the output and sends it back to the server. The output file is named with the same automation name and timestamp, and it too gets <B>deleted once the result is uploaded.</B>
-                                </p>
-                                <Img src="img-56.png" alt="cmd.exe execution and output file deleted after upload" caption="Figure 56" />
-                                <p className="text-gray-700 leading-relaxed">
-                                    So what actually sticks around? Two remnants in the Action1 folder: the <B>log file</B> in <C>logs</C>, and a record of the task's start in <C>batch_data</C> (a file named after the automation and the task's UNIX timestamp, with a <C>.data</C> extension).
-                                </p>
-                                <Img src="img-57.png" alt="batch_data .data remnant file" caption="Figure 57" />
-                                <p className="text-gray-700 leading-relaxed">
-                                    The nice thing about the log here is that it's <B>separate</B> from the noisy heartbeat/remote-desktop log, so it's lean and easy to read. You get the automation's start time, the automation name (as the schedule ID), the temp script that was created, the command the operator ran, and the result before exit.
-                                </p>
-                                <Img src="img-58.png" alt="Lean per-run Run Script log" caption="Figure 58" />
-                            </SubSection>
-
-                            <SubSection title="PowerShell on Windows (Basic Command)">
-                                <p className="text-gray-700 leading-relaxed">
-                                    I used this:
-                                </p>
-                                <CodeBlock language="powershell">{`"Action1 test $(Get-Date -Format o)" | Out-File C:\\users\\public\\test2.txt
+<section id="run-script" aria-labelledby="run-script-h">
+<h2 id="run-script-h"><span class="num">04</span>Run Script</h2>
+<p>Run Script is one of the two features that do the real damage here (Deploy Software being the other). It&#x27;s simple: run any command or script on any endpoint with a live agent, either as native Command Prompt or as PowerShell.</p><figure><img src="/assets/research/action1-forensics-windows/img-49.png" alt="Run Script feature in the console" loading="lazy"><figcaption><b>Figure 49</b>Run Script feature in the console</figcaption></figure><p>For testing I split it into three cases: a command via <strong>Command Prompt</strong>, a basic command via <strong>PowerShell</strong> (something that calls another binary, like <code>whoami</code>), and a real <strong>PowerShell cmdlet/script</strong>. That way I could see what Action1 leaves behind in each case and what it cleans up.</p><h3 id="command-prompt-on-windows">Command Prompt on Windows</h3><p>I ran <code>whoami</code>. The flow is straightforward: drop your command in the box, and if it&#x27;s something you&#x27;ll reuse, there&#x27;s a <strong>&quot;Save in Script Library&quot;</strong> button (more on the library later).</p><figure><img src="/assets/research/action1-forensics-windows/img-50.png" alt="Entering a whoami command with Save in Script Library" loading="lazy"><figcaption><b>Figure 50</b>Entering a whoami command with Save in Script Library</figcaption></figure><p>Next you add endpoints, name the automation, and click finish. The operator gets scheduling options ranging from &quot;now&quot; to a specific time, with frequencies from daily to monthly.</p><figure><img src="/assets/research/action1-forensics-windows/img-51.png" alt="Adding endpoints and naming the automation" loading="lazy"><figcaption><b>Figure 51</b>Adding endpoints and naming the automation</figcaption></figure><figure><img src="/assets/research/action1-forensics-windows/img-52.png" alt="Scheduling options from now to monthly" loading="lazy"><figcaption><b>Figure 52</b>Scheduling options from now to monthly</figcaption></figure><p>Once it runs, it shows up under <strong>Automation</strong>, and the command output lands here:</p><figure><img src="/assets/research/action1-forensics-windows/img-53.png" alt="Command output shown in the console" loading="lazy"><figcaption><b>Figure 53</b>Command output shown in the console</figcaption></figure><p>Now the process view. <code>action1_agent.exe</code> spawns a child with <code>schedule:</code> and <code>runaction:</code> arguments. You can read the UNIX timestamp and the automation name straight off the command line. Then <code>whoami</code> runs from a <code>.cmd</code> script the agent dropped in <code>C:\Windows\Action1\scripts</code>.</p><figure><img src="/assets/research/action1-forensics-windows/img-54.png" alt="action1_agent.exe schedule and runaction arguments" loading="lazy"><figcaption><b>Figure 54</b>action1_agent.exe schedule and runaction arguments</figcaption></figure><p>That script is created by <code>action1_agent.exe</code> and <strong>deleted the moment it finishes executing.</strong></p><figure><img src="/assets/research/action1-forensics-windows/img-55.png" alt="Temp .cmd script deleted after execution" loading="lazy"><figcaption><b>Figure 55</b>Temp .cmd script deleted after execution</figcaption></figure><p><code>cmd.exe</code> handles execution (spawned as a child of <code>action1_agent.exe</code>), then <code>action1_agent.exe</code> captures the output and sends it back to the server. The output file is named with the same automation name and timestamp, and it too gets <strong>deleted once the result is uploaded.</strong></p><figure><img src="/assets/research/action1-forensics-windows/img-56.png" alt="cmd.exe execution and output file deleted after upload" loading="lazy"><figcaption><b>Figure 56</b>cmd.exe execution and output file deleted after upload</figcaption></figure><p>So what actually sticks around? Two remnants in the Action1 folder: the <strong>log file</strong> in <code>logs</code>, and a record of the task&#x27;s start in <code>batch_data</code> (a file named after the automation and the task&#x27;s UNIX timestamp, with a <code>.data</code> extension).</p><figure><img src="/assets/research/action1-forensics-windows/img-57.png" alt="batch_data .data remnant file" loading="lazy"><figcaption><b>Figure 57</b>batch_data .data remnant file</figcaption></figure><p>The nice thing about the log here is that it&#x27;s <strong>separate</strong> from the noisy heartbeat/remote-desktop log, so it&#x27;s lean and easy to read. You get the automation&#x27;s start time, the automation name (as the schedule ID), the temp script that was created, the command the operator ran, and the result before exit.</p><figure><img src="/assets/research/action1-forensics-windows/img-58.png" alt="Lean per-run Run Script log" loading="lazy"><figcaption><b>Figure 58</b>Lean per-run Run Script log</figcaption></figure><h3 id="powershell-on-windows-basic-command">PowerShell on Windows (Basic Command)</h3><p>I used this:</p><pre class="has-copy"><span class="code-label">powershell</span><code>&quot;Action1 test $(Get-Date -Format o)&quot; | Out-File C:\users\public\test2.txt
 whoami
-hostname`}</CodeBlock>
-                                <Img src="img-59.png" alt="PowerShell basic command in Run Script" caption="Figure 59" />
-                                <p className="text-gray-700 leading-relaxed">
-                                    As expected, when PowerShell executes external binaries like <C>whoami</C> and <C>hostname</C>, they show up as <B>children of <C>powershell.exe</C></B>. Same overall pattern as the Command case, except there's <B>no <C>.cmd</C> script</B> this time, because <C>action1_agent.exe</C> uses PowerShell to run the commands directly.
-                                </p>
-                                <Img src="img-60.png" alt="whoami and hostname as children of powershell.exe 1" caption="Figure 60" />
-                                <Img src="img-61.png" alt="whoami and hostname as children of powershell.exe 2" caption="Figure 61" />
-                                <Img src="img-62.png" alt="PowerShell basic command process tree" caption="Figure 62" />
-                            </SubSection>
-
-                            <SubSection title="PowerShell on Windows (Cmdlet)">
-                                <p className="text-gray-700 leading-relaxed">
-                                    I ran these to confirm the behavior, and it matched: the dropped file, the log file, and the process tree all followed the same pattern as before.
-                                </p>
-                                <CodeBlock language="powershell">{`Get-CimInstance Win32_ComputerSystem | Select Manufacturer,Model,Domain,UserName | Format-List
+hostname</code></pre><figure><img src="/assets/research/action1-forensics-windows/img-59.png" alt="PowerShell basic command in Run Script" loading="lazy"><figcaption><b>Figure 59</b>PowerShell basic command in Run Script</figcaption></figure><p>As expected, when PowerShell executes external binaries like <code>whoami</code> and <code>hostname</code>, they show up as <strong>children of <code>powershell.exe</code></strong>. Same overall pattern as the Command case, except there&#x27;s <strong>no <code>.cmd</code> script</strong> this time, because <code>action1_agent.exe</code> uses PowerShell to run the commands directly.</p><figure><img src="/assets/research/action1-forensics-windows/img-60.png" alt="whoami and hostname as children of powershell.exe 1" loading="lazy"><figcaption><b>Figure 60</b>whoami and hostname as children of powershell.exe 1</figcaption></figure><figure><img src="/assets/research/action1-forensics-windows/img-61.png" alt="whoami and hostname as children of powershell.exe 2" loading="lazy"><figcaption><b>Figure 61</b>whoami and hostname as children of powershell.exe 2</figcaption></figure><figure><img src="/assets/research/action1-forensics-windows/img-62.png" alt="PowerShell basic command process tree" loading="lazy"><figcaption><b>Figure 62</b>PowerShell basic command process tree</figcaption></figure><h3 id="powershell-on-windows-cmdlet">PowerShell on Windows (Cmdlet)</h3><p>I ran these to confirm the behavior, and it matched: the dropped file, the log file, and the process tree all followed the same pattern as before.</p><pre class="has-copy"><span class="code-label">powershell</span><code>Get-CimInstance Win32_ComputerSystem | Select Manufacturer,Model,Domain,UserName | Format-List
 Get-LocalUser | Select Name,Enabled | Format-Table -Auto
 Get-LocalGroupMember Administrators -EA SilentlyContinue | Select Name
 Get-Process | Select -First 5 Name,Id | Format-Table -Auto
 Get-Service | ? Status -eq Running | Select -First 5 Name | Format-Table -Auto
 Get-NetIPConfiguration | Select InterfaceAlias,IPv4Address | Format-Table -Auto
-Get-NetTCPConnection -State Established -EA SilentlyContinue | Select -First 5 LocalAddress,RemoteAddress,RemotePort | Format-Table -Auto`}</CodeBlock>
-                                <Img src="img-63.png" alt="PowerShell cmdlet script run 1" caption="Figure 63" />
-                                <Img src="img-64.png" alt="PowerShell cmdlet script run 2" caption="Figure 64" />
-                            </SubSection>
+Get-NetTCPConnection -State Established -EA SilentlyContinue | Select -First 5 LocalAddress,RemoteAddress,RemotePort | Format-Table -Auto</code></pre><figure><img src="/assets/research/action1-forensics-windows/img-63.png" alt="PowerShell cmdlet script run 1" loading="lazy"><figcaption><b>Figure 63</b>PowerShell cmdlet script run 1</figcaption></figure><figure><img src="/assets/research/action1-forensics-windows/img-64.png" alt="PowerShell cmdlet script run 2" loading="lazy"><figcaption><b>Figure 64</b>PowerShell cmdlet script run 2</figcaption></figure><h3 id="script-library">Script Library</h3><p>One thing worth mentioning is the Script Library. It ships with templates. Some run with no parameters at all, like <strong>&quot;Enable Local Admin&quot;</strong> and <strong>&quot;Turn Off Windows Firewall.&quot;</strong> Others take parameters, like <strong>&quot;Local Password Reset&quot;</strong> and <strong>&quot;Download from the Internet.&quot;</strong> Operators can also add their own, which is exactly how the ScreenConnect-installer script in the Huntress blog got there.</p><figure><img src="/assets/research/action1-forensics-windows/img-65.png" alt="Script Library built-in templates" loading="lazy"><figcaption><b>Figure 65</b>Script Library built-in templates</figcaption></figure><figure><img src="/assets/research/action1-forensics-windows/img-66.png" alt="Script Library parameterized templates" loading="lazy"><figcaption><b>Figure 66</b>Script Library parameterized templates</figcaption></figure>
+</section>
 
-                            <SubSection title="Script Library">
-                                <p className="text-gray-700 leading-relaxed">
-                                    One thing worth mentioning is the Script Library. It ships with templates. Some run with no parameters at all, like <B>"Enable Local Admin"</B> and <B>"Turn Off Windows Firewall."</B> Others take parameters, like <B>"Local Password Reset"</B> and <B>"Download from the Internet."</B> Operators can also add their own, which is exactly how the ScreenConnect-installer script in the Huntress blog got there.
-                                </p>
-                                <Img src="img-65.png" alt="Script Library built-in templates" caption="Figure 65" />
-                                <Img src="img-66.png" alt="Script Library parameterized templates" caption="Figure 66" />
-                            </SubSection>
-                        </Section>
+<section id="deploy-software" aria-labelledby="deploy-software-h">
+<h2 id="deploy-software-h"><span class="num">05</span>Deploy Software &amp; P2P Distribution</h2>
+<p>Deploy Software is the other feature ripe for abuse: it remotely installs software on the target. That can be something straight out of Action1&#x27;s own repository, and plenty of those are abusable, like <strong>TeamViewer, Remote Desktop Manager, Splashtop Streamer, and TightVNC.</strong></p><figure><img src="/assets/research/action1-forensics-windows/img-67.png" alt="Action1 software repository with abusable apps" loading="lazy"><figcaption><b>Figure 67</b>Action1 software repository with abusable apps</figcaption></figure><p>An operator can also push <strong>vulnerable</strong> software, though I don&#x27;t see that as a strong attack path here. Action1 already runs as SYSTEM, so a local-privilege-escalation bug buys an attacker nothing they don&#x27;t already have.</p><figure><img src="/assets/research/action1-forensics-windows/img-68.png" alt="Pushing vulnerable software versions" loading="lazy"><figcaption><b>Figure 68</b>Pushing vulnerable software versions</figcaption></figure><p>Operators can build their own packages too. Action1 accepts <code>.msi</code>, <code>.cmd</code>, <code>.bat</code>, and <code>.ps1</code>, with a silent-install option.</p><figure><img src="/assets/research/action1-forensics-windows/img-69.png" alt="Custom package formats accepted" loading="lazy"><figcaption><b>Figure 69</b>Custom package formats accepted</figcaption></figure><figure><img src="/assets/research/action1-forensics-windows/img-70.png" alt="Silent install option for custom package" loading="lazy"><figcaption><b>Figure 70</b>Silent install option for custom package</figcaption></figure><p>To demo this, I deployed <strong>FileZilla Client.</strong></p><figure><img src="/assets/research/action1-forensics-windows/img-71.png" alt="FileZilla Client selected for deployment" loading="lazy"><figcaption><b>Figure 71</b>FileZilla Client selected for deployment</figcaption></figure><p>FileZilla ships as an EXE (setup) installer, and it runs as an automation. So we see the familiar <code>action1_agent.exe</code> spawned with the <code>schedule:</code> flag, and the installer running as its <strong>child process</strong>:</p><figure><img src="/assets/research/action1-forensics-windows/img-72.png" alt="FileZilla installer running as a child of action1_agent.exe" loading="lazy"><figcaption><b>Figure 72</b>FileZilla installer running as a child of action1_agent.exe</figcaption></figure><p>Like Run Script, it writes its <strong>own logs</strong> (separate from the heartbeat and remote-desktop logs), and there are automation files dropped in the <code>running_batches</code> folder. Those are basically temp files, deleted as soon as the automation finishes.</p><figure><img src="/assets/research/action1-forensics-windows/img-73.png" alt="running_batches temp automation files" loading="lazy"><figcaption><b>Figure 73</b>running_batches temp automation files</figcaption></figure><p>The interesting leftovers live in <code>package_downloads</code>. After the install, this folder keeps the installer/setup file plus a set of sidecar files:</p><ul><li>a <code>.json</code> with the installer&#x27;s filename and MD5,</li><li>a <code>.result</code> with the outcome (<code>OK</code> on success),</li><li>a <code>.metadata</code>, which is the bencode <strong>torrent</strong> file,</li><li>and a <code>.resume</code>, the full libtorrent download state.</li></ul><figure><img src="/assets/research/action1-forensics-windows/img-74.png" alt="package_downloads sidecar files" loading="lazy"><figcaption><b>Figure 74</b>package_downloads sidecar files</figcaption></figure><p>That <code>.metadata</code>/<code>.resume</code> pair is a nice tell: Action1 pulls installers using <strong>libtorrent</strong>. It&#x27;s not a free-for-all P2P swarm, though. The <code>.metadata</code> template lists a <code>localhost:6969</code> tracker that gets <strong>cleared at runtime</strong>, and the actual bytes come over HTTPS from Action1&#x27;s CDN web-seed (<code>eu-cdn.action1.com</code>, which fronts BunnyCDN). Peer endpoints only seed to each other when they already have the package.</p><figure><img src="/assets/research/action1-forensics-windows/img-75.png" alt="libtorrent metadata and CDN web-seed" loading="lazy"><figcaption><b>Figure 75</b>libtorrent metadata and CDN web-seed</figcaption></figure><p>The install also leaves a fingerprint in the Windows Firewall. The agent adds <strong>three inbound Allow rules</strong> for <code>action1_agent.exe</code>:</p><div class="table-wrap"><table><thead><tr><th scope="col">Rule Name</th><th scope="col">Direction</th><th scope="col">Action</th><th scope="col">Local Port</th><th scope="col">Program</th></tr></thead><tbody><tr><td>Action1 Agent (TCP-In)</td><td>In</td><td>Allow</td><td>22551</td><td>C:\Windows\Action1\action1_agent.exe</td></tr><tr><td>Action1 Agent (UDP-In)</td><td>In</td><td>Allow</td><td>22551</td><td>C:\Windows\Action1\action1_agent.exe</td></tr><tr><td>Action1 Agent LPD (UDP-In)</td><td>In</td><td>Allow</td><td>6771</td><td>C:\Windows\Action1\action1_agent.exe</td></tr></tbody></table></div><p>That 6771 is the giveaway. It&#x27;s the <strong>BitTorrent Local Peer Discovery</strong> port (multicast <code>239.192.152.143:6771</code>), and &quot;LPD&quot; in the rule name stands for Local Peer Discovery. So on a network with several Action1 agents, they find each other over 6771 and pull packages from a nearby peer on 22551 instead of hammering the CDN. If you see inbound <code>6771/udp</code> and <code>22551</code> tied to <code>action1_agent.exe</code>, that&#x27;s Action1&#x27;s P2P distribution, and it&#x27;s a separate signal from the <code>package_downloads</code> files on disk. (Don&#x27;t confuse 22551 inbound with the 22543 the agent uses outbound for C2. Different channels.)</p><p>Who adds these rules, and when? Not the MSI, and not at install. I only found them in the <strong>Deploy Software</strong> capture, not the install one, and that lines up with a string in the binary: <code>Checking firewall rules for file downloader</code>. The agent sets them up the first time it needs its P2P downloader, which is the first deploy.</p><p>Procmon has the whole sequence. The install run captured <code>action1_agent.exe</code>, <code>msiexec.exe</code>, and <code>svchost.exe</code> in full and shows <strong>zero</strong> firewall activity. The deploy run shows <code>action1_agent.exe</code> loading <code>FirewallAPI.dll</code>, then the Windows Firewall service (<code>svchost.exe</code> / MpsSvc) writing the three rule GUIDs into the registry on the agent&#x27;s behalf:</p><figure><img src="/assets/research/action1-forensics-windows/img-76.png" alt="Procmon FirewallAPI.dll load and MpsSvc registry write" loading="lazy"><figcaption><b>Figure 76</b>Procmon FirewallAPI.dll load and MpsSvc registry write</figcaption></figure><p>A beat later the agent actually uses it, and Procmon catches the Local Peer Discovery going out:</p><figure><img src="/assets/research/action1-forensics-windows/img-77.png" alt="Local Peer Discovery multicast going out" loading="lazy"><figcaption><b>Figure 77</b>Local Peer Discovery multicast going out</figcaption></figure><div class="callout callout-warn"><b>Caveat</b><p>The agent drives the <strong>Windows Firewall COM API</strong> (<code>INetFwPolicy2</code>), and MpsSvc does the registry write. Detection consequence: the rule creation shows up as <code>svchost</code>, not <code>action1_agent.exe</code>, and a stock SwiftOnSecurity Sysmon config won&#x27;t log it at all (no <code>netsh</code>, and the <code>FirewallRules</code> registry path isn&#x27;t in scope). To catch this you want the Windows Firewall operational log (Event 2004, &quot;a rule was added&quot;) or the outbound 6771 multicast to <code>239.192.152.143</code>, not Sysmon.</p></div><p>The rule&#x27;s own description, pulled from the binary, spells out why it exists:</p><div class="callout callout-note"><b>Note</b><p>Allows Action1 agent to accept connections from other Action1 agents within your organization to share downloaded applications and minimize external bandwidth.</p></div><p>While you&#x27;re in those strings, one more thing stands out: the agent also carries code to query the default firewall blocking state and to <code>unblock all inbound traffic in firewall settings</code>. I didn&#x27;t see it fire during my captures, but a management agent that can flip the host firewall&#x27;s inbound posture is worth keeping in the back of your mind.</p><p>Because the agent owns these rules and the MSI never registered them, they <strong>outlive the agent</strong>. A box that had Action1 removed can still carry three <code>Action1 Agent*</code> firewall rules pointing at an <code>action1_agent.exe</code> that no longer exists. Windows only prunes them once that binary is actually deleted. A firewall rule with no file behind it is a quiet little tombstone.</p><p>Now the logs, and here&#x27;s a small surprise: the deploy generates <strong>three</strong> separate log files, one per step of the automation.</p><p><strong>First</strong>, before the setup file is even downloaded, the agent runs a script to check whether the same software is already present.</p><figure><img src="/assets/research/action1-forensics-windows/img-78.png" alt="Deploy log step 1, check existing software" loading="lazy"><figcaption><b>Figure 78</b>Deploy log step 1, check existing software</figcaption></figure><p><strong>Second</strong>, it checks the deployment requirements.</p><figure><img src="/assets/research/action1-forensics-windows/img-79.png" alt="Deploy log step 2, check requirements" loading="lazy"><figcaption><b>Figure 79</b>Deploy log step 2, check requirements</figcaption></figure><p><strong>Third</strong>, the final log records the install itself: it waits for the download to complete, then runs the setup. (The actual torrent download is logged in the main heartbeat log, not this one.)</p><figure><img src="/assets/research/action1-forensics-windows/img-80.png" alt="Deploy log step 3, install" loading="lazy"><figcaption><b>Figure 80</b>Deploy log step 3, install</figcaption></figure><div class="callout callout-key"><b>Key point</b><p>For responders, the key point: <strong>the <code>package_downloads</code> payload does not survive an agent uninstall.</strong> The MSI wipes that folder. If you&#x27;re working an IR case on a box where Action1 was later removed, grab <code>C:\Windows\Action1\</code> before touching the uninstall, or that installer (and its MD5) is gone. More on that in the removal section.</p></div>
+</section>
 
-                        {/* ═══ DEPLOY SOFTWARE & P2P ═══ */}
-                        <Section id="deploy-software" title="Deploy Software & P2P Distribution" icon="FolderOpen">
-                            <p className="text-gray-700 leading-relaxed">
-                                Deploy Software is the other feature ripe for abuse: it remotely installs software on the target. That can be something straight out of Action1's own repository, and plenty of those are abusable, like <B>TeamViewer, Remote Desktop Manager, Splashtop Streamer, and TightVNC.</B>
-                            </p>
-                            <Img src="img-67.png" alt="Action1 software repository with abusable apps" caption="Figure 67" />
-                            <p className="text-gray-700 leading-relaxed">
-                                An operator can also push <B>vulnerable</B> software, though I don't see that as a strong attack path here. Action1 already runs as SYSTEM, so a local-privilege-escalation bug buys an attacker nothing they don't already have.
-                            </p>
-                            <Img src="img-68.png" alt="Pushing vulnerable software versions" caption="Figure 68" />
-                            <p className="text-gray-700 leading-relaxed">
-                                Operators can build their own packages too. Action1 accepts <C>.msi</C>, <C>.cmd</C>, <C>.bat</C>, and <C>.ps1</C>, with a silent-install option.
-                            </p>
-                            <Img src="img-69.png" alt="Custom package formats accepted" caption="Figure 69" />
-                            <Img src="img-70.png" alt="Silent install option for custom package" caption="Figure 70" />
-                            <p className="text-gray-700 leading-relaxed">
-                                To demo this, I deployed <B>FileZilla Client.</B>
-                            </p>
-                            <Img src="img-71.png" alt="FileZilla Client selected for deployment" caption="Figure 71" />
-                            <p className="text-gray-700 leading-relaxed">
-                                FileZilla ships as an EXE (setup) installer, and it runs as an automation. So we see the familiar <C>action1_agent.exe</C> spawned with the <C>schedule:</C> flag, and the installer running as its <B>child process</B>:
-                            </p>
-                            <Img src="img-72.png" alt="FileZilla installer running as a child of action1_agent.exe" caption="Figure 72" />
-                            <p className="text-gray-700 leading-relaxed">
-                                Like Run Script, it writes its <B>own logs</B> (separate from the heartbeat and remote-desktop logs), and there are automation files dropped in the <C>running_batches</C> folder. Those are basically temp files, deleted as soon as the automation finishes.
-                            </p>
-                            <Img src="img-73.png" alt="running_batches temp automation files" caption="Figure 73" />
-                            <p className="text-gray-700 leading-relaxed">
-                                The interesting leftovers live in <C>package_downloads</C>. After the install, this folder keeps the installer/setup file plus a set of sidecar files:
-                            </p>
-                            <ul className="list-disc list-outside ml-5 space-y-1 text-gray-700">
-                                <li>a <C>.json</C> with the installer's filename and MD5,</li>
-                                <li>a <C>.result</C> with the outcome (<C>OK</C> on success),</li>
-                                <li>a <C>.metadata</C>, which is the bencode <B>torrent</B> file,</li>
-                                <li>and a <C>.resume</C>, the full libtorrent download state.</li>
-                            </ul>
-                            <Img src="img-74.png" alt="package_downloads sidecar files" caption="Figure 74" />
-                            <p className="text-gray-700 leading-relaxed">
-                                That <C>.metadata</C>/<C>.resume</C> pair is a nice tell: Action1 pulls installers using <B>libtorrent</B>. It's not a free-for-all P2P swarm, though. The <C>.metadata</C> template lists a <C>localhost:6969</C> tracker that gets <B>cleared at runtime</B>, and the actual bytes come over HTTPS from Action1's CDN web-seed (<C>eu-cdn.action1.com</C>, which fronts BunnyCDN). Peer endpoints only seed to each other when they already have the package.
-                            </p>
-                            <Img src="img-75.png" alt="libtorrent metadata and CDN web-seed" caption="Figure 75" />
-                            <p className="text-gray-700 leading-relaxed">
-                                The install also leaves a fingerprint in the Windows Firewall. The agent adds <B>three inbound Allow rules</B> for <C>action1_agent.exe</C>:
-                            </p>
-                            <Table
-                                headers={['Rule Name', 'Direction', 'Action', 'Local Port', 'Program']}
-                                rows={[
-                                    ['Action1 Agent (TCP-In)', 'In', 'Allow', '22551', 'C:\\Windows\\Action1\\action1_agent.exe'],
-                                    ['Action1 Agent (UDP-In)', 'In', 'Allow', '22551', 'C:\\Windows\\Action1\\action1_agent.exe'],
-                                    ['Action1 Agent LPD (UDP-In)', 'In', 'Allow', '6771', 'C:\\Windows\\Action1\\action1_agent.exe'],
-                                ]}
-                            />
-                            <p className="text-gray-700 leading-relaxed">
-                                That 6771 is the giveaway. It's the <B>BitTorrent Local Peer Discovery</B> port (multicast <C>239.192.152.143:6771</C>), and "LPD" in the rule name stands for Local Peer Discovery. So on a network with several Action1 agents, they find each other over 6771 and pull packages from a nearby peer on 22551 instead of hammering the CDN. If you see inbound <C>6771/udp</C> and <C>22551</C> tied to <C>action1_agent.exe</C>, that's Action1's P2P distribution, and it's a separate signal from the <C>package_downloads</C> files on disk. (Don't confuse 22551 inbound with the 22543 the agent uses outbound for C2. Different channels.)
-                            </p>
-                            <p className="text-gray-700 leading-relaxed">
-                                Who adds these rules, and when? Not the MSI, and not at install. I only found them in the <B>Deploy Software</B> capture, not the install one, and that lines up with a string in the binary: <C>Checking firewall rules for file downloader</C>. The agent sets them up the first time it needs its P2P downloader, which is the first deploy.
-                            </p>
-                            <p className="text-gray-700 leading-relaxed">
-                                Procmon has the whole sequence. The install run captured <C>action1_agent.exe</C>, <C>msiexec.exe</C>, and <C>svchost.exe</C> in full and shows <B>zero</B> firewall activity. The deploy run shows <C>action1_agent.exe</C> loading <C>FirewallAPI.dll</C>, then the Windows Firewall service (<C>svchost.exe</C> / MpsSvc) writing the three rule GUIDs into the registry on the agent's behalf:
-                            </p>
-                            <Img src="img-76.png" alt="Procmon FirewallAPI.dll load and MpsSvc registry write" caption="Figure 76" />
-                            <p className="text-gray-700 leading-relaxed">
-                                A beat later the agent actually uses it, and Procmon catches the Local Peer Discovery going out:
-                            </p>
-                            <Img src="img-77.png" alt="Local Peer Discovery multicast going out" caption="Figure 77" />
-                            <Callout type="warning">
-                                <p>The agent drives the <B>Windows Firewall COM API</B> (<C>INetFwPolicy2</C>), and MpsSvc does the registry write. Detection consequence: the rule creation shows up as <C>svchost</C>, not <C>action1_agent.exe</C>, and a stock SwiftOnSecurity Sysmon config won't log it at all (no <C>netsh</C>, and the <C>FirewallRules</C> registry path isn't in scope). To catch this you want the Windows Firewall operational log (Event 2004, "a rule was added") or the outbound 6771 multicast to <C>239.192.152.143</C>, not Sysmon.</p>
-                            </Callout>
-                            <p className="text-gray-700 leading-relaxed">
-                                The rule's own description, pulled from the binary, spells out why it exists:
-                            </p>
-                            <Callout type="info">
-                                <p>Allows Action1 agent to accept connections from other Action1 agents within your organization to share downloaded applications and minimize external bandwidth.</p>
-                            </Callout>
-                            <p className="text-gray-700 leading-relaxed">
-                                While you're in those strings, one more thing stands out: the agent also carries code to query the default firewall blocking state and to <C>unblock all inbound traffic in firewall settings</C>. I didn't see it fire during my captures, but a management agent that can flip the host firewall's inbound posture is worth keeping in the back of your mind.
-                            </p>
-                            <p className="text-gray-700 leading-relaxed">
-                                Because the agent owns these rules and the MSI never registered them, they <B>outlive the agent</B>. A box that had Action1 removed can still carry three <C>Action1 Agent*</C> firewall rules pointing at an <C>action1_agent.exe</C> that no longer exists. Windows only prunes them once that binary is actually deleted. A firewall rule with no file behind it is a quiet little tombstone.
-                            </p>
-                            <p className="text-gray-700 leading-relaxed">
-                                Now the logs, and here's a small surprise: the deploy generates <B>three</B> separate log files, one per step of the automation.
-                            </p>
-                            <p className="text-gray-700 leading-relaxed">
-                                <B>First</B>, before the setup file is even downloaded, the agent runs a script to check whether the same software is already present.
-                            </p>
-                            <Img src="img-78.png" alt="Deploy log step 1, check existing software" caption="Figure 78" />
-                            <p className="text-gray-700 leading-relaxed">
-                                <B>Second</B>, it checks the deployment requirements.
-                            </p>
-                            <Img src="img-79.png" alt="Deploy log step 2, check requirements" caption="Figure 79" />
-                            <p className="text-gray-700 leading-relaxed">
-                                <B>Third</B>, the final log records the install itself: it waits for the download to complete, then runs the setup. (The actual torrent download is logged in the main heartbeat log, not this one.)
-                            </p>
-                            <Img src="img-80.png" alt="Deploy log step 3, install" caption="Figure 80" />
-                            <Callout type="tip">
-                                <p>For responders, the key point: <B>the <C>package_downloads</C> payload does not survive an agent uninstall.</B> The MSI wipes that folder. If you're working an IR case on a box where Action1 was later removed, grab <C>C:\Windows\Action1\</C> before touching the uninstall, or that installer (and its MD5) is gone. More on that in the removal section.</p>
-                            </Callout>
-                        </Section>
+<section id="other-features" aria-labelledby="other-features-h">
+<h2 id="other-features-h"><span class="num">06</span>A Few Other Features</h2>
+<p>Action1 has plenty of IT-admin conveniences. One is the <strong>deployer</strong>: drop it into an Active Directory environment and it auto-discovers endpoints that don&#x27;t have the agent yet and installs it, chugging along until it hits your license cap or runs out of new machines. I haven&#x27;t seen this abused at scale, probably because it&#x27;s noisy and needs Domain Admin, but it&#x27;s good to know it exists.</p><figure><img src="/assets/research/action1-forensics-windows/img-81.png" alt="Action1 AD deployer auto-discovery" loading="lazy"><figcaption><b>Figure 81</b>Action1 AD deployer auto-discovery</figcaption></figure><p>And because Action1 is a vulnerability-management platform, it comes with reports and dashboards. For an operator, that means a pile of juicy inventory data served up without running a single noisy automation on the endpoints.</p><figure><img src="/assets/research/action1-forensics-windows/img-82.png" alt="Action1 reports and dashboards" loading="lazy"><figcaption><b>Figure 82</b>Action1 reports and dashboards</figcaption></figure><figure><img src="/assets/research/action1-forensics-windows/img-83.png" alt="Inventory data available to an operator" loading="lazy"><figcaption><b>Figure 83</b>Inventory data available to an operator</figcaption></figure>
+</section>
 
-                        {/* ═══ OTHER FEATURES ═══ */}
-                        <Section id="other-features" title="A Few Other Features" icon="Server">
-                            <p className="text-gray-700 leading-relaxed">
-                                Action1 has plenty of IT-admin conveniences. One is the <B>deployer</B>: drop it into an Active Directory environment and it auto-discovers endpoints that don't have the agent yet and installs it, chugging along until it hits your license cap or runs out of new machines. I haven't seen this abused at scale, probably because it's noisy and needs Domain Admin, but it's good to know it exists.
-                            </p>
-                            <Img src="img-81.png" alt="Action1 AD deployer auto-discovery" caption="Figure 81" />
-                            <p className="text-gray-700 leading-relaxed">
-                                And because Action1 is a vulnerability-management platform, it comes with reports and dashboards. For an operator, that means a pile of juicy inventory data served up without running a single noisy automation on the endpoints.
-                            </p>
-                            <Img src="img-82.png" alt="Action1 reports and dashboards" caption="Figure 82" />
-                            <Img src="img-83.png" alt="Inventory data available to an operator" caption="Figure 83" />
-                        </Section>
+<section id="removal" aria-labelledby="removal-h">
+<h2 id="removal-h"><span class="num">07</span>Removal: What Survives</h2>
+<p>Once an operator wraps up (having, say, deployed another RMM or their own implant), they can <strong>remotely uninstall</strong> the Action1 agent from the target. That strips out some of the juicy artifacts, but not all of them. Let&#x27;s see what survives.</p><figure><img src="/assets/research/action1-forensics-windows/img-84.png" alt="Remote uninstall from the console 1" loading="lazy"><figcaption><b>Figure 84</b>Remote uninstall from the console 1</figcaption></figure><figure><img src="/assets/research/action1-forensics-windows/img-85.png" alt="Remote uninstall from the console 2" loading="lazy"><figcaption><b>Figure 85</b>Remote uninstall from the console 2</figcaption></figure><p>First, the <code>C:\Windows\Action1</code> folder is still there, but down to just <strong>two</strong> folders. The good news: one of them is <code>logs</code>, our main resource when working an Action1 case.</p><figure><img src="/assets/research/action1-forensics-windows/img-86.png" alt="Action1 folder reduced to two folders after uninstall" loading="lazy"><figcaption><b>Figure 86</b>Action1 folder reduced to two folders after uninstall</figcaption></figure><p>There&#x27;s also a <strong>new</strong> log file created by the uninstall itself.</p><figure><img src="/assets/research/action1-forensics-windows/img-87.png" alt="New uninstall log file" loading="lazy"><figcaption><b>Figure 87</b>New uninstall log file</figcaption></figure><p>Here&#x27;s what the uninstall actually does. It spawns a PowerShell process that runs <code>msiexec</code> to kick off the removal, roughly:</p><pre class="has-copy"><span class="code-label">powershell</span><code>msiexec /X &quot;{E6D8B066-2E74-458F-9111-24857C1C627A}&quot; /quiet /qn /norestart /lv* &quot;C:\Windows\Action1\logs\agent_install_&lt;UNIXTIMESTAMP&gt;.log&quot; ALLOWRESTRICTEDVERSIONS=1</code></pre><p>That <code>/lv*</code> sets the MSI log path, so yes, a file named <code>agent_install_*</code> is actually the <strong>uninstall</strong> log. Don&#x27;t let the name fool you. That first <code>msiexec</code> invokes another, which eventually calls <code>action1_agent.exe</code> with the <code>uninstall-msi</code> flag to run the cleanup. The cleanup:</p><ul><li>stops and deletes the <code>A1Agent</code> service,</li><li>removes the WER (Windows Error Reporting) registry values for the agent binaries,</li><li>and deletes everything inside <code>C:\Windows\Action1</code> <strong>except <code>CrashDumps</code> and <code>logs</code>.</strong></li></ul><figure><img src="/assets/research/action1-forensics-windows/img-88.png" alt="Uninstall cleanup removes files except logs and CrashDumps" loading="lazy"><figcaption><b>Figure 88</b>Uninstall cleanup removes files except logs and CrashDumps</figcaption></figure><p>Now the useful part. Because the uninstall logs its own file-removal operations, <strong>you can still see which software was deployed via Action1 even after it&#x27;s been removed.</strong> The deleted payload is gone, but the log remembers its name.</p><figure><img src="/assets/research/action1-forensics-windows/img-89.png" alt="Uninstall log records deployed software name" loading="lazy"><figcaption><b>Figure 89</b>Uninstall log records deployed software name</figcaption></figure><p>The registry key holding the agent info, including the operator&#x27;s <strong>org ID</strong>, also gets removed. Don&#x27;t panic, though: we can still pair the <strong>agent GUID</strong> with the <strong>org ID</strong> recovered from the log to contact Action1&#x27;s team.</p><figure><img src="/assets/research/action1-forensics-windows/img-90.png" alt="Registry key removed but IDs recoverable from log" loading="lazy"><figcaption><b>Figure 90</b>Registry key removed but IDs recoverable from log</figcaption></figure><p>So even though <code>what_is_this.txt</code> and the registry key are gone, the <strong>log file still records the IDs</strong>. Grab those for your report if you&#x27;re planning to pursue legal action.</p><figure><img src="/assets/research/action1-forensics-windows/img-91.png" alt="Log file retains customer and agent IDs" loading="lazy"><figcaption><b>Figure 91</b>Log file retains customer and agent IDs</figcaption></figure><p>Last one. To timestamp the uninstall and correlate it against the Action1 logs, look at the <strong>same MsiInstaller event chain</strong> in the Application log as the install, except the details now describe a <strong>package removal</strong> instead of an installation.</p><figure><img src="/assets/research/action1-forensics-windows/img-92.png" alt="MsiInstaller event chain for the removal" loading="lazy"><figcaption><b>Figure 92</b>MsiInstaller event chain for the removal</figcaption></figure>
+</section>
 
-                        {/* ═══ REMOVAL: WHAT SURVIVES ═══ */}
-                        <Section id="removal" title="Removal: What Survives" icon="Search">
-                            <p className="text-gray-700 leading-relaxed">
-                                Once an operator wraps up (having, say, deployed another RMM or their own implant), they can <B>remotely uninstall</B> the Action1 agent from the target. That strips out some of the juicy artifacts, but not all of them. Let's see what survives.
-                            </p>
-                            <Img src="img-84.png" alt="Remote uninstall from the console 1" caption="Figure 84" />
-                            <Img src="img-85.png" alt="Remote uninstall from the console 2" caption="Figure 85" />
-                            <p className="text-gray-700 leading-relaxed">
-                                First, the <C>C:\Windows\Action1</C> folder is still there, but down to just <B>two</B> folders. The good news: one of them is <C>logs</C>, our main resource when working an Action1 case.
-                            </p>
-                            <Img src="img-86.png" alt="Action1 folder reduced to two folders after uninstall" caption="Figure 86" />
-                            <p className="text-gray-700 leading-relaxed">
-                                There's also a <B>new</B> log file created by the uninstall itself.
-                            </p>
-                            <Img src="img-87.png" alt="New uninstall log file" caption="Figure 87" />
-                            <p className="text-gray-700 leading-relaxed">
-                                Here's what the uninstall actually does. It spawns a PowerShell process that runs <C>msiexec</C> to kick off the removal, roughly:
-                            </p>
-                            <CodeBlock language="powershell">{`msiexec /X "{E6D8B066-2E74-458F-9111-24857C1C627A}" /quiet /qn /norestart /lv* "C:\\Windows\\Action1\\logs\\agent_install_<UNIXTIMESTAMP>.log" ALLOWRESTRICTEDVERSIONS=1`}</CodeBlock>
-                            <p className="text-gray-700 leading-relaxed">
-                                That <C>/lv*</C> sets the MSI log path, so yes, a file named <C>agent_install_*</C> is actually the <B>uninstall</B> log. Don't let the name fool you. That first <C>msiexec</C> invokes another, which eventually calls <C>action1_agent.exe</C> with the <C>uninstall-msi</C> flag to run the cleanup. The cleanup:
-                            </p>
-                            <ul className="list-disc list-outside ml-5 space-y-1 text-gray-700">
-                                <li>stops and deletes the <C>A1Agent</C> service,</li>
-                                <li>removes the WER (Windows Error Reporting) registry values for the agent binaries,</li>
-                                <li>and deletes everything inside <C>C:\Windows\Action1</C> <B>except <C>CrashDumps</C> and <C>logs</C>.</B></li>
-                            </ul>
-                            <Img src="img-88.png" alt="Uninstall cleanup removes files except logs and CrashDumps" caption="Figure 88" />
-                            <p className="text-gray-700 leading-relaxed">
-                                Now the useful part. Because the uninstall logs its own file-removal operations, <B>you can still see which software was deployed via Action1 even after it's been removed.</B> The deleted payload is gone, but the log remembers its name.
-                            </p>
-                            <Img src="img-89.png" alt="Uninstall log records deployed software name" caption="Figure 89" />
-                            <p className="text-gray-700 leading-relaxed">
-                                The registry key holding the agent info, including the operator's <B>org ID</B>, also gets removed. Don't panic, though: we can still pair the <B>agent GUID</B> with the <B>org ID</B> recovered from the log to contact Action1's team.
-                            </p>
-                            <Img src="img-90.png" alt="Registry key removed but IDs recoverable from log" caption="Figure 90" />
-                            <p className="text-gray-700 leading-relaxed">
-                                So even though <C>what_is_this.txt</C> and the registry key are gone, the <B>log file still records the IDs</B>. Grab those for your report if you're planning to pursue legal action.
-                            </p>
-                            <Img src="img-91.png" alt="Log file retains customer and agent IDs" caption="Figure 91" />
-                            <p className="text-gray-700 leading-relaxed">
-                                Last one. To timestamp the uninstall and correlate it against the Action1 logs, look at the <B>same MsiInstaller event chain</B> in the Application log as the install, except the details now describe a <B>package removal</B> instead of an installation.
-                            </p>
-                            <Img src="img-92.png" alt="MsiInstaller event chain for the removal" caption="Figure 92" />
-                        </Section>
-
-                        {/* ═══ FORENSIC ARTIFACT SUMMARY ═══ */}
-                        <Section id="summary" title="Forensic Artifact Summary" icon="Database">
-                            <p className="text-gray-700 leading-relaxed">Let's tie it together.</p>
-
-                            <SubSection title="Installation & Proof of Existence">
-                                <ul className="list-disc list-outside ml-5 space-y-2 text-gray-700">
-                                    <li><B>Path:</B> <C>C:\Windows\Action1\</C>. Installing into <C>C:\Windows\</C> is unusual on its own and a strong signal.</li>
-                                    <li><B>Registry:</B> <C>HKLM\SOFTWARE\WOW6432Node\Action1</C>. Agent config, certificate, customer/org ID, agent GUID (<C>agent.guid</C>), hardware ID (<C>system.id</C>), disk serial.</li>
-                                    <li><B>Service:</B> <C>A1Agent</C> (display name "Action1 Agent"), Auto start, SYSTEM → <C>C:\Windows\Action1\action1_agent.exe service</C>.</li>
-                                    <li><B>Binaries:</B> <C>action1_agent.exe</C> (the agent), <C>action1_remote.exe</C> (TightVNC remote server), plus <C>7z.dll</C> and <C>sas.dll</C>.</li>
-                                    <li><B>Installer:</B> <C>action1_agent(&lt;ORG&gt;).msi</C> (the filename embeds the org name), signed by <B>Sectigo</B>, signer <B>Action1 Corporation</B>, product code <C>{'{E6D8B066-2E74-458F-9111-24857C1C627A}'}</C>.</li>
-                                    <li><B>Event logs:</B> Application/MsiInstaller <B>1040, 1042, 11707, 1033</B> (product "Action1 Agent"); System <B>7045</B> (service "Action1 Agent").</li>
-                                    <li><B>Marker files:</B> <C>first_install</C> (install time, UTC), <C>previousUser.txt</C> (installing admin), <C>what_is_this.txt</C> (org ID), verbose <C>logs\*.log</C> (Customer ID + agent/service ID + endpoint inventory).</li>
-                                </ul>
-                            </SubSection>
-
-                            <SubSection title="Network">
-                                <ul className="list-disc list-outside ml-5 space-y-2 text-gray-700">
-                                    <li>Install-time pull from Cloudflare, <C>104.18.38.233</C> (AS13335).</li>
-                                    <li>Persistent C2 to <C>server.&lt;region&gt;.action1.com</C> (AWS; EU tenant here), the always-on agent channel, 443 plus high port <C>22543</C> outbound.</li>
-                                    <li>Remote-session relay <C>relay.&lt;region&gt;.action1.com</C> (443), only during remote desktop.</li>
-                                    <li>Deploy payloads over <C>eu-cdn.action1.com</C> (BunnyCDN web-seed), 443.</li>
-                                    <li>LAN P2P: inbound <C>22551</C> (TCP/UDP, peer transfer) and <C>6771/udp</C> (BitTorrent LSD, multicast <C>239.192.152.143</C>) from <C>action1_agent.exe</C>.</li>
-                                </ul>
-                            </SubSection>
-
-                            <SubSection title="Remote Desktop (VNC / TightVNC)">
-                                <ul className="list-disc list-outside ml-5 space-y-2 text-gray-700">
-                                    <li><C>action1_agent.exe monitorcount</C> (display enumeration, re-runs ~60s).</li>
-                                    <li><C>action1_remote.exe</C> chain: <C>controlservice -slave</C> → <C>queryconnection -peer 127.0.0.1 -accept -timeout 15</C> (15s consent, auto-accept) → <C>desktopserver … -shmemname Global\&lt;id&gt;</C> (screen goes live).</li>
-                                    <li>Teardown: <C>action1_remote.exe -controlservice -shutdown</C>.</li>
-                                    <li>Log messages: <C>REMOTE_SESSION_CONNECT</C>, <C>REMOTE_SESSION_CLOSE</C>, <C>HEARTBEAT_ACK</C>. Pair the <B>log</B> (transport up) with the <B>process</B> (screen live) for an accurate timeline.</li>
-                                </ul>
-                            </SubSection>
-
-                            <SubSection title="Run Script">
-                                <ul className="list-disc list-outside ml-5 space-y-2 text-gray-700">
-                                    <li><C>action1_agent.exe schedule:&lt;automation&gt;_&lt;unixts&gt; runaction:N</C> spawning <C>cmd.exe</C> (Command) or <C>powershell.exe</C> (PowerShell).</li>
-                                    <li>Temp script in <C>C:\Windows\Action1\scripts\</C> and the output file, <B>both deleted</B> after upload.</li>
-                                    <li>Persistent remnants: dedicated <C>logs\*.log</C> (script + result) and <C>batch_data\&lt;automation&gt;_&lt;unixts&gt;.data</C>.</li>
-                                </ul>
-                            </SubSection>
-
-                            <SubSection title="Deploy Software">
-                                <ul className="list-disc list-outside ml-5 space-y-2 text-gray-700">
-                                    <li><C>action1_agent.exe schedule:</C> with the installer running as a <B>child</B> process.</li>
-                                    <li><C>running_batches\</C> temp files, deleted on completion.</li>
-                                    <li><C>package_downloads\</C>: installer + <C>.json</C> (name + MD5), <C>.result</C>, <C>.metadata</C> (torrent), <C>.resume</C> (libtorrent state). <B>Deleted on agent uninstall, so preserve it first.</B></li>
-                                    <li><B>Three</B> per-run logs: check-existing → check-requirements → install.</li>
-                                    <li>Three inbound firewall rules (<C>Action1 Agent (TCP-In)</C>, <C>(UDP-In)</C>, <C>LPD (UDP-In)</C>) on 22551 and 6771, added by the agent via <C>INetFwPolicy2</C>, written by MpsSvc, not the MSI.</li>
-                                </ul>
-                            </SubSection>
-
-                            <SubSection title="Uninstall / What Survives">
-                                <ul className="list-disc list-outside ml-5 space-y-2 text-gray-700">
-                                    <li><C>msiexec /X "{'{E6D8B066-…}'}"</C> → <C>action1_agent.exe uninstall-msi</C>.</li>
-                                    <li>Removes: <C>A1Agent</C> service, WER registry values, the <C>Action1</C> registry key, and everything under <C>C:\Windows\Action1</C> <B>except <C>logs</C> and <C>CrashDumps</C>.</B></li>
-                                    <li><B>Survives:</B> <C>C:\Windows\Action1\logs\</C> (including the <C>agent_install_&lt;ts&gt;.log</C> uninstall log, your record of Customer ID, agent ID, deployed payloads, and the removal timeline) and <C>CrashDumps\</C>.</li>
-                                    <li><B>Also survives:</B> the three <C>Action1 Agent*</C> inbound firewall rules (TCP/UDP 22551, UDP 6771). The MSI leaves them behind; Windows only prunes them once <C>action1_agent.exe</C> is gone. A firewall rule pointing at a missing <C>action1_agent.exe</C> is a clean tell of prior Action1.</li>
-                                    <li>Application/MsiInstaller event chain repeats for the <B>removal</B>.</li>
-                                </ul>
-                            </SubSection>
-
-                            <p className="text-gray-700 leading-relaxed">
-                                That's the tour. Preserve <C>C:\Windows\Action1\</C> before anyone touches the uninstall, lean on the verbose logs, and remember the two IDs (Customer ID and agent GUID) if the case is heading toward takedown or legal action. Thanks for reading, see you on the next one. ✌️
-                            </p>
-                        </Section>
-
-                        <div className="soc-ft">
-                            <a href="/research/index.html" style={{color:'var(--soc-ink4)',textDecoration:'none'}}>← ALL RESEARCH</a>
-                            <span style={{margin:'0 12px'}}>|</span>
-                            <a href="#" style={{color:'var(--soc-ink4)',textDecoration:'none'}}>↑ BACK TO TOP</a>
-                        </div>
-                    </main>
-                </div>
-            );
-        };
-
-        ReactDOM.createRoot(document.getElementById('root')).render(<App />);
-    </script>
+<section id="summary" aria-labelledby="summary-h">
+<h2 id="summary-h"><span class="num">08</span>Forensic Artifact Summary</h2>
+<p>Let&#x27;s tie it together.</p><h3 id="installation-proof-of-existence">Installation &amp; Proof of Existence</h3><ul><li><strong>Path:</strong> <code>C:\Windows\Action1\</code>. Installing into <code>C:\Windows\</code> is unusual on its own and a strong signal.</li><li><strong>Registry:</strong> <code>HKLM\SOFTWARE\WOW6432Node\Action1</code>. Agent config, certificate, customer/org ID, agent GUID (<code>agent.guid</code>), hardware ID (<code>system.id</code>), disk serial.</li><li><strong>Service:</strong> <code>A1Agent</code> (display name &quot;Action1 Agent&quot;), Auto start, SYSTEM → <code>C:\Windows\Action1\action1_agent.exe service</code>.</li><li><strong>Binaries:</strong> <code>action1_agent.exe</code> (the agent), <code>action1_remote.exe</code> (TightVNC remote server), plus <code>7z.dll</code> and <code>sas.dll</code>.</li><li><strong>Installer:</strong> <code>action1_agent(&lt;ORG&gt;).msi</code> (the filename embeds the org name), signed by <strong>Sectigo</strong>, signer <strong>Action1 Corporation</strong>, product code <code>{E6D8B066-2E74-458F-9111-24857C1C627A}</code>.</li><li><strong>Event logs:</strong> Application/MsiInstaller <strong>1040, 1042, 11707, 1033</strong> (product &quot;Action1 Agent&quot;); System <strong>7045</strong> (service &quot;Action1 Agent&quot;).</li><li><strong>Marker files:</strong> <code>first_install</code> (install time, UTC), <code>previousUser.txt</code> (installing admin), <code>what_is_this.txt</code> (org ID), verbose <code>logs\*.log</code> (Customer ID + agent/service ID + endpoint inventory).</li></ul><h3 id="network">Network</h3><ul><li>Install-time pull from Cloudflare, <code>104.18.38.233</code> (AS13335).</li><li>Persistent C2 to <code>server.&lt;region&gt;.action1.com</code> (AWS; EU tenant here), the always-on agent channel, 443 plus high port <code>22543</code> outbound.</li><li>Remote-session relay <code>relay.&lt;region&gt;.action1.com</code> (443), only during remote desktop.</li><li>Deploy payloads over <code>eu-cdn.action1.com</code> (BunnyCDN web-seed), 443.</li><li>LAN P2P: inbound <code>22551</code> (TCP/UDP, peer transfer) and <code>6771/udp</code> (BitTorrent LSD, multicast <code>239.192.152.143</code>) from <code>action1_agent.exe</code>.</li></ul><h3 id="remote-desktop-vnc-tightvnc">Remote Desktop (VNC / TightVNC)</h3><ul><li><code>action1_agent.exe monitorcount</code> (display enumeration, re-runs ~60s).</li><li><code>action1_remote.exe</code> chain: <code>controlservice -slave</code> → <code>queryconnection -peer 127.0.0.1 -accept -timeout 15</code> (15s consent, auto-accept) → <code>desktopserver … -shmemname Global\&lt;id&gt;</code> (screen goes live).</li><li>Teardown: <code>action1_remote.exe -controlservice -shutdown</code>.</li><li>Log messages: <code>REMOTE_SESSION_CONNECT</code>, <code>REMOTE_SESSION_CLOSE</code>, <code>HEARTBEAT_ACK</code>. Pair the <strong>log</strong> (transport up) with the <strong>process</strong> (screen live) for an accurate timeline.</li></ul><h3 id="run-script-2">Run Script</h3><ul><li><code>action1_agent.exe schedule:&lt;automation&gt;_&lt;unixts&gt; runaction:N</code> spawning <code>cmd.exe</code> (Command) or <code>powershell.exe</code> (PowerShell).</li><li>Temp script in <code>C:\Windows\Action1\scripts\</code> and the output file, <strong>both deleted</strong> after upload.</li><li>Persistent remnants: dedicated <code>logs\*.log</code> (script + result) and <code>batch_data\&lt;automation&gt;_&lt;unixts&gt;.data</code>.</li></ul><h3 id="deploy-software-2">Deploy Software</h3><ul><li><code>action1_agent.exe schedule:</code> with the installer running as a <strong>child</strong> process.</li><li><code>running_batches\</code> temp files, deleted on completion.</li><li><code>package_downloads\</code>: installer + <code>.json</code> (name + MD5), <code>.result</code>, <code>.metadata</code> (torrent), <code>.resume</code> (libtorrent state). <strong>Deleted on agent uninstall, so preserve it first.</strong></li><li><strong>Three</strong> per-run logs: check-existing → check-requirements → install.</li><li>Three inbound firewall rules (<code>Action1 Agent (TCP-In)</code>, <code>(UDP-In)</code>, <code>LPD (UDP-In)</code>) on 22551 and 6771, added by the agent via <code>INetFwPolicy2</code>, written by MpsSvc, not the MSI.</li></ul><h3 id="uninstall-what-survives">Uninstall / What Survives</h3><ul><li><code>msiexec /X &quot;{E6D8B066-…}&quot;</code> → <code>action1_agent.exe uninstall-msi</code>.</li><li>Removes: <code>A1Agent</code> service, WER registry values, the <code>Action1</code> registry key, and everything under <code>C:\Windows\Action1</code> <strong>except <code>logs</code> and <code>CrashDumps</code>.</strong></li><li><strong>Survives:</strong> <code>C:\Windows\Action1\logs\</code> (including the <code>agent_install_&lt;ts&gt;.log</code> uninstall log, your record of Customer ID, agent ID, deployed payloads, and the removal timeline) and <code>CrashDumps\</code>.</li><li><strong>Also survives:</strong> the three <code>Action1 Agent*</code> inbound firewall rules (TCP/UDP 22551, UDP 6771). The MSI leaves them behind; Windows only prunes them once <code>action1_agent.exe</code> is gone. A firewall rule pointing at a missing <code>action1_agent.exe</code> is a clean tell of prior Action1.</li><li>Application/MsiInstaller event chain repeats for the <strong>removal</strong>.</li></ul><p>That&#x27;s the tour. Preserve <code>C:\Windows\Action1\</code> before anyone touches the uninstall, lean on the verbose logs, and remember the two IDs (Customer ID and agent GUID) if the case is heading toward takedown or legal action. Thanks for reading, see you on the next one. ✌️</p>
+</section>
+<div class="art-foot"><a class="link-ink" href="/research/index.html">← All research</a><a class="link-ink" href="#main">↑ Back to top</a></div>
+<nav class="pager" aria-label="More research"><a class="prev" href="/research/download-interrupt-reason-12/index.html"><small>← Older</small><b>Browser Can Lie to You (Sometimes), Part 2: A Failed Security Check That Still Landed the File</b></a><a class="next" href="/research/bam-process-termination/index.html"><small>Newer →</small><b>BAM Records Process Termination Time, Not Just Execution</b></a></nav>
+<div class="author"><img src="/assets/img/face.jpg" alt="" width="56" height="56"><div><b>Warawut Manosong (Chicken0248)</b><p>DFIR analyst, blue team operator and threat hunter.</p></div></div>
+    </article>
+    <aside><nav class="toc" aria-label="On this page"><p class="toc-label">ON THIS PAGE</p><ol><li><a href="#introduction"><span>01</span>Introduction</a></li><li><a href="#installation"><span>02</span>Installation &amp; Persistent Artifacts</a></li><li><a href="#remote-desktop"><span>03</span>Remote Desktop (VNC)</a></li><li><a href="#run-script"><span>04</span>Run Script</a></li><li><a href="#deploy-software"><span>05</span>Deploy Software &amp; P2P Distribution</a></li><li><a href="#other-features"><span>06</span>A Few Other Features</a></li><li><a href="#removal"><span>07</span>Removal: What Survives</a></li><li><a href="#summary"><span>08</span>Forensic Artifact Summary</a></li></ol></nav></aside>
+  </div>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <span>Built by Warawut Manosong</span>
+    <a href="mailto:mr.warawut@chicken0248.fyi">mr.warawut@chicken0248.fyi</a>
+  </div>
+</footer>
 </body>
 </html>

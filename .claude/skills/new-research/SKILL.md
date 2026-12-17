@@ -68,42 +68,31 @@ mkdir -p assets/research/<slug>
 }
 ```
 
-## Step 3b — Add entry to labs.json
+## Step 3b — Generated pages
 
-Research articles also appear on the Labs & Projects page. `research.json` alone does **not** put them there — `data/labs.json` drives that page, and a missing entry is the reason articles silently go missing from it.
-
-**First check whether a roll-up card already covers the topic.** RMM and remote-access articles do not get their own card — they are represented by the single `"RMM & Remote-Access Forensics Research"` entry pointing at `/research/?q=RMM`.
-
-A roll-up card carries `"rollupTag": "<tag>"`. The Labs page counts research articles carrying that tag at render time and shows "N articles" on the card, so **an RMM writeup needs no `labs.json` edit at all** — tag it `RMM` in `research.json` and the card updates itself. Never write the count or the tool names into a roll-up `description`; that is what made it a rename chore before. Keep the description about the subject, not the inventory.
-
-Only add a new `labs.json` entry for a topic no roll-up covers.
-
-1. Read `data/labs.json`.
-2. Append an entry with `"type": "project"`, grouped next to related writeups rather than at the end of the array (order is not significant — projects carry no date field):
+The new design lists research from `data/research.json` only. The old Labs & Projects list is gone, so
+a research article no longer needs a `labs.json` entry. Optionally add a `research.<slug>` entry to
+`data/display.json` when the home/list card needs custom copy:
 
 ```json
 {
-  "title": "<title>",
-  "description": "<one- or two-sentence description, may differ from research.json summary>",
-  "platform": "Original",
-  "link": "/research/<slug>/index.html",
-  "tags": [..., "Research"],
-  "type": "project",
-  "image": "./assets/research/<slug>/cover.png"
+  "summary": "<short card description>",
+  "tags": ["<public tag>", "..."],
+  "crumb": "<short breadcrumb label>"
 }
 ```
 
-Rules:
-- `platform` is `"Original"` whenever `link` points at this site. Reserve `"Medium"` for writeups with no local page — a Medium chip beside an on-site link is wrong. The Medium origin stays recorded in `research.json` via `source` + `sourceUrl`.
-- `link` is the local page, never the Medium URL, once `research/<slug>/index.html` exists.
-- `image` reuses the research cover. Do not add a second copy under `assets/labs/`.
-- Always include `"Research"` in `tags` — that is how research entries are identified.
+Without an override the generator uses `summary`, the article tags and the slug. The home Reports tab
+shows the latest research article, and the /research/ list is rebuilt from the same JSON.
 
 ## Step 4 — Scaffold research/<slug>/index.html
 
 Read `.claude/skills/new-research/template.html` as your starting point. Replace every `{{PLACEHOLDER}}` with the real value, then fill in the content sections. Do not diverge from the template structure without a reason.
 
-Before filling placeholders or building page content, read [page reference](PAGE-REFERENCE.md) for placeholder values, components, rendering rules, and icon suggestions.
+The template is plain HTML. Do not add React, Babel, Tailwind or JSX, and do not add inline
+`style=""`. Every page loads the shared `/assets/css/site.css` and `/assets/js/site.js` only.
+
+Before filling placeholders or building page content, read [page reference](PAGE-REFERENCE.md) for placeholder values, components and rendering rules.
 
 ## Writing style rules
 
@@ -119,23 +108,24 @@ After all prose is drafted and every `{{PLACEHOLDER}}` is filled, run a dedicate
 2. It applies RULES.md §2 → §1 → §3 in order (structure, phrases, concreteness), then the §5 self-check.
 3. If it flags a section as too thin to make concrete, surface that to the user. Never invent a path, version, or statistic to fill the gap.
 
-The humanizer rewrites prose nodes only. It must not touch code blocks, component markup, class names, JSX, or the author's facts.
+The humanizer rewrites prose nodes only. It must not touch code blocks, HTML markup, class names or the author's facts.
 
 ## Step 5 — Verify
 
 - [ ] Humanizer audit pass run (Step 4b), §5 checklist clean
 - [ ] No `{{PLACEHOLDER}}` markers left in the output file
-- [ ] Meta tags present with correct slug URLs
+- [ ] Head has the title, one-line description and the new fonts/CSS/JS links
 - [ ] `data/research.json` has the new entry prepended
-- [ ] `data/labs.json` handled (Step 3b) — new `"type": "project"` entry, or confirmed a `rollupTag` card already covers it (no edit needed)
-- [ ] `research/<slug>/index.html` created
-- [ ] SOC top bar breadcrumb and badges correct (slug, category sev color)
-- [ ] Cover image path correct (`${IMG}/cover.png`)
-- [ ] TOC links match actual section IDs
-- [ ] `<KeyTakeaways items={[...]} />` has 3-5 real bullets (no `{{TAKEAWAY_N}}` left), placed between the meta grid and the TOC
-- [ ] `<main id="main-content" className="soc-article …">` kept from the template (no inline `maxWidth`), and the TOC block stays a **direct child** of `<main>` — at ≥1280px `themes/soc.css` turns it into a sticky left sidebar
-- [ ] JetBrains Mono font link in `<head>`
-- [ ] All `<ul>` / `<ol>` lists are inside a `<Section>` so `.res-section ul` CSS applies disc bullets
+- [ ] `research/<slug>/index.html` created from the plain-HTML template
+- [ ] Hero shows the RESEARCH / category / TLP:CLEAR pills, title, dek, date, Artifact (if any) and reading time
+- [ ] Cover image path is the `/assets/research/<slug>/cover.*` file
+- [ ] Mobile and sidebar TOC links match the actual section ids
+- [ ] `aside.takeaways` has 3-5 real bullets (no `{{TAKEAWAY_N}}` left), before the sections
+- [ ] Every section h2 is numbered, has `aria-labelledby`, and every code block uses
+      `<pre class="has-copy"><span class="code-label">…</span><code>…</code></pre>`
+- [ ] Every table is wrapped in `div.table-wrap`
+- [ ] No inline `style=""`, no old `soc-*` classes, no React/Babel/Tailwind references
+- [ ] `node scripts/generate_pages.mjs` run and generated pages staged
 - [ ] `sitemap.xml` regenerated (Step 5b)
 
 ## Step 5b — Regenerate the sitemap
@@ -148,12 +138,22 @@ node scripts/generate_sitemap.mjs
 
 It rebuilds the file from the page directories on disk and prints the page count. The Pages workflow runs the same script before deploying, so a missed run does not break the live sitemap — but the committed file should still match.
 
+### Regenerate the data-driven pages
+
+```bash
+node scripts/generate_pages.mjs
+```
+
+This rebuilds `/index.html`, `/reviews/index.html`, `/research/index.html` and
+`/reports/index.html` from `data/*.json` (and `data/display.json`). Never hand-edit those listing
+pages. Stage the generated output with the article.
+
 ## Step 6 — Commit
 
 Follow the repository `AGENTS.md` publishing gate: commit only after the user confirms satisfaction; push only when explicitly requested. The commands below are examples, not authorization.
 
 ```bash
-git add research/<slug>/ data/research.json data/labs.json assets/research/<slug>/ sitemap.xml
+git add research/<slug>/ data/research.json data/display.json assets/research/<slug>/ index.html research/index.html sitemap.xml
 git commit -m "add research: <title>"
 git push origin main
 ```
@@ -162,5 +162,5 @@ git push origin main
 
 - `.claude/skills/new-research/template.html` — page template with `{{PLACEHOLDER}}` markers (start here)
 - `data/research.json` — research listing metadata
-- `data/labs.json` — Labs & Projects listing; research articles need a `"type": "project"` entry here too
-- `research/index.html` — listing page (for card rendering context)
+- `research/index.html` — generated listing page (do not edit by hand; run the generator)
+- `data/display.json` — optional card copy, tags and breadcrumb overrides

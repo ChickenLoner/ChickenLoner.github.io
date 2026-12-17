@@ -10,7 +10,7 @@ Scaffolds a threat-research report from an attacker's exposed server. Two forms:
 - **Form A, platform write-up** (reference `reports/luminloader-uncover/`): the directory holds an offensive platform and no real victim. Read [platform report](PLATFORM-REPORT.md) before assets, scaffolding, or prose.
 - **Form B, DFIR-layout case report** (reference `reports/qilin-affiliate-uncover/`, template `template-dfir.html`): the directory holds one real intrusion. Read [case report](CASE-REPORT.md) before assets, scaffolding, or prose; it overrides the Form A section order, the Zeltser structure and the opendir framing.
 
-Form A structure follows Lenny Zeltser's CTI report template (CC BY 4.0, https://zeltser.com/cyber-threat-intel-report-template) with a Hunt.io-style narrative flow (discovery, platform, operator timeline, infrastructure, defence). Page chrome reuses the IR report components (`ir-*` classes in `themes/soc.css`).
+Form A structure follows Lenny Zeltser's CTI report template (CC BY 4.0, https://zeltser.com/cyber-threat-intel-report-template) with a Hunt.io-style narrative flow (discovery, platform, operator timeline, infrastructure, defence). Both forms use the shared plain-HTML report template and `assets/css/site.css` classes.
 
 Use `new-ir-report` for incident responses, `new-research` for forensic artifact articles.
 
@@ -22,7 +22,7 @@ Use `new-ir-report` for incident responses, `new-research` for forensic artifact
 4. **"Staged", not "exploited"**, unless result files exist. Cite the result file.
 5. **No unsupported attribution.** Do not use "APT" or a group name without confirmed attribution. Follow the selected form's actor terminology and confidence wording.
 6. **Defang every IP, domain and URL.** No separate "live infrastructure" banner or badge: the post is read as analysis, not as an alert. The IP never appears in the slug, title, tags, cover or image text of the banner.
-7. **Indicators are network only** (defanged IP and ports). No file-hash list and no "not searchable" table: a hash list of a platform's builds is not something a reader can use. If a specific hash is the one pivot that matters, cite that single hash inline, in full 64 characters.
+7. **Indicators must be useful and structured.** Keep network indicators in a defanged table with indicator, port, role, and evidence/context columns. When the case has durable host evidence, add a separate Host Artifacts table for paths, services, scheduled tasks, registry keys, mutexes, filenames, process names, or other endpoint pivots. Hashes may appear in a separate File Indicators table only for a small set of confirmed malicious payloads or unique operator tools; use full hashes and explain what each file is. Do not publish bulk build inventories, victim-file hashes, credentials, private material, raw sample links, or a meaningless "not searchable" table. Never upload a sample or hash to a public scanner.
 8. **Never execute, chmod or open samples with anything that runs them.** Read-only inspection (`file`, `strings`, `xxd`, `sha256sum`, text viewers).
 9. **Form B, conceal the source.** The post never says the material came from an open directory or exposed server, and never names or hints at the victim: no name, sector, country, AD or mail domain, share names, VPN gateway or account, internal IPs, company ID or extension, portal, credentials or hashes, victim-specific application names, data volumes, exact timestamps or host layout. The operator's own IPs and how the operator works are fine. `data/reports.json` uses `"kind": "threat"` and no opendir wording in title, subtitle, platform or tags. If the user says an identifying detail must go, grep the page for it and for its synonyms before showing it.
 10. Treat the pipeline's `report.md` as a **hypothesis**. Spot-check each claim against the sample files before it goes in the post, and cite the path.
@@ -61,9 +61,9 @@ uv run .claude/skills/new-threat-report/banner.py \
   --tint red --out assets/reports/<slug>/cover.png
 ```
 
-It writes a 1600x900 (16:9) banner in the CTF cover style: slanted category tag top-left, type tag top-right, corner brackets, a big glowing short name, a dotted divider and AUTHOR Chicken0248 at the bottom. The report page uses the same `.ir-cover` as the IR reports (header cropped from the bottom, report title and badges over the bottom-left; phones show the whole image), so the name and divider sit in the top band (glyphs end near y 330) and the featured index card, which crops to about the top 58 percent, shows them too. Do not give threat reports a separate header style. `--subtitle` is optional and normally left empty because the page shows the title. Tints are red, cyan, violet and amber. The generator needs Playwright with Chromium (set `CHROME_PATH` to a Chromium binary if the default browser is not installed). No IP, hash or victim detail on the cover. The older `cover.py` (3:1 wordmark card) is kept for reference but is no longer the default.
+It writes a 1600x900 (16:9) banner in the CTF cover style: slanted category tag top-left, type tag top-right, corner brackets, a big glowing short name, a dotted divider and AUTHOR Chicken0248 at the bottom. The new report page shows it full-width in `div.cover-band > figure.cover`, with the title and pills in the dark hero above it; do not invent a separate header style. `--subtitle` is optional and normally left empty because the page shows the title. Tints are red, cyan, violet and amber. The generator needs Playwright with Chromium (set `CHROME_PATH` to a Chromium binary if the default browser is not installed). No IP, hash or victim detail on the cover. The older `cover.py` (3:1 wordmark card) is kept for reference but is no longer the default.
 
-For evidence figures and screenshots, read the selected form reference first. Form A uses reconstructed evidence images; Form B uses redacted `CodeBlock` evidence by default. Before drawing diagrams, read [diagram reference](DIAGRAMS.md). Never execute operator binaries; platform UI rendering must block all non-local requests.
+For evidence figures and screenshots, read the selected form reference first. Form A uses reconstructed evidence images; Form B uses redacted `pre.has-copy` code-block evidence by default. Before drawing diagrams, read [diagram reference](DIAGRAMS.md). Never execute operator binaries; platform UI rendering must block all non-local requests.
 
 ## Step 4 — Add entry to data/reports.json
 
@@ -89,6 +89,11 @@ Prepend (most recent first):
 
 Read the selected form reference before scaffolding: [platform report](PLATFORM-REPORT.md) uses `template.html`; [case report](CASE-REPORT.md) uses `template-dfir.html`. Do not apply Form A section order, voice, or evidence-image defaults to Form B.
 
+Both templates are plain HTML in the new design. Do not add React, Babel, Tailwind or JSX, and do
+not add inline `style=""`; use the shared `/assets/css/site.css` classes and `/assets/js/site.js`.
+Use the selected form reference for section order and remove unused sections from the template.
+Shared placeholders and markup are in [page reference](PAGE-REFERENCE.md).
+
 Form B must follow the source-concealment rule above and the case reference's voice, figures, relative timeline, and Scope requirements.
 
 Before creating or changing diagrams, read [diagram reference](DIAGRAMS.md) and the selected form's diagram requirements.
@@ -103,25 +108,36 @@ Checklist (also apply the selected form reference; Appendix A/C rules are Form A
 - [ ] Selected form reference read before assets, scaffolding, and prose; diagram reference read if diagrams changed
 - [ ] No `{{PLACEHOLDER}}` left, RULES comment removed
 - [ ] No victim data, credentials, cookies, or full live URLs; IPs defanged
-- [ ] Network indicators only; no hash list (Form A: Appendix A; Form B: Indicators)
+- [ ] Network indicators are defanged and tabulated; host/file indicators are limited to useful confirmed pivots, with no bulk or victim hash lists
 - [ ] Visual lessons read; generated visuals inspected in page context at desktop, phone and tablet widths, with visible captions where applicable
 - [ ] Cover was made with `banner.py` (1600x900, no IP) and the name is visible above the page title overlay and on the index card
 - [ ] Every value the text cites is visible in the figure it points at
 - [ ] Form A: no source file, archive or log name in body prose (Appendix C table and detection tables only)
 - [ ] Jargon defined on first use; "staged" means one thing; figure and table numbers are in order
-- [ ] ReportTable cells: `<id>` escaped; template or file names in first columns do not wrap mid-word
-- [ ] Python generator: backslashes in prose doubled (a lone `\n` in `C:\Windows\Temp\ns.dat` becomes a newline); run the Babel compile check and a React server-render check before showing the page
+- [ ] Table cells: `<id>` escaped; template or file names in first columns do not wrap mid-word
+- [ ] Any generation script: backslashes in prose doubled (a lone `\n` in `C:\Windows\Temp\ns.dat` becomes a newline); inspect the rendered HTML in a browser before showing the page
 - [ ] "staged" vs "exploited" matches result files; no "APT"
 - [ ] `data/reports.json` entry has `"kind": "threat"` (`threat-opendir` is still read as `threat` by the hub)
+- [ ] `node scripts/generate_pages.mjs` run and generated pages staged
 - [ ] Mobile check at ≤768px (tables scroll, no fixed-width overflow)
 - [ ] `node scripts/generate_sitemap.mjs`
+
+## Step 6b — Regenerate the data-driven pages
+
+```bash
+node scripts/generate_pages.mjs
+```
+
+This rebuilds `/index.html`, `/reviews/index.html`, `/research/index.html` and
+`/reports/index.html` from `data/*.json` (and `data/display.json`). Never hand-edit the listing pages.
+Stage the generated output with the report.
 
 ## Step 7 — Commit
 
 Follow the repository `AGENTS.md` publishing gate: commit only after the user confirms satisfaction; push only when explicitly requested. The commands below are examples, not authorization:
 
 ```bash
-git add reports/<slug>/ data/reports.json assets/reports/<slug>/ sitemap.xml
+git add reports/<slug>/ data/reports.json data/display.json assets/reports/<slug>/ index.html reports/index.html sitemap.xml
 git commit -m "add threat report: <title>"
 ```
 

@@ -1,225 +1,169 @@
-﻿<!DOCTYPE html>
+<!doctype html>
+<!--
+  TEMPLATE: Research article
+  Built from /research/bam-process-termination/. Add it to data/research.json, then run:
+  node scripts/generate_pages.mjs
+  How to use:
+    1. Copy this file to /research/<slug>/index.html
+    2. Replace every {{PLACEHOLDER}}. Delete any block marked OPTIONAL that you do not need.
+    3. Keep section ids, the TOC links and the mobile TOC in the same order.
+  Rules: no inline style="", no extra CSS files. Everything comes from /assets/css/site.css.
+-->
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{{TITLE}} | Chicken0248</title>
-    <meta name="description" content="{{DESCRIPTION}}" />
-    <meta property="og:type" content="article" />
-    <meta property="og:site_name" content="Chicken0248" />
-    <meta property="og:url" content="https://chicken0248.fyi/research/{{SLUG}}/" />
-    <meta property="og:title" content="{{TITLE}}" />
-    <meta property="og:description" content="{{DESCRIPTION}}" />
-    <meta property="og:image" content="https://chicken0248.fyi/assets/research/{{SLUG}}/cover.png" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:site" content="@Chicken_0248" />
-    <meta name="twitter:title" content="{{TITLE}}" />
-    <meta name="twitter:description" content="{{DESCRIPTION}}" />
-    <meta name="twitter:image" content="https://chicken0248.fyi/assets/research/{{SLUG}}/cover.png" />
-    <link rel="canonical" href="https://chicken0248.fyi/research/{{SLUG}}/" />
-    <link rel="icon" href="/chicken0248.png" type="image/png">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
-    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
-    <script src="https://unpkg.com/@babel/standalone@7.29.2/babel.min.js"></script>
-    <script src="https://unpkg.com/lucide@1.14.0/dist/umd/lucide.min.js"></script>
-    <link rel="stylesheet" href="/themes/soc.css">
-    <script src="/themes/soc-theme.js"></script>
-    <script src="/themes/soc-nav.js"></script>
-    <script src="/themes/soc-components.js"></script>
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "BlogPosting",
-      "headline": "{{TITLE}}",
-      "description": "{{DESCRIPTION}}",
-      "image": "https://chicken0248.fyi/assets/research/{{SLUG}}/cover.png",
-      "author": { "@type": "Person", "name": "Chicken0248", "url": "https://chicken0248.fyi/" },
-      "publisher": { "@type": "Person", "name": "Chicken0248", "url": "https://chicken0248.fyi/" },
-      "datePublished": "{{DATE_ISO}}",
-      "dateModified": "{{DATE_ISO}}",
-      "mainEntityOfPage": { "@type": "WebPage", "@id": "https://chicken0248.fyi/research/{{SLUG}}/" },
-      "url": "https://chicken0248.fyi/research/{{SLUG}}/"
-    }
-    </script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{TITLE}} · Chicken0248</title>
+<meta name="description" content="{{ONE_LINE_SUMMARY}}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500;700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/site.css">
+<script src="/assets/js/site.js" defer></script>
 </head>
 <body>
-    <a href="#main-content" class="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-[100] focus:bg-white focus:px-4 focus:py-2 focus:rounded-lg focus:shadow-lg focus:text-blue-600 focus:font-semibold">Skip to content</a>
-    <noscript>
-        <style>body{font-family:system-ui,sans-serif;display:flex;align-items:center;justify-content:center;min-height:100vh;margin:0}</style>
-        <div style="text-align:center;padding:2rem"><h1>JavaScript required</h1><p>This site requires JavaScript to display content.</p><a href="https://chicken0248.fyi">chicken0248.fyi</a></div>
-    </noscript>
-    <div id="root"></div>
+<a class="skip" href="#main">Skip to content</a>
+<div class="progress" aria-hidden="true"></div>
+<header class="dark hero-band">
+  <div class="glow glow-article" aria-hidden="true"></div>
+  <div class="wrap">
+    <header class="site-header">
+      <a class="brand" href="/">Chicken0248<span>.</span></a>
+      <div class="header-right">
+        <nav class="navlinks" aria-label="Main"><a href="/reports/index.html">Reports</a><a href="/research/index.html" aria-current="page">Research</a><a href="/reviews/index.html">Reviews</a><a href="/#labs">Labs</a><a href="/#certifications">Certifications</a></nav>
+        <a class="btn btn-ink" href="mailto:mr.warawut@chicken0248.fyi">Contact</a>
+        <details class="menu">
+          <summary class="icon-btn" aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg></summary>
+          <nav class="menu-panel" aria-label="Main (mobile)"><a href="/reports/index.html">Reports</a><a href="/research/index.html">Research</a><a href="/reviews/index.html">Reviews</a><a href="/#labs">Labs</a><a href="/#certifications">Certifications</a></nav>
+        </details>
+      </div>
+    </header>
+    <div class="art-hero">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/research/index.html">Research</a> / <span aria-current="page">{{SHORT_TITLE}}</span></nav>
+      <div class="kind"><span class="pill pill-ink">RESEARCH</span><span class="pill pill-dark">{{CATEGORY e.g. Digital Forensics}}</span><span class="pill pill-tlp">TLP:CLEAR</span></div>
+      <h1>{{TITLE}}</h1>
+      <p class="dek">{{ONE_LINE_SUMMARY}}</p>
+      <div class="art-meta"><span><b>{{MONTH D, YYYY}}</b></span><span>Artifact: <b>{{ARTIFACT}}</b></span><span>{{N}} min read</span><span>Chicken0248</span></div>
+    </div>
+  </div>
+</header>
+<main id="main">
+<!-- Cover: 1200x630 image. OPTIONAL: delete the whole cover-band div if there is no cover. -->
+<div class="cover-band"><div class="wrap"><figure class="cover"><img src="{{COVER_PATH}}" alt="{{COVER_ALT}}" width="1200" height="630"></figure></div></div>
+<div class="wrap">
+  <div class="art-body">
+    <article class="prose">
+<!-- Mobile TOC: shown under 1024px. Same items as the sidebar TOC, without numbers. -->
+<details class="toc-mobile"><summary>On this page</summary><ol>
+  <li><a href="#introduction">Introduction</a></li>
+  <li><a href="#problem">The Problem</a></li>
+  <li><a href="#analysis">Analysis</a></li>
+  <li><a href="#testing">Testing & Proof</a></li>
+  <li><a href="#practical-guide">Practical Guide</a></li>
+  <li><a href="#limitations">Limitations & Caveats</a></li>
+  <li><a href="#conclusion">Conclusion</a></li>
+  <li><a href="#references">References</a></li>
+</ol></details>
+<!-- Key takeaways: 3 to 5 short points. Plain sentences, the facts a reader should leave with. -->
+<aside class="takeaways" aria-labelledby="kt"><p class="lbl" id="kt">Key takeaways</p><ul>
+  <li>{{TAKEAWAY_1}}</li>
+  <li>{{TAKEAWAY_2}}</li>
+  <li>{{TAKEAWAY_3}}</li>
+</ul></aside>
 
-    <script type="text/babel">
-        const { useState, useEffect, useRef } = React;
+<!-- Section 01. id must match the TOC. The h2 id is the section id + "-h". -->
+<section id="introduction" aria-labelledby="introduction-h">
+<h2 id="introduction-h"><span class="num">01</span>Introduction</h2>
+<p>{{WHAT YOU FOUND, IN ONE PARAGRAPH}}</p>
+</section>
 
-        const { SocClock, Icon, Section, CodeBlock, Img: ImgBase, ThemeToggle, KeyTakeaways } = window.SocComponents;
+<!-- Section 02. id must match the TOC. The h2 id is the section id + "-h". -->
+<section id="problem" aria-labelledby="problem-h">
+<h2 id="problem-h"><span class="num">02</span>The Problem</h2>
+<p>{{WHY IT MATTERS TO AN ANALYST}}</p>
+<blockquote><p>{{WHAT MOST GUIDES SAY}}</p><cite>{{SOURCE}}</cite></blockquote>
+</section>
 
-        // Auto-derived from URL — no placeholder needed
-        const IMG = '/assets/research/' + window.location.pathname.split('/').filter(p => p && p !== 'index.html').pop();
-        const Img = (props) => <ImgBase base={IMG} {...props} />;
+<!-- Section 03. id must match the TOC. The h2 id is the section id + "-h". -->
+<section id="analysis" aria-labelledby="analysis-h">
+<h2 id="analysis-h"><span class="num">03</span>Analysis</h2>
+<h3 id="{{SUB_ID}}">{{SUBHEADING}}</h3>
+<p>{{PARAGRAPH}}</p>
+<ul><li>{{LIST_ITEM}}</li></ul>
+<!-- Code block: the label is optional, site.js adds the Copy button to pre.has-copy. Escape < > & inside. -->
+<pre class="has-copy"><span class="code-label">{{CODE_LABEL}}</span><code>{{CODE}}</code></pre>
+<!-- Figure: numbered by hand. Put images next to index.html or under /assets/<type>/<slug>/ -->
+<figure><img src="{{IMAGE_PATH}}" alt="{{IMAGE_ALT}}" loading="lazy"><figcaption><b>Figure 1</b>{{CAPTION}}</figcaption></figure>
+</section>
 
-        // ── Inline components (copy verbatim, do not modify) ──
+<!-- Section 04. id must match the TOC. The h2 id is the section id + "-h". -->
+<section id="testing" aria-labelledby="testing-h">
+<h2 id="testing-h"><span class="num">04</span>Testing & Proof</h2>
+<p>{{TEST SETUP}}</p>
+<!-- Table: always wrap in .table-wrap so it scrolls sideways on phones. Add class="num" to number columns. -->
+<div class="table-wrap"><table>
+<caption>{{TABLE_CAPTION}}</caption>
+<thead><tr><th>{{COL_1}}</th><th>{{COL_2}}</th><th class="num">{{COL_3}}</th></tr></thead>
+<tbody>
+<tr><td>{{CELL}}</td><td><code>{{CODE_CELL}}</code></td><td class="num">{{NUMBER}}</td></tr>
+</tbody></table></div>
+<!-- Result marks: wrap short verdicts in .ok / .bad to colour them. -->
+<p><span class="ok">{{CONFIRMED}}</span> · <span class="bad">{{NOT CONFIRMED}}</span></p>
+</section>
 
-        const SubSection = ({ title, children }) => (
-            <div style={{display:'flex',flexDirection:'column',gap:'10px'}}>
-                <h3 className="res-subsection">{title}</h3>
-                {children}
-            </div>
-        );
+<!-- Section 05. id must match the TOC. The h2 id is the section id + "-h". -->
+<section id="practical-guide" aria-labelledby="practical-guide-h">
+<h2 id="practical-guide-h"><span class="num">05</span>Practical Guide</h2>
+<ol><li>{{STEP}}</li></ol>
+<!-- Code block: the label is optional, site.js adds the Copy button to pre.has-copy. Escape < > & inside. -->
+<pre class="has-copy"><span class="code-label">{{CODE_LABEL}}</span><code>{{CODE}}</code></pre>
+</section>
 
-        const Callout = ({ type = "info", children }) => {
-            const icons = { info: "Info", warning: "AlertTriangle", tip: "Lightbulb" };
-            const cols  = { info: 'var(--soc-cy)', warning: 'var(--soc-am)', tip: 'var(--soc-gn)' };
-            return (
-                <div className={`res-callout ${type}`}>
-                    <span className="res-callout-icon"><Icon name={icons[type]} className="w-4 h-4" style={{color:cols[type]}} /></span>
-                    <div>{children}</div>
-                </div>
-            );
-        };
+<!-- Section 06. id must match the TOC. The h2 id is the section id + "-h". -->
+<section id="limitations" aria-labelledby="limitations-h">
+<h2 id="limitations-h"><span class="num">06</span>Limitations & Caveats</h2>
+<div class="callout callout-warn"><b>Caveat</b><p>{{LIMIT}}</p></div>
+</section>
 
-        const Table = ({ headers, rows }) => (
-            <div className="res-table-wrap">
-                <table className="res-table">
-                    <thead><tr>{headers.map((h, i) => <th key={i}>{h}</th>)}</tr></thead>
-                    <tbody>{rows.map((row, i) => (
-                        <tr key={i}>{row.map((cell, j) => <td key={j} dangerouslySetInnerHTML={{ __html: cell }}></td>)}</tr>
-                    ))}</tbody>
-                </table>
-            </div>
-        );
+<!-- Section 07. id must match the TOC. The h2 id is the section id + "-h". -->
+<section id="conclusion" aria-labelledby="conclusion-h">
+<h2 id="conclusion-h"><span class="num">07</span>Conclusion</h2>
+<p>{{CONCLUSION}}</p>
+</section>
 
-        const B = ({ children }) => <strong>{children}</strong>;
-        const C = ({ children }) => <code className="res-c">{children}</code>;
+<!-- Section 08. id must match the TOC. The h2 id is the section id + "-h". -->
+<section id="references" aria-labelledby="references-h">
+<h2 id="references-h"><span class="num">08</span>References</h2>
+<!-- References: numbered automatically as [1], [2] ... -->
+<ul class="refs">
+  <li><span><a href="{{URL}}">{{TITLE}}</a> <small>{{PUBLISHER, YEAR}}</small></span></li>
+</ul>
+</section>
 
-        // ── App ──
-
-        const App = () => {
-            // Adjust tocItems to match actual sections in the article
-            const tocItems = [
-                { id: '{{SECTION_1_ID}}', label: '{{SECTION_1_LABEL}}', icon: '{{SECTION_1_ICON}}' },
-                { id: '{{SECTION_2_ID}}', label: '{{SECTION_2_LABEL}}', icon: '{{SECTION_2_ICON}}' },
-                // ... repeat for each section
-            ];
-
-            return (
-                <div style={{background:'var(--soc-bg)',minHeight:'100vh'}}>
-
-                    {/* SOC Topbar
-                        {{SLUG_BREADCRUMB}} = slug as WORD.WORD.WORD, e.g. ANYDESK.FORENSICS.WINDOWS
-                        {{CAT_SEV}} = cyan | red | amber  (matches category)
-                        {{CATEGORY_UPPER}} = e.g. DIGITAL FORENSICS */}
-                    <nav className="soc-tb" aria-label="Site navigation">
-                        <div className="soc-tb-row">
-                            <a href="/" className="soc-live" style={{textDecoration:"none",color:"inherit"}}>UPLINK</a>
-                            <div className="soc-crumb hidden md:flex">
-                                <a href="/" style={{color:'var(--soc-ink3)',textDecoration:'none'}}>SOC</a>
-                                <span>/</span>
-                                <a href="/" style={{color:'var(--soc-ink3)',textDecoration:'none'}}>OPERATOR.PROFILE</a>
-                                <span>/</span>
-                                <a href="/research/index.html" style={{color:'var(--soc-ink3)',textDecoration:'none'}}>RESEARCH</a>
-                                <span>/</span>
-                                <b>{{SLUG_BREADCRUMB}}</b>
-                            </div>
-                            <div style={{flex:1}} />
-                            <span className="sev cyan hidden md:inline-flex"><span className="dot"></span>TLP:CLEAR</span>
-                            <span className="sev {{CAT_SEV}} hidden md:inline-flex"><span className="dot"></span>{{CATEGORY_UPPER}}</span>
-                            <span className="hidden md:block"><SocClock /></span><ThemeToggle />
-                        </div>
-                    </nav>
-
-                    <main id="main-content" className="soc-article animate-fadeIn">
-
-                        {/* Cover
-                            {{DATE_DISPLAY}} = e.g. January 10, 2026
-                            {{CATEGORY}} = e.g. Digital Forensics
-                            {{CAT_SEV}} = cyan | red | amber */}
-                        <div className="res-cover">
-                            <img src={`${IMG}/cover.png`} alt="{{TITLE}}" />
-                            <div className="res-cover-overlay" />
-                            <div className="res-cover-content">
-                                <h1 className="res-cover-title">{{TITLE}}</h1>
-                                <div className="res-cover-badges">
-                                    <span className="sev cyan"><span className="dot"></span>{{DATE_DISPLAY}}</span>
-                                    <span className="sev {{CAT_SEV}}"><span className="dot"></span>{{CATEGORY}}</span>
-                                </div>
-                            </div>
-                        </div>
-
-                        {/* Meta grid
-                            "Originally on": if Medium, use <a href="{{MEDIUM_URL}}" ...>Medium ↗</a>
-                                             if original, use <div className="res-meta-val">Original</div> */}
-                        <div className="res-meta-grid">
-                            <div><div className="res-meta-lbl">Author</div><div className="res-meta-val">Chicken0248</div></div>
-                            <div><div className="res-meta-lbl">Published</div><div className="res-meta-val">{{DATE_DISPLAY}}</div></div>
-                            <div><div className="res-meta-lbl">Originally on</div><a href="{{MEDIUM_URL}}" target="_blank" rel="noopener noreferrer" className="res-meta-link">Medium ↗</a></div>
-                            <div><div className="res-meta-lbl">Category</div><div className="res-meta-val" style={{color:'var(--soc-cy)'}}>{{CATEGORY}}</div></div>
-                        </div>
-
-                        {/* Key takeaways: 3-5 bullets a reader should walk away with. Remove items={[...]} to fall back to the listing summary (TL;DR). */}
-                        <KeyTakeaways items={[
-                            '{{TAKEAWAY_1}}',
-                            '{{TAKEAWAY_2}}',
-                            '{{TAKEAWAY_3}}',
-                        ]} />
-
-                        {/* Table of Contents */}
-                        <div className="res-toc" style={{marginTop:'20px',marginBottom:'24px'}}>
-                            <div className="res-toc-title">// TABLE OF CONTENTS</div>
-                            <div className="res-toc-grid">
-                                {tocItems.map((item, i) => (
-                                    <a key={item.id} href={`#${item.id}`} className="res-toc-item">
-                                        <span className="res-toc-num">{String(i+1).padStart(2,'0')}.</span>
-                                        <Icon name={item.icon} className="w-3.5 h-3.5" style={{color:'var(--soc-ink4)',flexShrink:0}} />
-                                        <span>{item.label}</span>
-                                    </a>
-                                ))}
-                            </div>
-                        </div>
-
-                        {/* ═══════════ SECTIONS ═══════════
-                            Each heading → <Section id="..." title="..." icon="...">
-                            Subheadings → <SubSection title="...">
-                            Paragraphs → <p className="text-gray-700 leading-relaxed"> (or bare <p> inside Section)
-                            Bullets → <ul><li> inside Section (.res-section ul applies disc bullets)
-                            Code block → <CodeBlock language="bash">...</CodeBlock>
-                            Inline code / path → <C>value</C>
-                            Bold → <B>text</B>
-                            Image → <Img src="img-NN.png" alt="..." caption="..." />
-                            Table → <Table headers={['Col1']} rows={[['val']]} />
-                            Info callout → <Callout type="info"><p>...</p></Callout>
-                            Warning → <Callout type="warning">  Tip → <Callout type="tip">
-                            External link → <a href="..." target="_blank" rel="noopener noreferrer">label</a>
-                        ════════════════════════════════════ */}
-
-                        <Section id="{{SECTION_1_ID}}" title="{{SECTION_1_LABEL}}" icon="{{SECTION_1_ICON}}">
-                            <p className="text-gray-700 leading-relaxed">{{CONTENT}}</p>
-                            <Img src="img-01.png" alt="{{ALT_TEXT}}" caption="{{CAPTION}}" />
-                        </Section>
-
-                        <Section id="{{SECTION_N_ID}}" title="{{SECTION_N_LABEL}}" icon="{{SECTION_N_ICON}}">
-                            <SubSection title="{{SUBSECTION_TITLE}}">
-                                <p className="text-gray-700 leading-relaxed">{{CONTENT}}</p>
-                            </SubSection>
-                        </Section>
-
-                        {/* Footer */}
-                        <div className="soc-ft">
-                            <a href="/research/index.html" style={{color:'var(--soc-ink4)',textDecoration:'none'}}>← ALL RESEARCH</a>
-                            <span style={{margin:'0 12px'}}>|</span>
-                            <a href="#" style={{color:'var(--soc-ink4)',textDecoration:'none'}}>↑ BACK TO TOP</a>
-                        </div>
-
-                    </main>
-                </div>
-            );
-        };
-
-        ReactDOM.createRoot(document.getElementById('root')).render(<App />);
-    </script>
+<div class="art-foot"><a class="link-ink" href="/research/index.html">← All research</a><a class="link-ink" href="#main">↑ Back to top</a></div>
+<!-- OPTIONAL pager: previous / next item in the same list -->
+<nav class="pager" aria-label="More research"><a class="prev" href="{{PREV_URL}}"><small>← Older</small><b>{{PREV_TITLE}}</b></a><a class="next" href="{{NEXT_URL}}"><small>Newer →</small><b>{{NEXT_TITLE}}</b></a></nav>
+<div class="author"><img src="/assets/img/face.jpg" alt="" width="56" height="56"><div><b>Warawut Manosong (Chicken0248)</b><p>DFIR analyst, blue team operator and threat hunter.</p></div></div>
+    </article>
+    <!-- Sidebar TOC: shown from 1024px up. site.js highlights the section in view. -->
+    <aside><nav class="toc" aria-label="On this page"><p class="toc-label">ON THIS PAGE</p><ol>
+  <li><a href="#introduction"><span>01</span>Introduction</a></li>
+  <li><a href="#problem"><span>02</span>The Problem</a></li>
+  <li><a href="#analysis"><span>03</span>Analysis</a></li>
+  <li><a href="#testing"><span>04</span>Testing & Proof</a></li>
+  <li><a href="#practical-guide"><span>05</span>Practical Guide</a></li>
+  <li><a href="#limitations"><span>06</span>Limitations & Caveats</a></li>
+  <li><a href="#conclusion"><span>07</span>Conclusion</a></li>
+  <li><a href="#references"><span>08</span>References</a></li>
+    </ol></nav></aside>
+  </div>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <span>Built by Warawut Manosong</span>
+    <a href="mailto:mr.warawut@chicken0248.fyi">mr.warawut@chicken0248.fyi</a>
+  </div>
+</footer>
 </body>
 </html>

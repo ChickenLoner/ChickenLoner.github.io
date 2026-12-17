@@ -1,32 +1,24 @@
-﻿<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CRTA Review: CyberWarFare Labs Certified Red Team Analyst | Chicken0248</title>
-    <meta name="description" content="A detailed review and guide on the CyberWarFare Labs Certified Red Team Analyst certification: covering the course, Active Directory lab, exam scheduling process, and tips for passing." />
-    <meta property="og:type" content="article" />
-    <meta property="og:site_name" content="Chicken0248" />
-    <meta property="og:url" content="https://chicken0248.fyi/reviews/crta/" />
-    <meta property="og:title" content="CyberWarFare Labs : Certified Red Team Analyst [CRTA] Certification: My Experience and Review" />
-    <meta property="og:description" content="A detailed review and guide on the CyberWarFare Labs Certified Red Team Analyst certification: covering the course, Active Directory lab, exam scheduling process, and tips for passing." />
-    <meta property="og:image" content="https://chicken0248.fyi/reviews/crta/cover.png" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:site" content="@Chicken_0248" />
-    <meta name="twitter:title" content="CyberWarFare Labs : Certified Red Team Analyst [CRTA] Certification: My Experience and Review" />
-    <meta name="twitter:description" content="A detailed review and guide on the CyberWarFare Labs Certified Red Team Analyst certification: covering the course, Active Directory lab, exam scheduling process, and tips for passing." />
-    <meta name="twitter:image" content="https://chicken0248.fyi/reviews/crta/cover.png" />
-    <link rel="canonical" href="https://chicken0248.fyi/reviews/crta/" />
-    <link rel="icon" href="/chicken0248.png" type="image/png">
-    <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
-    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
-    <script src="https://unpkg.com/@babel/standalone@7.29.2/babel.min.js"></script>
-    <script src="https://unpkg.com/lucide@1.14.0/dist/umd/lucide.min.js"></script>
-    <link rel="stylesheet" href="/themes/soc.css">
-    <script src="/themes/soc-theme.js"></script>
-    <script src="/themes/soc-nav.js"></script>
-    <script src="/themes/soc-components.js"></script>
-    <script type="application/ld+json">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CyberWarFare Labs : Certified Red Team Analyst [CRTA] Certification — My Experience and Review · Chicken0248</title>
+<meta name="description" content="A detailed review and guide on the Certified Red Team Analyst certification.">
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="Chicken0248" />
+<meta property="og:url" content="https://chicken0248.fyi/reviews/crta/" />
+<meta property="og:title" content="CyberWarFare Labs : Certified Red Team Analyst [CRTA] Certification: My Experience and Review" />
+<meta property="og:description" content="A detailed review and guide on the CyberWarFare Labs Certified Red Team Analyst certification: covering the course, Active Directory lab, exam scheduling process, and tips for passing." />
+<meta property="og:image" content="https://chicken0248.fyi/reviews/crta/cover.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:site" content="@Chicken_0248" />
+<meta name="twitter:title" content="CyberWarFare Labs : Certified Red Team Analyst [CRTA] Certification: My Experience and Review" />
+<meta name="twitter:description" content="A detailed review and guide on the CyberWarFare Labs Certified Red Team Analyst certification: covering the course, Active Directory lab, exam scheduling process, and tips for passing." />
+<meta name="twitter:image" content="https://chicken0248.fyi/reviews/crta/cover.png" />
+<link rel="canonical" href="https://chicken0248.fyi/reviews/crta/" />
+<link rel="icon" href="/chicken0248.png" type="image/png">
+<script type="application/ld+json">
     {
       "@context": "https://schema.org",
       "@type": "BlogPosting",
@@ -52,314 +44,83 @@
       "dateModified": "2025-03-01"
     }
     </script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500;700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/site.css">
+<script src="/assets/js/site.js" defer></script>
 </head>
 <body>
-        <a href="#main-content"
-       class="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-[100] focus:bg-white focus:px-4 focus:py-2 focus:rounded-lg focus:shadow-lg focus:text-blue-600 focus:font-semibold">
-      Skip to content
-    </a>    <noscript>
-      <style>body{font-family:system-ui,sans-serif;display:flex;align-items:center;justify-content:center;min-height:100vh;margin:0}</style>
-      <div style="text-align:center;padding:2rem">
-        <h1>JavaScript required</h1>
-        <p>This site requires JavaScript to display content. Please enable it in your browser settings.</p>
-        <a href="https://chicken0248.fyi">chicken0248.fyi</a>
+<a class="skip" href="#main">Skip to content</a>
+<div class="progress" aria-hidden="true"></div>
+<header class="dark hero-band">
+  <div class="glow glow-article" aria-hidden="true"></div>
+  <div class="wrap">
+    <header class="site-header">
+      <a class="brand" href="/">Chicken0248<span>.</span></a>
+      <div class="header-right">
+        <nav class="navlinks" aria-label="Main"><a href="/reports/index.html">Reports</a><a href="/research/index.html">Research</a><a href="/reviews/index.html" aria-current="page">Reviews</a><a href="/#labs">Labs</a><a href="/#certifications">Certifications</a></nav>
+        <a class="btn btn-ink" href="mailto:mr.warawut@chicken0248.fyi">Contact</a>
+        <details class="menu">
+          <summary class="icon-btn" aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg></summary>
+          <nav class="menu-panel" aria-label="Main (mobile)"><a href="/reports/index.html">Reports</a><a href="/research/index.html">Research</a><a href="/reviews/index.html" aria-current="page">Reviews</a><a href="/#labs">Labs</a><a href="/#certifications">Certifications</a></nav>
+        </details>
       </div>
-    </noscript><div id="root"></div>
+    </header>
+    <div class="art-hero">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/reviews/index.html">Reviews</a> / <span aria-current="page">CRTA</span></nav>
+      <div class="art-hero-review"><div class="cert-logo lg has-img"><img src="/assets/badges/crta.png" alt="CRTA badge"></div><div><div class="kind"><span class="pill pill-ink">EXAM REVIEW</span><span class="pill pill-dark">CyberWarFare Labs</span><span class="pill pill-dark">Passed</span></div></div></div>
+      <h1>CyberWarFare Labs : Certified Red Team Analyst [CRTA] Certification — My Experience and Review</h1>
+      <p class="dek">A detailed review and guide on the Certified Red Team Analyst certification, The beginner level certification for red teamer that covers wide variety of domain such as Active Directory and Network Pentesting. Covers course material, exam preparation, exam experience and tips.</p>
+      <div class="art-meta"><span><b>March 2025</b></span><span>5 min read</span><span>Warawut Manosong</span></div>
+    </div>
+  </div>
+</header>
+<main id="main">
+<div class="cover-band"><div class="wrap"><figure class="cover"><img src="cover.png" alt="CyberWarFare Labs Certified Red Team Analyst (CRTA)" width="1200" height="630"></figure></div></div>
+<div class="wrap">
+  <div class="art-body">
+    <article class="prose">
+<details class="toc-mobile"><summary>On this page</summary><ol><li><a href="#introduction">Introduction</a></li><li><a href="#course-experience">Course Experience</a></li><li><a href="#lab-experience">Lab Experience</a></li><li><a href="#exam-experience">Exam Experience &amp; Tips</a></li></ol></details>
+<dl class="facts">
+  <div><dt>Certification</dt><dd>CRTA</dd></div>
+  <div><dt>Provider</dt><dd>CyberWarFare Labs</dd></div>
+  <div><dt>Difficulty</dt><dd data-review-field="difficulty">Beginner</dd></div>
+  <div><dt>Rating</dt><dd><span class="stars" data-review-field="stars" aria-label="4.5 out of 5">★★★★½</span> <span data-review-field="rating">4.5</span>/5</dd></div>
+</dl>
+<aside class="takeaways" aria-labelledby="kt"><p class="lbl" id="kt">Key takeaways</p><ul><li>I paid $9 with a 90% discount (regular price $99) for 150+ pages of PDFs, 6 hours of video, 30 days of lab access and 2 exam attempts.</li><li>The single practice lab teaches pivoting with ligolo-ng and a Golden Ticket jump from child to parent domain, which maps directly onto the exam.</li><li>The exam is a 24-hour practical scheduled by email in UK time. I finished all objectives in 9 hours, then wrote the report using an OSCP template.</li><li>Grading was quick: I submitted on a Sunday and had my result the next day, despite the quoted 6 to 7 working days.</li><li>Brush up on AD fundamentals and enumerate thoroughly, since there are several paths to initial access.</li></ul></aside>
+<section id="introduction" aria-labelledby="introduction-h">
+<h2 id="introduction-h"><span class="num">01</span>Introduction</h2>
+<p>Hello everyone, it&#x27;s me Chicken0248 again! After passing the <a href="/reviews/ccda/index.html">CCDA</a> exam from CyberWarFare Labs last month, I decided to put my pentesting methodology to the test with the <strong>Certified Red Team Analyst [CRTA]</strong> certification. I was not disappointed. It was a memorable experience. In this blog I&#x27;ll briefly review the course, the lab, the exam process, and share some tips.</p><figure><img src="image-1.png" alt="CRTA pricing and discount banner" loading="lazy"><figcaption><b>Figure 1</b>CRTA pricing and discount banner</figcaption></figure><p>CRTA is regularly priced at <strong>$99</strong>, but at the time of writing, CyberWarFare Labs had a 90% discount code running that brought the price down to <strong>$9</strong>: outstanding value for an exam of this quality.</p><p>After purchasing, you&#x27;ll receive three emails: an <strong>invoice</strong>, <strong>course access credentials</strong>for their portal, and <strong>lab access credentials</strong> for their labs site.</p><figure><img src="image-2.png" alt="What&#x27;s included: 150+ page PDF, 6 hours of video, 30-day lab access, 2 exam attempts" loading="lazy"><figcaption><b>Figure 2</b>What&#x27;s included: 150+ page PDF, 6 hours of video, 30-day lab access, 2 exam attempts</figcaption></figure><p>The bundle includes over <strong>150 pages of PDF material</strong>, <strong>6 hours of video content</strong>,<strong> 30 days of lab access</strong> to a red team infrastructure (activatable whenever you&#x27;re ready), and <strong>2 exam attempts</strong>.</p><figure><img src="image-3.png" alt="CRTA course contents overview" loading="lazy"><figcaption><b>Figure 3</b>CRTA course contents overview</figcaption></figure><p>The image above shows the full course contents. For a closer look, check out the <a href="https://cyberwarfare.live/wp-content/uploads/2023/05/Red-Team-Analyst-CRTA.pdf" target="_blank" rel="noopener noreferrer">course syllabus</a> directly.</p>
+</section>
 
-    <script type="text/babel">
-        const { useState, useEffect, useRef } = React;
+<section id="course-experience" aria-labelledby="course-experience-h">
+<h2 id="course-experience-h"><span class="num">02</span>Course Experience</h2>
+<figure><img src="image-4.png" alt="CRTA course portal on cyberwarfare.live" loading="lazy"><figcaption><b>Figure 4</b>CRTA course portal on cyberwarfare.live</figcaption></figure><p>After purchasing, you access the course at <a href="https://portal.cyberwarfare.live/" target="_blank" rel="noopener noreferrer">portal.cyberwarfare.live</a>. There are <strong>16 lessons</strong> in total, plus 9 walkthrough videos covering the lab and a course introduction.</p><figure><img src="image-5.png" alt="PDF download available from the first lesson" loading="lazy"><figcaption><b>Figure 5</b>PDF download available from the first lesson</figcaption></figure><p>The full course PDF is available for download from the first lesson (BRT-Intro#1).</p><figure><img src="image-6.png" alt="Course video player — slow-paced delivery" loading="lazy"><figcaption><b>Figure 6</b>Course video player — slow-paced delivery</figcaption></figure><p>The videos are on the slow side, so I&#x27;d recommend bumping playback speed to 1.25× or 1.5× to stay engaged. The instructor teaches with an Indian accent, if that&#x27;s new to you, give yourself a bit of time to adjust, or follow along with the slides and mute the audio if needed.</p>
+</section>
 
-        const { SocClock, Icon, Section, Fig, resetFigCount, TipList, B, A, Code , ThemeToggle, KeyTakeaways } = window.SocComponents;
+<section id="lab-experience" aria-labelledby="lab-experience-h">
+<h2 id="lab-experience-h"><span class="num">03</span>Lab Experience</h2>
+<figure><img src="image-7.png" alt="CyberWarFare Labs lab platform for CRTA" loading="lazy"><figcaption><b>Figure 7</b>CyberWarFare Labs lab platform for CRTA</figcaption></figure><p>Lab access comes via a separate credentials email for <a href="https://labs.cyberwarfare.live/" target="_blank" rel="noopener noreferrer">labs.cyberwarfare.live</a>. Unlike CCDA&#x27;s 21 labs, CRTA has <strong>one practice lab</strong>, but the write-up on the lab site is comprehensive, including the full command set you can copy and paste.</p><figure><img src="image-8.png" alt="Lab access request page — 30-day window, OpenVPN required" loading="lazy"><figcaption><b>Figure 8</b>Lab access request page — 30-day window, OpenVPN required</figcaption></figure><p>Activate lab access from the <a href="https://labs.cyberwarfare.live/app/mycourse/crta/labaccess" target="_blank" rel="noopener noreferrer">lab access page</a>. You get a <strong>30-day window</strong> once activated and connect via OpenVPN.</p><figure><img src="image-9.png" alt="Lab completion — no flags, just mark as done and share on LinkedIn" loading="lazy"><figcaption><b>Figure 9</b>Lab completion — no flags, just mark as done and share on LinkedIn</figcaption></figure><p>There are no flags to capture; work through the write-up and mark the lab complete. Once done, you can share the achievement on LinkedIn.</p><p>My experience with the lab was genuinely good. I learned how to pivot with <strong>ligolo-ng</strong>, enumerate an AD environment for low-hanging fruit using <strong>nxc</strong> (formerly CrackMapExec), forge a <strong>Golden Ticket</strong> to move laterally from a child domain to a parent domain, and fully compromise the parent domain. For anyone starting their Active Directory pentesting journey, this is a solid foundation.</p>
+</section>
 
-        const renderStars = (rating) => {
-            const full = Math.floor(rating);
-            const half = rating - full >= 0.5;
-            return '★'.repeat(full) + (half ? '½' : '') + '☆'.repeat(5 - full - (half ? 1 : 0));
-        };
-
-        const App = () => {
-            const [meta, setMeta] = useState(null);
-
-            useEffect(() => {
-                fetch('/data/reviews.json')
-                    .then(r => r.json())
-                    .then(data => {
-                        const entry = data.find(r => r.url.includes('/' + window.location.pathname.split('/').filter(p => p && p !== 'index.html').pop() + '/'));
-                        if (entry) setMeta(entry);
-                    })
-                    .catch(() => {});
-            }, []);
-
-            resetFigCount();
-
-            const tocItems = [
-                { id: 'introduction',     label: 'Introduction',             icon: 'BookOpen'      },
-                { id: 'course-experience', label: 'Course Experience',       icon: 'GraduationCap' },
-                { id: 'lab-experience',   label: 'Lab Experience',           icon: 'FlaskConical'  },
-                { id: 'exam-experience',  label: 'Exam Experience & Tips',   icon: 'ClipboardList' },
-            ];
-
-            return (
-                <div style={{background:'var(--soc-bg)',minHeight:'100vh'}}>
-
-                                        {/* SOC Topbar */}
-                    <nav className="soc-tb" aria-label="Site navigation">
-                        <div className="soc-tb-row">
-                            <a href="/" className="soc-live" style={{textDecoration:"none",color:"inherit"}}>UPLINK</a>
-                            <div className="soc-crumb hidden md:flex">
-                                <a href="/" style={{color:'var(--soc-ink3)',textDecoration:'none'}}>SOC</a>
-                                <span>/</span>
-                                <a href="/" style={{color:'var(--soc-ink3)',textDecoration:'none'}}>OPERATOR.PROFILE</a>
-                                <span>/</span>
-                                <a href="/reviews/index.html" style={{color:'var(--soc-ink3)',textDecoration:'none'}}>REVIEWS</a>
-                                <span>/</span>
-                                <b>CRTA</b>
-                            </div>
-                            <div style={{flex:1}} />
-                            <span className="sev cyan hidden md:inline-flex"><span className="dot"></span>TLP:CLEAR</span>
-                            <span className="sev amber hidden md:inline-flex"><span className="dot"></span>CERT.REVIEW</span>
-                            <span className="hidden md:block"><SocClock /></span><ThemeToggle />
-                        </div>
-                    </nav>
-
-                    <main id="main-content" className="soc-article animate-fadeIn">
-
-                                                {/* Cover */}
-                        <div className="res-cover">
-                            <img src="cover.png" alt="CyberWarFare Labs Certified Red Team Analyst (CRTA)" />
-                            <div className="res-cover-overlay" />
-                            <div className="res-cover-content">
-                                <h1 className="res-cover-title">CyberWarFare Labs : Certified Red Team Analyst [CRTA] Certification — My Experience and Review</h1>
-                                <div className="res-cover-badges">
-                                    <span className="sev cyan"><span className="dot"></span>March 2025</span>
-                                    <span className="sev amber"><span className="dot"></span>CyberWarFare Labs</span>
-                                    <span className="sev green"><span className="dot"></span>Passed</span>
-                                </div>
-                            </div>
-                        </div>
-
-                                                {/* Metadata */}
-                        <div className="res-meta-grid">
-                            <div><div className="res-meta-lbl">Certification</div><div className="res-meta-val">CRTA</div></div>
-                            <div><div className="res-meta-lbl">Provider</div><div className="res-meta-val">CyberWarFare Labs</div></div>
-                            <div><div className="res-meta-lbl">Difficulty</div><div className="res-meta-val" style={{color:'var(--soc-am)'}}>{meta?.difficulty ?? '—'}</div></div>
-                            <div><div className="res-meta-lbl">Rating</div>
-                                <div className="res-meta-val">
-                                    {meta?.rating ? (
-                                        <span style={{display:'flex',alignItems:'center',gap:'4px'}}>
-                                            <span style={{color:'var(--soc-am)'}}>{renderStars(meta.rating)}</span>
-                                            <span style={{color:'var(--soc-ink3)',fontSize:'11px'}}>{meta.rating.toFixed(1)}/5.0</span>
-                                        </span>
-                                    ) : <span style={{color:'var(--soc-ink4)'}}>—</span>}
-                                </div>
-                            </div>
-                        </div>
-
-                        {/* Key takeaways (TL;DR fallback from listing JSON; pass items={[...]} for real takeaways) */}
-                        <KeyTakeaways items={[
-                            'I paid $9 with a 90% discount (regular price $99) for 150+ pages of PDFs, 6 hours of video, 30 days of lab access and 2 exam attempts.',
-                            'The single practice lab teaches pivoting with ligolo-ng and a Golden Ticket jump from child to parent domain, which maps directly onto the exam.',
-                            'The exam is a 24-hour practical scheduled by email in UK time. I finished all objectives in 9 hours, then wrote the report using an OSCP template.',
-                            'Grading was quick: I submitted on a Sunday and had my result the next day, despite the quoted 6 to 7 working days.',
-                            'Brush up on AD fundamentals and enumerate thoroughly, since there are several paths to initial access.',
-                        ]} />
-
-                                                {/* Table of Contents */}
-                        <div className="res-toc">
-                            <div className="res-toc-title">// TABLE OF CONTENTS</div>
-                            <div className="res-toc-grid">
-                                {tocItems.map((item, i) => (
-                                    <a key={item.id} href={`#${item.id}`} className="res-toc-item">
-                                        <span className="res-toc-num">{String(i+1).padStart(2,'0')}.</span>
-                                        <Icon name={item.icon} className="w-3.5 h-3.5" style={{color:'var(--soc-ink4)',flexShrink:0}} />
-                                        <span>{item.label}</span>
-                                    </a>
-                                ))}
-                            </div>
-                        </div>
-
-                        {/* ═══════════ INTRODUCTION ═══════════ */}
-                        <Section id="introduction" title="Introduction" icon="BookOpen">
-                            <p className="text-gray-700 leading-relaxed">
-                                Hello everyone, it's me Chicken0248 again! After passing the{' '}
-                                <a href="/reviews/ccda/index.html" className="text-blue-600 hover:underline">CCDA</a>{' '}
-                                exam from CyberWarFare Labs last month, I decided to put my pentesting methodology to the test with
-                                the <B>Certified Red Team Analyst [CRTA]</B> certification. I was not disappointed. It was a
-                                memorable experience. In this blog I'll briefly review the course, the lab, the exam process,
-                                and share some tips.
-                            </p>
-
-                            <Fig src="image-1.png" alt="CRTA pricing and discount banner" />
-
-                            <p className="text-gray-700 leading-relaxed">
-                                CRTA is regularly priced at <B>$99</B>, but at the time of writing, CyberWarFare Labs had a 90%
-                                discount code running that brought the price down to <B>$9</B>: outstanding value for an exam of
-                                this quality.
-                            </p>
-                            <p className="text-gray-700 leading-relaxed">
-                                After purchasing, you'll receive three emails: an <B>invoice</B>, <B>course access credentials</B>
-                                for their portal, and <B>lab access credentials</B> for their labs site.
-                            </p>
-
-                            <Fig src="image-2.png" alt="What's included: 150+ page PDF, 6 hours of video, 30-day lab access, 2 exam attempts" />
-
-                            <p className="text-gray-700 leading-relaxed">
-                                The bundle includes over <B>150 pages of PDF material</B>, <B>6 hours of video content</B>,
-                                <B> 30 days of lab access</B> to a red team infrastructure (activatable whenever you're ready),
-                                and <B>2 exam attempts</B>.
-                            </p>
-
-                            <Fig src="image-3.png" alt="CRTA course contents overview" />
-
-                            <p className="text-gray-700 leading-relaxed">
-                                The image above shows the full course contents. For a closer look, check out the{' '}
-                                <A href="https://cyberwarfare.live/wp-content/uploads/2023/05/Red-Team-Analyst-CRTA.pdf">course syllabus</A>{' '}
-                                directly.
-                            </p>
-                        </Section>
-
-                        {/* ═══════════ COURSE EXPERIENCE ═══════════ */}
-                        <Section id="course-experience" title="Course Experience" icon="GraduationCap">
-                            <Fig src="image-4.png" alt="CRTA course portal on cyberwarfare.live" />
-
-                            <p className="text-gray-700 leading-relaxed">
-                                After purchasing, you access the course at{' '}
-                                <A href="https://portal.cyberwarfare.live/">portal.cyberwarfare.live</A>.
-                                There are <B>16 lessons</B> in total, plus 9 walkthrough videos covering the lab and a course introduction.
-                            </p>
-
-                            <Fig src="image-5.png" alt="PDF download available from the first lesson" />
-
-                            <p className="text-gray-700 leading-relaxed">
-                                The full course PDF is available for download from the first lesson (BRT-Intro#1).
-                            </p>
-
-                            <Fig src="image-6.png" alt="Course video player — slow-paced delivery" />
-
-                            <p className="text-gray-700 leading-relaxed">
-                                The videos are on the slow side, so I'd recommend bumping playback speed to 1.25× or 1.5× to stay
-                                engaged. The instructor teaches with an Indian accent, if that's new to you, give yourself a bit of
-                                time to adjust, or follow along with the slides and mute the audio if needed.
-                            </p>
-                        </Section>
-
-                        {/* ═══════════ LAB EXPERIENCE ═══════════ */}
-                        <Section id="lab-experience" title="Lab Experience" icon="FlaskConical">
-                            <Fig src="image-7.png" alt="CyberWarFare Labs lab platform for CRTA" />
-
-                            <p className="text-gray-700 leading-relaxed">
-                                Lab access comes via a separate credentials email for{' '}
-                                <A href="https://labs.cyberwarfare.live/">labs.cyberwarfare.live</A>.
-                                Unlike CCDA's 21 labs, CRTA has <B>one practice lab</B>, but the write-up on the lab site is
-                                comprehensive, including the full command set you can copy and paste.
-                            </p>
-
-                            <Fig src="image-8.png" alt="Lab access request page — 30-day window, OpenVPN required" />
-
-                            <p className="text-gray-700 leading-relaxed">
-                                Activate lab access from the{' '}
-                                <A href="https://labs.cyberwarfare.live/app/mycourse/crta/labaccess">lab access page</A>.
-                                You get a <B>30-day window</B> once activated and connect via OpenVPN.
-                            </p>
-
-                            <Fig src="image-9.png" alt="Lab completion — no flags, just mark as done and share on LinkedIn" />
-
-                            <p className="text-gray-700 leading-relaxed">
-                                There are no flags to capture; work through the write-up and mark the lab complete. Once done,
-                                you can share the achievement on LinkedIn.
-                            </p>
-                            <p className="text-gray-700 leading-relaxed">
-                                My experience with the lab was genuinely good. I learned how to pivot with{' '}
-                                <B>ligolo-ng</B>, enumerate an AD environment for low-hanging fruit using{' '}
-                                <B>nxc</B> (formerly CrackMapExec), forge a <B>Golden Ticket</B> to move laterally from a child
-                                domain to a parent domain, and fully compromise the parent domain. For anyone starting their
-                                Active Directory pentesting journey, this is a solid foundation.
-                            </p>
-                        </Section>
-
-                        {/* ═══════════ EXAM EXPERIENCE & TIPS ═══════════ */}
-                        <Section id="exam-experience" title="Exam Experience &amp; Tips" icon="ClipboardList">
-                            <Fig src="image-10.png" alt="CRTA exam procedures from CyberWarFare Labs" />
-
-                            <p className="text-gray-700 leading-relaxed">
-                                Like CCDA, the CRTA exam is <B>scheduled by email</B>: send your request to{' '}
-                                <A href="mailto:support@cyberwarfare.live">support@cyberwarfare.live</A>{' '}
-                                from the same address used to purchase the course, with your preferred time in UK timezone.
-                            </p>
-
-                            <Fig src="image-11.png" alt="CyberWarFare Labs email template for scheduling the CRTA exam" />
-
-                            <p className="text-gray-700 leading-relaxed">
-                                CyberWarFare Labs provides an email template directly: just fill in your date and time details
-                                and send it off.
-                            </p>
-
-                            <Fig src="image-12.png" alt="Confirmation reply — two additional emails will follow" />
-
-                            <p className="text-gray-700 leading-relaxed">
-                                Once your schedule is confirmed, expect two more emails in addition to the reply:
-                            </p>
-                            <ul className="list-disc list-outside ml-5 space-y-1 text-gray-700">
-                                <li><B>First email</B>: sent with the confirmation reply; contains an exam overview with useful general information.</li>
-                                <li><B>Second email</B>: sent shortly before the exam; contains the OpenVPN config, initial scope of engagement, exam objectives, VPN credentials, all requirements, and operational notes (such as the automatic revert schedule).</li>
-                            </ul>
-                            <p className="text-gray-700 leading-relaxed">
-                                I connected via OpenVPN at my scheduled time with no technical issues. I applied everything from the
-                                lab and completed all exam objectives within <B>9 hours</B> (with several breaks along the way).
-                                I then spent the rest of the day writing the report: I used the{' '}
-                                <A href="https://help.offsec.com/hc/en-us/articles/360046787731-PEN-200-Reporting-Requirements">OSCP report template</A>{' '}
-                                and documented every step from initial engagement to the final objective. Once I felt confident in it,
-                                I submitted by email.
-                            </p>
-
-                            <Fig src="image-13.png" alt="Email acknowledging receipt of the exam report" />
-
-                            <p className="text-gray-700 leading-relaxed">
-                                CyberWarFare Labs confirmed receipt of the report and noted they'd respond within 6–7 working days.
-                                In practice, they graded it much faster: I received my result the next day (a Monday, having submitted
-                                on Sunday). Fast turnaround.
-                            </p>
-
-                            <Fig src="image-14.png" alt="Pass notification and certificate issued via Accredible" />
-
-                            <p className="text-gray-700 leading-relaxed">
-                                After the pass notification, I received one more email asking me to confirm my real name for the
-                                certificate. Everything was already correct, so no action was needed, and CyberWarFare Labs issued
-                                the badge and certificate through Accredible shortly after.
-                            </p>
-
-                            <p className="text-gray-700 leading-relaxed">
-                                Here are the tips I'd pass on to anyone planning to take the exam:
-                            </p>
-                            <div className="bg-amber-50 rounded-2xl border border-amber-200 p-6">
-                                <TipList items={[
-                                    'Enumeration is key: I know you\'ve heard this before, but there\'s no getting around it.',
-                                    'Don\'t fixate on a single exploit. There are multiple paths to initial access, so keep your options open.',
-                                    'Get comfortable with port forwarding and pivoting: you\'ll need it.',
-                                    'Brush up on Active Directory fundamentals. The exam requires you to compromise a domain, so grasp the core AD pentesting concepts.',
-                                    'Work through the lab carefully, especially the child-to-parent domain lateral movement section: it is directly relevant to the exam.',
-                                    'Rest. This is a 24-hour exam, and they expect you to take breaks.',
-                                    'Document every step and command in your report. Treat it like an OSCP report.',
-                                ]} />
-                            </div>
-                            <p className="text-gray-700 leading-relaxed">
-                                If you're planning to take this exam, good luck on your journey! Thanks for reading. Peace out ✌
-                            </p>
-                        </Section>
-
-                                                {/* Footer */}
-                        <div className="soc-ft">
-                            <a href="/reviews/index.html" style={{color:'var(--soc-ink4)',textDecoration:'none'}}>← ALL REVIEWS</a>
-                            <span style={{margin:'0 12px'}}>|</span>
-                            <a href="#" style={{color:'var(--soc-ink4)',textDecoration:'none'}}>↑ BACK TO TOP</a>
-                        </div>
-
-                    </main>
-                </div>
-            );
-        };
-
-        ReactDOM.createRoot(document.getElementById('root')).render(<App />);
-    </script>
+<section id="exam-experience" aria-labelledby="exam-experience-h">
+<h2 id="exam-experience-h"><span class="num">04</span>Exam Experience &amp; Tips</h2>
+<figure><img src="image-10.png" alt="CRTA exam procedures from CyberWarFare Labs" loading="lazy"><figcaption><b>Figure 10</b>CRTA exam procedures from CyberWarFare Labs</figcaption></figure><p>Like CCDA, the CRTA exam is <strong>scheduled by email</strong>: send your request to <a href="mailto:support@cyberwarfare.live" target="_blank" rel="noopener noreferrer">support@cyberwarfare.live</a> from the same address used to purchase the course, with your preferred time in UK timezone.</p><figure><img src="image-11.png" alt="CyberWarFare Labs email template for scheduling the CRTA exam" loading="lazy"><figcaption><b>Figure 11</b>CyberWarFare Labs email template for scheduling the CRTA exam</figcaption></figure><p>CyberWarFare Labs provides an email template directly: just fill in your date and time details and send it off.</p><figure><img src="image-12.png" alt="Confirmation reply — two additional emails will follow" loading="lazy"><figcaption><b>Figure 12</b>Confirmation reply — two additional emails will follow</figcaption></figure><p>Once your schedule is confirmed, expect two more emails in addition to the reply:</p><ul><li><strong>First email</strong>: sent with the confirmation reply; contains an exam overview with useful general information.</li><li><strong>Second email</strong>: sent shortly before the exam; contains the OpenVPN config, initial scope of engagement, exam objectives, VPN credentials, all requirements, and operational notes (such as the automatic revert schedule).</li></ul><p>I connected via OpenVPN at my scheduled time with no technical issues. I applied everything from the lab and completed all exam objectives within <strong>9 hours</strong> (with several breaks along the way). I then spent the rest of the day writing the report: I used the <a href="https://help.offsec.com/hc/en-us/articles/360046787731-PEN-200-Reporting-Requirements" target="_blank" rel="noopener noreferrer">OSCP report template</a> and documented every step from initial engagement to the final objective. Once I felt confident in it, I submitted by email.</p><figure><img src="image-13.png" alt="Email acknowledging receipt of the exam report" loading="lazy"><figcaption><b>Figure 13</b>Email acknowledging receipt of the exam report</figcaption></figure><p>CyberWarFare Labs confirmed receipt of the report and noted they&#x27;d respond within 6–7 working days. In practice, they graded it much faster: I received my result the next day (a Monday, having submitted on Sunday). Fast turnaround.</p><figure><img src="image-14.png" alt="Pass notification and certificate issued via Accredible" loading="lazy"><figcaption><b>Figure 14</b>Pass notification and certificate issued via Accredible</figcaption></figure><p>After the pass notification, I received one more email asking me to confirm my real name for the certificate. Everything was already correct, so no action was needed, and CyberWarFare Labs issued the badge and certificate through Accredible shortly after.</p><p>Here are the tips I&#x27;d pass on to anyone planning to take the exam:</p><div class="callout callout-warn"><ul><li>Enumeration is key: I know you&#x27;ve heard this before, but there&#x27;s no getting around it.</li><li>Don&#x27;t fixate on a single exploit. There are multiple paths to initial access, so keep your options open.</li><li>Get comfortable with port forwarding and pivoting: you&#x27;ll need it.</li><li>Brush up on Active Directory fundamentals. The exam requires you to compromise a domain, so grasp the core AD pentesting concepts.</li><li>Work through the lab carefully, especially the child-to-parent domain lateral movement section: it is directly relevant to the exam.</li><li>Rest. This is a 24-hour exam, and they expect you to take breaks.</li><li>Document every step and command in your report. Treat it like an OSCP report.</li></ul></div><p>If you&#x27;re planning to take this exam, good luck on your journey! Thanks for reading. Peace out ✌</p>
+</section>
+<div class="art-foot"><a class="link-ink" href="/reviews/index.html">← All reviews</a><a class="link-ink" href="#main">↑ Back to top</a></div>
+<nav class="pager" aria-label="More reviews"><a class="prev" href="/reviews/ccda/index.html"><small>← Older review</small><b>CyberWarFare Labs : Cyber Defence Analyst [CCDA] Certification — My Experience and Review</b></a><a class="next" href="/reviews/sal1/index.html"><small>Newer review →</small><b>How I passed TryHackMe — Security Analyst Level 1 (SAL1) certification exam on my second attempt!</b></a></nav>
+<div class="author"><img src="/assets/img/face.jpg" alt="" width="56" height="56"><div><b>Warawut Manosong (Chicken0248)</b><p>DFIR analyst, blue team operator and threat hunter.</p></div></div>
+    </article>
+    <aside><nav class="toc" aria-label="On this page"><p class="toc-label">ON THIS PAGE</p><ol><li><a href="#introduction"><span>01</span>Introduction</a></li><li><a href="#course-experience"><span>02</span>Course Experience</a></li><li><a href="#lab-experience"><span>03</span>Lab Experience</a></li><li><a href="#exam-experience"><span>04</span>Exam Experience &amp; Tips</a></li></ol></nav></aside>
+  </div>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <span>Built by Warawut Manosong</span>
+    <a href="mailto:mr.warawut@chicken0248.fyi">mr.warawut@chicken0248.fyi</a>
+  </div>
+</footer>
 </body>
 </html>

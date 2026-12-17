@@ -34,6 +34,14 @@ try {
 
   for (const file of files.sort()) {
     const url = BASE + '/' + file.replace(/index\.html$/, '');
+    // Home, list pages and articles are plain HTML now. Only the two lab-hub
+    // SPAs still have an empty #root to fill, so don't spend a 30s timeout on
+    // every other page waiting for React that will never arrive.
+    const source = await readFile(file, 'utf8');
+    if (!source.includes(EMPTY_ROOT)) {
+      skipped++;
+      continue;
+    }
     try {
       const page = await browser.newPage();
       await page.goto(url, { waitUntil: 'networkidle0', timeout: 30000 });
@@ -51,16 +59,9 @@ try {
         continue;
       }
 
-      const html = await readFile(file, 'utf8');
-      if (!html.includes(EMPTY_ROOT)) {
-        console.warn('  skip (no empty #root):', url);
-        skipped++;
-        continue;
-      }
-
       // Function replacer avoids $-sequences in rendered HTML (e.g. "$MFT",
       // "$STANDARD_INFORMATION") being treated as replacement patterns.
-      const out = html.replace(
+      const out = source.replace(
         EMPTY_ROOT,
         () => `<div id="root">${rendered}</div>`,
       );

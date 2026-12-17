@@ -1,32 +1,24 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>How I Passed TryHackMe SAL1 on My Second Attempt | Chicken0248</title>
-    <meta name="description" content="A detailed review of the TryHackMe Security Analyst Level 1 (SAL1) certification: covering pricing, honest thoughts on THM's marketing, the exam format with SOC simulation, my failed first attempt, lessons learned, and tips to pass." />
-    <meta property="og:type" content="article" />
-    <meta property="og:site_name" content="Chicken0248" />
-    <meta property="og:url" content="https://chicken0248.fyi/reviews/sal1/" />
-    <meta property="og:title" content="How I Passed TryHackMe SAL1 on My Second Attempt" />
-    <meta property="og:description" content="A detailed review of the TryHackMe Security Analyst Level 1 (SAL1) certification: covering pricing, honest thoughts on THM's marketing, the exam format with SOC simulation, my failed first attempt, lessons learned, and tips to pass." />
-    <meta property="og:image" content="https://chicken0248.fyi/reviews/sal1/cover.png" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:site" content="@Chicken_0248" />
-    <meta name="twitter:title" content="How I Passed TryHackMe SAL1 on My Second Attempt" />
-    <meta name="twitter:description" content="A detailed review of the TryHackMe Security Analyst Level 1 (SAL1) certification: covering pricing, honest thoughts on THM's marketing, the exam format with SOC simulation, my failed first attempt, lessons learned, and tips to pass." />
-    <meta name="twitter:image" content="https://chicken0248.fyi/reviews/sal1/cover.png" />
-    <link rel="canonical" href="https://chicken0248.fyi/reviews/sal1/" />
-    <link rel="icon" href="/chicken0248.png" type="image/png">
-    <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
-    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
-    <script src="https://unpkg.com/@babel/standalone@7.29.2/babel.min.js"></script>
-    <script src="https://unpkg.com/lucide@1.14.0/dist/umd/lucide.min.js"></script>
-    <link rel="stylesheet" href="/themes/soc.css">
-    <script src="/themes/soc-theme.js"></script>
-    <script src="/themes/soc-nav.js"></script>
-    <script src="/themes/soc-components.js"></script>
-    <script type="application/ld+json">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How I Passed TryHackMe — Security Analyst Level 1 (SAL1) on My Second Attempt! · Chicken0248</title>
+<meta name="description" content="A detailed review and guide on the TryHackMe Security Analyst certification.">
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="Chicken0248" />
+<meta property="og:url" content="https://chicken0248.fyi/reviews/sal1/" />
+<meta property="og:title" content="How I Passed TryHackMe SAL1 on My Second Attempt" />
+<meta property="og:description" content="A detailed review of the TryHackMe Security Analyst Level 1 (SAL1) certification: covering pricing, honest thoughts on THM's marketing, the exam format with SOC simulation, my failed first attempt, lessons learned, and tips to pass." />
+<meta property="og:image" content="https://chicken0248.fyi/reviews/sal1/cover.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:site" content="@Chicken_0248" />
+<meta name="twitter:title" content="How I Passed TryHackMe SAL1 on My Second Attempt" />
+<meta name="twitter:description" content="A detailed review of the TryHackMe Security Analyst Level 1 (SAL1) certification: covering pricing, honest thoughts on THM's marketing, the exam format with SOC simulation, my failed first attempt, lessons learned, and tips to pass." />
+<meta name="twitter:image" content="https://chicken0248.fyi/reviews/sal1/cover.png" />
+<link rel="canonical" href="https://chicken0248.fyi/reviews/sal1/" />
+<link rel="icon" href="/chicken0248.png" type="image/png">
+<script type="application/ld+json">
     {
       "@context": "https://schema.org",
       "@type": "BlogPosting",
@@ -52,440 +44,93 @@
       "dateModified": "2025-03-01"
     }
     </script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500;700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/site.css">
+<script src="/assets/js/site.js" defer></script>
 </head>
 <body>
-        <a href="#main-content"
-       class="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-[100] focus:bg-white focus:px-4 focus:py-2 focus:rounded-lg focus:shadow-lg focus:text-blue-600 focus:font-semibold">
-      Skip to content
-    </a>    <noscript>
-      <style>body{font-family:system-ui,sans-serif;display:flex;align-items:center;justify-content:center;min-height:100vh;margin:0}</style>
-      <div style="text-align:center;padding:2rem">
-        <h1>JavaScript required</h1>
-        <p>This site requires JavaScript to display content. Please enable it in your browser settings.</p>
-        <a href="https://chicken0248.fyi">chicken0248.fyi</a>
+<a class="skip" href="#main">Skip to content</a>
+<div class="progress" aria-hidden="true"></div>
+<header class="dark hero-band">
+  <div class="glow glow-article" aria-hidden="true"></div>
+  <div class="wrap">
+    <header class="site-header">
+      <a class="brand" href="/">Chicken0248<span>.</span></a>
+      <div class="header-right">
+        <nav class="navlinks" aria-label="Main"><a href="/reports/index.html">Reports</a><a href="/research/index.html">Research</a><a href="/reviews/index.html" aria-current="page">Reviews</a><a href="/#labs">Labs</a><a href="/#certifications">Certifications</a></nav>
+        <a class="btn btn-ink" href="mailto:mr.warawut@chicken0248.fyi">Contact</a>
+        <details class="menu">
+          <summary class="icon-btn" aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg></summary>
+          <nav class="menu-panel" aria-label="Main (mobile)"><a href="/reports/index.html">Reports</a><a href="/research/index.html">Research</a><a href="/reviews/index.html" aria-current="page">Reviews</a><a href="/#labs">Labs</a><a href="/#certifications">Certifications</a></nav>
+        </details>
       </div>
-    </noscript><div id="root"></div>
-
-    <script type="text/babel">
-        const { useState, useEffect, useRef } = React;
-
-        const { SocClock, Icon, Section, Fig, resetFigCount, TipList, B, A, Code , ThemeToggle, KeyTakeaways } = window.SocComponents;
-
-        /* ── Reusable Components ── */
-
-        const Callout = ({ color = "amber", children }) => {
-            const styles = {
-                amber: "bg-amber-50 border-amber-400 text-gray-700",
-                blue:  "bg-blue-50  border-blue-400  text-gray-700",
-                red:   "bg-red-50   border-red-400   text-gray-700",
-                green: "bg-green-50 border-green-400 text-gray-700",
-            };
-            return (
-                <blockquote className={`border-l-4 rounded-r-xl px-5 py-4 my-4 italic text-sm leading-relaxed ${styles[color]}`}>
-                    {children}
-                </blockquote>
-            );
-        };
-
-        const renderStars = (rating) => {
-            const full = Math.floor(rating);
-            const half = rating - full >= 0.5;
-            return '★'.repeat(full) + (half ? '½' : '') + '☆'.repeat(5 - full - (half ? 1 : 0));
-        };
-
-        /* ── Score Card ── */
-        const ScoreCard = ({ section, total, parts }) => (
-            <div className="bg-white rounded-xl border border-gray-200 overflow-hidden shadow-sm">
-                <div className="bg-amber-50 border-b border-amber-200 px-4 py-2 flex items-center justify-between">
-                    <span className="font-bold text-gray-800 text-sm">{section}</span>
-                    <span className="font-bold text-amber-700 text-sm">{total} pts total</span>
-                </div>
-                <div className="divide-y divide-gray-100">
-                    {parts.map(([label, pts], i) => (
-                        <div key={i} className="flex justify-between items-center px-4 py-2 text-sm">
-                            <span className="text-gray-700">{label}</span>
-                            <span className="font-semibold text-gray-800">{pts} pts</span>
-                        </div>
-                    ))}
-                </div>
-            </div>
-        );
-
-        /* ── App ── */
-
-        const App = () => {
-            const [meta, setMeta] = useState(null);
-
-            useEffect(() => {
-                fetch('/data/reviews.json')
-                    .then(r => r.json())
-                    .then(data => {
-                        const entry = data.find(r => r.url.includes('/' + window.location.pathname.split('/').filter(p => p && p !== 'index.html').pop() + '/'));
-                        if (entry) setMeta(entry);
-                    })
-                    .catch(() => {});
-            }, []);
-
-            resetFigCount();
-
-            const tocItems = [
-                { id: 'introduction',    label: 'Introduction & Pricing',               icon: 'BookOpen'      },
-                { id: 'marketing',       label: 'How TryHackMe Markets SAL1',           icon: 'Megaphone'     },
-                { id: 'exam-info',       label: 'Exam Information',                     icon: 'FileText'      },
-                { id: 'exam-experience', label: 'Exam Experience & Lessons Learned',    icon: 'ClipboardList' },
-                { id: 'feedback',        label: 'Exam Feedback',                        icon: 'MessageSquare' },
-                { id: 'tips',            label: 'Exam Tips & Key Takeaways',            icon: 'Lightbulb'     },
-            ];
-
-            return (
-                <div style={{background:'var(--soc-bg)',minHeight:'100vh'}}>
-
-                                        {/* SOC Topbar */}
-                    <nav className="soc-tb" aria-label="Site navigation">
-                        <div className="soc-tb-row">
-                            <a href="/" className="soc-live" style={{textDecoration:"none",color:"inherit"}}>UPLINK</a>
-                            <div className="soc-crumb hidden md:flex">
-                                <a href="/" style={{color:'var(--soc-ink3)',textDecoration:'none'}}>SOC</a>
-                                <span>/</span>
-                                <a href="/" style={{color:'var(--soc-ink3)',textDecoration:'none'}}>OPERATOR.PROFILE</a>
-                                <span>/</span>
-                                <a href="/reviews/index.html" style={{color:'var(--soc-ink3)',textDecoration:'none'}}>REVIEWS</a>
-                                <span>/</span>
-                                <b>SAL1</b>
-                            </div>
-                            <div style={{flex:1}} />
-                            <span className="sev cyan hidden md:inline-flex"><span className="dot"></span>TLP:CLEAR</span>
-                            <span className="sev amber hidden md:inline-flex"><span className="dot"></span>CERT.REVIEW</span>
-                            <span className="hidden md:block"><SocClock /></span><ThemeToggle />
-                        </div>
-                    </nav>
-
-                    <main id="main-content" className="soc-article animate-fadeIn">
-
-                                                {/* Cover */}
-                        <div className="res-cover">
-                            <img src="cover.png" alt="TryHackMe Security Analyst Level 1 (SAL1)" />
-                            <div className="res-cover-overlay" />
-                            <div className="res-cover-content">
-                                <h1 className="res-cover-title">How I Passed TryHackMe — Security Analyst Level 1 (SAL1) on My Second Attempt!</h1>
-                                <div className="res-cover-badges">
-                                    <span className="sev cyan"><span className="dot"></span>March 2025</span>
-                                    <span className="sev amber"><span className="dot"></span>TryHackMe</span>
-                                    <span className="sev green"><span className="dot"></span>Passed</span>
-                                </div>
-                            </div>
-                        </div>
-
-                                                {/* Metadata */}
-                        <div className="res-meta-grid">
-                            <div><div className="res-meta-lbl">Certification</div><div className="res-meta-val">SAL1</div></div>
-                            <div><div className="res-meta-lbl">Provider</div><div className="res-meta-val">TryHackMe</div></div>
-                            <div><div className="res-meta-lbl">Difficulty</div><div className="res-meta-val" style={{color:'var(--soc-am)'}}>{meta?.difficulty ?? '—'}</div></div>
-                            <div><div className="res-meta-lbl">Rating</div>
-                                <div className="res-meta-val">
-                                    {meta?.rating ? (
-                                        <span style={{display:'flex',alignItems:'center',gap:'4px'}}>
-                                            <span style={{color:'var(--soc-am)'}}>{renderStars(meta.rating)}</span>
-                                            <span style={{color:'var(--soc-ink3)',fontSize:'11px'}}>{meta.rating.toFixed(1)}/5.0</span>
-                                        </span>
-                                    ) : <span style={{color:'var(--soc-ink4)'}}>—</span>}
-                                </div>
-                            </div>
-                        </div>
-
-                        {/* Key takeaways (TL;DR fallback from listing JSON; pass items={[...]} for real takeaways) */}
-                        <KeyTakeaways items={[
-                            'I failed my first attempt and passed the retake with 959 out of 1000. The exam is 24 hours and needs 750 to pass.',
-                            'Format is 80 MCQs (200 points, 1 hour) followed by two live SOC simulations of 400 points each, where you triage Splunk alerts as true or false positives.',
-                            'I lost the first attempt on AI-graded case reports. Cover What, Where, When, Why, Who and How in each one, and practice with the free Phishing Unfolding simulation.',
-                            'The price is 299 GBP (2 attempts and 3 months of Premium) or 255 GBP for existing premium subscribers.',
-                            'I would not call it entry level: the case report depth goes beyond what a typical SOC L1 writes, though the SOC simulation format itself is excellent.',
-                        ]} />
-
-                                                {/* Table of Contents */}
-                        <div className="res-toc">
-                            <div className="res-toc-title">// TABLE OF CONTENTS</div>
-                            <div className="res-toc-grid">
-                                {tocItems.map((item, i) => (
-                                    <a key={item.id} href={`#${item.id}`} className="res-toc-item">
-                                        <span className="res-toc-num">{String(i+1).padStart(2,'0')}.</span>
-                                        <Icon name={item.icon} className="w-3.5 h-3.5" style={{color:'var(--soc-ink4)',flexShrink:0}} />
-                                        <span>{item.label}</span>
-                                    </a>
-                                ))}
-                            </div>
-                        </div>
-
-                        {/* ═══════════ INTRODUCTION ═══════════ */}
-                        <Section id="introduction" title="Introduction & Pricing" icon="BookOpen">
-                            <Fig src="cover.png" alt="TryHackMe Security Analyst Level 1 (SAL1) certification" />
-
-                            <p className="text-gray-700 leading-relaxed">
-                                TryHackMe launched their first professional certification on <B>25 February 2025</B>: a blue team certification named <B>Security Analyst Level 1 (SAL1)</B>. The naming convention is deliberately similar to BTL1, and both target entry-level security jobs. TryHackMe states in their FAQ that no prior education, certification, or work experience is required, which makes it one of the most accessible certifications in the space. The most interesting aspects, however, are how they marketed it and the exam format itself, but before that, let's cover pricing.
-                            </p>
-
-                            <Fig src="image-2.png" alt="TryHackMe SAL1 pricing options" />
-
-                            <p className="text-gray-700 leading-relaxed">
-                                There are <B>two pricing models</B>:
-                            </p>
-                            <ul className="list-disc list-outside ml-5 space-y-1.5 text-gray-700">
-                                <li><B>Non-premium users</B>: £299, includes 2 exam attempts plus 3 months of THM Premium.</li>
-                                <li><B>Active premium subscribers</B>: £255, exam only (2 attempts).</li>
-                            </ul>
-                            <p className="text-gray-700 leading-relaxed">
-                                Theoretically, you could buy 1 month of premium at £12 first to qualify for the £255 price, saving £32 total, though I'm not sure if that model actually works in practice.
-                            </p>
-                        </Section>
-
-                        {/* ═══════════ MARKETING ═══════════ */}
-                        <Section id="marketing" title="How TryHackMe Markets SAL1" icon="Megaphone">
-                            <Fig src="image-3.png" alt="TryHackMe SAL1 marketing — 'The defensive certification that gets you hired'" />
-
-                            <p className="text-gray-700 leading-relaxed">
-                                I am not a fan of how this certification is marketed. TryHackMe branded SAL1 as <B>"The defensive certification that gets you hired"</B>: a claim that implies every certified holder will land a job, which is simply not true. A certification can prepare you with the skills; it cannot guarantee employment. Unless a firm explicitly commits to hiring SAL1-certified candidates, "get you hired" is aspirational at best and misleading at worst. The more accurate framing would be "skill-ready", not "job opportunity."
-                            </p>
-
-                            <Fig src="image-4.png" alt="TryHackMe SAL1 comparison table against BTL1, CDSA, and CySA+" />
-
-                            <p className="text-gray-700 leading-relaxed">
-                                TryHackMe also published a comparison table against three other blue team certifications (BTL1, CDSA, and CySA+), which generated significant backlash from the community. Let's break down why:
-                            </p>
-                            <ul className="list-disc list-outside ml-5 space-y-2 text-gray-700">
-                                <li>
-                                    <B>Job-ready SOC experience</B>: TryHackMe is genuinely the only platform (at the time of writing, March 2025) that integrates a real SOC simulation into the exam with live alert triage. This criterion is legitimately theirs to claim.
-                                </li>
-                                <li>
-                                    <B>Brand trusted by millions</B>: Note the word <em>"Brand"</em>: they're comparing the platform's brand recognition, not the certification's recognition. These are very different things.
-                                </li>
-                                <li>
-                                    <B>Entry level</B>: This is the most debatable column. CySA+ officially recommends a minimum of 4 years of hands-on experience, while the other certifications on the table (including SAL1) have no stated prerequisites. It's a fair point, but framing it as a head-to-head win is a stretch.
-                                </li>
-                            </ul>
-                            <p className="text-gray-700 leading-relaxed">
-                                Certifications earn recognition through time and trust. Even if Fortune 500 companies trust TryHackMe's platform, whether they trust the SAL1 certification specifically is a different matter, and only time will tell. You can verify this yourself by searching "SAL1" or "Security Analyst Level 1" on LinkedIn.
-                            </p>
-
-                            <Fig src="image-5.png" alt="TryHackMe community engagement quote" />
-
-                            <p className="text-gray-700 leading-relaxed">
-                                There is also no "breakthrough" into cybersecurity: you're already in if you're willing to engage. If you encounter gatekeeping in one community, find another. There are plenty of cybersecurity communities that will genuinely help you.
-                            </p>
-                            <p className="text-gray-700 leading-relaxed">
-                                With that said, let's talk about the exam itself.
-                            </p>
-                        </Section>
-
-                        {/* ═══════════ EXAM INFORMATION ═══════════ */}
-                        <Section id="exam-info" title="Exam Information" icon="FileText">
-                            <Fig src="image-6.png" alt="SAL1 exam process — 5 stages" />
-
-                            <p className="text-gray-700 leading-relaxed">
-                                The exam consists of <B>5 stages</B>: identity verification, then <B>80 Multiple Choice Questions (MCQ)</B>, followed by <B>SOC Simulation 1</B> and <B>SOC Simulation 2</B> in sequence, and finally your result. There is no final report to write, but you do write a <B>case report for each ticket</B> as you close alerts inside the simulation.
-                            </p>
-
-                            <Fig src="image-7.png" alt="SAL1 case report requirement per ticket" />
-                            <Fig src="image-8.png" alt="SAL1 exam duration and passing score" />
-
-                            <p className="text-gray-700 leading-relaxed">
-                                The exam runs for <B>24 hours</B> and requires a minimum of <B>750 / 1000</B> to pass. Here's the score breakdown:
-                            </p>
-
-                            <Fig src="image-9.png" alt="SAL1 score breakdown per section" />
-
-                            <div className="grid md:grid-cols-2 gap-4">
-                                <ScoreCard
-                                    section="Section 1: MCQ"
-                                    total="200"
-                                    parts={[['80 questions, 1 hour time limit', '200']]}
-                                />
-                                <ScoreCard
-                                    section="Section 2 & 3: SOC Simulation (each)"
-                                    total="400"
-                                    parts={[
-                                        ['Incident Classification (TP/FP)', '150'],
-                                        ['Escalation decisions', '150'],
-                                        ['Case report (AI-graded)', '100'],
-                                    ]}
-                                />
-                            </div>
-
-                            <p className="text-gray-700 leading-relaxed">
-                                Sections must be completed in order: you must finish the MCQ before starting Simulation 1, and Simulation 1 before Simulation 2. Each simulation generates alerts over time in a real SOC environment.
-                            </p>
-
-                            <Fig src="image-10.png" alt="SAL1 SOC simulator — a B2B feature" />
-                            <Fig src="image-11.png" alt="SAL1 SOC simulator interface with Splunk" />
-
-                            <p className="text-gray-700 leading-relaxed">
-                                The SOC simulator generates alerts gradually: you'll use a <B>Splunk SIEM</B> to investigate each one and decide: True Positive (TP) or False Positive (FP)? If it's a TP, does it need to be escalated? Note that this is the same SOC simulator feature TryHackMe sells to business subscribers. Free and premium users can only practice on the "Phishing Unfolding" free simulation.
-                            </p>
-
-                            <Fig src="image-12.png" alt="TryDetectThis — custom THM threat intel platform" />
-
-                            <p className="text-gray-700 leading-relaxed">
-                                You also have access to <B>TryDetectThis</B> (TryHackMe's custom threat intelligence platform) on the analyst VM for reputation checks (file, hash, IP, domain). Do not expect VirusTotal results here; TryDetectThis is a custom tool specific to the exam environment.
-                            </p>
-
-                            <Fig src="image-13.png" alt="TryHackMe recommended learning path for SAL1" />
-
-                            <p className="text-gray-700 leading-relaxed">
-                                TryHackMe provides a recommended learning path, practice rooms, and a free SOC simulator. My personal recommendation: <B>do all the Splunk modules and challenges</B> until you feel comfortable pivoting between different data sources and IOC types.
-                            </p>
-
-                            <Fig src="image-14.png" alt="SAL1 certification validity — 3 years" />
-                            <Fig src="image-15.png" alt="TryHackMe certification renewal page" />
-
-                            <p className="text-gray-700 leading-relaxed">
-                                SAL1 comes with a <B>3-year validity period</B>, similar to CompTIA and EC-Council certifications, and to newer OffSec certifications like OSCP+. However, since SAL1 is TryHackMe's first certification, the renewal process isn't clearly defined yet, keep an eye on how they handle this and what renewal fees, if any, will look like.
-                            </p>
-                        </Section>
-
-                        {/* ═══════════ EXAM EXPERIENCE ═══════════ */}
-                        <Section id="exam-experience" title="Exam Experience & Lessons Learned" icon="ClipboardList">
-                            <h3 className="text-lg font-bold text-gray-800 mb-3">Attempt 1: Failed</h3>
-
-                            <Fig src="image-16.png" alt="Starting the first SAL1 attempt on launch day" />
-
-                            <p className="text-gray-700 leading-relaxed">
-                                I started my first attempt on <B>launch day</B> (25 February 2025), confident I'd pass. I had never used TryHackMe's SOC simulator before, so I tried it briefly to get a feel for the interface.
-                            </p>
-
-                            <Fig src="image-17.png" alt="Free SOC simulator practice session" />
-
-                            <p className="text-gray-700 leading-relaxed">
-                                After identifying all the True Positives, the practice simulation ended and a results screen appeared. Without reading the feedback for each ticket, which I absolutely should have done, I jumped straight into the exam.
-                            </p>
-
-                            <Fig src="image-18.png" alt="ID verification via Onfido at exam start" />
-
-                            <p className="text-gray-700 leading-relaxed">
-                                Clicking "Start Exam" triggers <B>ID verification via Onfido</B>: you'll need a webcam for face recognition and a physical ID. After that, you agree to the exam terms, watch a briefing video, and Section 1 begins.
-                            </p>
-                            <p className="text-gray-700 leading-relaxed">
-                                The 80 MCQs weren't too hard for anyone who studied the recommended path. They cover fundamentals: security concepts, networking, NIST IR process, Cyber Kill Chain, and SOC methodology. I finished Section 1 and went directly into Sections 2 and 3 without any break, which was a mistake.
-                            </p>
-                            <p className="text-gray-700 leading-relaxed">
-                                Unlike the free "Phishing Unfolding" simulation where you close all TP alerts within 30 minutes, the exam simulation generates alerts <em>over time</em>. You wait for alerts to appear: it genuinely simulates a real SOC shift. The total number of tickets is shown once Section 1 is complete, but you only need to <B>close all TP alerts</B> to finish each simulation.
-                            </p>
-                            <p className="text-gray-700 leading-relaxed">
-                                After 3 hours and 20 minutes, I finished all three sections. Section 3 was shorter but more challenging than Section 2.
-                            </p>
-
-                            <Fig src="image-19.png" alt="SAL1 first attempt result — Failed" />
-
-                            <Callout color="red">
-                                I failed. My SOC simulation scores on both sections were below the passing threshold, and I deserved it.
-                            </Callout>
-
-                            <Fig src="image-20.png" alt="Score breakdown showing AI-graded case report scores" />
-
-                            <p className="text-gray-700 leading-relaxed">
-                                Breaking it down: each SOC simulation is worth 400 points: 150 for incident classification, 150 for escalation decisions, and 100 for the case report (AI-graded in real time as you close each alert). Reading the AI feedback afterward, I clearly failed to cover <B>5Ws+H</B> (What, Where, When, Why, Who, and How) thoroughly enough, and I hadn't read the documentation carefully, which meant I missed important context about the environment, TP/FP criteria, and escalation requirements.
-                            </p>
-
-                            <h3 className="text-lg font-bold text-gray-800 mt-8 mb-3">Between Attempts: Preparation</h3>
-
-                            <Fig src="image-21.png" alt="SAL1 3-day cooling period before retake" />
-
-                            <p className="text-gray-700 leading-relaxed">
-                                SAL1 has a <B>3-day cooling period</B> before you can use your retake. The exam package includes <B>1 retake</B>, so I planned to sit it again the following Saturday once I was fully rested and prepared.
-                            </p>
-
-                            <Fig src="image-22.png" alt="Practicing with SOC simulator between attempts" />
-
-                            <p className="text-gray-700 leading-relaxed">
-                                I practiced more with the SOC simulator and studied how the AI grades case reports. I noticed that <B>AI feedback is only provided for True Positive alerts</B>: FPs don't generate report scores.
-                            </p>
-
-                            <Fig src="image-23.png" alt="Reviewing the case report from the first failed attempt" />
-
-                            <p className="text-gray-700 leading-relaxed">
-                                I went back and read the case reports I'd written during the first attempt. I had been overconfident and lazy: I overlooked the AI's feedback entirely during the exam, which might have helped me course-correct and pass on the first try.
-                            </p>
-
-                            <h3 className="text-lg font-bold text-gray-800 mt-8 mb-3">Attempt 2: Passed</h3>
-
-                            <p className="text-gray-700 leading-relaxed">
-                                On Saturday, after breakfast (or lunch?), I retook the exam. The MCQs felt harder this time: if Attempt 1 was slightly easier than CySA+, Attempt 2 was harder. After finishing Section 1, I started Section 2 immediately. I got the same SOC simulation as before, which let me go deeper than my first attempt, and I noticed a crucial detail I had missed entirely the first time around.
-                            </p>
-                            <p className="text-gray-700 leading-relaxed">
-                                For the case reports this time, I wrote <B>very thorough reports</B> covering everything I found. It took <B>1 hour and 40 minutes</B> to close all TP alerts in Section 2. The mental exhaustion was real, so I took a <B>6-hour break</B> before tackling Section 3. Section 3 was a different simulation, also 1 hour and 40 minutes.
-                            </p>
-
-                            <Fig src="image-24.png" alt="SAL1 second attempt result — Passed with 959/1000" />
-
-                            <Callout color="green">
-                                I passed with <strong>959 / 1000</strong>: full marks on both classification and escalation, and case report scores above 80 on both simulations.
-                            </Callout>
-
-                            <Fig src="image-25.png" alt="SAL1 certificate issued with expiration date" />
-
-                            <p className="text-gray-700 leading-relaxed">
-                                The certificate is issued immediately upon passing and includes the expiration date.
-                            </p>
-                        </Section>
-
-                        {/* ═══════════ FEEDBACK ═══════════ */}
-                        <Section id="feedback" title="Exam Feedback" icon="MessageSquare">
-                            <p className="text-gray-700 leading-relaxed">
-                                SAL1 <B>nailed the SOC simulation experience</B>. Replicating a real SOC environment in an exam, where alerts trickle in over time and you have to triage them with Splunk, is genuinely innovative and I haven't seen another certification do it this way.
-                            </p>
-                            <p className="text-gray-700 leading-relaxed">
-                                That said, the <B>AI case-report grading</B> still needs work. The main issue is transparency: I wish you could see exactly which parts of your report scored well and which didn't, not just during the exam, but also in the free SOC simulator practice mode. This would help candidates understand what the AI actually values, improving the learning loop and building trust in the grading system.
-                            </p>
-                            <p className="text-gray-700 leading-relaxed">
-                                From TryHackMe's perspective, AI grading makes perfect sense. It scales to handle any number of simultaneous exam sitters without needing human graders, and it delivers results immediately. The challenge is convincing the community that the grades are fair, and right now, many people (including several of my friends) are skeptical.
-                            </p>
-                            <p className="text-gray-700 leading-relaxed">
-                                I'd also love to see <B>TryDetectThis integrated directly into the SOC alert panel</B>, so you can paste IPs, hashes, and domains without switching to a separate analyst VM tab. A small UX improvement that would reduce friction considerably.
-                            </p>
-                            <p className="text-gray-700 leading-relaxed">
-                                Finally, I'll be honest: this exam is <B>not truly entry level</B>, at least not by the standards of my country. The depth of case report writing expected (covering full 5Ws+H and environment context) goes well beyond what a typical SOC L1 analyst is expected to produce. Maybe TryHackMe is deliberately setting a higher bar. If so, say so explicitly.
-                            </p>
-                        </Section>
-
-                        {/* ═══════════ TIPS ═══════════ */}
-                        <Section id="tips" title="Exam Tips &amp; Key Takeaways" icon="Lightbulb">
-                            <div className="bg-amber-50 rounded-2xl border border-amber-200 p-6">
-                                <TipList items={[
-                                    <span><B>Read the documentation thoroughly</B> before triaging any alerts. Understand the criteria for TP vs. FP, and the escalation requirements for each alert type. Missing these will cost you heavily.</span>,
-                                    <span>Read each alert's details and description carefully. Understand how it was triggered before you start your investigation.</span>,
-                                    <span><B>Do not underestimate the MCQ section</B>. It's straightforward but covers a wide range (NIST IR process, Cyber Kill Chain, networking fundamentals, SOC workflows) and breadth is what catches people off guard.</span>,
-                                    <span>Treat the case report as a <B>bonus multiplier</B>: if you nail classification and escalation, your report score tips you over the line. If you're borderline on classification, a strong report can save you.</span>,
-                                    <span>Practice case report writing with <B>Phishing Unfolding</B> (the free SOC simulation). Study the AI feedback on each closed alert and iterate: understand what the AI rewards.</span>,
-                                    <span><B>Cover 5Ws+H</B> in every case report: What happened, Where it occurred, When, Why it's significant, Who is involved, and How it was carried out. Go beyond what's visible on the ticket.</span>,
-                                    <span><B>Skip FP alerts</B>: the simulation only completes when all TP alerts are closed. Spending time investigating a FP beyond ruling it out is wasted time.</span>,
-                                    <span>This is a <B>24-hour exam</B>. Plan your schedule. You do not have to do everything in one sitting, and you shouldn't. Take real breaks. Mental exhaustion degrades both your triage accuracy and your report quality, which compounds against you.</span>,
-                                    <span>If you don't have access to TryHackMe's full SOC simulator, practice alert triage on <A href="https://app.letsdefend.io/monitoring">LetsDefend</A>: they offer over 100 free alerts (15/month for free users). The experience isn't identical, but it exposes you to different alert types and playbooks.</span>,
-                                    <span>Stay hydrated and keep snacks nearby. Seriously.</span>,
-                                ]} />
-                            </div>
-
-                            <Fig src="image-26.png" alt="Phishing Unfolding — free SOC simulation for practice" />
-
-                            <p className="text-gray-700 leading-relaxed">
-                                Overall: TryHackMe's SOC simulation is a genuinely great exam format. I hope other vendors take note. The AI grading needs more transparency and tuning. The marketing is dishonest and will push away people who would otherwise be interested. And the difficulty level is set higher than "entry level" in practice, which TryHackMe should be upfront about.
-                            </p>
-                            <p className="text-gray-700 leading-relaxed">
-                                I learned from TryHackMe when I was a college student, and so have many others. That legacy deserves honesty and integrity in how they present new products. Let's build a good-hygiene cybersecurity community.
-                            </p>
-                            <p className="text-gray-700 leading-relaxed">Peace out~ ✌️</p>
-                        </Section>
-
-                                                {/* Footer */}
-                        <div className="soc-ft">
-                            <a href="/reviews/index.html" style={{color:'var(--soc-ink4)',textDecoration:'none'}}>← ALL REVIEWS</a>
-                            <span style={{margin:'0 12px'}}>|</span>
-                            <a href="#" style={{color:'var(--soc-ink4)',textDecoration:'none'}}>↑ BACK TO TOP</a>
-                        </div>
-
-                    </main>
-                </div>
-            );
-        };
-
-        ReactDOM.createRoot(document.getElementById('root')).render(<App />);
-    </script>
+    </header>
+    <div class="art-hero">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/reviews/index.html">Reviews</a> / <span aria-current="page">SAL1</span></nav>
+      <div class="art-hero-review"><div class="cert-logo lg has-img"><img src="/assets/badges/sal1.png" alt="SAL1 badge"></div><div><div class="kind"><span class="pill pill-ink">EXAM REVIEW</span><span class="pill pill-dark">TryHackMe</span><span class="pill pill-dark">Passed</span></div></div></div>
+      <h1>How I Passed TryHackMe — Security Analyst Level 1 (SAL1) on My Second Attempt!</h1>
+      <p class="dek">A detailed review and guide on the TryHackMe Security Analyst certification, The only exam on the market that simulated SOC environment by letting students wait for alerts to appear and triage them, Although the execution on the grading is not something I am not a fan of (Using AI). This review covers course material, exam preparation, exam experience and tips.</p>
+      <div class="art-meta"><span><b>March 2025</b></span><span>10 min read</span><span>Warawut Manosong</span></div>
+    </div>
+  </div>
+</header>
+<main id="main">
+<div class="cover-band"><div class="wrap"><figure class="cover"><img src="cover.png" alt="TryHackMe Security Analyst Level 1 (SAL1)" width="1200" height="630"></figure></div></div>
+<div class="wrap">
+  <div class="art-body">
+    <article class="prose">
+<details class="toc-mobile"><summary>On this page</summary><ol><li><a href="#introduction">Introduction &amp; Pricing</a></li><li><a href="#marketing">How TryHackMe Markets SAL1</a></li><li><a href="#exam-info">Exam Information</a></li><li><a href="#exam-experience">Exam Experience &amp; Lessons Learned</a></li><li><a href="#feedback">Exam Feedback</a></li><li><a href="#tips">Exam Tips &amp; Key Takeaways</a></li></ol></details>
+<dl class="facts">
+  <div><dt>Certification</dt><dd>SAL1</dd></div>
+  <div><dt>Provider</dt><dd>TryHackMe</dd></div>
+  <div><dt>Difficulty</dt><dd data-review-field="difficulty">Beginner</dd></div>
+  <div><dt>Rating</dt><dd><span class="stars" data-review-field="stars" aria-label="4.2 out of 5">★★★★☆</span> <span data-review-field="rating">4.2</span>/5</dd></div>
+</dl>
+<aside class="takeaways" aria-labelledby="kt"><p class="lbl" id="kt">Key takeaways</p><ul><li>I failed my first attempt and passed the retake with 959 out of 1000. The exam is 24 hours and needs 750 to pass.</li><li>Format is 80 MCQs (200 points, 1 hour) followed by two live SOC simulations of 400 points each, where you triage Splunk alerts as true or false positives.</li><li>I lost the first attempt on AI-graded case reports. Cover What, Where, When, Why, Who and How in each one, and practice with the free Phishing Unfolding simulation.</li><li>The price is 299 GBP (2 attempts and 3 months of Premium) or 255 GBP for existing premium subscribers.</li><li>I would not call it entry level: the case report depth goes beyond what a typical SOC L1 writes, though the SOC simulation format itself is excellent.</li></ul></aside>
+<section id="introduction" aria-labelledby="introduction-h">
+<h2 id="introduction-h"><span class="num">01</span>Introduction &amp; Pricing</h2>
+<figure><img src="cover.png" alt="TryHackMe Security Analyst Level 1 (SAL1) certification" loading="lazy"><figcaption><b>Figure 1</b>TryHackMe Security Analyst Level 1 (SAL1) certification</figcaption></figure><p>TryHackMe launched their first professional certification on <strong>25 February 2025</strong>: a blue team certification named <strong>Security Analyst Level 1 (SAL1)</strong>. The naming convention is deliberately similar to BTL1, and both target entry-level security jobs. TryHackMe states in their FAQ that no prior education, certification, or work experience is required, which makes it one of the most accessible certifications in the space. The most interesting aspects, however, are how they marketed it and the exam format itself, but before that, let&#x27;s cover pricing.</p><figure><img src="image-2.png" alt="TryHackMe SAL1 pricing options" loading="lazy"><figcaption><b>Figure 2</b>TryHackMe SAL1 pricing options</figcaption></figure><p>There are <strong>two pricing models</strong>:</p><ul><li><strong>Non-premium users</strong>: £299, includes 2 exam attempts plus 3 months of THM Premium.</li><li><strong>Active premium subscribers</strong>: £255, exam only (2 attempts).</li></ul><p>Theoretically, you could buy 1 month of premium at £12 first to qualify for the £255 price, saving £32 total, though I&#x27;m not sure if that model actually works in practice.</p>
+</section>
+
+<section id="marketing" aria-labelledby="marketing-h">
+<h2 id="marketing-h"><span class="num">02</span>How TryHackMe Markets SAL1</h2>
+<figure><img src="image-3.png" alt="TryHackMe SAL1 marketing — &#x27;The defensive certification that gets you hired&#x27;" loading="lazy"><figcaption><b>Figure 3</b>TryHackMe SAL1 marketing — &#x27;The defensive certification that gets you hired&#x27;</figcaption></figure><p>I am not a fan of how this certification is marketed. TryHackMe branded SAL1 as <strong>&quot;The defensive certification that gets you hired&quot;</strong>: a claim that implies every certified holder will land a job, which is simply not true. A certification can prepare you with the skills; it cannot guarantee employment. Unless a firm explicitly commits to hiring SAL1-certified candidates, &quot;get you hired&quot; is aspirational at best and misleading at worst. The more accurate framing would be &quot;skill-ready&quot;, not &quot;job opportunity.&quot;</p><figure><img src="image-4.png" alt="TryHackMe SAL1 comparison table against BTL1, CDSA, and CySA+" loading="lazy"><figcaption><b>Figure 4</b>TryHackMe SAL1 comparison table against BTL1, CDSA, and CySA+</figcaption></figure><p>TryHackMe also published a comparison table against three other blue team certifications (BTL1, CDSA, and CySA+), which generated significant backlash from the community. Let&#x27;s break down why:</p><ul><li><strong>Job-ready SOC experience</strong>: TryHackMe is genuinely the only platform (at the time of writing, March 2025) that integrates a real SOC simulation into the exam with live alert triage. This criterion is legitimately theirs to claim.</li><li><strong>Brand trusted by millions</strong>: Note the word <em>&quot;Brand&quot;</em>: they&#x27;re comparing the platform&#x27;s brand recognition, not the certification&#x27;s recognition. These are very different things.</li><li><strong>Entry level</strong>: This is the most debatable column. CySA+ officially recommends a minimum of 4 years of hands-on experience, while the other certifications on the table (including SAL1) have no stated prerequisites. It&#x27;s a fair point, but framing it as a head-to-head win is a stretch.</li></ul><p>Certifications earn recognition through time and trust. Even if Fortune 500 companies trust TryHackMe&#x27;s platform, whether they trust the SAL1 certification specifically is a different matter, and only time will tell. You can verify this yourself by searching &quot;SAL1&quot; or &quot;Security Analyst Level 1&quot; on LinkedIn.</p><figure><img src="image-5.png" alt="TryHackMe community engagement quote" loading="lazy"><figcaption><b>Figure 5</b>TryHackMe community engagement quote</figcaption></figure><p>There is also no &quot;breakthrough&quot; into cybersecurity: you&#x27;re already in if you&#x27;re willing to engage. If you encounter gatekeeping in one community, find another. There are plenty of cybersecurity communities that will genuinely help you.</p><p>With that said, let&#x27;s talk about the exam itself.</p>
+</section>
+
+<section id="exam-info" aria-labelledby="exam-info-h">
+<h2 id="exam-info-h"><span class="num">03</span>Exam Information</h2>
+<figure><img src="image-6.png" alt="SAL1 exam process — 5 stages" loading="lazy"><figcaption><b>Figure 6</b>SAL1 exam process — 5 stages</figcaption></figure><p>The exam consists of <strong>5 stages</strong>: identity verification, then <strong>80 Multiple Choice Questions (MCQ)</strong>, followed by <strong>SOC Simulation 1</strong> and <strong>SOC Simulation 2</strong> in sequence, and finally your result. There is no final report to write, but you do write a <strong>case report for each ticket</strong> as you close alerts inside the simulation.</p><figure><img src="image-7.png" alt="SAL1 case report requirement per ticket" loading="lazy"><figcaption><b>Figure 7</b>SAL1 case report requirement per ticket</figcaption></figure><figure><img src="image-8.png" alt="SAL1 exam duration and passing score" loading="lazy"><figcaption><b>Figure 8</b>SAL1 exam duration and passing score</figcaption></figure><p>The exam runs for <strong>24 hours</strong> and requires a minimum of <strong>750 / 1000</strong> to pass. Here&#x27;s the score breakdown:</p><figure><img src="image-9.png" alt="SAL1 score breakdown per section" loading="lazy"><figcaption><b>Figure 9</b>SAL1 score breakdown per section</figcaption></figure><div class="grid-2"><div class="table-wrap"><table><thead><tr><th scope="col"><strong>Section 1: MCQ</strong></th><th scope="col"><strong>200 pts total</strong></th></tr></thead><tbody><tr><td>80 questions, 1 hour time limit</td><td><strong>200 pts</strong></td></tr></tbody></table></div><div class="table-wrap"><table><thead><tr><th scope="col"><strong>Section 2 &amp; 3: SOC Simulation (each)</strong></th><th scope="col"><strong>400 pts total</strong></th></tr></thead><tbody><tr><td>Incident Classification (TP/FP)</td><td><strong>150 pts</strong></td></tr><tr><td>Escalation decisions</td><td><strong>150 pts</strong></td></tr><tr><td>Case report (AI-graded)</td><td><strong>100 pts</strong></td></tr></tbody></table></div></div><p>Sections must be completed in order: you must finish the MCQ before starting Simulation 1, and Simulation 1 before Simulation 2. Each simulation generates alerts over time in a real SOC environment.</p><figure><img src="image-10.png" alt="SAL1 SOC simulator — a B2B feature" loading="lazy"><figcaption><b>Figure 10</b>SAL1 SOC simulator — a B2B feature</figcaption></figure><figure><img src="image-11.png" alt="SAL1 SOC simulator interface with Splunk" loading="lazy"><figcaption><b>Figure 11</b>SAL1 SOC simulator interface with Splunk</figcaption></figure><p>The SOC simulator generates alerts gradually: you&#x27;ll use a <strong>Splunk SIEM</strong> to investigate each one and decide: True Positive (TP) or False Positive (FP)? If it&#x27;s a TP, does it need to be escalated? Note that this is the same SOC simulator feature TryHackMe sells to business subscribers. Free and premium users can only practice on the &quot;Phishing Unfolding&quot; free simulation.</p><figure><img src="image-12.png" alt="TryDetectThis — custom THM threat intel platform" loading="lazy"><figcaption><b>Figure 12</b>TryDetectThis — custom THM threat intel platform</figcaption></figure><p>You also have access to <strong>TryDetectThis</strong> (TryHackMe&#x27;s custom threat intelligence platform) on the analyst VM for reputation checks (file, hash, IP, domain). Do not expect VirusTotal results here; TryDetectThis is a custom tool specific to the exam environment.</p><figure><img src="image-13.png" alt="TryHackMe recommended learning path for SAL1" loading="lazy"><figcaption><b>Figure 13</b>TryHackMe recommended learning path for SAL1</figcaption></figure><p>TryHackMe provides a recommended learning path, practice rooms, and a free SOC simulator. My personal recommendation: <strong>do all the Splunk modules and challenges</strong> until you feel comfortable pivoting between different data sources and IOC types.</p><figure><img src="image-14.png" alt="SAL1 certification validity — 3 years" loading="lazy"><figcaption><b>Figure 14</b>SAL1 certification validity — 3 years</figcaption></figure><figure><img src="image-15.png" alt="TryHackMe certification renewal page" loading="lazy"><figcaption><b>Figure 15</b>TryHackMe certification renewal page</figcaption></figure><p>SAL1 comes with a <strong>3-year validity period</strong>, similar to CompTIA and EC-Council certifications, and to newer OffSec certifications like OSCP+. However, since SAL1 is TryHackMe&#x27;s first certification, the renewal process isn&#x27;t clearly defined yet, keep an eye on how they handle this and what renewal fees, if any, will look like.</p>
+</section>
+
+<section id="exam-experience" aria-labelledby="exam-experience-h">
+<h2 id="exam-experience-h"><span class="num">04</span>Exam Experience &amp; Lessons Learned</h2>
+<h3 id="attempt-1-failed">Attempt 1: Failed</h3><figure><img src="image-16.png" alt="Starting the first SAL1 attempt on launch day" loading="lazy"><figcaption><b>Figure 16</b>Starting the first SAL1 attempt on launch day</figcaption></figure><p>I started my first attempt on <strong>launch day</strong> (25 February 2025), confident I&#x27;d pass. I had never used TryHackMe&#x27;s SOC simulator before, so I tried it briefly to get a feel for the interface.</p><figure><img src="image-17.png" alt="Free SOC simulator practice session" loading="lazy"><figcaption><b>Figure 17</b>Free SOC simulator practice session</figcaption></figure><p>After identifying all the True Positives, the practice simulation ended and a results screen appeared. Without reading the feedback for each ticket, which I absolutely should have done, I jumped straight into the exam.</p><figure><img src="image-18.png" alt="ID verification via Onfido at exam start" loading="lazy"><figcaption><b>Figure 18</b>ID verification via Onfido at exam start</figcaption></figure><p>Clicking &quot;Start Exam&quot; triggers <strong>ID verification via Onfido</strong>: you&#x27;ll need a webcam for face recognition and a physical ID. After that, you agree to the exam terms, watch a briefing video, and Section 1 begins.</p><p>The 80 MCQs weren&#x27;t too hard for anyone who studied the recommended path. They cover fundamentals: security concepts, networking, NIST IR process, Cyber Kill Chain, and SOC methodology. I finished Section 1 and went directly into Sections 2 and 3 without any break, which was a mistake.</p><p>Unlike the free &quot;Phishing Unfolding&quot; simulation where you close all TP alerts within 30 minutes, the exam simulation generates alerts <em>over time</em>. You wait for alerts to appear: it genuinely simulates a real SOC shift. The total number of tickets is shown once Section 1 is complete, but you only need to <strong>close all TP alerts</strong> to finish each simulation.</p><p>After 3 hours and 20 minutes, I finished all three sections. Section 3 was shorter but more challenging than Section 2.</p><figure><img src="image-19.png" alt="SAL1 first attempt result — Failed" loading="lazy"><figcaption><b>Figure 19</b>SAL1 first attempt result — Failed</figcaption></figure><blockquote><p>I failed. My SOC simulation scores on both sections were below the passing threshold, and I deserved it.</p></blockquote><figure><img src="image-20.png" alt="Score breakdown showing AI-graded case report scores" loading="lazy"><figcaption><b>Figure 20</b>Score breakdown showing AI-graded case report scores</figcaption></figure><p>Breaking it down: each SOC simulation is worth 400 points: 150 for incident classification, 150 for escalation decisions, and 100 for the case report (AI-graded in real time as you close each alert). Reading the AI feedback afterward, I clearly failed to cover <strong>5Ws+H</strong> (What, Where, When, Why, Who, and How) thoroughly enough, and I hadn&#x27;t read the documentation carefully, which meant I missed important context about the environment, TP/FP criteria, and escalation requirements.</p><h3 id="between-attempts-preparation">Between Attempts: Preparation</h3><figure><img src="image-21.png" alt="SAL1 3-day cooling period before retake" loading="lazy"><figcaption><b>Figure 21</b>SAL1 3-day cooling period before retake</figcaption></figure><p>SAL1 has a <strong>3-day cooling period</strong> before you can use your retake. The exam package includes <strong>1 retake</strong>, so I planned to sit it again the following Saturday once I was fully rested and prepared.</p><figure><img src="image-22.png" alt="Practicing with SOC simulator between attempts" loading="lazy"><figcaption><b>Figure 22</b>Practicing with SOC simulator between attempts</figcaption></figure><p>I practiced more with the SOC simulator and studied how the AI grades case reports. I noticed that <strong>AI feedback is only provided for True Positive alerts</strong>: FPs don&#x27;t generate report scores.</p><figure><img src="image-23.png" alt="Reviewing the case report from the first failed attempt" loading="lazy"><figcaption><b>Figure 23</b>Reviewing the case report from the first failed attempt</figcaption></figure><p>I went back and read the case reports I&#x27;d written during the first attempt. I had been overconfident and lazy: I overlooked the AI&#x27;s feedback entirely during the exam, which might have helped me course-correct and pass on the first try.</p><h3 id="attempt-2-passed">Attempt 2: Passed</h3><p>On Saturday, after breakfast (or lunch?), I retook the exam. The MCQs felt harder this time: if Attempt 1 was slightly easier than CySA+, Attempt 2 was harder. After finishing Section 1, I started Section 2 immediately. I got the same SOC simulation as before, which let me go deeper than my first attempt, and I noticed a crucial detail I had missed entirely the first time around.</p><p>For the case reports this time, I wrote <strong>very thorough reports</strong> covering everything I found. It took <strong>1 hour and 40 minutes</strong> to close all TP alerts in Section 2. The mental exhaustion was real, so I took a <strong>6-hour break</strong> before tackling Section 3. Section 3 was a different simulation, also 1 hour and 40 minutes.</p><figure><img src="image-24.png" alt="SAL1 second attempt result — Passed with 959/1000" loading="lazy"><figcaption><b>Figure 24</b>SAL1 second attempt result — Passed with 959/1000</figcaption></figure><blockquote><p>I passed with <strong>959 / 1000</strong>: full marks on both classification and escalation, and case report scores above 80 on both simulations.</p></blockquote><figure><img src="image-25.png" alt="SAL1 certificate issued with expiration date" loading="lazy"><figcaption><b>Figure 25</b>SAL1 certificate issued with expiration date</figcaption></figure><p>The certificate is issued immediately upon passing and includes the expiration date.</p>
+</section>
+
+<section id="feedback" aria-labelledby="feedback-h">
+<h2 id="feedback-h"><span class="num">05</span>Exam Feedback</h2>
+<p>SAL1 <strong>nailed the SOC simulation experience</strong>. Replicating a real SOC environment in an exam, where alerts trickle in over time and you have to triage them with Splunk, is genuinely innovative and I haven&#x27;t seen another certification do it this way.</p><p>That said, the <strong>AI case-report grading</strong> still needs work. The main issue is transparency: I wish you could see exactly which parts of your report scored well and which didn&#x27;t, not just during the exam, but also in the free SOC simulator practice mode. This would help candidates understand what the AI actually values, improving the learning loop and building trust in the grading system.</p><p>From TryHackMe&#x27;s perspective, AI grading makes perfect sense. It scales to handle any number of simultaneous exam sitters without needing human graders, and it delivers results immediately. The challenge is convincing the community that the grades are fair, and right now, many people (including several of my friends) are skeptical.</p><p>I&#x27;d also love to see <strong>TryDetectThis integrated directly into the SOC alert panel</strong>, so you can paste IPs, hashes, and domains without switching to a separate analyst VM tab. A small UX improvement that would reduce friction considerably.</p><p>Finally, I&#x27;ll be honest: this exam is <strong>not truly entry level</strong>, at least not by the standards of my country. The depth of case report writing expected (covering full 5Ws+H and environment context) goes well beyond what a typical SOC L1 analyst is expected to produce. Maybe TryHackMe is deliberately setting a higher bar. If so, say so explicitly.</p>
+</section>
+
+<section id="tips" aria-labelledby="tips-h">
+<h2 id="tips-h"><span class="num">06</span>Exam Tips &amp; Key Takeaways</h2>
+<div class="callout callout-warn"><ul><li><strong>Read the documentation thoroughly</strong> before triaging any alerts. Understand the criteria for TP vs. FP, and the escalation requirements for each alert type. Missing these will cost you heavily.</li><li>Read each alert&#x27;s details and description carefully. Understand how it was triggered before you start your investigation.</li><li><strong>Do not underestimate the MCQ section</strong>. It&#x27;s straightforward but covers a wide range (NIST IR process, Cyber Kill Chain, networking fundamentals, SOC workflows) and breadth is what catches people off guard.</li><li>Treat the case report as a <strong>bonus multiplier</strong>: if you nail classification and escalation, your report score tips you over the line. If you&#x27;re borderline on classification, a strong report can save you.</li><li>Practice case report writing with <strong>Phishing Unfolding</strong> (the free SOC simulation). Study the AI feedback on each closed alert and iterate: understand what the AI rewards.</li><li><strong>Cover 5Ws+H</strong> in every case report: What happened, Where it occurred, When, Why it&#x27;s significant, Who is involved, and How it was carried out. Go beyond what&#x27;s visible on the ticket.</li><li><strong>Skip FP alerts</strong>: the simulation only completes when all TP alerts are closed. Spending time investigating a FP beyond ruling it out is wasted time.</li><li>This is a <strong>24-hour exam</strong>. Plan your schedule. You do not have to do everything in one sitting, and you shouldn&#x27;t. Take real breaks. Mental exhaustion degrades both your triage accuracy and your report quality, which compounds against you.</li><li>If you don&#x27;t have access to TryHackMe&#x27;s full SOC simulator, practice alert triage on <a href="https://app.letsdefend.io/monitoring" target="_blank" rel="noopener noreferrer">LetsDefend</a>: they offer over 100 free alerts (15/month for free users). The experience isn&#x27;t identical, but it exposes you to different alert types and playbooks.</li><li>Stay hydrated and keep snacks nearby. Seriously.</li></ul></div><figure><img src="image-26.png" alt="Phishing Unfolding — free SOC simulation for practice" loading="lazy"><figcaption><b>Figure 26</b>Phishing Unfolding — free SOC simulation for practice</figcaption></figure><p>Overall: TryHackMe&#x27;s SOC simulation is a genuinely great exam format. I hope other vendors take note. The AI grading needs more transparency and tuning. The marketing is dishonest and will push away people who would otherwise be interested. And the difficulty level is set higher than &quot;entry level&quot; in practice, which TryHackMe should be upfront about.</p><p>I learned from TryHackMe when I was a college student, and so have many others. That legacy deserves honesty and integrity in how they present new products. Let&#x27;s build a good-hygiene cybersecurity community.</p><p>Peace out~ ✌️</p>
+</section>
+<div class="art-foot"><a class="link-ink" href="/reviews/index.html">← All reviews</a><a class="link-ink" href="#main">↑ Back to top</a></div>
+<nav class="pager" aria-label="More reviews"><a class="prev" href="/reviews/crta/index.html"><small>← Older review</small><b>CyberWarFare Labs : Certified Red Team Analyst [CRTA] Certification — My Experience and Review</b></a><a class="next" href="/reviews/cdsa/index.html"><small>Newer review →</small><b>Conquer the HackTheBox CDSA Certification: Tips and Insights</b></a></nav>
+<div class="author"><img src="/assets/img/face.jpg" alt="" width="56" height="56"><div><b>Warawut Manosong (Chicken0248)</b><p>DFIR analyst, blue team operator and threat hunter.</p></div></div>
+    </article>
+    <aside><nav class="toc" aria-label="On this page"><p class="toc-label">ON THIS PAGE</p><ol><li><a href="#introduction"><span>01</span>Introduction &amp; Pricing</a></li><li><a href="#marketing"><span>02</span>How TryHackMe Markets SAL1</a></li><li><a href="#exam-info"><span>03</span>Exam Information</a></li><li><a href="#exam-experience"><span>04</span>Exam Experience &amp; Lessons Learned</a></li><li><a href="#feedback"><span>05</span>Exam Feedback</a></li><li><a href="#tips"><span>06</span>Exam Tips &amp; Key Takeaways</a></li></ol></nav></aside>
+  </div>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <span>Built by Warawut Manosong</span>
+    <a href="mailto:mr.warawut@chicken0248.fyi">mr.warawut@chicken0248.fyi</a>
+  </div>
+</footer>
 </body>
 </html>

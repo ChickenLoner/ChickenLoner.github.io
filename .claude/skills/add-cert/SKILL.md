@@ -58,21 +58,35 @@ If the badge file doesn't exist yet, note it to the user and use the placeholder
 ```
 
 4. Write the updated file. Preserve all existing entries exactly — do not reformat, reorder, or change any other entry.
-5. **Capability Matrix evidence:** the Home page counts certs per skill track from `data/skills.json` → `evidence.certs` (cert code = the part of `name` before " - ", or the full name if there is no " - "). Add the new cert's code to the matching track(s) — e.g. a DFIR cert goes in `DF-06` (and `NF-07` if it is network forensics), a SOC cert in `BT-04`. If no track fits, tell the user rather than inventing one. Include `data/skills.json` in the commit when changed.
-6. **Issuer logo:** if the `issuer` is new (no other cert has it), check `index.html` for it in `ISSUER_LOGOS` (defined twice: stats roster and Certifications By Issuer, so update both copies) and `ISSUER_BROW_LOGOS`. Without an entry the issuer tile falls back to initials. Get the issuer's own logo from their site (a transparent square icon such as `apple-touch-icon.png` works well), save it as `assets/issuers/<slug>.png`, and add the key to both `ISSUER_LOGOS` copies. Add an `ISSUER_BROW_LOGOS` entry only if the issuer publishes a wordmark (`<slug>_withname.*`, or `<slug>_white.*` when it has dark text).
+5. **Issuer presentation:** the badge wall gets the issuer name, short name and colour class from `data/display.json` → `certifications.issuers`. If this is a new issuer, add an entry there:
+   ```json
+   "<issuer>": { "short": "<display name>", "class": "iss-<slug>" }
+   ```
+   and add `.iss-<slug>{--issuer:#<hex>}` to the issuer-colours block in `assets/css/site.css`. Without that class the tile falls back to the neutral background. The cert code is derived from `name` (before " - ", or the full name); if the tile text needs to differ, add the override under `certifications.codeOverrides` in `data/display.json`.
+6. **Optional ordering:** `data/display.json` → `certifications.order` is the badge-wall order. A new cert not listed appears after the known certs. Add its code to that list, and to `certifications.featured` only if the user asks for it on the hero row.
 
-## Step 4 — Commit
+## Step 4 — Regenerate the data-driven pages
+
+Run the generator so the home badge wall and stats pick up the new cert:
 
 ```bash
-git add data/certifications.json
+node scripts/generate_pages.mjs
+```
+
+Stage the generated pages with the data change. Do not edit `index.html` by hand.
+
+## Step 5 — Commit
+
+```bash
+git add data/certifications.json data/display.json assets/css/site.css index.html
 git commit -m "add <name> certification"
 git push origin main
 ```
 
-## Step 5 — Confirm
+## Step 6 — Confirm
 
 Tell the user:
 - The cert was added to which category
 - Whether the badge file needs to be copied to `assets/badges/`
-- Whether a new issuer logo was added (or still needs one)
-- That it will appear immediately in the Certifications page marquee and categorized section
+- Whether a new issuer colour/short name was added
+- That the home Certifications tab and stats were rebuilt by the generator

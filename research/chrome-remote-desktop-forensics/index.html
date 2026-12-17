@@ -1,35 +1,24 @@
-﻿<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Deep dive into Chrome Remote Desktop RMM Investigation &amp; Forensics | Chicken0248</title>
-    <meta name="description" content="Investigation guide for Chrome Remote Desktop (CRD) forensics on Windows, covering Remote Support and Remote Access modes, Windows Event Log artifacts (Event IDs 1, 2, 4, 5), process behavior, and file transfer detection." />
-    <meta property="og:type" content="article" />
-    <meta property="og:site_name" content="Chicken0248" />
-    <meta property="og:url" content="https://chicken0248.fyi/research/chrome-remote-desktop-forensics/" />
-    <meta property="og:title" content="Chrome Remote Desktop RMM Investigation (Windows)" />
-    <meta property="og:description" content="Investigation guide for Chrome Remote Desktop (CRD) forensics on Windows, covering Remote Support and Remote Access modes, Windows Event Log artifacts (Event IDs 1, 2, 4, 5), process behavior, and file transfer detection." />
-    <meta property="og:image" content="https://chicken0248.fyi/assets/research/chrome-remote-desktop-forensics/social.png" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:site" content="@Chicken_0248" />
-    <meta name="twitter:title" content="Chrome Remote Desktop RMM Investigation (Windows)" />
-    <meta name="twitter:description" content="Investigation guide for Chrome Remote Desktop (CRD) forensics on Windows, covering Remote Support and Remote Access modes, Windows Event Log artifacts (Event IDs 1, 2, 4, 5), process behavior, and file transfer detection." />
-    <meta name="twitter:image" content="https://chicken0248.fyi/assets/research/chrome-remote-desktop-forensics/social.png" />
-    <link rel="canonical" href="https://chicken0248.fyi/research/chrome-remote-desktop-forensics/" />
-    <link rel="icon" href="/chicken0248.png" type="image/png">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
-    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
-    <script src="https://unpkg.com/@babel/standalone@7.29.2/babel.min.js"></script>
-    <script src="https://unpkg.com/lucide@1.14.0/dist/umd/lucide.min.js"></script>
-    <link rel="stylesheet" href="/themes/soc.css">
-    <script src="/themes/soc-theme.js"></script>
-    <script src="/themes/soc-nav.js"></script>
-    <script src="/themes/soc-components.js"></script>
-    <script type="application/ld+json">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deep dive into Chrome Remote Desktop RMM Investigation &amp; Forensics · Chicken0248</title>
+<meta name="description" content="Investigating Remote Support and Remote Access modes, Windows Event Log artifacts, and file transfer forensics.">
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="Chicken0248" />
+<meta property="og:url" content="https://chicken0248.fyi/research/chrome-remote-desktop-forensics/" />
+<meta property="og:title" content="Chrome Remote Desktop RMM Investigation (Windows)" />
+<meta property="og:description" content="Investigation guide for Chrome Remote Desktop (CRD) forensics on Windows, covering Remote Support and Remote Access modes, Windows Event Log artifacts (Event IDs 1, 2, 4, 5), process behavior, and file transfer detection." />
+<meta property="og:image" content="https://chicken0248.fyi/assets/research/chrome-remote-desktop-forensics/social.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:site" content="@Chicken_0248" />
+<meta name="twitter:title" content="Chrome Remote Desktop RMM Investigation (Windows)" />
+<meta name="twitter:description" content="Investigation guide for Chrome Remote Desktop (CRD) forensics on Windows, covering Remote Support and Remote Access modes, Windows Event Log artifacts (Event IDs 1, 2, 4, 5), process behavior, and file transfer detection." />
+<meta name="twitter:image" content="https://chicken0248.fyi/assets/research/chrome-remote-desktop-forensics/social.png" />
+<link rel="canonical" href="https://chicken0248.fyi/research/chrome-remote-desktop-forensics/" />
+<link rel="icon" href="/chicken0248.png" type="image/png">
+<script type="application/ld+json">
     {
       "@context": "https://schema.org",
       "@type": "BlogPosting",
@@ -55,407 +44,93 @@
       "dateModified": "2026-03-28"
     }
     </script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500;700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/site.css">
+<script src="/assets/js/site.js" defer></script>
 </head>
 <body>
-    <a href="#main-content" class="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-[100] focus:bg-white focus:px-4 focus:py-2 focus:rounded-lg focus:shadow-lg focus:text-blue-600 focus:font-semibold">Skip to content</a>
-    <noscript>
-        <style>body{font-family:system-ui,sans-serif;display:flex;align-items:center;justify-content:center;min-height:100vh;margin:0}</style>
-        <div style="text-align:center;padding:2rem"><h1>JavaScript required</h1><p>This site requires JavaScript to display content.</p><a href="https://chicken0248.fyi">chicken0248.fyi</a></div>
-    </noscript>
-    <div id="root"></div>
-    <script type="text/babel">
-        const { useState, useEffect, useRef } = React;
+<a class="skip" href="#main">Skip to content</a>
+<div class="progress" aria-hidden="true"></div>
+<header class="dark hero-band">
+  <div class="glow glow-article" aria-hidden="true"></div>
+  <div class="wrap">
+    <header class="site-header">
+      <a class="brand" href="/">Chicken0248<span>.</span></a>
+      <div class="header-right">
+        <nav class="navlinks" aria-label="Main"><a href="/reports/index.html">Reports</a><a href="/research/index.html" aria-current="page">Research</a><a href="/reviews/index.html">Reviews</a><a href="/#labs">Labs</a><a href="/#certifications">Certifications</a></nav>
+        <a class="btn btn-ink" href="mailto:mr.warawut@chicken0248.fyi">Contact</a>
+        <details class="menu">
+          <summary class="icon-btn" aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg></summary>
+          <nav class="menu-panel" aria-label="Main (mobile)"><a href="/reports/index.html">Reports</a><a href="/research/index.html" aria-current="page">Research</a><a href="/reviews/index.html">Reviews</a><a href="/#labs">Labs</a><a href="/#certifications">Certifications</a></nav>
+        </details>
+      </div>
+    </header>
+    <div class="art-hero">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/research/index.html">Research</a> / <span aria-current="page">Chrome Remote Desktop</span></nav>
+      <div class="kind"><span class="pill pill-ink">RESEARCH</span><span class="pill pill-dark">Digital Forensics</span><span class="pill pill-tlp">TLP:CLEAR</span></div>
+      <h1>Deep dive into Chrome Remote Desktop RMM Investigation &amp; Forensics</h1>
+      <p class="dek">Investigating Remote Support and Remote Access modes, Windows Event Log artifacts, and file transfer forensics</p>
+      <div class="art-meta"><span><b>March 28, 2026</b></span><span>10 min read</span><span>Chicken0248</span></div>
+    </div>
+  </div>
+</header>
+<main id="main">
+<div class="cover-band"><div class="wrap"><figure class="cover"><img src="/assets/research/chrome-remote-desktop-forensics/cover.png" alt="Deep dive into Chrome Remote Desktop RMM Investigation &amp; Forensics" width="1200" height="630"></figure></div></div>
+<div class="wrap">
+  <div class="art-body">
+    <article class="prose">
+<details class="toc-mobile"><summary>On this page</summary><ol><li><a href="#introduction">Introduction</a></li><li><a href="#setup">Setting Up Chrome Remote Desktop (Standard Method)</a></li><li><a href="#remote-support">Investigate Chrome Remote Desktop Connection via Remote Support</a></li><li><a href="#remote-access-setup">Set Up Permanent Remote Access (Unattended Access)</a></li><li><a href="#remote-access-investigate">Investigate Chrome Remote Desktop via Remote Access</a></li><li><a href="#file-transfer">File Transfer via Chrome Remote Desktop (Remote Access)</a></li><li><a href="#cli">Setting Up Chrome Remote Desktop via CLI</a></li></ol></details>
 
-        const { SocClock, Icon, Section, CodeBlock, Img: ImgBase , ThemeToggle, KeyTakeaways } = window.SocComponents;
-        const Img = (props) => <ImgBase base={IMG} {...props} />;
+<aside class="takeaways" aria-labelledby="kt"><p class="lbl" id="kt">Key takeaways</p><ul><li>The Application log source chromoting records sessions: Event ID 5 when an access code is generated, 1 and 4 on connection (with the remote Gmail), and 2 on termination.</li><li>Remote Access (unattended) sessions produce the same chromoting events as Remote Support but no Event ID 5, since no access code is generated.</li><li>Setup shows up as Event ID 1040 (MsiInstaller, Application log) and 7045 (System log). Setting a PIN for unattended access adds Event ID 7040, service start type changed to auto start.</li><li>C:\ProgramData\Google\Chrome Remote Desktop\host.json holds the host_id, computer name and the Gmail authorized to connect, which can identify who set up access.</li><li>File transfers are not logged anywhere. Uploads show as files created by remoting_desktop.exe as SYSTEM, a cancelled download leaves a .part file, and downloads need network monitoring.</li></ul></aside>
+<section id="introduction" aria-labelledby="introduction-h">
+<h2 id="introduction-h"><span class="num">01</span>Introduction</h2>
+<p>Hello everyone, it&#x27;s me Chicken0248 again. In this blog I&#x27;ll share my research on investigating <strong>Chrome Remote Desktop (CRD)</strong>, covering its installation, both connection modes (Remote Support and Remote Access), and how to investigate each when they are misused.</p><figure><img src="/assets/research/chrome-remote-desktop-forensics/img-01.png" alt="Chrome Remote Desktop overview" loading="lazy"><figcaption>Chrome Remote Desktop, a Google product using the proprietary Chromoting protocol</figcaption></figure><p><strong>Chrome Remote Desktop (CRD)</strong> is a remote desktop software tool developed by Google that lets you remotely control another computer&#x27;s desktop through a proprietary protocol called <strong>Chromoting</strong>, Google&#x27;s own take on remote desktop rather than using Microsoft&#x27;s standard RDP. Under the hood, this protocol transmits keyboard and mouse inputs to the remote machine and sends screen updates back.</p><p>To use it, you visit <code>remotedesktop.google.com</code>, install the host component on the machine you want to control, and set up a PIN. The client side runs entirely through a web portal, no dedicated app required, any browser works.</p><p>There are two main usage modes:</p><ul><li><strong>Remote Access</strong>, Install the host on your own machine, set a PIN, and log in from anywhere at any time without requiring anyone on the other end to approve it (unattended access).</li><li><strong>Remote Support</strong>, The host generates a one-time access code valid for 5 minutes. Share it with whoever needs to help, and they can take control to troubleshoot.</li></ul><p>CRD works across Windows, macOS, Linux, and ChromeOS, all it needs is a Google account and the Chrome browser. No ports to forward, no VPN required. Because it is a legitimate Google product, it blends naturally with normal traffic and doesn&#x27;t immediately raise red flags. Threat actors abuse tools like this for <strong>Living off the Land</strong>-style persistence, dropping a trusted remote access tool on a compromised host to come and go without maintaining a noisy C2 channel.</p>
+</section>
 
-        const SubSection = ({ title, children }) => (
-            <div style={{display:'flex',flexDirection:'column',gap:'10px'}}>
-                <h3 className="res-subsection">{title}</h3>
-                {children}
-            </div>
-        );
+<section id="setup" aria-labelledby="setup-h">
+<h2 id="setup-h"><span class="num">02</span>Setting Up Chrome Remote Desktop (Standard Method)</h2>
+<figure><img src="/assets/research/chrome-remote-desktop-forensics/img-02.png" alt="remotedesktop.google.com showing Access my computer and Share my screen buttons" loading="lazy"><figcaption>remotedesktop.google.com, requires Google account sign-in; two options: Remote Access and Remote Support</figcaption></figure><p>To set up CRD the standard way, navigate to <code>remotedesktop.google.com</code>. After signing in with a Google account, you are presented with two options: <strong>&quot;Access my computer&quot;</strong> (Remote Access) and <strong>&quot;Share my screen&quot;</strong> (Remote Support).</p><figure><img src="/assets/research/chrome-remote-desktop-forensics/img-03.png" alt="Remote Access page with download button leading to Chrome Web Store extension" loading="lazy"><figcaption>Remote Access page, download button leads to CRD extension in the Chrome Web Store</figcaption></figure><p>In the Remote Access page, clicking the download button installs the <strong>Chrome Remote Desktop extension</strong> from the Chrome Web Store.</p><figure><img src="/assets/research/chrome-remote-desktop-forensics/img-04.png" alt="CRD extension requesting permission to communicate with native applications" loading="lazy"><figcaption>CRD extension requests &#x27;Communicate with cooperating native applications&#x27; permission</figcaption></figure><p>The extension requests permission to <strong>&quot;Communicate with cooperating native applications&quot;</strong>, used to communicate with the native CRD host component installed on the machine. In modern implementations, Google has moved to a web-based interface where the native host service handles the actual remote session; the extension is no longer the primary client interface.</p><figure><img src="/assets/research/chrome-remote-desktop-forensics/img-05.png" alt="MSI installer for CRD downloaded automatically after extension install" loading="lazy"><figcaption>CRD MSI installer downloaded automatically after installing the browser extension</figcaption></figure><p>After installing the CRD browser extension, the <strong>MSI installer</strong> is downloaded automatically for the host component installation.</p><h3 id="installation-artifacts-application-event-log">Installation Artifacts, Application Event Log</h3><figure><img src="/assets/research/chrome-remote-desktop-forensics/img-06.png" alt="Event ID 1040 from MsiInstaller showing CRD MSI location and installation start" loading="lazy"><figcaption>Application event log, Event ID 1040 (MsiInstaller): MSI path and installation start timestamp</figcaption></figure><p>To detect the CRD Windows installer, look in the <strong>Application event log</strong> for <strong>Event ID 1040</strong> from <code>MsiInstaller</code>, this reveals the MSI installer location and the beginning of the installation timestamp.</p><figure><img src="/assets/research/chrome-remote-desktop-forensics/img-07.png" alt="Event ID 1042 11707 1033 showing installation completion" loading="lazy"><figcaption>Application event log, Event IDs 1042, 11707, and 1033 indicate installation completion timestamp</figcaption></figure><p>Follow up with <strong>Event IDs 1042, 11707, and 1033</strong> to find the finished timestamp of the installation.</p><h3 id="installation-artifacts-system-event-log">Installation Artifacts, System Event Log</h3><figure><img src="/assets/research/chrome-remote-desktop-forensics/img-08.png" alt="Event ID 7045 for Chrome Remote Desktop Service in System event log" loading="lazy"><figcaption>System event log, Event ID 7045: &#x27;Chrome Remote Desktop Service&#x27; installed</figcaption></figure><figure><img src="/assets/research/chrome-remote-desktop-forensics/img-09.png" alt="Once installed, Generate Access Code will be displayed" loading="lazy"><figcaption>Once installed, Generate Access Code will be displayed</figcaption></figure><p>CRD creates a new service named <strong>&quot;Chrome Remote Desktop Service&quot;</strong>. Look for <strong>Event ID 7045</strong> in the System event log.</p><p>Back on the CRD site after successful installation, the Remote Support page shows a new <strong>&quot;Generate Code&quot;</strong> button, which leads us to the next section.</p>
+</section>
 
-        const Callout = ({ type = "info", children }) => {
-            const icons = { info: "Info", warning: "AlertTriangle", tip: "Lightbulb" };
-            const cols  = { info: 'var(--soc-cy)', warning: 'var(--soc-am)', tip: 'var(--soc-gn)' };
-            return (
-                <div className={`res-callout ${type}`}>
-                    <span className="res-callout-icon"><Icon name={icons[type]} className="w-4 h-4" style={{color:cols[type]}} /></span>
-                    <div>{children}</div>
-                </div>
-            );
-        };
+<section id="remote-support" aria-labelledby="remote-support-h">
+<h2 id="remote-support-h"><span class="num">03</span>Investigate Chrome Remote Desktop Connection via Remote Support</h2>
+<figure><img src="/assets/research/chrome-remote-desktop-forensics/img-11.png" alt="12-digit access code displayed with 5-minute expiry" loading="lazy"><figcaption>Generated 12-digit access code, expires within 5 minutes</figcaption></figure><p>After CRD is installed, a <strong>12-digit unique access code</strong> can be generated via the Remote Support page. This code expires within 5 minutes and is shared with the person providing remote assistance.</p><figure><img src="/assets/research/chrome-remote-desktop-forensics/img-10.png" alt="Remote side entering access code in Connect to another computer box" loading="lazy"><figcaption>Remote side, entering the access code in &#x27;Connect to another computer&#x27; box</figcaption></figure><p>The helper (remote side) goes to the Remote Support page, enters the access code in the <strong>&quot;Connect to another computer&quot;</strong> box, and clicks Connect.</p><figure><img src="/assets/research/chrome-remote-desktop-forensics/img-13.png" alt="Connection request sent to target device with cancel or Share options" loading="lazy"><figcaption>Target device receives connection request, user clicks &#x27;Share&#x27; to allow access</figcaption></figure><p>A connection request is sent to the device that generated the code. The user can choose to cancel (default) or click <strong>&quot;Share&quot;</strong> to allow remote access.</p><figure><img src="/assets/research/chrome-remote-desktop-forensics/img-14.png" alt="Remote user sees target screen but cannot interact with taskbar or Event Viewer" loading="lazy"><figcaption>Remote user can see the target screen but has restricted interaction, taskbar and Event Viewer are inaccessible</figcaption></figure><p>Once the user clicks Share, the remote user sees the target&#x27;s screen. Notably, the remote user <strong>cannot interact with the taskbar or Event Viewer</strong>, limiting their ability to perform critical operations, which is intentional for a remote support scenario.</p><h3 id="process-artifacts">Process Artifacts</h3><figure><img src="/assets/research/chrome-remote-desktop-forensics/img-15.png" alt="remoting_host.exe running as SYSTEM and LOCAL SERVICE spawned from CRD service" loading="lazy"><figcaption>remoting_host.exe running as SYSTEM and LOCAL SERVICE, spawned from the CRD service</figcaption></figure><p>At least one <code>remoting_host.exe</code> runs as <strong>SYSTEM</strong> and <strong>LOCAL SERVICE</strong>, spawned from the CRD service.</p><figure><img src="/assets/research/chrome-remote-desktop-forensics/img-16.png" alt="remoting_native_messaging.exe and remote_assistance_host.exe spawned as children of cmd.exe with chrome.exe as grandparent" loading="lazy"><figcaption>remoting_native_messaging.exe and remote_assistance_host.exe spawned from cmd.exe (grandparent: chrome.exe) on manual acceptance</figcaption></figure><p>When a user manually accepts the connection via CRD, <code>remoting_native_messaging.exe</code> and <code>remote_assistance_host.exe</code> are spawned as child processes of <code>cmd.exe</code>, with <code>chrome.exe</code> as their grandparent.</p><h3 id="event-log-artifacts-chromoting-source">Event Log Artifacts, chromoting Source</h3><figure><img src="/assets/research/chrome-remote-desktop-forensics/img-17.png" alt="Event ID 5 from chromoting source showing email of user who generated access code" loading="lazy"><figcaption>Application event log, Event ID 5 (chromoting): timestamp when access code generated + victim email address</figcaption></figure><p>CRD logging is integrated into the <strong>Windows Application event log</strong>. Use <strong>Event ID 5</strong> from the <code>chromoting</code> source to determine when the access code was generated and the <strong>email address</strong> of the user who generated it.</p><figure><img src="/assets/research/chrome-remote-desktop-forensics/img-18.png" alt="Event ID 1 from chromoting showing Gmail used to remote access" loading="lazy"><figcaption>Application event log, Event ID 1 (chromoting): connection accepted, Gmail of remote accessor revealed</figcaption></figure><figure><img src="/assets/research/chrome-remote-desktop-forensics/img-19.png" alt="Event ID 4 from chromoting showing Gmail of remote user" loading="lazy"><figcaption>Application event log, Event ID 4 (chromoting): additional connection event with remote Gmail</figcaption></figure><p>Once the user clicks Accept, <strong>Event ID 1</strong> and <strong>Event ID 4</strong> from <code>chromoting</code> are generated, both reveal the <strong>Gmail address used to remotely access the target machine</strong>.</p><figure><img src="/assets/research/chrome-remote-desktop-forensics/img-20.png" alt="Event ID 2 from chromoting showing session termination with unique ID and remote email" loading="lazy"><figcaption>Application event log, Event ID 2 (chromoting): session terminated, same unique ID and remote email logged</figcaption></figure><p>When the session terminates, <strong>Event ID 2</strong> is logged with the same unique ID and email address of the remote user.</p>
+</section>
 
-        const Table = ({ headers, rows }) => (
-            <div className="res-table-wrap">
-                <table className="res-table">
-                    <thead><tr>{headers.map((h, i) => <th key={i}>{h}</th>)}</tr></thead>
-                    <tbody>{rows.map((row, i) => (
-                        <tr key={i}>{row.map((cell, j) => <td key={j} dangerouslySetInnerHTML={{ __html: cell }}></td>)}</tr>
-                    ))}</tbody>
-                </table>
-            </div>
-        );
+<section id="remote-access-setup" aria-labelledby="remote-access-setup-h">
+<h2 id="remote-access-setup-h"><span class="num">04</span>Set Up Permanent Remote Access (Unattended Access)</h2>
+<figure><img src="/assets/research/chrome-remote-desktop-forensics/img-21.png" alt="Remote Access section of CRD page requiring PIN setup" loading="lazy"><figcaption>Remote Access section, requires PIN setup for unattended access</figcaption></figure><p>Beside Remote Support, CRD also supports <strong>unattended access</strong> (Remote Access). This allows you to access your computer remotely at any time using only a PIN, without requiring anyone on the other end. You must use the same Gmail account that was used to set up Remote Access to connect.</p><figure><img src="/assets/research/chrome-remote-desktop-forensics/img-22.png" alt="Remote Access page showing Turn on button after extension and MSI installed" loading="lazy"><figcaption>Remote Access page, &#x27;Turn on&#x27; button appears once both extension and MSI are installed</figcaption></figure><p>Navigate to the Remote Access page. With both the CRD browser extension and MSI host installed, you&#x27;ll see the <strong>&quot;Turn on&quot;</strong> button.</p><figure><img src="/assets/research/chrome-remote-desktop-forensics/img-23.png" alt="CRD asking for computer name to identify the machine" loading="lazy"><figcaption>CRD prompts for a computer name, useful to differentiate multiple machines</figcaption></figure><p>CRD prompts for a <strong>computer name</strong> to identify the machine. This name is visible in the CRD web interface when multiple computers are registered.</p><figure><img src="/assets/research/chrome-remote-desktop-forensics/img-24.png" alt="CRD requiring at least 6-digit PIN for remote access" loading="lazy"><figcaption>PIN setup, minimum 6 digits required</figcaption></figure><p>A PIN of at least <strong>6 digits</strong> must be set to complete Remote Access setup.</p><figure><img src="/assets/research/chrome-remote-desktop-forensics/img-25.png" alt="CRD service start type changes from manual to auto after PIN setup, Event ID 7040" loading="lazy"><figcaption>System event log, Event ID 7040: CRD service start type changed from &#x27;demand start&#x27; to &#x27;auto start&#x27;</figcaption></figure><p>Once the PIN is set, the CRD service start type changes from <strong>demand start (manual)</strong> to <strong>auto start (always starts at boot)</strong>. This change is logged as <strong>Event ID 7040</strong> in the System event log, a critical artifact for detecting Remote Access configuration.</p><figure><img src="/assets/research/chrome-remote-desktop-forensics/img-26.png" alt="CRD page showing new remote device as Online and ready for access" loading="lazy"><figcaption>CRD web page, the registered computer shows as &#x27;Online&#x27; and is ready for remote access from anywhere</figcaption></figure><p>After setup, the computer appears in the CRD web page with an <strong>&quot;Online&quot;</strong> status. The Gmail account used for setup is the only one authorized to access this machine.</p>
+</section>
 
-        const B = ({ children }) => <strong>{children}</strong>;
-        const C = ({ children }) => <code className="res-c">{children}</code>;
+<section id="remote-access-investigate" aria-labelledby="remote-access-investigate-h">
+<h2 id="remote-access-investigate-h"><span class="num">05</span>Investigate Chrome Remote Desktop via Remote Access</h2>
+<figure><img src="/assets/research/chrome-remote-desktop-forensics/img-27.png" alt="Connecting to target via Remote Access, PIN prompt displayed" loading="lazy"><figcaption>Remote Access connection, PIN prompt to authenticate</figcaption></figure><p>To demonstrate rogue access using the Remote Access feature, I connect from a different device. A <strong>PIN prompt</strong> is presented to authenticate.</p><figure><img src="/assets/research/chrome-remote-desktop-forensics/img-28.png" alt="After correct PIN, full control of target with no heavy restrictions unlike Remote Support" loading="lazy"><figcaption>After correct PIN, full control of the target computer, minimal restrictions compared to Remote Support</figcaption></figure><p>Once the correct PIN is provided, full control of the target machine is available with <strong>no heavy restrictions</strong> like those in Remote Support. Even closing the Chrome browser doesn&#x27;t terminate the session, the CRD service instance continues running in the background.</p><figure><img src="/assets/research/chrome-remote-desktop-forensics/img-29.png" alt="Application event log for Remote Access is identical to Remote Support but no Event ID 5" loading="lazy"><figcaption>Application event log artifacts for Remote Access, identical to Remote Support, but NO Event ID 5 (no access code generation)</figcaption></figure><p>The Application event log artifacts for Remote Access are <strong>identical to Remote Support</strong> (Event IDs 1, 2, 4), but <strong>Event ID 5 is absent</strong> since no access code is generated. The Gmail address used to connect appears in Event IDs 1 and 4.</p>
+</section>
 
-        const IMG = '/assets/research/' + window.location.pathname.split('/').filter(p => p && p !== 'index.html').pop();
+<section id="file-transfer" aria-labelledby="file-transfer-h">
+<h2 id="file-transfer-h"><span class="num">06</span>File Transfer via Chrome Remote Desktop (Remote Access)</h2>
+<figure><img src="/assets/research/chrome-remote-desktop-forensics/img-30.png" alt="File transfer options available in Remote Access toolbar" loading="lazy"><figcaption>Remote Access toolbar, file upload and download options available (not available in Remote Support)</figcaption></figure><p>Over a Remote Access session, a <strong>file transfer feature</strong> is available in the toolbar. This is <strong>not available during Remote Support</strong>, Remote Access is treated as the user&#x27;s own machine with full control.</p><figure><img src="/assets/research/chrome-remote-desktop-forensics/img-31.png" alt="Demonstrating file upload download with one download canceled midway" loading="lazy"><figcaption>Demo: uploading 2 files, downloading 1 file (one download canceled midway)</figcaption></figure><p>To demonstrate, I uploaded 2 files and initiated 2 downloads, canceling one midway to observe the difference in artifacts.</p><figure><img src="/assets/research/chrome-remote-desktop-forensics/img-32.png" alt=".part extension on file during transfer, renamed to original name on completion" loading="lazy"><figcaption>Incomplete transfer: file created with .part extension, renamed to original name when finished</figcaption></figure><p>During the file transfer process, a file with the same name as the original but with a <code>.part</code> extension is created. Once the transfer completes, the <code>.part</code> extension is removed. A <strong>canceled download leaves a <code>.part</code> file</strong> on disk, a useful forensic indicator.</p><figure><img src="/assets/research/chrome-remote-desktop-forensics/img-33.png" alt="Procmon showing remoting_desktop.exe creates files under NT AUTHORITY SYSTEM" loading="lazy"><figcaption>Process Monitor, remoting_desktop.exe (NT AUTHORITY\\SYSTEM) creates all transferred files</figcaption></figure><p>Using Process Monitor, every transferred file is created by <code>remoting_desktop.exe</code> running under <strong>NT AUTHORITY\SYSTEM</strong>.</p><figure><img src="/assets/research/chrome-remote-desktop-forensics/img-34.png" alt="Procmon showing .part file created then renamed to original filename" loading="lazy"><figcaption>Process Monitor, .part file created first, then renamed to original filename on completion</figcaption></figure><p>Process Monitor confirms the <code>.part</code> extension is created first, then renamed to the original filename on completion.</p><figure><img src="/assets/research/chrome-remote-desktop-forensics/img-35.png" alt="No upload or download log files on the system, need file creation events and network activity" loading="lazy"><figcaption>No dedicated log files for file transfers, rely on file creation events (upload) and network activity (download)</figcaption></figure><div class="callout callout-warn"><b>Caveat</b><p>Both download and upload activities are <strong>not logged anywhere in event logs or application logs</strong>. To detect file uploads: use <strong>file creation events</strong> (file created by <code>remoting_desktop.exe</code> as SYSTEM). To detect file downloads: rely on <strong>network activity monitoring</strong>.</p></div>
+</section>
 
-        const App = () => {
-            const tocItems = [
-                { id: 'introduction', label: 'Introduction', icon: 'BookOpen' },
-                { id: 'setup', label: 'Setting Up CRD (Standard Method)', icon: 'Settings' },
-                { id: 'remote-support', label: 'Investigate Remote Support', icon: 'HeadphonesIcon' },
-                { id: 'remote-access-setup', label: 'Set Up Permanent Remote Access', icon: 'Lock' },
-                { id: 'remote-access-investigate', label: 'Investigate Remote Access', icon: 'Network' },
-                { id: 'file-transfer', label: 'File Transfer via CRD', icon: 'FolderOpen' },
-                { id: 'cli', label: 'Setting Up CRD via CLI', icon: 'Terminal' },
-            ];
-
-            return (
-                <div style={{background:'var(--soc-bg)',minHeight:'100vh'}}>
-                    <nav className="soc-tb" aria-label="Site navigation">
-                        <div className="soc-tb-row">
-                            <a href="/" className="soc-live" style={{textDecoration:"none",color:"inherit"}}>UPLINK</a>
-                            <div className="soc-crumb hidden md:flex">
-                                <a href="/" style={{color:'var(--soc-ink3)',textDecoration:'none'}}>SOC</a>
-                                <span>/</span>
-                                <a href="/" style={{color:'var(--soc-ink3)',textDecoration:'none'}}>OPERATOR.PROFILE</a>
-                                <span>/</span>
-                                <a href="/research/index.html" style={{color:'var(--soc-ink3)',textDecoration:'none'}}>RESEARCH</a>
-                                <span>/</span>
-                                <b>CHROME.REMOTE.DESKTOP.FORENSICS</b>
-                            </div>
-                            <div style={{flex:1}} />
-                            <span className="sev cyan hidden md:inline-flex"><span className="dot"></span>TLP:CLEAR</span>
-                            <span className="sev cyan hidden md:inline-flex"><span className="dot"></span>DIGITAL FORENSICS</span>
-                            <span className="hidden md:block"><SocClock /></span><ThemeToggle />
-                        </div>
-                    </nav>
-
-                    <main id="main-content" className="soc-article animate-fadeIn">
-
-                        <div className="res-cover">
-                            <img src={`${IMG}/cover.png`} alt="Deep dive into Chrome Remote Desktop RMM Investigation &amp; Forensics" />
-                            <div className="res-cover-overlay" />
-                            <div className="res-cover-content">
-                                <h1 className="res-cover-title">Deep dive into Chrome Remote Desktop RMM Investigation &amp; Forensics</h1>
-                                <div className="res-cover-badges">
-                                    <span className="sev cyan"><span className="dot"></span>March 28, 2026</span>
-                                    <span className="sev cyan"><span className="dot"></span>Digital Forensics</span>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div className="res-meta-grid">
-                            <div><div className="res-meta-lbl">Author</div><div className="res-meta-val">Chicken0248</div></div>
-                            <div><div className="res-meta-lbl">Published</div><div className="res-meta-val">March 28, 2026</div></div>
-                            <div><div className="res-meta-lbl">Originally on</div><a href="https://medium.com/@chaoskist/chrome-remote-desktop-rmm-investigation-c61f8545da26" target="_blank" rel="noopener noreferrer" className="res-meta-link">Medium ↗</a></div>
-                            <div><div className="res-meta-lbl">Category</div><div className="res-meta-val" style={{color:'var(--soc-cy)'}}>Digital Forensics</div></div>
-                        </div>
-
-                        {/* Key takeaways (TL;DR fallback from listing JSON; pass items={[...]} for real takeaways) */}
-                        <KeyTakeaways items={[
-                            'The Application log source chromoting records sessions: Event ID 5 when an access code is generated, 1 and 4 on connection (with the remote Gmail), and 2 on termination.',
-                            'Remote Access (unattended) sessions produce the same chromoting events as Remote Support but no Event ID 5, since no access code is generated.',
-                            'Setup shows up as Event ID 1040 (MsiInstaller, Application log) and 7045 (System log). Setting a PIN for unattended access adds Event ID 7040, service start type changed to auto start.',
-                            'C:\\ProgramData\\Google\\Chrome Remote Desktop\\host.json holds the host_id, computer name and the Gmail authorized to connect, which can identify who set up access.',
-                            'File transfers are not logged anywhere. Uploads show as files created by remoting_desktop.exe as SYSTEM, a cancelled download leaves a .part file, and downloads need network monitoring.',
-                        ]} />
-
-                        <div className="res-toc" style={{marginTop:'20px',marginBottom:'24px'}}>
-                            <div className="res-toc-title">// TABLE OF CONTENTS</div>
-                            <div className="res-toc-grid">
-                                {tocItems.map((item, i) => (
-                                    <a key={item.id} href={`#${item.id}`} className="res-toc-item">
-                                        <span className="res-toc-num">{String(i+1).padStart(2,'0')}.</span>
-                                        <Icon name={item.icon} className="w-3.5 h-3.5" style={{color:'var(--soc-ink4)',flexShrink:0}} />
-                                        <span>{item.label}</span>
-                                    </a>
-                                ))}
-                            </div>
-                        </div>
-
-                        {/* ═══ INTRODUCTION ═══ */}
-                                                <Section id="introduction" title="Introduction" icon="BookOpen">
-                                                    <p className="text-gray-700 leading-relaxed">
-                                                        Hello everyone, it's me Chicken0248 again. In this blog I'll share my research on investigating <B>Chrome Remote Desktop (CRD)</B>, covering its installation, both connection modes (Remote Support and Remote Access), and how to investigate each when they are misused.
-                                                    </p>
-                                                    <Img src="img-01.png" alt="Chrome Remote Desktop overview" caption="Chrome Remote Desktop, a Google product using the proprietary Chromoting protocol" />
-                                                    <p className="text-gray-700 leading-relaxed">
-                                                        <B>Chrome Remote Desktop (CRD)</B> is a remote desktop software tool developed by Google that lets you remotely control another computer's desktop through a proprietary protocol called <B>Chromoting</B>, Google's own take on remote desktop rather than using Microsoft's standard RDP. Under the hood, this protocol transmits keyboard and mouse inputs to the remote machine and sends screen updates back.
-                                                    </p>
-                                                    <p className="text-gray-700 leading-relaxed">
-                                                        To use it, you visit <C>remotedesktop.google.com</C>, install the host component on the machine you want to control, and set up a PIN. The client side runs entirely through a web portal, no dedicated app required, any browser works.
-                                                    </p>
-                                                    <p className="text-gray-700 leading-relaxed">
-                                                        There are two main usage modes:
-                                                    </p>
-                                                    <ul className="list-disc list-outside ml-5 space-y-2 text-gray-700">
-                                                        <li><B>Remote Access</B>, Install the host on your own machine, set a PIN, and log in from anywhere at any time without requiring anyone on the other end to approve it (unattended access).</li>
-                                                        <li><B>Remote Support</B>, The host generates a one-time access code valid for 5 minutes. Share it with whoever needs to help, and they can take control to troubleshoot.</li>
-                                                    </ul>
-                                                    <p className="text-gray-700 leading-relaxed">
-                                                        CRD works across Windows, macOS, Linux, and ChromeOS, all it needs is a Google account and the Chrome browser. No ports to forward, no VPN required. Because it is a legitimate Google product, it blends naturally with normal traffic and doesn't immediately raise red flags. Threat actors abuse tools like this for <B>Living off the Land</B>-style persistence, dropping a trusted remote access tool on a compromised host to come and go without maintaining a noisy C2 channel.
-                                                    </p>
-                                                </Section>
-                        
-                                                {/* ═══ SETUP ═══ */}
-                                                <Section id="setup" title="Setting Up Chrome Remote Desktop (Standard Method)" icon="Settings">
-                                                    <Img src="img-02.png" alt="remotedesktop.google.com showing Access my computer and Share my screen buttons" caption="remotedesktop.google.com, requires Google account sign-in; two options: Remote Access and Remote Support" />
-                                                    <p className="text-gray-700 leading-relaxed">
-                                                        To set up CRD the standard way, navigate to <C>remotedesktop.google.com</C>. After signing in with a Google account, you are presented with two options: <B>"Access my computer"</B> (Remote Access) and <B>"Share my screen"</B> (Remote Support).
-                                                    </p>
-                                                    <Img src="img-03.png" alt="Remote Access page with download button leading to Chrome Web Store extension" caption="Remote Access page, download button leads to CRD extension in the Chrome Web Store" />
-                                                    <p className="text-gray-700 leading-relaxed">
-                                                        In the Remote Access page, clicking the download button installs the <B>Chrome Remote Desktop extension</B> from the Chrome Web Store.
-                                                    </p>
-                                                    <Img src="img-04.png" alt="CRD extension requesting permission to communicate with native applications" caption="CRD extension requests 'Communicate with cooperating native applications' permission" />
-                                                    <p className="text-gray-700 leading-relaxed">
-                                                        The extension requests permission to <B>"Communicate with cooperating native applications"</B>, used to communicate with the native CRD host component installed on the machine. In modern implementations, Google has moved to a web-based interface where the native host service handles the actual remote session; the extension is no longer the primary client interface.
-                                                    </p>
-                                                    <Img src="img-05.png" alt="MSI installer for CRD downloaded automatically after extension install" caption="CRD MSI installer downloaded automatically after installing the browser extension" />
-                                                    <p className="text-gray-700 leading-relaxed">
-                                                        After installing the CRD browser extension, the <B>MSI installer</B> is downloaded automatically for the host component installation.
-                                                    </p>
-                        
-                                                    <SubSection title="Installation Artifacts, Application Event Log">
-                                                        <Img src="img-06.png" alt="Event ID 1040 from MsiInstaller showing CRD MSI location and installation start" caption="Application event log, Event ID 1040 (MsiInstaller): MSI path and installation start timestamp" />
-                                                        <p className="text-gray-700 leading-relaxed">
-                                                            To detect the CRD Windows installer, look in the <B>Application event log</B> for <B>Event ID 1040</B> from <C>MsiInstaller</C>, this reveals the MSI installer location and the beginning of the installation timestamp.
-                                                        </p>
-                                                        <Img src="img-07.png" alt="Event ID 1042 11707 1033 showing installation completion" caption="Application event log, Event IDs 1042, 11707, and 1033 indicate installation completion timestamp" />
-                                                        <p className="text-gray-700 leading-relaxed">
-                                                            Follow up with <B>Event IDs 1042, 11707, and 1033</B> to find the finished timestamp of the installation.
-                                                        </p>
-                                                    </SubSection>
-                        
-                                                    <SubSection title="Installation Artifacts, System Event Log">
-                                                        <Img src="img-08.png" alt="Event ID 7045 for Chrome Remote Desktop Service in System event log" caption="System event log, Event ID 7045: 'Chrome Remote Desktop Service' installed" />
-                                                        <Img src="img-09.png" alt="Once installed, Generate Access Code will be displayed" caption="Once installed, Generate Access Code will be displayed" />
-                                                        <p className="text-gray-700 leading-relaxed">
-                                                            CRD creates a new service named <B>"Chrome Remote Desktop Service"</B>. Look for <B>Event ID 7045</B> in the System event log.
-                                                        </p>
-                                                        <p className="text-gray-700 leading-relaxed">
-                                                            Back on the CRD site after successful installation, the Remote Support page shows a new <B>"Generate Code"</B> button, which leads us to the next section.
-                                                        </p>
-                                                    </SubSection>
-                                                </Section>
-                        
-                                                {/* ═══ REMOTE SUPPORT ═══ */}
-                                                <Section id="remote-support" title="Investigate Chrome Remote Desktop Connection via Remote Support" icon="Headphones">
-                                                    <Img src="img-11.png" alt="12-digit access code displayed with 5-minute expiry" caption="Generated 12-digit access code, expires within 5 minutes" />
-                                                    <p className="text-gray-700 leading-relaxed">
-                                                        After CRD is installed, a <B>12-digit unique access code</B> can be generated via the Remote Support page. This code expires within 5 minutes and is shared with the person providing remote assistance.
-                                                    </p>
-                                                    <Img src="img-10.png" alt="Remote side entering access code in Connect to another computer box" caption="Remote side, entering the access code in 'Connect to another computer' box" />
-                                                    <p className="text-gray-700 leading-relaxed">
-                                                        The helper (remote side) goes to the Remote Support page, enters the access code in the <B>"Connect to another computer"</B> box, and clicks Connect.
-                                                    </p>
-                                                    <Img src="img-13.png" alt="Connection request sent to target device with cancel or Share options" caption="Target device receives connection request, user clicks 'Share' to allow access" />
-                                                    <p className="text-gray-700 leading-relaxed">
-                                                        A connection request is sent to the device that generated the code. The user can choose to cancel (default) or click <B>"Share"</B> to allow remote access.
-                                                    </p>
-                                                    <Img src="img-14.png" alt="Remote user sees target screen but cannot interact with taskbar or Event Viewer" caption="Remote user can see the target screen but has restricted interaction, taskbar and Event Viewer are inaccessible" />
-                                                    <p className="text-gray-700 leading-relaxed">
-                                                        Once the user clicks Share, the remote user sees the target's screen. Notably, the remote user <B>cannot interact with the taskbar or Event Viewer</B>, limiting their ability to perform critical operations, which is intentional for a remote support scenario.
-                                                    </p>
-                        
-                                                    <SubSection title="Process Artifacts">
-                                                        <Img src="img-15.png" alt="remoting_host.exe running as SYSTEM and LOCAL SERVICE spawned from CRD service" caption="remoting_host.exe running as SYSTEM and LOCAL SERVICE, spawned from the CRD service" />
-                                                        <p className="text-gray-700 leading-relaxed">
-                                                            At least one <C>remoting_host.exe</C> runs as <B>SYSTEM</B> and <B>LOCAL SERVICE</B>, spawned from the CRD service.
-                                                        </p>
-                                                        <Img src="img-16.png" alt="remoting_native_messaging.exe and remote_assistance_host.exe spawned as children of cmd.exe with chrome.exe as grandparent" caption="remoting_native_messaging.exe and remote_assistance_host.exe spawned from cmd.exe (grandparent: chrome.exe) on manual acceptance" />
-                                                        <p className="text-gray-700 leading-relaxed">
-                                                            When a user manually accepts the connection via CRD, <C>remoting_native_messaging.exe</C> and <C>remote_assistance_host.exe</C> are spawned as child processes of <C>cmd.exe</C>, with <C>chrome.exe</C> as their grandparent.
-                                                        </p>
-                                                    </SubSection>
-                        
-                                                    <SubSection title="Event Log Artifacts, chromoting Source">
-                                                        <Img src="img-17.png" alt="Event ID 5 from chromoting source showing email of user who generated access code" caption="Application event log, Event ID 5 (chromoting): timestamp when access code generated + victim email address" />
-                                                        <p className="text-gray-700 leading-relaxed">
-                                                            CRD logging is integrated into the <B>Windows Application event log</B>. Use <B>Event ID 5</B> from the <C>chromoting</C> source to determine when the access code was generated and the <B>email address</B> of the user who generated it.
-                                                        </p>
-                                                        <Img src="img-18.png" alt="Event ID 1 from chromoting showing Gmail used to remote access" caption="Application event log, Event ID 1 (chromoting): connection accepted, Gmail of remote accessor revealed" />
-                                                        <Img src="img-19.png" alt="Event ID 4 from chromoting showing Gmail of remote user" caption="Application event log, Event ID 4 (chromoting): additional connection event with remote Gmail" />
-                                                        <p className="text-gray-700 leading-relaxed">
-                                                            Once the user clicks Accept, <B>Event ID 1</B> and <B>Event ID 4</B> from <C>chromoting</C> are generated, both reveal the <B>Gmail address used to remotely access the target machine</B>.
-                                                        </p>
-                                                        <Img src="img-20.png" alt="Event ID 2 from chromoting showing session termination with unique ID and remote email" caption="Application event log, Event ID 2 (chromoting): session terminated, same unique ID and remote email logged" />
-                                                        <p className="text-gray-700 leading-relaxed">
-                                                            When the session terminates, <B>Event ID 2</B> is logged with the same unique ID and email address of the remote user.
-                                                        </p>
-                                                    </SubSection>
-                                                </Section>
-                        
-                                                {/* ═══ REMOTE ACCESS SETUP ═══ */}
-                                                <Section id="remote-access-setup" title="Set Up Permanent Remote Access (Unattended Access)" icon="Lock">
-                                                    <Img src="img-21.png" alt="Remote Access section of CRD page requiring PIN setup" caption="Remote Access section, requires PIN setup for unattended access" />
-                                                    <p className="text-gray-700 leading-relaxed">
-                                                        Beside Remote Support, CRD also supports <B>unattended access</B> (Remote Access). This allows you to access your computer remotely at any time using only a PIN, without requiring anyone on the other end. You must use the same Gmail account that was used to set up Remote Access to connect.
-                                                    </p>
-                                                    <Img src="img-22.png" alt="Remote Access page showing Turn on button after extension and MSI installed" caption="Remote Access page, 'Turn on' button appears once both extension and MSI are installed" />
-                                                    <p className="text-gray-700 leading-relaxed">
-                                                        Navigate to the Remote Access page. With both the CRD browser extension and MSI host installed, you'll see the <B>"Turn on"</B> button.
-                                                    </p>
-                                                    <Img src="img-23.png" alt="CRD asking for computer name to identify the machine" caption="CRD prompts for a computer name, useful to differentiate multiple machines" />
-                                                    <p className="text-gray-700 leading-relaxed">
-                                                        CRD prompts for a <B>computer name</B> to identify the machine. This name is visible in the CRD web interface when multiple computers are registered.
-                                                    </p>
-                                                    <Img src="img-24.png" alt="CRD requiring at least 6-digit PIN for remote access" caption="PIN setup, minimum 6 digits required" />
-                                                    <p className="text-gray-700 leading-relaxed">
-                                                        A PIN of at least <B>6 digits</B> must be set to complete Remote Access setup.
-                                                    </p>
-                                                    <Img src="img-25.png" alt="CRD service start type changes from manual to auto after PIN setup, Event ID 7040" caption="System event log, Event ID 7040: CRD service start type changed from 'demand start' to 'auto start'" />
-                                                    <p className="text-gray-700 leading-relaxed">
-                                                        Once the PIN is set, the CRD service start type changes from <B>demand start (manual)</B> to <B>auto start (always starts at boot)</B>. This change is logged as <B>Event ID 7040</B> in the System event log, a critical artifact for detecting Remote Access configuration.
-                                                    </p>
-                                                    <Img src="img-26.png" alt="CRD page showing new remote device as Online and ready for access" caption="CRD web page, the registered computer shows as 'Online' and is ready for remote access from anywhere" />
-                                                    <p className="text-gray-700 leading-relaxed">
-                                                        After setup, the computer appears in the CRD web page with an <B>"Online"</B> status. The Gmail account used for setup is the only one authorized to access this machine.
-                                                    </p>
-                                                </Section>
-                        
-                                                {/* ═══ REMOTE ACCESS INVESTIGATE ═══ */}
-                                                <Section id="remote-access-investigate" title="Investigate Chrome Remote Desktop via Remote Access" icon="Network">
-                                                    <Img src="img-27.png" alt="Connecting to target via Remote Access, PIN prompt displayed" caption="Remote Access connection, PIN prompt to authenticate" />
-                                                    <p className="text-gray-700 leading-relaxed">
-                                                        To demonstrate rogue access using the Remote Access feature, I connect from a different device. A <B>PIN prompt</B> is presented to authenticate.
-                                                    </p>
-                                                    <Img src="img-28.png" alt="After correct PIN, full control of target with no heavy restrictions unlike Remote Support" caption="After correct PIN, full control of the target computer, minimal restrictions compared to Remote Support" />
-                                                    <p className="text-gray-700 leading-relaxed">
-                                                        Once the correct PIN is provided, full control of the target machine is available with <B>no heavy restrictions</B> like those in Remote Support. Even closing the Chrome browser doesn't terminate the session, the CRD service instance continues running in the background.
-                                                    </p>
-                                                    <Img src="img-29.png" alt="Application event log for Remote Access is identical to Remote Support but no Event ID 5" caption="Application event log artifacts for Remote Access, identical to Remote Support, but NO Event ID 5 (no access code generation)" />
-                                                    <p className="text-gray-700 leading-relaxed">
-                                                        The Application event log artifacts for Remote Access are <B>identical to Remote Support</B> (Event IDs 1, 2, 4), but <B>Event ID 5 is absent</B> since no access code is generated. The Gmail address used to connect appears in Event IDs 1 and 4.
-                                                    </p>
-                                                </Section>
-                        
-                                                {/* ═══ FILE TRANSFER ═══ */}
-                                                <Section id="file-transfer" title="File Transfer via Chrome Remote Desktop (Remote Access)" icon="FolderOpen">
-                                                    <Img src="img-30.png" alt="File transfer options available in Remote Access toolbar" caption="Remote Access toolbar, file upload and download options available (not available in Remote Support)" />
-                                                    <p className="text-gray-700 leading-relaxed">
-                                                        Over a Remote Access session, a <B>file transfer feature</B> is available in the toolbar. This is <B>not available during Remote Support</B>, Remote Access is treated as the user's own machine with full control.
-                                                    </p>
-                                                    <Img src="img-31.png" alt="Demonstrating file upload download with one download canceled midway" caption="Demo: uploading 2 files, downloading 1 file (one download canceled midway)" />
-                                                    <p className="text-gray-700 leading-relaxed">
-                                                        To demonstrate, I uploaded 2 files and initiated 2 downloads, canceling one midway to observe the difference in artifacts.
-                                                    </p>
-                                                    <Img src="img-32.png" alt=".part extension on file during transfer, renamed to original name on completion" caption="Incomplete transfer: file created with .part extension, renamed to original name when finished" />
-                                                    <p className="text-gray-700 leading-relaxed">
-                                                        During the file transfer process, a file with the same name as the original but with a <C>.part</C> extension is created. Once the transfer completes, the <C>.part</C> extension is removed. A <B>canceled download leaves a <C>.part</C> file</B> on disk, a useful forensic indicator.
-                                                    </p>
-                                                    <Img src="img-33.png" alt="Procmon showing remoting_desktop.exe creates files under NT AUTHORITY SYSTEM" caption="Process Monitor, remoting_desktop.exe (NT AUTHORITY\\SYSTEM) creates all transferred files" />
-                                                    <p className="text-gray-700 leading-relaxed">
-                                                        Using Process Monitor, every transferred file is created by <C>remoting_desktop.exe</C> running under <B>NT AUTHORITY\SYSTEM</B>.
-                                                    </p>
-                                                    <Img src="img-34.png" alt="Procmon showing .part file created then renamed to original filename" caption="Process Monitor, .part file created first, then renamed to original filename on completion" />
-                                                    <p className="text-gray-700 leading-relaxed">
-                                                        Process Monitor confirms the <C>.part</C> extension is created first, then renamed to the original filename on completion.
-                                                    </p>
-                                                    <Img src="img-35.png" alt="No upload or download log files on the system, need file creation events and network activity" caption="No dedicated log files for file transfers, rely on file creation events (upload) and network activity (download)" />
-                                                    <Callout type="warning">
-                                                        <p>Both download and upload activities are <B>not logged anywhere in event logs or application logs</B>. To detect file uploads: use <B>file creation events</B> (file created by <C>remoting_desktop.exe</C> as SYSTEM). To detect file downloads: rely on <B>network activity monitoring</B>.</p>
-                                                    </Callout>
-                                                </Section>
-                        
-                                                {/* ═══ CLI ═══ */}
-                                                <Section id="cli" title="Setting Up Chrome Remote Desktop via CLI" icon="Terminal">
-                                                    <Img src="img-36.png" alt="Set up via SSH page on CRD with MSI download for CLI installation" caption="CRD 'Set up via SSH' page, MSI installer available for CLI installation" />
-                                                    <p className="text-gray-700 leading-relaxed">
-                                                        Besides the standard web-based setup, CRD can also be installed and configured entirely via CLI. The MSI installer is available from the <B>"Set up via SSH"</B> page. TrustedSec has a detailed write-up on abusing CRD for red team operations: <a href="https://trustedsec.com/blog/abusing-chrome-remote-desktop-on-red-team-operations-a-practical-guide" target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:underline">trustedsec.com</a>.
-                                                    </p>
-                                                    <p className="text-gray-700 leading-relaxed">
-                                                        The CLI setup produces the same forensic artifacts as the GUI setup, just triggered from the command line:
-                                                    </p>
-                        
-                                                    <SubSection title="Installation Artifacts">
-                                                        <Img src="img-37.png" alt="Event ID 1040 in Application log from CLI MSI installation" caption="Application event log, Event ID 1040 from CLI MSI installation" />
-                                                        <Img src="img-38.png" alt="Event ID 7045 in System log from CLI service installation" caption="System event log, Event ID 7045 from CLI service installation" />
-                                                        <p className="text-gray-700 leading-relaxed">
-                                                            CLI installation still produces <B>Event ID 1040</B> in the Application log and <B>Event ID 7045</B> in the System log.
-                                                        </p>
-                                                        <Img src="img-39.png" alt="Event ID 7040 in System log when Remote Access configured via CLI" caption="System event log, Event ID 7040 when Remote Access (unattended access) is configured via CLI" />
-                                                        <p className="text-gray-700 leading-relaxed">
-                                                            Event ID 7040 (service start type change to auto) is also generated when Remote Access is configured via CLI.
-                                                        </p>
-                                                    </SubSection>
-                        
-                                                    <SubSection title="Connection Artifacts">
-                                                        <Img src="img-40.png" alt="Application event log for remote connections is the same as GUI setup" caption="Remote connection artifacts in Application event log, identical to GUI-based setup" />
-                                                        <p className="text-gray-700 leading-relaxed">
-                                                            For any remote connection, the Application event log entries are identical to the GUI setup.
-                                                        </p>
-                                                    </SubSection>
-                        
-                                                    <SubSection title="host.json, Remote Access Configuration File">
-                                                        <Img src="img-41.png" alt="host.json in ProgramData Google Chrome Remote Desktop containing host_id, name, and authorized Gmail" caption="C:\\ProgramData\\Google\\Chrome Remote Desktop\\host.json, host_id, computer name, and authorized Gmail" />
-                                                        <p className="text-gray-700 leading-relaxed">
-                                                            When Remote Access (unattended access) is configured, a <C>host.json</C> file is created at <C>C:\ProgramData\Google\Chrome Remote Desktop</C>. This file contains:
-                                                        </p>
-                                                        <ul className="list-disc list-outside ml-5 space-y-1 text-gray-700">
-                                                            <li>The <B>host_id</B> of this host</li>
-                                                            <li>The <B>name</B> assigned to this host</li>
-                                                            <li>The <B>Gmail address</B> authorized to access this host</li>
-                                                        </ul>
-                                                        <p className="text-gray-700 leading-relaxed">
-                                                            This is a high-value forensic artifact, it directly identifies the attacker's email address used to set up unauthorized remote access.
-                                                        </p>
-                                                    </SubSection>
-                        
-                                                    <SubSection title="CRD Binary Location">
-                                                        <Img src="img-42.png" alt="CRD binaries in Program Files x86 signed by Google LLC" caption="C:\\Program Files (x86)\\Google\\Chrome Remote Desktop, all binaries signed by Google LLC" />
-                                                        <p className="text-gray-700 leading-relaxed">
-                                                            All CRD binaries are located in <C>C:\Program Files (x86)\Google\Chrome Remote Desktop</C> and are <B>signed by Google LLC</B>.
-                                                        </p>
-                                                    </SubSection>
-                        
-                                                    <div className="bg-white rounded-2xl border border-gray-200 p-6 shadow-sm">
-                                                        <h3 className="text-lg font-bold text-gray-800 mb-4">Quick Reference, Key Artifacts</h3>
-                                                        <Table
-                                                            headers={['Activity', 'Log Location', 'Event ID / Artifact']}
-                                                            rows={[
-                                                                ['Service installation', 'System event log', 'Event ID 7045'],
-                                                                ['MSI installation', 'Application event log', 'Event ID 1040'],
-                                                                ['Remote Access setup (auto-start)', 'System event log', 'Event ID 7040'],
-                                                                ['Access code generated', 'Application event log', 'Event ID 5 (chromoting)'],
-                                                                ['Connection established', 'Application event log', 'Event ID 1 + Event ID 4 (chromoting)'],
-                                                                ['Connection terminated', 'Application event log', 'Event ID 2 (chromoting)'],
-                                                                ['Authorized Gmail + host info', 'C:\\ProgramData\\Google\\Chrome Remote Desktop\\host.json', 'host_id, name, Gmail'],
-                                                                ['CRD browser extension', 'C:\\Users\\%username%\\AppData\\Local\\Google\\Chrome\\User Data\\Default\\Extensions\\inomeogfingihgjfjlpeplalcfajhgai\\', 'Extension directory'],
-                                                            ]}
-                                                        />
-                                                    </div>
-                        
-                                                    <div className="bg-white rounded-2xl border border-gray-200 p-6 shadow-sm">
-                                                        <h3 className="text-lg font-bold text-gray-800 mb-4">Resources</h3>
-                                                        <ul className="space-y-1 text-sm text-blue-600">
-                                                            {[
-                                                                ['https://trustedsec.com/blog/abusing-chrome-remote-desktop-on-red-team-operations-a-practical-guide', 'TrustedSec, Abusing Chrome Remote Desktop on Red Team Operations'],
-                                                                ['https://asec.ahnlab.com/en/55145/', 'AhnLab ASEC, CRD threat analysis'],
-                                                                ['https://www.youtube.com/watch?v=JRNSPRaWsRk', 'YouTube, Chrome Remote Desktop Investigation walkthrough'],
-                                                            ].map(([url, label]) => (
-                                                                <li key={url}><a href={url} target="_blank" rel="noopener noreferrer" className="hover:underline">{label}</a></li>
-                                                            ))}
-                                                        </ul>
-                                                    </div>
-                                                </Section>
-
-                        <div className="soc-ft">
-                            <a href="/research/index.html" style={{color:'var(--soc-ink4)',textDecoration:'none'}}>← ALL RESEARCH</a>
-                            <span style={{margin:'0 12px'}}>|</span>
-                            <a href="#" style={{color:'var(--soc-ink4)',textDecoration:'none'}}>↑ BACK TO TOP</a>
-                        </div>
-                    </main>
-                </div>
-            );
-        };
-
-        ReactDOM.createRoot(document.getElementById('root')).render(<App />);
-    </script>
+<section id="cli" aria-labelledby="cli-h">
+<h2 id="cli-h"><span class="num">07</span>Setting Up Chrome Remote Desktop via CLI</h2>
+<figure><img src="/assets/research/chrome-remote-desktop-forensics/img-36.png" alt="Set up via SSH page on CRD with MSI download for CLI installation" loading="lazy"><figcaption>CRD &#x27;Set up via SSH&#x27; page, MSI installer available for CLI installation</figcaption></figure><p>Besides the standard web-based setup, CRD can also be installed and configured entirely via CLI. The MSI installer is available from the <strong>&quot;Set up via SSH&quot;</strong> page. TrustedSec has a detailed write-up on abusing CRD for red team operations: <a href="https://trustedsec.com/blog/abusing-chrome-remote-desktop-on-red-team-operations-a-practical-guide" target="_blank" rel="noopener noreferrer">trustedsec.com</a>.</p><p>The CLI setup produces the same forensic artifacts as the GUI setup, just triggered from the command line:</p><h3 id="installation-artifacts">Installation Artifacts</h3><figure><img src="/assets/research/chrome-remote-desktop-forensics/img-37.png" alt="Event ID 1040 in Application log from CLI MSI installation" loading="lazy"><figcaption>Application event log, Event ID 1040 from CLI MSI installation</figcaption></figure><figure><img src="/assets/research/chrome-remote-desktop-forensics/img-38.png" alt="Event ID 7045 in System log from CLI service installation" loading="lazy"><figcaption>System event log, Event ID 7045 from CLI service installation</figcaption></figure><p>CLI installation still produces <strong>Event ID 1040</strong> in the Application log and <strong>Event ID 7045</strong> in the System log.</p><figure><img src="/assets/research/chrome-remote-desktop-forensics/img-39.png" alt="Event ID 7040 in System log when Remote Access configured via CLI" loading="lazy"><figcaption>System event log, Event ID 7040 when Remote Access (unattended access) is configured via CLI</figcaption></figure><p>Event ID 7040 (service start type change to auto) is also generated when Remote Access is configured via CLI.</p><h3 id="connection-artifacts">Connection Artifacts</h3><figure><img src="/assets/research/chrome-remote-desktop-forensics/img-40.png" alt="Application event log for remote connections is the same as GUI setup" loading="lazy"><figcaption>Remote connection artifacts in Application event log, identical to GUI-based setup</figcaption></figure><p>For any remote connection, the Application event log entries are identical to the GUI setup.</p><h3 id="host-json-remote-access-configuration-file">host.json, Remote Access Configuration File</h3><figure><img src="/assets/research/chrome-remote-desktop-forensics/img-41.png" alt="host.json in ProgramData Google Chrome Remote Desktop containing host_id, name, and authorized Gmail" loading="lazy"><figcaption>C:\\ProgramData\\Google\\Chrome Remote Desktop\\host.json, host_id, computer name, and authorized Gmail</figcaption></figure><p>When Remote Access (unattended access) is configured, a <code>host.json</code> file is created at <code>C:\ProgramData\Google\Chrome Remote Desktop</code>. This file contains:</p><ul><li>The <strong>host_id</strong> of this host</li><li>The <strong>name</strong> assigned to this host</li><li>The <strong>Gmail address</strong> authorized to access this host</li></ul><p>This is a high-value forensic artifact, it directly identifies the attacker&#x27;s email address used to set up unauthorized remote access.</p><h3 id="crd-binary-location">CRD Binary Location</h3><figure><img src="/assets/research/chrome-remote-desktop-forensics/img-42.png" alt="CRD binaries in Program Files x86 signed by Google LLC" loading="lazy"><figcaption>C:\\Program Files (x86)\\Google\\Chrome Remote Desktop, all binaries signed by Google LLC</figcaption></figure><p>All CRD binaries are located in <code>C:\Program Files (x86)\Google\Chrome Remote Desktop</code> and are <strong>signed by Google LLC</strong>.</p><h3 id="quick-reference-key-artifacts">Quick Reference, Key Artifacts</h3><div class="table-wrap"><table><thead><tr><th scope="col">Activity</th><th scope="col">Log Location</th><th scope="col">Event ID / Artifact</th></tr></thead><tbody><tr><td>Service installation</td><td>System event log</td><td>Event ID 7045</td></tr><tr><td>MSI installation</td><td>Application event log</td><td>Event ID 1040</td></tr><tr><td>Remote Access setup (auto-start)</td><td>System event log</td><td>Event ID 7040</td></tr><tr><td>Access code generated</td><td>Application event log</td><td>Event ID 5 (chromoting)</td></tr><tr><td>Connection established</td><td>Application event log</td><td>Event ID 1 + Event ID 4 (chromoting)</td></tr><tr><td>Connection terminated</td><td>Application event log</td><td>Event ID 2 (chromoting)</td></tr><tr><td>Authorized Gmail + host info</td><td>C:\ProgramData\Google\Chrome Remote Desktop\host.json</td><td>host_id, name, Gmail</td></tr><tr><td>CRD browser extension</td><td>C:\Users\%username%\AppData\Local\Google\Chrome\User Data\Default\Extensions\inomeogfingihgjfjlpeplalcfajhgai\</td><td>Extension directory</td></tr></tbody></table></div><h3 id="resources">Resources</h3><ul><li><a href="https://trustedsec.com/blog/abusing-chrome-remote-desktop-on-red-team-operations-a-practical-guide" target="_blank" rel="noopener noreferrer">TrustedSec, Abusing Chrome Remote Desktop on Red Team Operations</a></li><li><a href="https://asec.ahnlab.com/en/55145/" target="_blank" rel="noopener noreferrer">AhnLab ASEC, CRD threat analysis</a></li><li><a href="https://www.youtube.com/watch?v=JRNSPRaWsRk" target="_blank" rel="noopener noreferrer">YouTube, Chrome Remote Desktop Investigation walkthrough</a></li></ul>
+</section>
+<div class="art-foot"><a class="link-ink" href="/research/index.html">← All research</a><a class="link-ink" href="#main">↑ Back to top</a></div>
+<nav class="pager" aria-label="More research"><a class="prev" href="/research/rustdesk-forensics-windows/index.html"><small>← Older</small><b>Deep dive into RustDesk RMM Investigation &amp; Forensics on Windows</b></a><a class="next" href="/research/gotohttp-forensics-windows/index.html"><small>Newer →</small><b>Investigating GotoHTTP on Windows: Behavior, Forensic Artifacts &amp; Detection</b></a></nav>
+<div class="author"><img src="/assets/img/face.jpg" alt="" width="56" height="56"><div><b>Warawut Manosong (Chicken0248)</b><p>DFIR analyst, blue team operator and threat hunter.</p></div></div>
+    </article>
+    <aside><nav class="toc" aria-label="On this page"><p class="toc-label">ON THIS PAGE</p><ol><li><a href="#introduction"><span>01</span>Introduction</a></li><li><a href="#setup"><span>02</span>Setting Up Chrome Remote Desktop (Standard Method)</a></li><li><a href="#remote-support"><span>03</span>Investigate Chrome Remote Desktop Connection via Remote Support</a></li><li><a href="#remote-access-setup"><span>04</span>Set Up Permanent Remote Access (Unattended Access)</a></li><li><a href="#remote-access-investigate"><span>05</span>Investigate Chrome Remote Desktop via Remote Access</a></li><li><a href="#file-transfer"><span>06</span>File Transfer via Chrome Remote Desktop (Remote Access)</a></li><li><a href="#cli"><span>07</span>Setting Up Chrome Remote Desktop via CLI</a></li></ol></nav></aside>
+  </div>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <span>Built by Warawut Manosong</span>
+    <a href="mailto:mr.warawut@chicken0248.fyi">mr.warawut@chicken0248.fyi</a>
+  </div>
+</footer>
 </body>
 </html>

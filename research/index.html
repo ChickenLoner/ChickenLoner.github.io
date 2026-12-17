@@ -1,275 +1,119 @@
-﻿<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Security Research | Chicken0248</title>
-    <meta name="description" content="Original security research articles on digital forensics, incident response, red teaming, and security lab building by Chicken0248." />
-    <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="Chicken0248" />
-    <meta property="og:url" content="https://chicken0248.fyi/research/" />
-    <meta property="og:title" content="Security Research | Chicken0248" />
-    <meta property="og:description" content="Original security research articles on digital forensics, incident response, red teaming, and security lab building by Chicken0248." />
-    <meta property="og:image" content="https://chicken0248.fyi/chicken0248.png" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:site" content="@Chicken_0248" />
-    <meta name="twitter:title" content="Security Research | Chicken0248" />
-    <meta name="twitter:description" content="Original security research articles on digital forensics, incident response, red teaming, and security lab building by Chicken0248." />
-    <meta name="twitter:image" content="https://chicken0248.fyi/chicken0248.png" />
-    <link rel="canonical" href="https://chicken0248.fyi/research/" />
-    <link rel="icon" href="/chicken0248.png" type="image/png">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
-    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
-    <script src="https://unpkg.com/@babel/standalone@7.29.2/babel.min.js"></script>
-    <script src="https://unpkg.com/lucide@1.14.0/dist/umd/lucide.min.js"></script>
-    <link rel="stylesheet" href="/themes/soc.css">
-    <script src="/themes/soc-theme.js"></script>
-    <script src="/themes/soc-nav.js"></script>
-    <script src="/themes/soc-components.js"></script>
-    <style>
-        .soc-page-hero { background:linear-gradient(180deg,var(--soc-cy-tint-lo),transparent 40%),linear-gradient(180deg,var(--soc-bg-1),var(--soc-bg)); }
-        .soc-page-hero-icon { background:var(--soc-cy-tint-md);border:1px solid var(--soc-cy-tint-bdr); }
-    </style>
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "CollectionPage",
-      "name": "Security Research",
-      "description": "Original security research articles on digital forensics, incident response, red teaming, and security lab building by Chicken0248.",
-      "url": "https://chicken0248.fyi/research/",
-      "isPartOf": {
-        "@type": "WebSite",
-        "url": "https://chicken0248.fyi/",
-        "name": "Chicken0248"
-      }
-    }
-    </script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Research · Chicken0248</title>
+<meta name="description" content="Original DFIR research: remote-access tool forensics, browser and Windows artifacts, and what the documentation gets wrong.">
+<link rel="icon" href="/chicken0248.png" type="image/png">
+<link rel="canonical" href="https://chicken0248.fyi/research/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Chicken0248">
+<meta property="og:url" content="https://chicken0248.fyi/research/">
+<meta property="og:title" content="Research · Chicken0248">
+<meta property="og:description" content="Original DFIR research: remote-access tool forensics, browser and Windows artifacts, and what the documentation gets wrong.">
+<meta property="og:image" content="https://chicken0248.fyi/chicken0248.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@Chicken_0248">
+<meta name="twitter:title" content="Research · Chicken0248">
+<meta name="twitter:description" content="Original DFIR research: remote-access tool forensics, browser and Windows artifacts, and what the documentation gets wrong.">
+<meta name="twitter:image" content="https://chicken0248.fyi/chicken0248.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500;700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/site.css">
+<script src="/assets/js/site.js" defer></script>
 </head>
 <body>
-    <a href="#main-content" class="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-[100] focus:bg-white focus:px-4 focus:py-2 focus:rounded-lg focus:shadow-lg focus:text-blue-600 focus:font-semibold">
-        Skip to content
+<a class="skip" href="#main">Skip to content</a>
+<header class="dark hero-band">
+  <div class="glow glow-page" aria-hidden="true"></div>
+  <div class="wrap">
+    <header class="site-header">
+      <a class="brand" href="/">Chicken0248<span>.</span></a>
+      <div class="header-right">
+        <nav class="navlinks" aria-label="Main"><a href="/reports/index.html">Reports</a><a href="/research/index.html" aria-current="page">Research</a><a href="/reviews/index.html">Reviews</a><a href="/#labs">Labs</a><a href="/#certifications">Certifications</a></nav>
+        <a class="btn btn-ink" href="mailto:mr.warawut@chicken0248.fyi">Contact</a>
+        <details class="menu">
+          <summary class="icon-btn" aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg></summary>
+          <nav class="menu-panel" aria-label="Main (mobile)"><a href="/reports/index.html">Reports</a><a href="/research/index.html" aria-current="page">Research</a><a href="/reviews/index.html">Reviews</a><a href="/#labs">Labs</a><a href="/#certifications">Certifications</a></nav>
+        </details>
+      </div>
+    </header>
+    <div class="page-hero">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <span aria-current="page">Research</span></nav>
+      <h1>Security research</h1>
+      <p>Original DFIR research: remote-access tool forensics, browser and Windows artifacts, and what the documentation gets wrong.</p>
+    </div>
+  </div>
+</header>
+<main id="main">
+<section class="stats-band" aria-label="At a glance"><div class="wrap stats stats-3"><div class="stat"><b>10</b><span>articles</span></div><div class="stat"><b>5</b><span>RMM deep-dives</span></div><div class="stat"><b>Aug 2026</b><span>latest</span></div></div></section>
+<div class="wrap list-main">
+  <div class="list-bar">
+    <div class="filters" role="group" aria-label="Filter by category" data-target="grid" data-count="count" data-noun="articles"><button type="button" data-filter="all" aria-pressed="true">All</button><button type="button" data-filter="Digital Forensics" aria-pressed="false">Digital Forensics</button><button type="button" data-filter="Lab Making" aria-pressed="false">Lab Making</button><button type="button" data-filter="Red Teaming" aria-pressed="false">Red Teaming</button></div>
+    <p class="count" id="count" aria-live="polite">Showing 10 of 10 articles</p>
+  </div>
+  <div class="grid-2" id="grid">
+    <a class="item feature" href="/research/bam-process-termination/index.html" data-cat="Digital Forensics">
+      <div class="meta"><span class="pill pill-ink">LATEST</span> AUG 24, 2026 · DIGITAL FORENSICS</div>
+      <h3 class="ttl">BAM Records Process Termination Time, Not Just Execution</h3>
+      <p class="desc">Windows BAM rewrites its timestamp when a process exits, so it can stand in for termination time when 4689 and Sysmon are missing.</p>
+      <div class="tags"><span class="tag">Windows</span><span class="tag">BAM</span><span class="tag">Registry</span><span class="tag">Timeline</span></div>
+    </a><a class="item" href="/research/action1-forensics-windows/index.html" data-cat="Digital Forensics">
+      <div class="meta">JUL 18, 2026 · DIGITAL FORENSICS</div>
+      <h3 class="ttl">Action1 RMM Forensics Artifacts for Windows</h3>
+      <p class="desc">What the Action1 agent leaves on Windows, from install and service to remote desktop, deployments and traces after uninstall.</p>
+      <div class="tags"><span class="tag">RMM</span><span class="tag">Action1</span><span class="tag">Windows</span></div>
+    </a><a class="item" href="/research/download-interrupt-reason-12/index.html" data-cat="Digital Forensics">
+      <div class="meta">JUL 6, 2026 · DIGITAL FORENSICS</div>
+      <h3 class="ttl">Browser Can Lie to You (Sometimes), Part 2: A Failed Security Check That Still Landed the File</h3>
+      <p class="desc">Interrupt reason 12 says the download failed, yet the file is complete on disk, usually without Mark-of-the-Web.</p>
+      <div class="tags"><span class="tag">Browser Forensics</span><span class="tag">Chromium</span><span class="tag">Windows</span></div>
+    </a><a class="item" href="/research/download-interrupt-reason-41/index.html" data-cat="Digital Forensics">
+      <div class="meta">JUL 6, 2026 · DIGITAL FORENSICS</div>
+      <h3 class="ttl">Browser Can Lie to You (Sometimes): An Odd Finding About Download Interrupt Reason 41</h3>
+      <p class="desc">Reason 41 is documented as browser shutdown, but Chrome and Edge record it for Safe Browsing and SmartScreen blocks too.</p>
+      <div class="tags"><span class="tag">Browser Forensics</span><span class="tag">Chrome</span><span class="tag">Edge</span></div>
+    </a><a class="item" href="/research/gotohttp-forensics-windows/index.html" data-cat="Digital Forensics">
+      <div class="meta">APR 15, 2026 · DIGITAL FORENSICS</div>
+      <h3 class="ttl">Investigating GotoHTTP on Windows: Behavior, Forensic Artifacts &amp; Detection</h3>
+      <p class="desc">Service persistence, SuperTerminal artifacts, file transfers in the USN Journal and DNS indicators.</p>
+      <div class="tags"><span class="tag">RMM</span><span class="tag">GotoHTTP</span><span class="tag">Windows</span></div>
+    </a><a class="item" href="/research/chrome-remote-desktop-forensics/index.html" data-cat="Digital Forensics">
+      <div class="meta">MAR 28, 2026 · DIGITAL FORENSICS</div>
+      <h3 class="ttl">Chrome Remote Desktop RMM Investigation (Windows)</h3>
+      <p class="desc">Remote Support and Remote Access modes, the event logs they write, and how to spot file transfers.</p>
+      <div class="tags"><span class="tag">RMM</span><span class="tag">Chrome Remote Desktop</span><span class="tag">Windows</span></div>
+    </a><a class="item" href="/research/rustdesk-forensics-windows/index.html" data-cat="Digital Forensics">
+      <div class="meta">JAN 29, 2026 · DIGITAL FORENSICS</div>
+      <h3 class="ttl">Deep dive into RustDesk RMM Investigation &amp; Forensics on Windows</h3>
+      <p class="desc">Install artifacts, logging, connections, file transfers and decrypting RustDesk&#x27;s configuration.</p>
+      <div class="tags"><span class="tag">RMM</span><span class="tag">RustDesk</span><span class="tag">Windows</span></div>
+    </a><a class="item" href="/research/anydesk-forensics-windows/index.html" data-cat="Digital Forensics">
+      <div class="meta">JAN 10, 2026 · DIGITAL FORENSICS</div>
+      <h3 class="ttl">Deep dive into AnyDesk Investigation &amp; Forensics on Windows</h3>
+      <p class="desc">Normal behaviour, CLI use, connection logs, file transfer artifacts and unattended access.</p>
+      <div class="tags"><span class="tag">RMM</span><span class="tag">AnyDesk</span><span class="tag">Windows</span></div>
+    </a><a class="item" href="/research/git-commits-persistence/index.html" data-cat="Red Teaming">
+      <div class="meta">JAN 8, 2026 · RED TEAMING</div>
+      <h3 class="ttl">Using Git Commits as a Persistence Mechanism</h3>
+      <p class="desc">Hiding payloads in commit history, splitting them across files, and how to detect it.</p>
+      <div class="tags"><span class="tag">Persistence</span><span class="tag">Git</span></div>
+    </a><a class="item" href="/research/windows-forensics-lab/index.html" data-cat="Lab Making">
+      <div class="meta">DEC 17, 2025 · LAB MAKING</div>
+      <h3 class="ttl">Design your first Windows Forensics Lab and make it decent!</h3>
+      <p class="desc">Tools, VM setup, networking and the forensic software you need to build defensive content.</p>
+      <div class="tags"><span class="tag">Lab Making</span><span class="tag">Windows Forensics</span></div>
     </a>
-    <noscript>
-        <style>body{font-family:system-ui,sans-serif;display:flex;align-items:center;justify-content:center;min-height:100vh;margin:0}</style>
-        <div style="text-align:center;padding:2rem">
-            <h1>JavaScript required</h1>
-            <p>This site requires JavaScript to display content. Please enable it in your browser settings.</p>
-            <a href="https://chicken0248.fyi">chicken0248.fyi</a>
-        </div>
-    </noscript>
-    <div id="root"></div>
-
-    <script type="text/babel">
-        const { useState, useEffect, useRef, useMemo } = React;
-
-        const { SocClock, Icon, ThemeToggle } = window.SocComponents;
-
-        const App = () => {
-            const [articles, setArticles] = useState([]);
-            const [loading, setLoading]   = useState(true);
-            const [activeCategory, setActiveCategory] = useState(null);
-            // ?q= seeds the search box so other pages can link straight to a subset,
-            // e.g. the Labs & Projects RMM card points here with ?q=RMM
-            const [search, setSearch]     = useState(() => new URLSearchParams(window.location.search).get('q') || '');
-
-            useEffect(() => {
-                fetch('/data/research.json')
-                    .then(r => r.json())
-                    .then(data => { setArticles(data); setLoading(false); })
-                    .catch(() => setLoading(false));
-            }, []);
-
-            const allCategories = useMemo(() =>
-                [...new Set(articles.map(a => a.category).filter(Boolean))].sort(),
-                [articles]
-            );
-
-            const filtered = useMemo(() => {
-                let result = articles;
-                if (search.trim()) {
-                    const q = search.toLowerCase();
-                    result = result.filter(a =>
-                        a.title.toLowerCase().includes(q) ||
-                        a.summary.toLowerCase().includes(q) ||
-                        a.tags.some(t => t.toLowerCase().includes(q)) ||
-                        a.category?.toLowerCase().includes(q)
-                    );
-                }
-                if (activeCategory) result = result.filter(a => a.category === activeCategory);
-                return result;
-            }, [articles, search, activeCategory]);
-
-            const uniqueCategories = useMemo(() => allCategories.length, [allCategories]);
-
-            // R3 header chips
-            const rmmCount = useMemo(() => articles.filter(a => (a.tags || []).includes('RMM')).length, [articles]);
-            const latestMonth = useMemo(() => { const d = articles.map(a => a.date).sort().pop(); return d ? new Date(d).toLocaleDateString('en-US', { month:'short', year:'numeric' }) : '—'; }, [articles]);
-            return (
-                <div style={{minHeight:'100vh',background:'var(--soc-bg)'}}>
-                    {/* Top bar */}
-                    <div className="soc-tb">
-                        <div className="soc-tb-row">
-                            <a href="/" className="soc-live" style={{textDecoration:"none",color:"inherit"}}>UPLINK</a>
-                            <span className="soc-crumb hidden md:flex">
-                                SOC <span style={{color:'var(--soc-ink4)',margin:'0 4px'}}>/</span>
-                                <a href="/" style={{color:'var(--soc-ink3)',textDecoration:'none'}}>OPERATOR.PROFILE</a>
-                                <span style={{color:'var(--soc-ink4)',margin:'0 4px'}}>/</span>
-                                <b>RESEARCH</b>
-                            </span>
-                            <span className="hidden md:flex" style={{marginLeft:'auto',gap:'8px',alignItems:'center'}}>
-                                <span className="sev cyan"><span className="dot"></span>TLP:CLEAR</span>
-                                <span className="sev amber"><span className="dot"></span>RESEARCH</span>
-                            </span>
-                            <span className="hidden md:block"><SocClock /></span>
-                            <span style={{flex:1}} className="md:hidden" />
-                            <ThemeToggle />
-                        </div>
-                    </div>
-
-                    <main id="main-content" className="soc-main">
-                        <div className="animate-fadeIn">
-                            {/* Page hero */}
-                            <div className="soc-page-hero">
-                                <div className="soc-page-hero-strap">
-                                    <div className="seg"><b>console</b> <span className="v">portfolio/research</span></div>
-                                    <div className="seg"><b>type</b> <span className="v">security-research</span></div>
-                                    <span style={{marginLeft:'auto'}} className="sev green"><span className="dot"></span>ACTIVE</span>
-                                </div>
-                                {/* R3: slim header bar — title, description and stats on the left; search + filter on the right */}
-                                <div className="hub-bar">
-                                    <div className="soc-page-hero-body">
-                                        <div className="soc-page-hero-icon">
-                                            <Icon name="ScrollText" className="w-6 h-6" style={{color:'var(--soc-cy)'}} />
-                                        </div>
-                                        <div style={{minWidth:0}}>
-                                            <h1 className="soc-page-hero-title">Security Research</h1>
-                                            <p className="soc-page-hero-sub">original DFIR research · RMM &amp; remote-access forensics · browser &amp; Windows artifacts</p>
-                                            {!loading && (
-                                                <div className="hub-chips">
-                                                    <span><b>{articles.length}</b> articles</span>
-                                                    <span><b>{rmmCount}</b> RMM deep-dives</span>
-                                                    <span>latest <b>{latestMonth}</b></span>
-                                                </div>
-                                            )}
-                                        </div>
-                                    </div>
-                                    {!loading && (
-                                        <div className="hub-controls">
-                                        <div className="soc-search-bar">
-                                            <Icon name="Search" className="w-4 h-4" style={{color:'var(--soc-ink4)',flexShrink:0}} />
-                                            <input
-                                                type="text"
-                                                placeholder="Search articles, tags, topics…"
-                                                value={search}
-                                                onChange={e => setSearch(e.target.value)}
-                                                aria-label="Search articles"
-                                            />
-                                        </div>
-                                        {allCategories.length > 0 && (
-                                            <select
-                                                value={activeCategory || ''}
-                                                onChange={e => setActiveCategory(e.target.value || null)}
-                                                className="soc-select"
-                                                aria-label="Filter by category">
-                                                <option value="">All Categories</option>
-                                                {allCategories.map(cat => <option key={cat} value={cat}>{cat}</option>)}
-                                            </select>
-                                        )}
-                                        </div>
-                                    )}
-                                </div>
-                            </div>
-
-                            {/* Section label */}
-                            {!loading && articles.length > 0 && (
-                                <h2 className="soc-section">
-                                    Article Index
-                                    <span className="meta">
-                                        <b>{filtered.length}</b> of {articles.length} articles
-                                        {(search || activeCategory) && (
-                                            <button onClick={() => { setSearch(''); setActiveCategory(null); }}
-                                                style={{marginLeft:'10px',color:'var(--soc-cy)',background:'none',border:'none',cursor:'pointer',font:'inherit',fontSize:'10px'}}>
-                                                clear ×
-                                            </button>
-                                        )}
-                                    </span>
-                                </h2>
-                            )}
-
-                            {/* Loading */}
-                            {loading && (
-                                <div style={{display:'flex',justifyContent:'center',padding:'80px 0'}}>
-                                    <div style={{width:'32px',height:'32px',borderRadius:'50%',border:'3px solid var(--soc-line2)',borderTopColor:'var(--soc-cy)'}} className="animate-spin" />
-                                </div>
-                            )}
-
-                            {/* Cards */}
-                            {!loading && filtered.length > 0 && (
-                                <div style={{display:'grid',gridTemplateColumns:'repeat(auto-fill,minmax(300px,1fr))',gap:'16px'}}>
-                                    {filtered.map((article, i) => (
-                                        <a key={article.slug} href={article.url} className={'res-card' + ((i === 0 && !search && !activeCategory) ? ' is-featured' : '')}>
-                                            <div className="res-card-cover">
-                                                <img src={article.cover} alt={article.title} loading="lazy" />
-                                            </div>
-                                            <div className="res-card-body">
-                                                {(i === 0 && !search && !activeCategory) && <span className="hub-feat-badge">Latest</span>}
-                                                <div className="res-card-meta">
-                                                    <Icon name="Calendar" className="w-3.5 h-3.5" />
-                                                    <span>{new Date(article.date).toLocaleDateString('en-US', { year:'numeric', month:'short', day:'numeric' })}</span>
-                                                    {article.category && (
-                                                        <span className="sev cyan" style={{fontSize:'9px',padding:'1px 6px'}}><span className="dot"></span>{article.category}</span>
-                                                    )}
-                                                </div>
-                                                <div className="res-card-title">{article.title}</div>
-                                                <p className="res-card-summary">{article.summary}</p>
-                                                {article.tags && article.tags.length > 0 && (
-                                                    <div className="res-card-tags">
-                                                        {article.tags.map(tag => (
-                                                            <span key={tag} className="res-tag">{tag}</span>
-                                                        ))}
-                                                    </div>
-                                                )}
-                                                <div className="res-card-cta">
-                                                    <Icon name="BookOpen" className="w-3.5 h-3.5" />
-                                                    <span>Read Article</span>
-                                                    <Icon name="ArrowRight" className="w-3.5 h-3.5" style={{marginLeft:'auto'}} />
-                                                </div>
-                                            </div>
-                                        </a>
-                                    ))}
-                                </div>
-                            )}
-
-                            {/* Empty state */}
-                            {!loading && filtered.length === 0 && (
-                                <div style={{textAlign:'center',padding:'80px 0',color:'var(--soc-ink3)'}}>
-                                    <Icon name="ScrollText" className="w-12 h-12" style={{margin:'0 auto 12px',opacity:.3,display:'block'}} />
-                                    <p style={{fontSize:'15px',fontWeight:600,color:'var(--soc-ink2)',margin:'0 0 6px'}}>
-                                        {articles.length === 0 ? 'No articles published yet.' : 'No articles match your filters.'}
-                                    </p>
-                                    {articles.length > 0 && (
-                                        <button onClick={() => { setSearch(''); setActiveCategory(null); }}
-                                            style={{marginTop:'10px',color:'var(--soc-cy)',background:'none',border:'none',cursor:'pointer',fontSize:'13px',fontFamily:'inherit'}}>
-                                            Clear filters
-                                        </button>
-                                    )}
-                                </div>
-                            )}
-
-                            {/* Footer */}
-                            <div className="soc-ft">
-                                SOC · RESEARCH · CHICKEN0248 · <a href="/" style={{color:'var(--soc-ink3)',textDecoration:'none'}}>↩ OPERATOR.PROFILE</a>
-                            </div>
-                        </div>
-                    </main>
-                </div>
-            );
-        };
-
-        ReactDOM.createRoot(document.getElementById('root')).render(<App />);
-    </script>
+  </div>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <span>Built by Warawut Manosong</span>
+    <a href="mailto:mr.warawut@chicken0248.fyi">mr.warawut@chicken0248.fyi</a>
+  </div>
+</footer>
 </body>
 </html>

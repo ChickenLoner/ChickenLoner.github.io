@@ -58,6 +58,11 @@ Before starting, confirm:
   }
   ```
   Use `0.0` for rating if the user hasn't decided yet — it renders as no stars rather than crashing.
+4. **Optional card display:** the reviews list and home review count are generated from
+   `data/reviews.json`. If the new card needs a specific issuer label, public tags, badge file or
+   cert label, add a `reviews.<slug>` entry to `data/display.json` with `issuer`, `tags`, `badge`
+   and `label`. Otherwise the generator falls back to the cert badge, the request tags and the
+   review tags.
 
 ---
 
@@ -65,7 +70,8 @@ Before starting, confirm:
 
 Read `.claude/skills/create-review/template.html` as your starting point. Replace every `{{PLACEHOLDER}}` with the real value, then fill in the content sections. Do not diverge from the template structure without a reason.
 
-**Do NOT add a Tailwind CDN `<script>` tag.** Pages use `soc.css` utility equivalents instead.
+The template is plain HTML. Do not add React, Babel, Tailwind or JSX, and do not add inline
+`style=""`. Every page loads the shared `/assets/css/site.css` and `/assets/js/site.js` only.
 
 Before filling placeholders or building page content, read [page reference](PAGE-REFERENCE.md) for placeholder values, components, rendering rules, and icon suggestions.
 
@@ -73,16 +79,20 @@ Before filling placeholders or building page content, read [page reference](PAGE
 
 Run these checks mentally:
 
-- [ ] Count `<Fig` tags in HTML == count of non-hero images in markdown
-- [ ] Every image filename referenced in `<Fig src="...">` exists in `reviews/<slug>/`
+- [ ] Count `<figure>` elements with `<img>` == count of non-hero images in markdown
+- [ ] Every image filename referenced in `src="..."` exists in `reviews/<slug>/`
 - [ ] `data/reviews.json` has an entry for this review
 - [ ] No `{{PLACEHOLDER}}` markers left in the output file
-- [ ] Meta tags present in `<head>` with correct slug URLs
-- [ ] Metadata strip uses `meta?.rating` and `meta?.difficulty`, not hardcoded values
-- [ ] Nav breadcrumb shows correct cert name
-- [ ] Hero uses the cover image (not a `<Fig>`)
-- [ ] `<KeyTakeaways items={[...]} />` has 3-5 real bullets (no `{{TAKEAWAY_N}}` left), placed between the metadata strip and the TOC
+- [ ] Head has the title, one-line description and the new fonts/CSS/JS links
+- [ ] `dl.facts` uses `data-review-field` for difficulty/stars/rating and real values; `site.js`
+      refreshes them from `data/reviews.json`
+- [ ] Breadcrumb and hero badge show the cert; the cover is in `div.cover-band > figure.cover`
+- [ ] `aside.takeaways` has 3-5 real bullets (no `{{TAKEAWAY_N}}` left), before the sections
+- [ ] Mobile TOC and sidebar TOC match the section ids; each h2 is numbered and has
+      `aria-labelledby`
+- [ ] No inline `style=""`, no old `soc-*` classes, no React/Babel/Tailwind references
 - [ ] Humanizer audit pass run (Polishing pass), §5 checklist clean
+- [ ] `node scripts/generate_pages.mjs` run and generated pages staged
 - [ ] `sitemap.xml` regenerated (see below)
 
 ### Regenerate the sitemap
@@ -94,6 +104,16 @@ node scripts/generate_sitemap.mjs
 ```
 
 It rebuilds the file from the page directories on disk and prints the page count. The Pages workflow runs the same script before deploying, so a missed run does not break the live sitemap — but the committed file should still match. Include `sitemap.xml` when the review is committed.
+
+### Regenerate the data-driven pages
+
+```bash
+node scripts/generate_pages.mjs
+```
+
+This rebuilds `/index.html`, `/reviews/index.html`, `/research/index.html` and
+`/reports/index.html` from `data/*.json` (and `data/display.json`). Never hand-edit those listing
+pages. Stage the generated output with the review.
 
 ---
 
@@ -109,7 +129,7 @@ Then review the content for:
 
 - **Prose quality** — fix grammar, awkward phrasing, or unclear sentences from the original export while preserving the author's voice and opinions. Do not change facts, ratings, or the author's judgments.
 - **Consistency** — cert names, provider names, and acronyms should be spelled consistently throughout.
-- **Link validity** — external links in `<A>` should look plausible. Flag any that look broken or placeholder-ish to the user.
+- **Link validity** — external links in `<a>` should look plausible. Flag any that look broken or placeholder-ish to the user.
 - **Section balance** — if a section has only one short paragraph, flag it to the user rather than padding it.
 
 Do not alter the meaning or sentiment of any review content. The author's voice is intentional.
@@ -126,4 +146,5 @@ Voice for this skill specifically: someone who sat the exam telling a peer wheth
 
 - `.claude/skills/create-review/template.html` — page template with `{{PLACEHOLDER}}` markers (start here)
 - `data/reviews.json` — all review metadata
-- `reviews/index.html` — reviews listing page (for context on how cards render)
+- `data/display.json` — optional display overrides for card tags/issuer/labels
+- `reviews/index.html` — generated reviews listing (do not edit by hand; run the generator)

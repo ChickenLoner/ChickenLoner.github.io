@@ -1,35 +1,24 @@
-﻿<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Design your first Windows Forensics Lab and make it decent! | Chicken0248</title>
-    <meta name="description" content="Step-by-step guide to designing and building a Windows forensics lab environment, covering tool selection, VM configuration, network setup, and essential forensic software for defensive security content creation." />
-    <meta property="og:type" content="article" />
-    <meta property="og:site_name" content="Chicken0248" />
-    <meta property="og:url" content="https://chicken0248.fyi/research/windows-forensics-lab/" />
-    <meta property="og:title" content="Design your first Windows Forensics Lab and make it decent!" />
-    <meta property="og:description" content="Step-by-step guide to designing and building a Windows forensics lab environment, covering tool selection, VM configuration, network setup, and essential forensic software for defensive security content creation." />
-    <meta property="og:image" content="https://chicken0248.fyi/assets/labs/designwindowslab.jpg" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:site" content="@Chicken_0248" />
-    <meta name="twitter:title" content="Design your first Windows Forensics Lab and make it decent!" />
-    <meta name="twitter:description" content="Step-by-step guide to designing and building a Windows forensics lab environment, covering tool selection, VM configuration, network setup, and essential forensic software for defensive security content creation." />
-    <meta name="twitter:image" content="https://chicken0248.fyi/assets/labs/designwindowslab.jpg" />
-    <link rel="canonical" href="https://chicken0248.fyi/research/windows-forensics-lab/" />
-    <link rel="icon" href="/chicken0248.png" type="image/png">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
-    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
-    <script src="https://unpkg.com/@babel/standalone@7.29.2/babel.min.js"></script>
-    <script src="https://unpkg.com/lucide@1.14.0/dist/umd/lucide.min.js"></script>
-    <link rel="stylesheet" href="/themes/soc.css">
-    <script src="/themes/soc-theme.js"></script>
-    <script src="/themes/soc-nav.js"></script>
-    <script src="/themes/soc-components.js"></script>
-    <script type="application/ld+json">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Design your first Windows Forensics Lab and make it decent! · Chicken0248</title>
+<meta name="description" content="A guide to building a proper Windows forensics analysis environment for defensive security work.">
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="Chicken0248" />
+<meta property="og:url" content="https://chicken0248.fyi/research/windows-forensics-lab/" />
+<meta property="og:title" content="Design your first Windows Forensics Lab and make it decent!" />
+<meta property="og:description" content="Step-by-step guide to designing and building a Windows forensics lab environment, covering tool selection, VM configuration, network setup, and essential forensic software for defensive security content creation." />
+<meta property="og:image" content="https://chicken0248.fyi/assets/labs/designwindowslab.jpg" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:site" content="@Chicken_0248" />
+<meta name="twitter:title" content="Design your first Windows Forensics Lab and make it decent!" />
+<meta name="twitter:description" content="Step-by-step guide to designing and building a Windows forensics lab environment, covering tool selection, VM configuration, network setup, and essential forensic software for defensive security content creation." />
+<meta name="twitter:image" content="https://chicken0248.fyi/assets/labs/designwindowslab.jpg" />
+<link rel="canonical" href="https://chicken0248.fyi/research/windows-forensics-lab/" />
+<link rel="icon" href="/chicken0248.png" type="image/png">
+<script type="application/ld+json">
     {
       "@context": "https://schema.org",
       "@type": "BlogPosting",
@@ -55,380 +44,83 @@
       "dateModified": "2025-12-17"
     }
     </script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500;700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/site.css">
+<script src="/assets/js/site.js" defer></script>
 </head>
 <body>
-    <a href="#main-content" class="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-[100] focus:bg-white focus:px-4 focus:py-2 focus:rounded-lg focus:shadow-lg focus:text-blue-600 focus:font-semibold">Skip to content</a>
-    <noscript>
-        <style>body{font-family:system-ui,sans-serif;display:flex;align-items:center;justify-content:center;min-height:100vh;margin:0}</style>
-        <div style="text-align:center;padding:2rem"><h1>JavaScript required</h1><p>This site requires JavaScript to display content.</p><a href="https://chicken0248.fyi">chicken0248.fyi</a></div>
-    </noscript>
-    <div id="root"></div>
-    <script type="text/babel">
-        const { useState, useEffect, useRef } = React;
+<a class="skip" href="#main">Skip to content</a>
+<div class="progress" aria-hidden="true"></div>
+<header class="dark hero-band">
+  <div class="glow glow-article" aria-hidden="true"></div>
+  <div class="wrap">
+    <header class="site-header">
+      <a class="brand" href="/">Chicken0248<span>.</span></a>
+      <div class="header-right">
+        <nav class="navlinks" aria-label="Main"><a href="/reports/index.html">Reports</a><a href="/research/index.html" aria-current="page">Research</a><a href="/reviews/index.html">Reviews</a><a href="/#labs">Labs</a><a href="/#certifications">Certifications</a></nav>
+        <a class="btn btn-ink" href="mailto:mr.warawut@chicken0248.fyi">Contact</a>
+        <details class="menu">
+          <summary class="icon-btn" aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg></summary>
+          <nav class="menu-panel" aria-label="Main (mobile)"><a href="/reports/index.html">Reports</a><a href="/research/index.html" aria-current="page">Research</a><a href="/reviews/index.html">Reviews</a><a href="/#labs">Labs</a><a href="/#certifications">Certifications</a></nav>
+        </details>
+      </div>
+    </header>
+    <div class="art-hero">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/research/index.html">Research</a> / <span aria-current="page">Windows Forensics Lab</span></nav>
+      <div class="kind"><span class="pill pill-ink">RESEARCH</span><span class="pill pill-dark">Lab Making</span><span class="pill pill-tlp">TLP:CLEAR</span></div>
+      <h1>Design your first Windows Forensics Lab and make it decent!</h1>
+      <p class="dek">A guide to building a proper Windows forensics analysis environment for defensive security work</p>
+      <div class="art-meta"><span><b>December 17, 2025</b></span><span>9 min read</span><span>Chicken0248</span></div>
+    </div>
+  </div>
+</header>
+<main id="main">
+<div class="cover-band"><div class="wrap"><figure class="cover"><img src="/assets/labs/designwindowslab.jpg" alt="Design your first Windows Forensics Lab and make it decent!" width="1200" height="630"></figure></div></div>
+<div class="wrap">
+  <div class="art-body">
+    <article class="prose">
+<details class="toc-mobile"><summary>On this page</summary><ol><li><a href="#introduction">Introduction</a></li><li><a href="#why-lab">Why Build a Windows Forensics Lab?</a></li><li><a href="#flavors">Flavors of Windows Forensics</a></li><li><a href="#acquisition">Evidence Acquisition Approaches</a></li><li><a href="#malware">Malware Considerations for Case 1</a></li></ol></details>
 
-        const { SocClock, Icon, Section, CodeBlock, Img: ImgBase , ThemeToggle, KeyTakeaways } = window.SocComponents;
-        const Img = (props) => <ImgBase base={IMG} {...props} />;
+<aside class="takeaways" aria-labelledby="kt"><p class="lbl" id="kt">Key takeaways</p><ul><li>The scenario decides which artifacts matter: an infected machine centers on execution traces such as Prefetch and Amcache, while insider threat centers on user behavior such as ShellBags, JumpLists and USB history.</li><li>A full disk image keeps everything and is the most realistic, but it is large. KAPE triage is smaller, though an artifact you skip is gone for good.</li><li>Every action you perform as the lab author must leave evidence an investigator can find and correlate, so plan what each step will leave behind.</li><li>A malware hash can be left behind in several ways: the Amcache SHA-1 after deleting the binary, Defender MPLog, the certutil cryptneturlcache folder, or the Recycle Bin.</li></ul></aside>
+<section id="introduction" aria-labelledby="introduction-h">
+<h2 id="introduction-h"><span class="num">01</span>Introduction</h2>
+<p>Hello everyone, Chicken0248 here. As the subject of this blog suggests, I&#x27;ll be briefly talking about how you can design your own Windows Forensics lab. I expect some of you to do more research about each Windows artifact I mention here, or if you already know them, it will be fairly easy to get started!</p><figure><img src="/assets/research/windows-forensics-lab/img-01.png" alt="Windows forensics artifacts overview" loading="lazy"><figcaption>Windows forensics: correlating artifacts scattered across the OS to reconstruct what happened</figcaption></figure><p>Let&#x27;s talk about Windows Forensics first. <strong>Windows Forensics</strong> is a process, and sometimes an art, of analyzing individual Windows components, or <strong>Windows artifacts</strong>, to understand what actually happened on a specific machine during a given time span of interest.</p><p>As you might already know, the Windows operating system performs a lot of actions behind the scenes, whether for optimization or other internal purposes. Almost every action on a Windows system leaves traces behind (unless someone intentionally clears them). By examining these artifacts, we can extract valuable information that allows us to <strong>reconstruct what happened on a particular endpoint</strong> within a specific timeframe.</p><p>There are a lot of Windows artifacts that can be useful. Most people initially think that <strong>Windows Event Logs alone</strong> are enough to understand what happened during a specific period of time. Well, I hate to break it to you, but most of the time, they are not. Not every organization has Sysmon installed, and many environments run with default Windows configurations without any additional audit logging policies at all.</p><p>This is where Windows forensics really shines. By correlating multiple legitimate Windows components, what we commonly refer to as Windows artifacts, we can still determine what actions were actually performed on the system. Some of these artifacts are even reliable enough to be used in court.</p><p>The purpose of this blog is to help you understand how to build a <strong>&quot;decent&quot; Windows forensics lab</strong>: what factors you should consider, what pitfalls to avoid, and which approaches work better in different scenarios, along with their advantages and disadvantages.</p>
+</section>
 
-        const SubSection = ({ title, children }) => (
-            <div style={{display:'flex',flexDirection:'column',gap:'10px'}}>
-                <h3 className="res-subsection">{title}</h3>
-                {children}
-            </div>
-        );
+<section id="why-lab" aria-labelledby="why-lab-h">
+<h2 id="why-lab-h"><span class="num">02</span>Why Build a Windows Forensics Lab?</h2>
+<p>Let&#x27;s start with the basics, why create a Windows forensics lab? There are several reasons to consider, and below are the main ones.</p><p><strong>Hands-on Learning</strong></p><p>Whether you are approaching this from a <strong>red teaming perspective</strong>, simulating attacker behavior or APT-style TTPs, or from a <strong>blue teaming perspective</strong> focused on detection and investigation, hands-on activities provide the best learning experience for both sides.</p><p><strong>Education &amp; Instruction</strong></p><p>A Windows forensics lab allows you to provide students with <strong>realistic artifacts to analyze</strong>, whether as part of assignments, practical exercises, or exams, helping them connect theory with real-world investigations.</p><p><strong>Professional Lab Maintenance</strong></p><p>This is a more specialized case, as not every organization requires a Windows forensics lab. Most environments that do need one are typically <strong>cybersecurity education platforms</strong>, such as TryHackMe, Hack The Box, Blue Team Labs Online, CyberDefenders, and similar services, where realistic forensic scenarios are essential for effective learning.</p><p>Now, let&#x27;s explore the endless possibilities of what a Windows Forensics lab can look like.</p>
+</section>
 
-        const Callout = ({ type = "info", children }) => {
-            const icons = { info: "Info", warning: "AlertTriangle", tip: "Lightbulb" };
-            const cols  = { info: 'var(--soc-cy)', warning: 'var(--soc-am)', tip: 'var(--soc-gn)' };
-            return (
-                <div className={`res-callout ${type}`}>
-                    <span className="res-callout-icon"><Icon name={icons[type]} className="w-4 h-4" style={{color:cols[type]}} /></span>
-                    <div>{children}</div>
-                </div>
-            );
-        };
+<section id="flavors" aria-labelledby="flavors-h">
+<h2 id="flavors-h"><span class="num">03</span>Flavors of Windows Forensics</h2>
+<p>There are multiple flavors of Windows forensics labs, and below are some of the most common ones.</p><figure><img src="/assets/research/windows-forensics-lab/img-02.png" alt="Flavors of Windows forensics scenarios" loading="lazy"><figcaption>Common Windows forensics lab scenarios: infected machine, insider threat, criminal investigation</figcaption></figure><ul><li>An <strong>infected machine scenario</strong>, where the system has been compromised by a threat actor or subjected to malware execution.</li><li>An <strong>insider threat scenario</strong>, involving corporate espionage or intentional exposure of sensitive information by an employee.</li><li>A <strong>criminal investigation scenario</strong>, where traces of illegal activities are scattered across the system and must be pieced together.</li></ul><p>Sometimes, you may not want to focus on a detailed scenario at all, simply providing a set of artifacts and asking participants to extract a flag, similar to a forensics-style CTF. However, in my opinion, having a clear scenario adds important context to the investigation.</p><div class="callout callout-key"><b>Key point</b><p>The scenario you choose directly shapes which artifacts matter. An infected machine case focuses on malware execution traces. An insider threat case is heavily centered around user behavior, identity, and timelines. Different scenarios require different investigative approaches, so define your flavor early.</p></div><h3 id="case-1-a-compromised-machine-malware-threat-actor-activity">Case 1: A Compromised Machine (Malware / Threat Actor Activity)</h3><p>This case can be further divided into two sub-cases. The first involves <strong>malware that operates autonomously</strong> without direct keyboard interaction from a threat actor. The second involves <strong>malware that connects back to a C2 server</strong>, allowing the threat actor to perform hands-on activities on the compromised system.</p><p>The first sub-case is the most classic scenario, a family member, friend, or employee unknowingly downloads malware through phishing emails, malvertising, or cracked software. This scenario leans more toward <strong>malware analysis</strong> than a full forensic investigation.</p><figure><img src="/assets/research/windows-forensics-lab/img-03.png" alt="Compromised machine with C2 connection" loading="lazy"><figcaption>Case 1b: Threat actor actively interacts with the compromised system via C2 infrastructure</figcaption></figure><p>The second sub-case is where things get serious. The threat actor actively interacts with the system after establishing a C2 connection, executing commands to gather system info, deploy additional tools, establish persistence, or loot sensitive data such as browser-stored credentials, cryptocurrency wallets, or deploying keyloggers and ransomware.</p><div class="callout callout-note"><b>Note</b><p>To create a realistic lab scenario, study <strong>threat intelligence reports</strong> from various vendors to understand current attacker trends, techniques, and behaviors. By doing so, you can craft a believable attack chain and select payloads that reflect real-world adversary activity.</p></div><p>Investigating this type of activity requires extensive knowledge of common Windows artifacts such as <strong>Prefetch, Amcache, the file system, registry hives</strong>, and many others. By correlating these artifacts, an investigator can reconstruct a detailed timeline of events.</p><h3 id="case-2-insider-threat-corporate-espionage">Case 2: Insider Threat, Corporate Espionage</h3><p>This case involves an employee who becomes an insider threat, either knowingly or unknowingly. The investigation heavily relies on <strong>user behavior analysis</strong>, using artifacts that help determine what activities were performed during the time span of interest.</p><figure><img src="/assets/research/windows-forensics-lab/img-04.png" alt="Insider threat - file exfiltration via USB" loading="lazy"><figcaption>Case 2: Employee copies files from a corporate file-share, archives them, and exfiltrates via USB or cloud</figcaption></figure><p>Typical artifacts include web browsing history, suspicious usage of instant messaging applications, archive utilities, and USB devices. For example, an employee may copy a large number of files from a corporate file-sharing server, compress the data with an archival program, then either upload it to cloud storage or copy it to a USB flash drive.</p><figure><img src="/assets/research/windows-forensics-lab/img-05.png" alt="Registry forensics and user-centric artifacts" loading="lazy"><figcaption>Investigating insider threats: registry forensics correlated with JumpLists, ShellBags, file system metadata, and browser history</figcaption></figure><p>Investigating such activity requires extensive knowledge of <strong>registry forensics</strong>, correlated with other user-centric artifacts such as <strong>JumpLists, ShellBags, file system metadata, and browser history</strong>. By correlating these artifacts, an investigator can reconstruct a complete timeline of events.</p><h3 id="case-3-suspected-system-used-to-conduct-malicious-activities">Case 3: Suspected System Used to Conduct Malicious Activities</h3><p>This case is closely related to Case 2, but it is one of the most common scenarios encountered by <strong>law enforcement and police investigators</strong>. A suspect is believed to have conducted illegal activities using a personal computer, and the investigator&#x27;s role is to substantiate those alleged actions through digital evidence.</p><p>In real-world investigations, law enforcement typically relies on <strong>enterprise-grade, court-approved forensic software</strong> to automate evidence acquisition, artifact parsing, and initial analysis. Manual analysis is then performed to validate findings and build a defensible case.</p><figure><img src="/assets/research/windows-forensics-lab/img-06.png" alt="Open-source forensic tools for lab training" loading="lazy"><figcaption>Case 3 lab training: open-source tools like Eric Zimmerman&#x27;s suite can parse and analyze artifacts manually</figcaption></figure><p>For training and lab purposes, this scenario can be simulated <strong>without enterprise forensic tools</strong>. While not representative of real law enforcement workflows, it is highly valuable for learning how artifacts are generated, stored, and correlated at a low level. Open-source tools, such as <strong>Eric Zimmerman&#x27;s tools</strong>, can be used to parse and analyze individual artifacts manually.</p><p>This case also allows more room for creativity: introduce privacy-focused applications, or include communication platforms such as <strong>Discord, WhatsApp, Zoom, or Telegram</strong>, and study how these applications store metadata, usage traces, and, in some cases, local chat artifacts on the system.</p>
+</section>
 
-        const Table = ({ headers, rows }) => (
-            <div className="res-table-wrap">
-                <table className="res-table">
-                    <thead><tr>{headers.map((h, i) => <th key={i}>{h}</th>)}</tr></thead>
-                    <tbody>{rows.map((row, i) => (
-                        <tr key={i}>{row.map((cell, j) => <td key={j} dangerouslySetInnerHTML={{ __html: cell }}></td>)}</tr>
-                    ))}</tbody>
-                </table>
-            </div>
-        );
+<section id="acquisition" aria-labelledby="acquisition-h">
+<h2 id="acquisition-h"><span class="num">04</span>Evidence Acquisition Approaches</h2>
+<p>When it comes to evidence acquisition, there are <strong>two main approaches</strong> you can take.</p><h3 id="approach-1-full-disk-and-memory-imaging">Approach 1: Full Disk (and Memory) Imaging</h3><p>The first approach is to capture the <strong>entire disk image</strong>, and optionally a memory image as well. This requires a large amount of storage, if the disk size is 40 GB, the resulting image will also be roughly 40 GB (unless compressed with a tool like FTK Imager).</p><div class="grid-2"><div class="callout callout-note"><p><strong class="ok">Advantages</strong></p><ul><li>You retain <em>everything</em> on the system</li><li>Most realistic, closely resembles real-world investigations</li><li>You can always go back and analyze artifacts you didn&#x27;t initially consider</li></ul></div><div class="callout callout-warn"><p><strong class="bad">Disadvantages</strong></p><ul><li>Large storage requirements</li><li>For lab design, may be <em>too easy</em>, sometimes you want to intentionally omit certain files to increase difficulty</li><li>Managing and distributing large images can be inconvenient</li></ul></div></div><h3 id="approach-2-artifact-triage-e-g-kape">Approach 2: Artifact Triage (e.g., KAPE)</h3><p>The second approach is to use <strong>triage tools</strong> such as KAPE to collect only the artifacts that matter for your case, scenario, or learning objective. You must carefully decide which Windows artifacts are relevant and collect only those. If you later realize something is missing, you can always return to the same system and re-triage, this is where <strong>VM snapshots of the compromised state</strong> become extremely useful.</p><div class="grid-2"><div class="callout callout-note"><p><strong class="ok">Advantages</strong></p><ul><li>Much smaller disk footprint</li><li>Forces you to truly understand how Windows artifacts correlate with one another</li><li>Excellent training for reconstructing timelines using limited data, just like many real-world cases</li></ul></div><div class="callout callout-warn"><p><strong class="bad">Disadvantages</strong></p><ul><li>You <em>will</em> miss things if you&#x27;re not careful</li><li>Once an artifact is gone, it&#x27;s gone, unless you preserved the original system state</li></ul></div></div><div class="callout callout-key"><b>Key point</b><p>What you really need to learn is <strong>how Windows records user and system activity across many different artifacts scattered throughout the OS</strong>. In many cases, you&#x27;ll also need additional knowledge about specific software installed on the system, such as RMM tools or instant messaging applications, because each application leaves traces in its own unique way.</p></div><p>Too complex? That&#x27;s actually the charm of Windows Forensics, especially in environments <strong>without Sysmon or enhanced audit logging policies</strong>. You are forced to understand how each artifact contributes to the bigger picture and how to reconstruct incidents <em>without</em> relying on verbose logs.</p><div class="callout callout-warn"><b>Caveat</b><p><strong>Remember: you are the lab author.</strong> You performed every action yourself. Your job is to ensure that each action leaves behind evidence that can be discovered and correlated by the investigator.</p></div>
+</section>
 
-        const B = ({ children }) => <strong>{children}</strong>;
-        const C = ({ children }) => <code className="res-c">{children}</code>;
-
-        const IMG = '/assets/research/' + window.location.pathname.split('/').filter(p => p && p !== 'index.html').pop();
-
-        const App = () => {
-            const tocItems = [
-                { id: 'introduction',  label: 'Introduction',                   icon: 'BookOpen'   },
-                { id: 'why-lab',       label: 'Why Build a Forensics Lab?',      icon: 'HelpCircle' },
-                { id: 'flavors',       label: 'Flavors of Windows Forensics',    icon: 'Layers'     },
-                { id: 'acquisition',   label: 'Evidence Acquisition Approaches', icon: 'Database'   },
-                { id: 'malware',       label: 'Malware Considerations',          icon: 'Bug'        },
-            ];
-
-            return (
-                <div style={{background:'var(--soc-bg)',minHeight:'100vh'}}>
-                    <nav className="soc-tb" aria-label="Site navigation">
-                        <div className="soc-tb-row">
-                            <a href="/" className="soc-live" style={{textDecoration:"none",color:"inherit"}}>UPLINK</a>
-                            <div className="soc-crumb hidden md:flex">
-                                <a href="/" style={{color:'var(--soc-ink3)',textDecoration:'none'}}>SOC</a>
-                                <span>/</span>
-                                <a href="/" style={{color:'var(--soc-ink3)',textDecoration:'none'}}>OPERATOR.PROFILE</a>
-                                <span>/</span>
-                                <a href="/research/index.html" style={{color:'var(--soc-ink3)',textDecoration:'none'}}>RESEARCH</a>
-                                <span>/</span>
-                                <b>WINDOWS.FORENSICS.LAB</b>
-                            </div>
-                            <div style={{flex:1}} />
-                            <span className="sev cyan hidden md:inline-flex"><span className="dot"></span>TLP:CLEAR</span>
-                            <span className="sev amber hidden md:inline-flex"><span className="dot"></span>LAB MAKING</span>
-                            <span className="hidden md:block"><SocClock /></span><ThemeToggle />
-                        </div>
-                    </nav>
-
-                    <main id="main-content" className="soc-article animate-fadeIn">
-
-                        <div className="res-cover">
-                            <img src={"/assets/labs/designwindowslab.jpg"} alt="Design your first Windows Forensics Lab and make it decent!" />
-                            <div className="res-cover-overlay" />
-                            <div className="res-cover-content">
-                                <h1 className="res-cover-title">Design your first Windows Forensics Lab and make it decent!</h1>
-                                <div className="res-cover-badges">
-                                    <span className="sev cyan"><span className="dot"></span>December 17, 2025</span>
-                                    <span className="sev amber"><span className="dot"></span>Lab Making</span>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div className="res-meta-grid">
-                            <div><div className="res-meta-lbl">Author</div><div className="res-meta-val">Chicken0248</div></div>
-                            <div><div className="res-meta-lbl">Published</div><div className="res-meta-val">December 17, 2025</div></div>
-                            <div><div className="res-meta-lbl">Originally on</div><a href="https://medium.com/system-weakness/design-your-first-windows-forensics-lab-as-a-defensive-content-engineer-523bf891fbd7" target="_blank" rel="noopener noreferrer" className="res-meta-link">Medium ↗</a></div>
-                            <div><div className="res-meta-lbl">Category</div><div className="res-meta-val" style={{color:'var(--soc-cy)'}}>Lab Making</div></div>
-                        </div>
-
-                        {/* Key takeaways (TL;DR fallback from listing JSON; pass items={[...]} for real takeaways) */}
-                        <KeyTakeaways items={[
-                            'The scenario decides which artifacts matter: an infected machine centers on execution traces such as Prefetch and Amcache, while insider threat centers on user behavior such as ShellBags, JumpLists and USB history.',
-                            'A full disk image keeps everything and is the most realistic, but it is large. KAPE triage is smaller, though an artifact you skip is gone for good.',
-                            'Every action you perform as the lab author must leave evidence an investigator can find and correlate, so plan what each step will leave behind.',
-                            'A malware hash can be left behind in several ways: the Amcache SHA-1 after deleting the binary, Defender MPLog, the certutil cryptneturlcache folder, or the Recycle Bin.',
-                        ]} />
-
-                        <div className="res-toc" style={{marginTop:'20px',marginBottom:'24px'}}>
-                            <div className="res-toc-title">// TABLE OF CONTENTS</div>
-                            <div className="res-toc-grid">
-                                {tocItems.map((item, i) => (
-                                    <a key={item.id} href={`#${item.id}`} className="res-toc-item">
-                                        <span className="res-toc-num">{String(i+1).padStart(2,'0')}.</span>
-                                        <Icon name={item.icon} className="w-3.5 h-3.5" style={{color:'var(--soc-ink4)',flexShrink:0}} />
-                                        <span>{item.label}</span>
-                                    </a>
-                                ))}
-                            </div>
-                        </div>
-
-                        {/* ═══ INTRODUCTION ═══ */}
-                                                <Section id="introduction" title="Introduction" icon="BookOpen">
-                                                    <p className="text-gray-700 leading-relaxed">
-                                                        Hello everyone, Chicken0248 here. As the subject of this blog suggests, I'll be briefly talking about how you can design your own Windows Forensics lab. I expect some of you to do more research about each Windows artifact I mention here, or if you already know them, it will be fairly easy to get started!
-                                                    </p>
-                                                    <Img src="img-01.png" alt="Windows forensics artifacts overview" caption="Windows forensics: correlating artifacts scattered across the OS to reconstruct what happened" />
-                                                    <p className="text-gray-700 leading-relaxed">
-                                                        Let's talk about Windows Forensics first. <B>Windows Forensics</B> is a process, and sometimes an art, of analyzing individual Windows components, or <B>Windows artifacts</B>, to understand what actually happened on a specific machine during a given time span of interest.
-                                                    </p>
-                                                    <p className="text-gray-700 leading-relaxed">
-                                                        As you might already know, the Windows operating system performs a lot of actions behind the scenes, whether for optimization or other internal purposes. Almost every action on a Windows system leaves traces behind (unless someone intentionally clears them). By examining these artifacts, we can extract valuable information that allows us to <B>reconstruct what happened on a particular endpoint</B> within a specific timeframe.
-                                                    </p>
-                                                    <p className="text-gray-700 leading-relaxed">
-                                                        There are a lot of Windows artifacts that can be useful. Most people initially think that <B>Windows Event Logs alone</B> are enough to understand what happened during a specific period of time. Well, I hate to break it to you, but most of the time, they are not. Not every organization has Sysmon installed, and many environments run with default Windows configurations without any additional audit logging policies at all.
-                                                    </p>
-                                                    <p className="text-gray-700 leading-relaxed">
-                                                        This is where Windows forensics really shines. By correlating multiple legitimate Windows components, what we commonly refer to as Windows artifacts, we can still determine what actions were actually performed on the system. Some of these artifacts are even reliable enough to be used in court.
-                                                    </p>
-                                                    <p className="text-gray-700 leading-relaxed">
-                                                        The purpose of this blog is to help you understand how to build a <B>"decent" Windows forensics lab</B>: what factors you should consider, what pitfalls to avoid, and which approaches work better in different scenarios, along with their advantages and disadvantages.
-                                                    </p>
-                                                </Section>
-                        
-                                                {/* ═══ WHY BUILD A LAB ═══ */}
-                                                <Section id="why-lab" title="Why Build a Windows Forensics Lab?" icon="HelpCircle">
-                                                    <p className="text-gray-700 leading-relaxed">
-                                                        Let's start with the basics, why create a Windows forensics lab? There are several reasons to consider, and below are the main ones.
-                                                    </p>
-                                                    <div className="space-y-4">
-                                                        <div className="bg-white rounded-xl border border-gray-200 p-5 shadow-sm space-y-1">
-                                                            <div className="flex items-center gap-2 mb-1">
-                                                                <Icon name="GraduationCap" className="w-5 h-5 text-indigo-500" />
-                                                                <span className="font-semibold text-gray-800">Hands-on Learning</span>
-                                                            </div>
-                                                            <p className="text-gray-700 text-sm leading-relaxed">
-                                                                Whether you are approaching this from a <B>red teaming perspective</B>, simulating attacker behavior or APT-style TTPs, or from a <B>blue teaming perspective</B> focused on detection and investigation, hands-on activities provide the best learning experience for both sides.
-                                                            </p>
-                                                        </div>
-                                                        <div className="bg-white rounded-xl border border-gray-200 p-5 shadow-sm space-y-1">
-                                                            <div className="flex items-center gap-2 mb-1">
-                                                                <Icon name="BookMarked" className="w-5 h-5 text-indigo-500" />
-                                                                <span className="font-semibold text-gray-800">Education & Instruction</span>
-                                                            </div>
-                                                            <p className="text-gray-700 text-sm leading-relaxed">
-                                                                A Windows forensics lab allows you to provide students with <B>realistic artifacts to analyze</B>, whether as part of assignments, practical exercises, or exams, helping them connect theory with real-world investigations.
-                                                            </p>
-                                                        </div>
-                                                        <div className="bg-white rounded-xl border border-gray-200 p-5 shadow-sm space-y-1">
-                                                            <div className="flex items-center gap-2 mb-1">
-                                                                <Icon name="Briefcase" className="w-5 h-5 text-indigo-500" />
-                                                                <span className="font-semibold text-gray-800">Professional Lab Maintenance</span>
-                                                            </div>
-                                                            <p className="text-gray-700 text-sm leading-relaxed">
-                                                                This is a more specialized case, as not every organization requires a Windows forensics lab. Most environments that do need one are typically <B>cybersecurity education platforms</B>, such as TryHackMe, Hack The Box, Blue Team Labs Online, CyberDefenders, and similar services, where realistic forensic scenarios are essential for effective learning.
-                                                            </p>
-                                                        </div>
-                                                    </div>
-                                                    <p className="text-gray-700 leading-relaxed">
-                                                        Now, let's explore the endless possibilities of what a Windows Forensics lab can look like.
-                                                    </p>
-                                                </Section>
-                        
-                                                {/* ═══ FLAVORS ═══ */}
-                                                <Section id="flavors" title="Flavors of Windows Forensics" icon="Layers">
-                                                    <p className="text-gray-700 leading-relaxed">
-                                                        There are multiple flavors of Windows forensics labs, and below are some of the most common ones.
-                                                    </p>
-                                                    <Img src="img-02.png" alt="Flavors of Windows forensics scenarios" caption="Common Windows forensics lab scenarios: infected machine, insider threat, criminal investigation" />
-                                                    <ul className="list-disc list-outside ml-5 space-y-1 text-gray-700">
-                                                        <li>An <B>infected machine scenario</B>, where the system has been compromised by a threat actor or subjected to malware execution.</li>
-                                                        <li>An <B>insider threat scenario</B>, involving corporate espionage or intentional exposure of sensitive information by an employee.</li>
-                                                        <li>A <B>criminal investigation scenario</B>, where traces of illegal activities are scattered across the system and must be pieced together.</li>
-                                                    </ul>
-                                                    <p className="text-gray-700 leading-relaxed">
-                                                        Sometimes, you may not want to focus on a detailed scenario at all, simply providing a set of artifacts and asking participants to extract a flag, similar to a forensics-style CTF. However, in my opinion, having a clear scenario adds important context to the investigation.
-                                                    </p>
-                                                    <Callout type="tip">
-                                                        <p>The scenario you choose directly shapes which artifacts matter. An infected machine case focuses on malware execution traces. An insider threat case is heavily centered around user behavior, identity, and timelines. Different scenarios require different investigative approaches, so define your flavor early.</p>
-                                                    </Callout>
-                        
-                                                    <SubSection title="Case 1: A Compromised Machine (Malware / Threat Actor Activity)">
-                                                        <p className="text-gray-700 leading-relaxed">
-                                                            This case can be further divided into two sub-cases. The first involves <B>malware that operates autonomously</B> without direct keyboard interaction from a threat actor. The second involves <B>malware that connects back to a C2 server</B>, allowing the threat actor to perform hands-on activities on the compromised system.
-                                                        </p>
-                                                        <p className="text-gray-700 leading-relaxed">
-                                                            The first sub-case is the most classic scenario, a family member, friend, or employee unknowingly downloads malware through phishing emails, malvertising, or cracked software. This scenario leans more toward <B>malware analysis</B> than a full forensic investigation.
-                                                        </p>
-                                                        <Img src="img-03.png" alt="Compromised machine with C2 connection" caption="Case 1b: Threat actor actively interacts with the compromised system via C2 infrastructure" />
-                                                        <p className="text-gray-700 leading-relaxed">
-                                                            The second sub-case is where things get serious. The threat actor actively interacts with the system after establishing a C2 connection, executing commands to gather system info, deploy additional tools, establish persistence, or loot sensitive data such as browser-stored credentials, cryptocurrency wallets, or deploying keyloggers and ransomware.
-                                                        </p>
-                                                        <Callout type="info">
-                                                            <p>To create a realistic lab scenario, study <B>threat intelligence reports</B> from various vendors to understand current attacker trends, techniques, and behaviors. By doing so, you can craft a believable attack chain and select payloads that reflect real-world adversary activity.</p>
-                                                        </Callout>
-                                                        <p className="text-gray-700 leading-relaxed">
-                                                            Investigating this type of activity requires extensive knowledge of common Windows artifacts such as <B>Prefetch, Amcache, the file system, registry hives</B>, and many others. By correlating these artifacts, an investigator can reconstruct a detailed timeline of events.
-                                                        </p>
-                                                    </SubSection>
-                        
-                                                    <SubSection title="Case 2: Insider Threat, Corporate Espionage">
-                                                        <p className="text-gray-700 leading-relaxed">
-                                                            This case involves an employee who becomes an insider threat, either knowingly or unknowingly. The investigation heavily relies on <B>user behavior analysis</B>, using artifacts that help determine what activities were performed during the time span of interest.
-                                                        </p>
-                                                        <Img src="img-04.png" alt="Insider threat - file exfiltration via USB" caption="Case 2: Employee copies files from a corporate file-share, archives them, and exfiltrates via USB or cloud" />
-                                                        <p className="text-gray-700 leading-relaxed">
-                                                            Typical artifacts include web browsing history, suspicious usage of instant messaging applications, archive utilities, and USB devices. For example, an employee may copy a large number of files from a corporate file-sharing server, compress the data with an archival program, then either upload it to cloud storage or copy it to a USB flash drive.
-                                                        </p>
-                                                        <Img src="img-05.png" alt="Registry forensics and user-centric artifacts" caption="Investigating insider threats: registry forensics correlated with JumpLists, ShellBags, file system metadata, and browser history" />
-                                                        <p className="text-gray-700 leading-relaxed">
-                                                            Investigating such activity requires extensive knowledge of <B>registry forensics</B>, correlated with other user-centric artifacts such as <B>JumpLists, ShellBags, file system metadata, and browser history</B>. By correlating these artifacts, an investigator can reconstruct a complete timeline of events.
-                                                        </p>
-                                                    </SubSection>
-                        
-                                                    <SubSection title="Case 3: Suspected System Used to Conduct Malicious Activities">
-                                                        <p className="text-gray-700 leading-relaxed">
-                                                            This case is closely related to Case 2, but it is one of the most common scenarios encountered by <B>law enforcement and police investigators</B>. A suspect is believed to have conducted illegal activities using a personal computer, and the investigator's role is to substantiate those alleged actions through digital evidence.
-                                                        </p>
-                                                        <p className="text-gray-700 leading-relaxed">
-                                                            In real-world investigations, law enforcement typically relies on <B>enterprise-grade, court-approved forensic software</B> to automate evidence acquisition, artifact parsing, and initial analysis. Manual analysis is then performed to validate findings and build a defensible case.
-                                                        </p>
-                                                        <Img src="img-06.png" alt="Open-source forensic tools for lab training" caption="Case 3 lab training: open-source tools like Eric Zimmerman's suite can parse and analyze artifacts manually" />
-                                                        <p className="text-gray-700 leading-relaxed">
-                                                            For training and lab purposes, this scenario can be simulated <B>without enterprise forensic tools</B>. While not representative of real law enforcement workflows, it is highly valuable for learning how artifacts are generated, stored, and correlated at a low level. Open-source tools, such as <B>Eric Zimmerman's tools</B>, can be used to parse and analyze individual artifacts manually.
-                                                        </p>
-                                                        <p className="text-gray-700 leading-relaxed">
-                                                            This case also allows more room for creativity: introduce privacy-focused applications, or include communication platforms such as <B>Discord, WhatsApp, Zoom, or Telegram</B>, and study how these applications store metadata, usage traces, and, in some cases, local chat artifacts on the system.
-                                                        </p>
-                                                    </SubSection>
-                                                </Section>
-                        
-                                                {/* ═══ EVIDENCE ACQUISITION ═══ */}
-                                                <Section id="acquisition" title="Evidence Acquisition Approaches" icon="Database">
-                                                    <p className="text-gray-700 leading-relaxed">
-                                                        When it comes to evidence acquisition, there are <B>two main approaches</B> you can take.
-                                                    </p>
-                        
-                                                    <SubSection title="Approach 1: Full Disk (and Memory) Imaging">
-                                                        <p className="text-gray-700 leading-relaxed">
-                                                            The first approach is to capture the <B>entire disk image</B>, and optionally a memory image as well. This requires a large amount of storage, if the disk size is 40 GB, the resulting image will also be roughly 40 GB (unless compressed with a tool like FTK Imager).
-                                                        </p>
-                                                        <div className="grid sm:grid-cols-2 gap-4 my-4">
-                                                            <div className="bg-green-50 rounded-xl border border-green-200 p-4">
-                                                                <div className="flex items-center gap-2 mb-2">
-                                                                    <Icon name="ThumbsUp" className="w-4 h-4 text-green-600" />
-                                                                    <span className="font-semibold text-green-800 text-sm">Advantages</span>
-                                                                </div>
-                                                                <ul className="list-disc list-outside ml-4 space-y-1 text-green-800 text-sm">
-                                                                    <li>You retain <em>everything</em> on the system</li>
-                                                                    <li>Most realistic, closely resembles real-world investigations</li>
-                                                                    <li>You can always go back and analyze artifacts you didn't initially consider</li>
-                                                                </ul>
-                                                            </div>
-                                                            <div className="bg-red-50 rounded-xl border border-red-200 p-4">
-                                                                <div className="flex items-center gap-2 mb-2">
-                                                                    <Icon name="ThumbsDown" className="w-4 h-4 text-red-600" />
-                                                                    <span className="font-semibold text-red-800 text-sm">Disadvantages</span>
-                                                                </div>
-                                                                <ul className="list-disc list-outside ml-4 space-y-1 text-red-800 text-sm">
-                                                                    <li>Large storage requirements</li>
-                                                                    <li>For lab design, may be <em>too easy</em>, sometimes you want to intentionally omit certain files to increase difficulty</li>
-                                                                    <li>Managing and distributing large images can be inconvenient</li>
-                                                                </ul>
-                                                            </div>
-                                                        </div>
-                                                    </SubSection>
-                        
-                                                    <SubSection title="Approach 2: Artifact Triage (e.g., KAPE)">
-                                                        <p className="text-gray-700 leading-relaxed">
-                                                            The second approach is to use <B>triage tools</B> such as KAPE to collect only the artifacts that matter for your case, scenario, or learning objective. You must carefully decide which Windows artifacts are relevant and collect only those. If you later realize something is missing, you can always return to the same system and re-triage, this is where <B>VM snapshots of the compromised state</B> become extremely useful.
-                                                        </p>
-                                                        <div className="grid sm:grid-cols-2 gap-4 my-4">
-                                                            <div className="bg-green-50 rounded-xl border border-green-200 p-4">
-                                                                <div className="flex items-center gap-2 mb-2">
-                                                                    <Icon name="ThumbsUp" className="w-4 h-4 text-green-600" />
-                                                                    <span className="font-semibold text-green-800 text-sm">Advantages</span>
-                                                                </div>
-                                                                <ul className="list-disc list-outside ml-4 space-y-1 text-green-800 text-sm">
-                                                                    <li>Much smaller disk footprint</li>
-                                                                    <li>Forces you to truly understand how Windows artifacts correlate with one another</li>
-                                                                    <li>Excellent training for reconstructing timelines using limited data, just like many real-world cases</li>
-                                                                </ul>
-                                                            </div>
-                                                            <div className="bg-red-50 rounded-xl border border-red-200 p-4">
-                                                                <div className="flex items-center gap-2 mb-2">
-                                                                    <Icon name="ThumbsDown" className="w-4 h-4 text-red-600" />
-                                                                    <span className="font-semibold text-red-800 text-sm">Disadvantages</span>
-                                                                </div>
-                                                                <ul className="list-disc list-outside ml-4 space-y-1 text-red-800 text-sm">
-                                                                    <li>You <em>will</em> miss things if you're not careful</li>
-                                                                    <li>Once an artifact is gone, it's gone, unless you preserved the original system state</li>
-                                                                </ul>
-                                                            </div>
-                                                        </div>
-                                                    </SubSection>
-                        
-                                                    <Callout type="tip">
-                                                        <p>What you really need to learn is <B>how Windows records user and system activity across many different artifacts scattered throughout the OS</B>. In many cases, you'll also need additional knowledge about specific software installed on the system, such as RMM tools or instant messaging applications, because each application leaves traces in its own unique way.</p>
-                                                    </Callout>
-                                                    <p className="text-gray-700 leading-relaxed">
-                                                        Too complex? That's actually the charm of Windows Forensics, especially in environments <B>without Sysmon or enhanced audit logging policies</B>. You are forced to understand how each artifact contributes to the bigger picture and how to reconstruct incidents <em>without</em> relying on verbose logs.
-                                                    </p>
-                                                    <Callout type="warning">
-                                                        <p><B>Remember: you are the lab author.</B> You performed every action yourself. Your job is to ensure that each action leaves behind evidence that can be discovered and correlated by the investigator.</p>
-                                                    </Callout>
-                                                </Section>
-                        
-                                                {/* ═══ MALWARE CONSIDERATIONS ═══ */}
-                                                <Section id="malware" title="Malware Considerations for Case 1" icon="Bug">
-                                                    <p className="text-gray-700 leading-relaxed">
-                                                        Now let's talk about malware for <B>Case 1</B>. There are multiple ways to increase the difficulty of your lab by blending <B>malware analysis</B> into it.
-                                                    </p>
-                                                    <p className="text-gray-700 leading-relaxed">
-                                                        For example, if you want the player to identify the <B>hash of a malicious file</B>, how could you implement that? Here are a few possibilities:
-                                                    </p>
-                                                    <div className="space-y-3 my-4">
-                                                        {[
-                                                            { n: '1', title: 'Provide the malware directly', desc: 'Hand the malware sample directly to the player as part of the lab artifacts.' },
-                                                            { n: '2', title: 'Leave the SHA-1 hash in Amcache', desc: 'Execute the malware so Amcache records its SHA-1 hash, then remove the binary, the hash remains as a forensic artifact.' },
-                                                            { n: '3', title: 'Let Windows Defender detect it', desc: 'Allow Defender to detect the malware and store SHA-1 / SHA-256 hashes in MPLog, another reliable artifact source.' },
-                                                            { n: '4', title: 'Transfer via certutil', desc: 'Transfer the file using certutil, then triage the cryptneturlcache Content folder, the malware still exists in the collected artifacts even if deleted from disk.' },
-                                                            { n: '5', title: 'Leave it in the Recycle Bin', desc: 'Delete the malware file normally so it lands in the Recycle Bin, preserving the file and its metadata for the investigator to find.' },
-                                                        ].map(item => (
-                                                            <div key={item.n} className="flex gap-4 bg-white rounded-xl border border-gray-200 p-4 shadow-sm">
-                                                                <div className="flex-shrink-0 w-8 h-8 rounded-full bg-indigo-100 text-indigo-700 font-bold text-sm flex items-center justify-center">{item.n}</div>
-                                                                <div>
-                                                                    <p className="font-semibold text-gray-800 text-sm">{item.title}</p>
-                                                                    <p className="text-gray-600 text-sm mt-0.5">{item.desc}</p>
-                                                                </div>
-                                                            </div>
-                                                        ))}
-                                                    </div>
-                                                    <p className="text-gray-700 leading-relaxed">
-                                                        Each approach creates a different investigative experience and difficulty level. Mix and match them to craft the right challenge for your audience.
-                                                    </p>
-                                                    <Callout type="info">
-                                                        <p>In the end, always ask yourself: <B>"What is the goal of this lab?"</B> The answer to that question will determine everything, from the scenario design, to the artifacts you collect, and even how difficult the investigation becomes.</p>
-                                                    </Callout>
-                                                    <p className="text-gray-700 leading-relaxed">
-                                                        I hope this helps someone finally take the first step in designing their own Windows Forensics lab, and maybe even give something back to the community one day.
-                                                    </p>
-                                                    <p className="text-gray-700 leading-relaxed">Thanks for reading!</p>
-                                                </Section>
-
-                        <div className="soc-ft">
-                            <a href="/research/index.html" style={{color:'var(--soc-ink4)',textDecoration:'none'}}>← ALL RESEARCH</a>
-                            <span style={{margin:'0 12px'}}>|</span>
-                            <a href="#" style={{color:'var(--soc-ink4)',textDecoration:'none'}}>↑ BACK TO TOP</a>
-                        </div>
-                    </main>
-                </div>
-            );
-        };
-
-        ReactDOM.createRoot(document.getElementById('root')).render(<App />);
-    </script>
+<section id="malware" aria-labelledby="malware-h">
+<h2 id="malware-h"><span class="num">05</span>Malware Considerations for Case 1</h2>
+<p>Now let&#x27;s talk about malware for <strong>Case 1</strong>. There are multiple ways to increase the difficulty of your lab by blending <strong>malware analysis</strong> into it.</p><p>For example, if you want the player to identify the <strong>hash of a malicious file</strong>, how could you implement that? Here are a few possibilities:</p><div class="callout callout-scope"><p><strong>1</strong></p><p>Provide the malware directly</p><p>Hand the malware sample directly to the player as part of the lab artifacts.</p></div><div class="callout callout-scope"><p><strong>2</strong></p><p>Leave the SHA-1 hash in Amcache</p><p>Execute the malware so Amcache records its SHA-1 hash, then remove the binary, the hash remains as a forensic artifact.</p></div><div class="callout callout-scope"><p><strong>3</strong></p><p>Let Windows Defender detect it</p><p>Allow Defender to detect the malware and store SHA-1 / SHA-256 hashes in MPLog, another reliable artifact source.</p></div><div class="callout callout-scope"><p><strong>4</strong></p><p>Transfer via certutil</p><p>Transfer the file using certutil, then triage the cryptneturlcache Content folder, the malware still exists in the collected artifacts even if deleted from disk.</p></div><div class="callout callout-scope"><p><strong>5</strong></p><p>Leave it in the Recycle Bin</p><p>Delete the malware file normally so it lands in the Recycle Bin, preserving the file and its metadata for the investigator to find.</p></div><p>Each approach creates a different investigative experience and difficulty level. Mix and match them to craft the right challenge for your audience.</p><div class="callout callout-note"><b>Note</b><p>In the end, always ask yourself: <strong>&quot;What is the goal of this lab?&quot;</strong> The answer to that question will determine everything, from the scenario design, to the artifacts you collect, and even how difficult the investigation becomes.</p></div><p>I hope this helps someone finally take the first step in designing their own Windows Forensics lab, and maybe even give something back to the community one day.</p><p>Thanks for reading!</p>
+</section>
+<div class="art-foot"><a class="link-ink" href="/research/index.html">← All research</a><a class="link-ink" href="#main">↑ Back to top</a></div>
+<nav class="pager" aria-label="More research"><a class="prev" href="/research/index.html"><small>All articles</small><b>← All articles</b></a><a class="next" href="/research/git-commits-persistence/index.html"><small>Newer →</small><b>Using Git Commits as a Persistence Mechanism</b></a></nav>
+<div class="author"><img src="/assets/img/face.jpg" alt="" width="56" height="56"><div><b>Warawut Manosong (Chicken0248)</b><p>DFIR analyst, blue team operator and threat hunter.</p></div></div>
+    </article>
+    <aside><nav class="toc" aria-label="On this page"><p class="toc-label">ON THIS PAGE</p><ol><li><a href="#introduction"><span>01</span>Introduction</a></li><li><a href="#why-lab"><span>02</span>Why Build a Windows Forensics Lab?</a></li><li><a href="#flavors"><span>03</span>Flavors of Windows Forensics</a></li><li><a href="#acquisition"><span>04</span>Evidence Acquisition Approaches</a></li><li><a href="#malware"><span>05</span>Malware Considerations for Case 1</a></li></ol></nav></aside>
+  </div>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <span>Built by Warawut Manosong</span>
+    <a href="mailto:mr.warawut@chicken0248.fyi">mr.warawut@chicken0248.fyi</a>
+  </div>
+</footer>
 </body>
 </html>

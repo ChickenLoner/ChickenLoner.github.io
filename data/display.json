@@ -1,0 +1,719 @@
+{
+  "_comment": "Design E display overrides. Content comes from the other data/*.json files; this file holds ordering, short labels and card copy taken from the approved design. The generator in scripts/generate_pages.mjs uses it with fallbacks for new entries.",
+  "hero": {
+    "winnerText": "Splunk Boss of The SOC v10, Thailand 2026"
+  },
+  "certifications": {
+    "order": [
+      "GSP",
+      "GCFE",
+      "GX-FE",
+      "OSCP",
+      "HTB CDSA",
+      "GCIA",
+      "GNFA",
+      "GX-IA",
+      "OSCP+",
+      "HTB CPTS",
+      "HTB CJCA",
+      "Security+",
+      "PenTest+",
+      "CySA+",
+      "eCTHP",
+      "eCDFP",
+      "CCDL1",
+      "CCDL2",
+      "BTL1",
+      "CDEA",
+      "SAL1",
+      "PT1",
+      "PSAA",
+      "PSAP",
+      "CHFI",
+      "CDA",
+      "CDR",
+      "CDCA",
+      "PWFA",
+      "Digital Forensics Evidence Handler",
+      "Certified Digital Forensics Foundations",
+      "CCDFA",
+      "CRTA",
+      "CCDA",
+      "CELMS",
+      "CPTAv2",
+      "CCSE",
+      "CRTSv2",
+      "CRT-ID",
+      "MCBTA",
+      "AD-RTS",
+      "CCSA",
+      "CCCD",
+      "CSOA",
+      "CAP",
+      "CNSP",
+      "CKBPro",
+      "CBTeamer",
+      "CBTeamerX",
+      "C-AgAIPen"
+    ],
+    "featured": [
+      "GSP",
+      "GCFE",
+      "GX-FE",
+      "OSCP",
+      "HTB CDSA"
+    ],
+    "big": "GSP",
+    "noLink": [
+      "CHFI",
+      "CAP",
+      "CNSP",
+      "CKBPro",
+      "CBTeamer",
+      "CBTeamerX",
+      "C-AgAIPen"
+    ],
+    "issuers": {
+      "Global Information Assurance Certification (GIAC)": {
+        "short": "GIAC",
+        "class": "iss-giac"
+      },
+      "OffSec": {
+        "short": "OffSec",
+        "class": "iss-offsec"
+      },
+      "HackTheBox": {
+        "short": "HackTheBox",
+        "class": "iss-htb"
+      },
+      "CompTIA": {
+        "short": "CompTIA",
+        "class": "iss-comptia"
+      },
+      "INE": {
+        "short": "INE",
+        "class": "iss-ine"
+      },
+      "CyberDefenders": {
+        "short": "CyberDefenders",
+        "class": "iss-cyberdefenders"
+      },
+      "Centri": {
+        "short": "Centri",
+        "class": "iss-centri"
+      },
+      "TryHackMe": {
+        "short": "TryHackMe",
+        "class": "iss-thm"
+      },
+      "TCM Security": {
+        "short": "TCM Security",
+        "class": "iss-tcm"
+      },
+      "EC-Council": {
+        "short": "EC-Council",
+        "class": "iss-eccouncil"
+      },
+      "Level Effect": {
+        "short": "Level Effect",
+        "class": "iss-leveleffect"
+      },
+      "Blue Cape Security": {
+        "short": "Blue Cape Security",
+        "class": "iss-bluecape"
+      },
+      "Cyber5W": {
+        "short": "Cyber5W",
+        "class": "iss-cyber5w"
+      },
+      "Cyberwarfare Labs": {
+        "short": "Cyberwarfare Labs",
+        "class": "iss-cwl"
+      },
+      "CYBRIXEN": {
+        "short": "CYBRIXEN",
+        "class": "iss-cybrixen"
+      },
+      "Hackviser": {
+        "short": "Hackviser",
+        "class": "iss-hackviser"
+      },
+      "PentestingExams.com": {
+        "short": "PentestingExams.com",
+        "class": "iss-secops"
+      }
+    },
+    "codeOverrides": {
+      "Cyber5w Certified Digital Forensics Foundations": "Certified Digital Forensics Foundations"
+    }
+  },
+  "home": {
+    "reportCards": {
+      "zimbra-scancontrol-campaign": {
+        "title": "Zimbra ScanControl campaign",
+        "blurb": "2,783 targets, 1,054 rootdoors across 150 IPs, traced end to end.",
+        "thumb": {
+          "type": "chain",
+          "label": "ATTACK CHAIN",
+          "steps": [
+            "1 · SMTP command injection",
+            "2 · Shell as service account",
+            "3 · Setuid rootdoor",
+            "4 · ScanControl agent"
+          ]
+        }
+      },
+      "github-c2-fleet-uncover": {
+        "title": "A botnet run from GitHub",
+        "blurb": "Uncovering a C2 fleet that took its orders from GitHub, 76 hosts in all.",
+        "thumb": {
+          "type": "net",
+          "badge": "76 hosts"
+        }
+      },
+      "bam-process-termination": {
+        "title": "When did a process stop? Ask BAM",
+        "blurb": "Using BAM to tell when a program finished running, not only when it started.",
+        "thumb": {
+          "type": "time",
+          "label": "PROCESS TIMELINE",
+          "start": "Prefetch: start",
+          "end": "BAM: exit",
+          "note": "Tested on Windows 10 build 19041"
+        }
+      }
+    },
+    "tools": [
+      {
+        "title": "TrailInspector",
+        "blurb": "Rust tool for digging through exported AWS CloudTrail logs.",
+        "initials": "TI",
+        "alt": false
+      },
+      {
+        "title": "ResidentReaper",
+        "blurb": "Rust parser for NTFS $MFT and $J that searches resident data.",
+        "initials": "RR",
+        "alt": true
+      }
+    ],
+    "platforms": [
+      {
+        "name": "CyberDefenders",
+        "href": "https://cyberdefenders.org/p/Chicken_0248/",
+        "count": "14",
+        "small": ""
+      },
+      {
+        "name": "HackTheBox",
+        "href": "https://app.hackthebox.com/users/1438364",
+        "count": "3",
+        "small": ""
+      },
+      {
+        "name": "Blue Team Labs Online",
+        "href": "https://blueteamlabs.online/public/user/chicken0248",
+        "count": "1",
+        "small": ""
+      },
+      {
+        "name": "CTF challenges",
+        "href": "https://ctf.chicken0248.fyi",
+        "count": "15",
+        "small": "Thailand Cyber Top Talent, STDiO CTF"
+      }
+    ],
+    "labs": {
+      "order": [
+        "CodeFreeze 2",
+        "Penumbra",
+        "YARA Trap",
+        "Spooler - APT28",
+        "RoastToRoot",
+        "CodeFreeze",
+        "Satisfaction",
+        "WorkFromHome",
+        "LFI Escalation",
+        "KioskExpo7",
+        "RaaS Unfold - RansomHub",
+        "Recruiter - Hanoi Op",
+        "ResourcePacks",
+        "Perfect Survey",
+        "JobApplicant",
+        "Liberty",
+        "WorkFromHome (HTB)",
+        "UtensilMenace"
+      ],
+      "topics": {
+        "CodeFreeze 2": "Endpoint · WSL · Linux",
+        "Penumbra": "Anti-forensics · MFT · USN Journal",
+        "YARA Trap": "Endpoint · Web logs · Code review",
+        "Spooler - APT28": "Endpoint · Windows forensics",
+        "RoastToRoot": "Network · Kerberos · LDAP · SMB",
+        "CodeFreeze": "Endpoint · Git · Full chain",
+        "Satisfaction": "Network · Malware analysis",
+        "WorkFromHome": "Endpoint · Browser · RMM",
+        "LFI Escalation": "Endpoint · Web logs · Persistence",
+        "KioskExpo7": "Kiosk breakout · Priv esc",
+        "RaaS Unfold - RansomHub": "Threat intel · RansomHub",
+        "Recruiter - Hanoi Op": "Endpoint · Full chain",
+        "ResourcePacks": "UAC bypass · WMI persistence",
+        "Perfect Survey": "Threat hunting · SIEM",
+        "JobApplicant": "Windows forensics · ADCS",
+        "Liberty": "Endpoint · Windows forensics",
+        "WorkFromHome (HTB)": "Endpoint · Windows forensics",
+        "UtensilMenace": "Endpoint · Windows forensics"
+      },
+      "new": [
+        "CodeFreeze 2",
+        "UtensilMenace"
+      ]
+    },
+    "wins": {
+      "Splunk Boss of The SOC v10 — Splunk Experience Day Thailand 2026": {
+        "title": "Splunk Boss of The SOC v10",
+        "line": "Splunk Experience Day Thailand 2026 · team wowzaa"
+      },
+      "Jack of all Hacks DFIR CTF": {
+        "title": "Jack of all Hacks DFIR CTF",
+        "line": "Null404"
+      },
+      "Hackloween CTF 2025": {
+        "title": "Hackloween CTF 2025",
+        "line": "SEC Playground · team WoWZA!!!!!"
+      },
+      "Holmes CTF 2025": {
+        "title": "Holmes CTF 2025",
+        "line": "HackTheBox · team WatsonDips"
+      },
+      "Red Guardian Capture The Flag 2025": {
+        "title": "Red Guardian Capture The Flag 2025",
+        "line": "National Intelligence Agency"
+      },
+      "Palo Alto Networks - Capture The Flag Capture The Future Competition 2021": {
+        "title": "Capture The Flag Capture The Future 2021",
+        "line": "Palo Alto Networks · team ไฟเบอร์สีเขียวริตี้"
+      }
+    },
+    "podiums": {
+      "Splunk Boss of The SOC v8 — Splunk Experience Day Thailand 2025": "Splunk Boss of The SOC v8, Splunk Experience Day Thailand 2025",
+      "Bloody Xmas 2024 CTF": "Bloody Xmas 2024 CTF, SEC Playground",
+      "Hackloween CTF 2024": "Hackloween CTF 2024, SEC Playground",
+      "Cyber Range Thailand 2024": "Cyber Range Thailand 2024",
+      "Holmes CTF 2026: The Reichenbach Directive": "Holmes CTF 2026: The Reichenbach Directive, HackTheBox",
+      "DFIR Labs CTF June 2025": "DFIR Labs CTF June 2025, The DFIR Report",
+      "DFIR Labs CTF September 2025": "DFIR Labs CTF September 2025, The DFIR Report",
+      "Thailand Cyber Top Talent 2024 (OPEN)": "Thailand Cyber Top Talent 2024 (Open), NCSA",
+      "DFIR Labs Digital Forensics Challenge September 2026": "DFIR Labs Digital Forensics Challenge September 2026, The DFIR Report",
+      "Blue Guardian CTF 2024": "Blue Guardian CTF 2024, MFEC",
+      "DFIR Labs CTF March 2025": "DFIR Labs CTF March 2025, The DFIR Report",
+      "Cyber Apocalypse CTF 2026: The Salt Crown": "Cyber Apocalypse CTF 2026: The Salt Crown, HackTheBox"
+    },
+    "talkTitles": {
+      "Hack The Box Meetup: \"Not The Hidden Skillz\" - 0x01": "Hack The Box Meetup: \"Not The Hidden Skillz\" 0x01",
+      "HTK 0x02 - CyberChef for BlueTeamers": "HTK 0x02: CyberChef for Blue Teamers"
+    }
+  },
+  "reviews": {
+    "gx-ia": {
+      "issuer": "GIAC",
+      "tags": [
+        "Network Forensics",
+        "IDS/IPS"
+      ],
+      "badge": "/assets/badges/gx-ia.png",
+      "label": "GX-IA"
+    },
+    "cccd": {
+      "issuer": "CYBRIXEN",
+      "tags": [
+        "Blue Team",
+        "SOC"
+      ],
+      "badge": "/assets/badges/cccd.png",
+      "label": "CCCD"
+    },
+    "gnfa": {
+      "issuer": "GIAC",
+      "tags": [
+        "Network Forensics",
+        "DFIR"
+      ],
+      "badge": "/assets/badges/gnfa.png",
+      "label": "GNFA"
+    },
+    "gcia": {
+      "issuer": "GIAC",
+      "tags": [
+        "Network Forensics",
+        "IDS/IPS"
+      ],
+      "badge": "/assets/badges/gcia.png",
+      "label": "GCIA"
+    },
+    "gx-fe": {
+      "issuer": "GIAC",
+      "tags": [
+        "DFIR",
+        "Windows Forensics"
+      ],
+      "badge": "/assets/badges/gx-fe.png",
+      "label": "GX-FE"
+    },
+    "csoa": {
+      "issuer": "HACKVISER",
+      "tags": [
+        "Blue Team",
+        "SOC"
+      ],
+      "badge": "/assets/badges/csoa.webp",
+      "label": "CSOA"
+    },
+    "cpts": {
+      "issuer": "HACKTHEBOX",
+      "tags": [
+        "Red Team",
+        "Penetration Testing"
+      ],
+      "badge": "/assets/badges/cpts.png",
+      "label": "HTB CPTS"
+    },
+    "gcfe": {
+      "issuer": "GIAC",
+      "tags": [
+        "DFIR",
+        "Windows Forensics"
+      ],
+      "badge": "/assets/badges/gcfe.png",
+      "label": "GCFE"
+    },
+    "cagaipen": {
+      "issuer": "SECOPS GROUP",
+      "tags": [
+        "AI Pentesting",
+        "Agentic AI"
+      ],
+      "badge": "/assets/badges/cagaipen.webp",
+      "label": "C-AgAIPen"
+    },
+    "ccse": {
+      "issuer": "CYBERWARFARE LABS",
+      "tags": [
+        "Red Team",
+        "Penetration Testing"
+      ],
+      "badge": "/assets/badges/ccse.png",
+      "label": "CCSE"
+    },
+    "psap": {
+      "issuer": "TCM SECURITY",
+      "tags": [
+        "Blue Team",
+        "SOC",
+        "Threat Hunting"
+      ],
+      "badge": "/assets/badges/psap.png",
+      "label": "PSAP"
+    },
+    "ccdfa": {
+      "issuer": "CYBER5W",
+      "tags": [
+        "Blue Team",
+        "Digital Forensics"
+      ],
+      "badge": "/assets/badges/ccdfa.webp",
+      "label": "CCDFA"
+    },
+    "ccdl1": {
+      "issuer": "CYBERDEFENDERS",
+      "tags": [
+        "Blue Team",
+        "SOC"
+      ],
+      "badge": "/assets/badges/ccdl1.png",
+      "label": "CCDL1"
+    },
+    "cjde": {
+      "issuer": "CENTRI",
+      "tags": [
+        "Blue Team",
+        "Detection Engineering"
+      ],
+      "badge": "/assets/badges/cjde.png",
+      "label": "CDEA"
+    },
+    "cbteamerx": {
+      "issuer": "SECOPS GROUP",
+      "tags": [
+        "Blue Team"
+      ],
+      "badge": "/assets/badges/cbteamerx.png",
+      "label": "CBTeamerX"
+    },
+    "pwfa": {
+      "issuer": "BLUE CAPE SECURITY",
+      "tags": [
+        "Blue Team",
+        "Windows Forensics"
+      ],
+      "badge": "/assets/badges/pwfa.png",
+      "label": "PWFA"
+    },
+    "celms": {
+      "issuer": "CYBERWARFARE LABS",
+      "tags": [
+        "Red Team",
+        "Lateral Movement"
+      ],
+      "badge": "/assets/badges/celms.png",
+      "label": "CELMS"
+    },
+    "cjca": {
+      "issuer": "HACKTHEBOX",
+      "tags": [
+        "Blue Team",
+        "Red Team",
+        "SOC"
+      ],
+      "badge": "/assets/badges/cjca.png",
+      "label": "HTB CJCA"
+    },
+    "pt1": {
+      "issuer": "TRYHACKME",
+      "tags": [
+        "Red Team",
+        "Penetration Testing"
+      ],
+      "badge": "/assets/badges/pt1.png",
+      "label": "PT1"
+    },
+    "ccdff": {
+      "issuer": "CYBER5W",
+      "tags": [
+        "Blue Team",
+        "Digital Forensics"
+      ],
+      "badge": "/assets/badges/CCDFFoundation%20Exam.png",
+      "label": "CCDFF"
+    },
+    "cpta": {
+      "issuer": "CYBERWARFARE LABS",
+      "tags": [
+        "Purple Team",
+        "Detection Engineering"
+      ],
+      "badge": "/assets/badges/cpta.png",
+      "label": "CPTA"
+    },
+    "oscp": {
+      "issuer": "OFFSEC",
+      "tags": [
+        "Red Team",
+        "Penetration Testing"
+      ],
+      "badge": "/assets/badges/oscp.png",
+      "label": "OSCP"
+    },
+    "cceh": {
+      "issuer": "CYBER5W",
+      "tags": [
+        "Blue Team",
+        "Digital Forensics"
+      ],
+      "badge": "/assets/badges/Evidence%20Handler%20Exam.png",
+      "label": "CCEH"
+    },
+    "cdsa": {
+      "issuer": "HACKTHEBOX",
+      "tags": [
+        "Blue Team",
+        "DFIR",
+        "SOC"
+      ],
+      "badge": "/assets/badges/cdsa.png",
+      "label": "HTB CDSA"
+    },
+    "sal1": {
+      "issuer": "TRYHACKME",
+      "tags": [
+        "Blue Team",
+        "SOC"
+      ],
+      "badge": "/assets/badges/sal1.png",
+      "label": "SAL1"
+    },
+    "crta": {
+      "issuer": "CYBERWARFARE LABS",
+      "tags": [
+        "Red Team",
+        "Penetration Testing"
+      ],
+      "badge": "/assets/badges/crta.png",
+      "label": "CRTA"
+    },
+    "ccda": {
+      "issuer": "CYBERWARFARE LABS",
+      "tags": [
+        "Blue Team",
+        "SOC"
+      ],
+      "badge": "/assets/badges/ccda.png",
+      "label": "CCDA"
+    }
+  },
+  "research": {
+    "bam-process-termination": {
+      "summary": "Windows BAM rewrites its timestamp when a process exits, so it can stand in for termination time when 4689 and Sysmon are missing.",
+      "tags": [
+        "Windows",
+        "BAM",
+        "Registry",
+        "Timeline"
+      ],
+      "crumb": "BAM"
+    },
+    "action1-forensics-windows": {
+      "summary": "What the Action1 agent leaves on Windows, from install and service to remote desktop, deployments and traces after uninstall.",
+      "tags": [
+        "RMM",
+        "Action1",
+        "Windows"
+      ],
+      "crumb": "Action1"
+    },
+    "download-interrupt-reason-12": {
+      "summary": "Interrupt reason 12 says the download failed, yet the file is complete on disk, usually without Mark-of-the-Web.",
+      "tags": [
+        "Browser Forensics",
+        "Chromium",
+        "Windows"
+      ],
+      "crumb": "Download 12"
+    },
+    "download-interrupt-reason-41": {
+      "summary": "Reason 41 is documented as browser shutdown, but Chrome and Edge record it for Safe Browsing and SmartScreen blocks too.",
+      "tags": [
+        "Browser Forensics",
+        "Chrome",
+        "Edge"
+      ],
+      "crumb": "Download 41"
+    },
+    "gotohttp-forensics-windows": {
+      "summary": "Service persistence, SuperTerminal artifacts, file transfers in the USN Journal and DNS indicators.",
+      "tags": [
+        "RMM",
+        "GotoHTTP",
+        "Windows"
+      ],
+      "crumb": "GotoHTTP"
+    },
+    "chrome-remote-desktop-forensics": {
+      "summary": "Remote Support and Remote Access modes, the event logs they write, and how to spot file transfers.",
+      "tags": [
+        "RMM",
+        "Chrome Remote Desktop",
+        "Windows"
+      ],
+      "crumb": "Chrome Remote Desktop"
+    },
+    "rustdesk-forensics-windows": {
+      "summary": "Install artifacts, logging, connections, file transfers and decrypting RustDesk's configuration.",
+      "tags": [
+        "RMM",
+        "RustDesk",
+        "Windows"
+      ],
+      "crumb": "RustDesk"
+    },
+    "anydesk-forensics-windows": {
+      "summary": "Normal behaviour, CLI use, connection logs, file transfer artifacts and unattended access.",
+      "tags": [
+        "RMM",
+        "AnyDesk",
+        "Windows"
+      ],
+      "crumb": "AnyDesk"
+    },
+    "git-commits-persistence": {
+      "summary": "Hiding payloads in commit history, splitting them across files, and how to detect it.",
+      "tags": [
+        "Persistence",
+        "Git"
+      ],
+      "crumb": "Git Commits"
+    },
+    "windows-forensics-lab": {
+      "summary": "Tools, VM setup, networking and the forensic software you need to build defensive content.",
+      "tags": [
+        "Lab Making",
+        "Windows Forensics"
+      ],
+      "crumb": "Windows Forensics Lab"
+    }
+  },
+  "reports": {
+    "zimbra-scancontrol-campaign": {
+      "summary": "SMTP injection to code execution, setuid-root persistence and a custom Go agent, traced end to end.",
+      "tags": [
+        "Zimbra",
+        "Mass Exploitation",
+        "Linux",
+        "Go Implant"
+      ],
+      "title": "Inside a Zimbra Mass-Exploitation Campaign: From SMTP Injection to the ScanControl Root Agent",
+      "crumb": "Zimbra ScanControl"
+    },
+    "github-c2-fleet-uncover": {
+      "summary": "Two leaked GitHub tokens ran a 76-host fleet, each host taking commands from its own private repo.",
+      "tags": [
+        "Open Directory",
+        "C2",
+        "GitHub",
+        "Banking"
+      ],
+      "title": "Inside a Banking-Sector Botnet That Used GitHub as Its C2",
+      "crumb": "GitHub C2 Fleet"
+    },
+    "qilin-affiliate-uncover": {
+      "summary": "One intrusion from the operator's side, from VPN login and share inventory to the locker, failed tries included.",
+      "tags": [
+        "Ransomware",
+        "Qilin",
+        "Exfiltration"
+      ],
+      "title": "Inside a Qilin Affiliate's Intrusion Toolkit: From VPN Login to Locker",
+      "crumb": "Qilin Affiliate"
+    },
+    "luminloader-uncover": {
+      "summary": "A working loader builder, a decrypted Cobalt Strike config and weeks of test builds, found in an open directory.",
+      "tags": [
+        "Open Directory",
+        "Cobalt Strike",
+        "VShell"
+      ],
+      "title": "LuminLoader: Inside an Operator's Loader-Builder Workshop",
+      "crumb": "LuminLoader"
+    },
+    "htb-tinsel-trace-1": {
+      "summary": "A 16-day intrusion from insider-assisted exfiltration and cloud abuse to ZeroLogon and ransomware.",
+      "tags": [
+        "Ransomware",
+        "AWS",
+        "ZeroLogon"
+      ],
+      "title": "Operation Tinsel Trace I — IR Report",
+      "crumb": "Tinsel Trace I"
+    },
+    "btlo-halloween-2025": {
+      "summary": "FortiGate exploitation, lateral movement across on-prem and cloud, and data exfiltration.",
+      "tags": [
+        "Splunk",
+        "Data Exfiltration",
+        "Cloud Security"
+      ],
+      "title": "Zeta-9 Security Incident Report",
+      "crumb": "Zeta-9"
+    }
+  }
+}

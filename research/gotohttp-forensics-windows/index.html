@@ -1,35 +1,24 @@
-﻿<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Investigating GotoHTTP on Windows: Behavior, Forensic Artifacts &amp; Detection | Chicken0248</title>
-    <meta name="description" content="Investigation guide for GotoHTTP forensics on Windows, covering binary metadata, SYSTEM-level service persistence, SuperTerminal artifacts, file transfer detection via USN Journal, DNS indicators, and child process anomalies." />
-    <meta property="og:type" content="article" />
-    <meta property="og:site_name" content="Chicken0248" />
-    <meta property="og:url" content="https://chicken0248.fyi/research/gotohttp-forensics-windows/" />
-    <meta property="og:title" content="Investigating GotoHTTP on Windows: Behavior, Forensic Artifacts &amp; Detection" />
-    <meta property="og:description" content="Investigation guide for GotoHTTP forensics on Windows, covering binary metadata, SYSTEM-level service persistence, SuperTerminal artifacts, file transfer detection via USN Journal, DNS indicators, and child process anomalies." />
-    <meta property="og:image" content="https://chicken0248.fyi/assets/research/gotohttp-forensics-windows/social.png" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:site" content="@Chicken_0248" />
-    <meta name="twitter:title" content="Investigating GotoHTTP on Windows: Behavior, Forensic Artifacts &amp; Detection" />
-    <meta name="twitter:description" content="Investigation guide for GotoHTTP forensics on Windows, covering binary metadata, SYSTEM-level service persistence, SuperTerminal artifacts, file transfer detection via USN Journal, DNS indicators, and child process anomalies." />
-    <meta name="twitter:image" content="https://chicken0248.fyi/assets/research/gotohttp-forensics-windows/social.png" />
-    <link rel="canonical" href="https://chicken0248.fyi/research/gotohttp-forensics-windows/" />
-    <link rel="icon" href="/chicken0248.png" type="image/png">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
-    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
-    <script src="https://unpkg.com/@babel/standalone@7.29.2/babel.min.js"></script>
-    <script src="https://unpkg.com/lucide@1.14.0/dist/umd/lucide.min.js"></script>
-    <link rel="stylesheet" href="/themes/soc.css">
-    <script src="/themes/soc-theme.js"></script>
-    <script src="/themes/soc-nav.js"></script>
-    <script src="/themes/soc-components.js"></script>
-    <script type="application/ld+json">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Investigating GotoHTTP on Windows: Behavior, Forensic Artifacts &amp; Detection · Chicken0248</title>
+<meta name="description" content="Analyzing GotoHTTP RMM behavior.">
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="Chicken0248" />
+<meta property="og:url" content="https://chicken0248.fyi/research/gotohttp-forensics-windows/" />
+<meta property="og:title" content="Investigating GotoHTTP on Windows: Behavior, Forensic Artifacts &amp; Detection" />
+<meta property="og:description" content="Investigation guide for GotoHTTP forensics on Windows, covering binary metadata, SYSTEM-level service persistence, SuperTerminal artifacts, file transfer detection via USN Journal, DNS indicators, and child process anomalies." />
+<meta property="og:image" content="https://chicken0248.fyi/assets/research/gotohttp-forensics-windows/social.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:site" content="@Chicken_0248" />
+<meta name="twitter:title" content="Investigating GotoHTTP on Windows: Behavior, Forensic Artifacts &amp; Detection" />
+<meta name="twitter:description" content="Investigation guide for GotoHTTP forensics on Windows, covering binary metadata, SYSTEM-level service persistence, SuperTerminal artifacts, file transfer detection via USN Journal, DNS indicators, and child process anomalies." />
+<meta name="twitter:image" content="https://chicken0248.fyi/assets/research/gotohttp-forensics-windows/social.png" />
+<link rel="canonical" href="https://chicken0248.fyi/research/gotohttp-forensics-windows/" />
+<link rel="icon" href="/chicken0248.png" type="image/png">
+<script type="application/ld+json">
     {
       "@context": "https://schema.org",
       "@type": "BlogPosting",
@@ -55,277 +44,83 @@
       "dateModified": "2026-04-15"
     }
     </script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500;700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/site.css">
+<script src="/assets/js/site.js" defer></script>
 </head>
 <body>
-    <a href="#main-content" class="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-[100] focus:bg-white focus:px-4 focus:py-2 focus:rounded-lg focus:shadow-lg focus:text-blue-600 focus:font-semibold">Skip to content</a>
-    <noscript>
-        <style>body{font-family:system-ui,sans-serif;display:flex;align-items:center;justify-content:center;min-height:100vh;margin:0}</style>
-        <div style="text-align:center;padding:2rem"><h1>JavaScript required</h1><p>This site requires JavaScript to display content.</p><a href="https://chicken0248.fyi">chicken0248.fyi</a></div>
-    </noscript>
-    <div id="root"></div>
-    <script type="text/babel">
-        const { useState, useEffect, useRef } = React;
+<a class="skip" href="#main">Skip to content</a>
+<div class="progress" aria-hidden="true"></div>
+<header class="dark hero-band">
+  <div class="glow glow-article" aria-hidden="true"></div>
+  <div class="wrap">
+    <header class="site-header">
+      <a class="brand" href="/">Chicken0248<span>.</span></a>
+      <div class="header-right">
+        <nav class="navlinks" aria-label="Main"><a href="/reports/index.html">Reports</a><a href="/research/index.html" aria-current="page">Research</a><a href="/reviews/index.html">Reviews</a><a href="/#labs">Labs</a><a href="/#certifications">Certifications</a></nav>
+        <a class="btn btn-ink" href="mailto:mr.warawut@chicken0248.fyi">Contact</a>
+        <details class="menu">
+          <summary class="icon-btn" aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg></summary>
+          <nav class="menu-panel" aria-label="Main (mobile)"><a href="/reports/index.html">Reports</a><a href="/research/index.html" aria-current="page">Research</a><a href="/reviews/index.html">Reviews</a><a href="/#labs">Labs</a><a href="/#certifications">Certifications</a></nav>
+        </details>
+      </div>
+    </header>
+    <div class="art-hero">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/research/index.html">Research</a> / <span aria-current="page">GotoHTTP</span></nav>
+      <div class="kind"><span class="pill pill-ink">RESEARCH</span><span class="pill pill-dark">Digital Forensics</span><span class="pill pill-tlp">TLP:CLEAR</span></div>
+      <h1>Investigating GotoHTTP on Windows: Behavior, Forensic Artifacts &amp; Detection</h1>
+      <p class="dek">Analyzing GotoHTTP RMM behavior, persistence via service installation, SuperTerminal forensics, and detection opportunities</p>
+      <div class="art-meta"><span><b>April 15, 2026</b></span><span>7 min read</span><span>Chicken0248</span></div>
+    </div>
+  </div>
+</header>
+<main id="main">
+<div class="cover-band"><div class="wrap"><figure class="cover"><img src="/assets/research/gotohttp-forensics-windows/cover.png" alt="Investigating GotoHTTP on Windows: Behavior, Forensic Artifacts &amp; Detection" width="1200" height="630"></figure></div></div>
+<div class="wrap">
+  <div class="art-body">
+    <article class="prose">
+<details class="toc-mobile"><summary>On this page</summary><ol><li><a href="#introduction">Introduction</a></li><li><a href="#binary">Binary Overview</a></li><li><a href="#behavior">Usage &amp; Behavior</a></li><li><a href="#detection">Detection Summary</a></li><li><a href="#conclusion">Conclusion</a></li></ol></details>
 
-        const { SocClock, Icon, Section, CodeBlock, Img: ImgBase , ThemeToggle, KeyTakeaways } = window.SocComponents;
-        const Img = (props) => <ImgBase base={IMG} {...props} />;
+<aside class="takeaways" aria-labelledby="kt"><p class="lbl" id="kt">Key takeaways</p><ul><li>GotoHTTP is a single signed binary that Defender blocks on download. It writes gotohttp.ini next to itself with the relay host, Computer ID and Access Code.</li><li>Run as administrator, it installs an auto-start SYSTEM service named TTXN GotoHTTP Agent (Event ID 7045) and gives the operator unattended access with no prompt to the victim.</li><li>Watch for DNS queries to *.gotohttp.com. Shortcut buttons spawn regedit, taskmgr or cmd as children of the binary, and SuperTerminal shows as cmd.exe running chcp.com 65001.</li><li>No session logs, chat history or file transfer events reach disk. Chat lives in memory only, so it is lost once the process ends.</li><li>File uploads can only be caught through the USN Journal or file integrity monitoring, which show temp files with random names renamed to the final filename.</li></ul></aside>
+<section id="introduction" aria-labelledby="introduction-h">
+<h2 id="introduction-h"><span class="num">01</span>Introduction</h2>
+<p>Hey everyone, Chicken0248 here. In this post, I&#x27;ll be sharing my research on investigating <strong>GotoHTTP</strong>, a cross-platform Remote Monitoring and Management (RMM) tool that, once deployed on a target endpoint, behaves very much like a Remote Access Trojan (RAT). The entire session can be controlled through a web browser, which makes it both operationally convenient for attackers and an interesting target for forensic investigation.</p><figure><img src="/assets/research/gotohttp-forensics-windows/img-01.png" alt="GotoHTTP website" loading="lazy"><figcaption>Figure 1: GotoHTTP website</figcaption></figure><p>To control a machine running a GotoHTTP instance, or to download its binary, you can visit <a href="https://gotohttp.com/" target="_blank" rel="noopener noreferrer">gotohttp.com</a> and use the web interface from there.</p><figure><img src="/assets/research/gotohttp-forensics-windows/img-02.png" alt="Downloading GotoHTTP agent/client" loading="lazy"><figcaption>Figure 2: Downloading GotoHTTP agent/client</figcaption></figure><p>The GotoHTTP client binary is available at <code>https://gotohttp.com/goto/download.12x</code>. It supports a wide range of platforms: Windows, Linux (both ARM and AMD64), macOS, Android, and even Raspberry Pi.</p><figure><img src="/assets/research/gotohttp-forensics-windows/img-03.png" alt="Defender blocked GotoHTTP download - 1" loading="lazy"><figcaption>Figure 3: Windows Defender blocked, 1</figcaption></figure><figure><img src="/assets/research/gotohttp-forensics-windows/img-04.png" alt="Defender blocked GotoHTTP download - 2" loading="lazy"><figcaption>Figure 4: Windows Defender blocked, 2</figcaption></figure><p>On Windows, Defender flags and blocks the binary immediately upon download. This is a bit unusual, Defender typically leaves other RMM tools like AnyDesk or TeamViewer alone. The aggressive detection likely reflects GotoHTTP&#x27;s track record in malicious campaigns. In most legitimate environments, remote support is handled via TeamViewer, AnyDesk, Quick Assist, or RDP, so there is very little reason for GotoHTTP to appear on a corporate endpoint.</p>
+</section>
 
-        const SubSection = ({ title, children }) => (
-            <div style={{display:'flex',flexDirection:'column',gap:'10px'}}>
-                <h3 className="res-subsection">{title}</h3>
-                {children}
-            </div>
-        );
+<section id="binary" aria-labelledby="binary-h">
+<h2 id="binary-h"><span class="num">02</span>Binary Overview</h2>
+<figure><img src="/assets/research/gotohttp-forensics-windows/img-05.png" alt="GotoHTTP Windows binary metadata" loading="lazy"><figcaption>Figure 5: GotoHTTP Windows binary metadata</figcaption></figure><figure><img src="/assets/research/gotohttp-forensics-windows/img-06.png" alt="GotoHTTP Windows binary digital signature" loading="lazy"><figcaption>Figure 6: GotoHTTP Windows binary digital signature</figcaption></figure><p>Once downloaded (with Defender exclusion or in a lab environment), the Windows binary is a <strong>self-contained standalone executable</strong>, no installer, no additional dependencies. It is digitally signed by <strong>&quot;Hefei Pingbo Network Technology Co. Ltd.&quot;</strong>, indicating Chinese origin. The GotoHTTP website contains Chinese text and references an ICP filing.</p><p>The original filename is <code>GotoHTTP.exe</code>, with both the Product Name and File Description fields set to &quot;GotoHTTP.&quot;</p>
+</section>
 
-        const Callout = ({ type = "info", children }) => {
-            const icons = { info: "Info", warning: "AlertTriangle", tip: "Lightbulb" };
-            const cols  = { info: 'var(--soc-cy)', warning: 'var(--soc-am)', tip: 'var(--soc-gn)' };
-            return (
-                <div className={`res-callout ${type}`}>
-                    <span className="res-callout-icon"><Icon name={icons[type]} className="w-4 h-4" style={{color:cols[type]}} /></span>
-                    <div>{children}</div>
-                </div>
-            );
-        };
+<section id="behavior" aria-labelledby="behavior-h">
+<h2 id="behavior-h"><span class="num">03</span>Usage &amp; Behavior</h2>
+<figure><img src="/assets/research/gotohttp-forensics-windows/img-07.png" alt="gotohttp.ini creation" loading="lazy"><figcaption>Figure 7: gotohttp.ini creation in the same directory as the binary</figcaption></figure><figure><img src="/assets/research/gotohttp-forensics-windows/img-08.png" alt="Content of gotohttp.ini" loading="lazy"><figcaption>Figure 8: Content of gotohttp.ini, sf, host, name (Computer ID), tmp (Access Code)</figcaption></figure><p>GotoHTTP is designed to run as Administrator. On first launch, the binary contacts the relay server to retrieve a <strong>Computer ID</strong> (9-digit code) and an <strong>Access Code</strong> (4-digit code). It then creates a configuration file, <code>gotohttp.ini</code>, in the same directory as the binary. This file contains four fields: <code>sf</code> (purpose unclear, likely a session or fingerprint value), <code>host</code> (the relay server, the observed subdomain was <code>hk</code>, suggesting a Hong Kong relay), <code>name</code> (the Computer ID), and <code>tmp</code> (the Access Code).</p><figure><img src="/assets/research/gotohttp-forensics-windows/img-09.png" alt="Type Computer ID and Access Code in GotoHTTP website to start control" loading="lazy"><figcaption>Figure 9: Enter Computer ID and Access Code on the GotoHTTP website to start control</figcaption></figure><p>To connect to a running GotoHTTP instance, the operator navigates to the GotoHTTP website, enters the Computer ID and Access Code, and clicks <strong>&quot;Start Control&quot;</strong>, gaining full administrator-level remote access. No prompt or consent is required on the victim&#x27;s side.</p><p>Before diving into what happens over an active session, let&#x27;s first look at what the binary does immediately after launch.</p><figure><img src="/assets/research/gotohttp-forensics-windows/img-10.png" alt="Sysmon Event ID 1 reveals command line argument of GotoHTTP binary" loading="lazy"><figcaption>Figure 10: Sysmon Event ID 1, command line argument of the GotoHTTP binary</figcaption></figure><figure><img src="/assets/research/gotohttp-forensics-windows/img-11.png" alt="System Event ID 7045 shows service creation" loading="lazy"><figcaption>Figure 11: System Event ID 7045, Windows service creation for &#x27;TTXN GotoHTTP Agent&#x27;</figcaption></figure><p>When executed with administrator privileges, GotoHTTP escalates to <strong>SYSTEM</strong> and relaunches itself with the <code>server</code> argument. This creates a Windows service named <strong>&quot;TTXN GotoHTTP Agent&quot;</strong> with an auto-start configuration, running as SYSTEM on every boot without any user interaction. This service creation event is a key forensic indicator, alongside the <code>gotohttp.ini</code> file creation.</p><figure><img src="/assets/research/gotohttp-forensics-windows/img-12.png" alt="DNS request to *.gotohttp.com" loading="lazy"><figcaption>Figure 12: DNS request to *.gotohttp.com</figcaption></figure><figure><img src="/assets/research/gotohttp-forensics-windows/img-13.png" alt="Another DNS request to *.gotohttp.com" loading="lazy"><figcaption>Figure 13: Additional DNS request to *.gotohttp.com</figcaption></figure><p>From a network perspective, the most reliable indicator is DNS queries to <code>*.gotohttp.com</code>. Since GotoHTTP is entirely browser-controlled via an HTTP relay, these queries will be present whenever the agent is running or being actively controlled.</p><figure><img src="/assets/research/gotohttp-forensics-windows/img-14.png" alt="Start control from browser, shortcut panel on right side" loading="lazy"><figcaption>Figure 14: Active session, browser control panel with one-click shortcuts</figcaption></figure><p>Once connected, there is no prompt or notification on the victim&#x27;s side, this is unattended access by design, with full administrator privileges. On the controller&#x27;s browser panel, a suite of one-click shortcuts is available:</p><ul><li>Open Start Menu</li><li>Go to Desktop</li><li>Open File Explorer</li><li>Open Run Dialog</li><li>Open Command Prompt</li><li>Open Registry Editor (<code>regedit</code>)</li><li>Open Task Manager</li><li>Open Control Panel</li><li>Open Device Manager</li><li>Open SuperTerminal (covered below)</li></ul><figure><img src="/assets/research/gotohttp-forensics-windows/img-15.png" alt="Super Terminal" loading="lazy"><figcaption>Figure 15: SuperTerminal, server-side command execution, no visible window on victim&#x27;s screen</figcaption></figure><p>The <strong>SuperTerminal</strong> solves the window visibility problem. Opening a regular Command Prompt through screen sharing would be visible to the victim. The SuperTerminal renders entirely on the controller&#x27;s side, executing commands on the victim machine and returning output without any visible window appearing on the client end.</p><figure><img src="/assets/research/gotohttp-forensics-windows/img-16.png" alt="More advanced GotoHTTP capabilities" loading="lazy"><figcaption>Figure 16: Additional built-in capabilities, audio capture, screenshots, file transfer, video chat, messaging</figcaption></figure><p>Beyond screen sharing and the SuperTerminal, GotoHTTP includes built-in capabilities that put it firmly in RAT territory: <strong>audio capture, screenshots, file transfer, video chat</strong>, and the ability to send messages directly to the victim&#x27;s screen.</p><figure><img src="/assets/research/gotohttp-forensics-windows/img-17.png" alt="Sending message from browser controller to client" loading="lazy"><figcaption>Figure 17: Sending a message from the controller&#x27;s browser to the client machine</figcaption></figure><figure><img src="/assets/research/gotohttp-forensics-windows/img-18.png" alt="Message box displayed on client" loading="lazy"><figcaption>Figure 18: Message box displayed on the client&#x27;s screen</figcaption></figure><p>The built-in chat feature is illustrated above. Notably, no artifacts from this interaction are written to disk on the client side, the entire chat history lives in memory only.</p><figure><img src="/assets/research/gotohttp-forensics-windows/img-19.png" alt="Process Monitor showing process tree" loading="lazy"><figcaption>Figure 19: Process Monitor, system utilities spawned as direct child processes of GotoHTTP binary</figcaption></figure><p>If Sysmon or Security Event 4688 (with command-line auditing enabled) is deployed, every shortcut button click leaves a trace, the associated executable is spawned as a direct child process of the GotoHTTP binary. The SuperTerminal specifically produces <code>cmd.exe</code> with <code>chcp.com 65001</code> as a child, which is a reliable behavioral indicator that the feature was used.</p><figure><img src="/assets/research/gotohttp-forensics-windows/img-20.png" alt="File transfer UI" loading="lazy"><figcaption>Figure 20: File transfer, full read/write access via browser-based UI</figcaption></figure><p>For file transfer, the operator has full read/write access to the victim&#x27;s filesystem, download, upload, create, rename, and delete, through a clean browser-based UI.</p><figure><img src="/assets/research/gotohttp-forensics-windows/img-21.png" alt="File transfer showing unique ID before renaming to original name" loading="lazy"><figcaption>Figure 21: Uploaded files written with a random unique name first, then renamed to the intended filename on completion</figcaption></figure><p>GotoHTTP generates no dedicated log entries or Windows events for file transfer operations. The only reliable ways to catch file activity are the <strong>USN Journal</strong> or a <strong>File Integrity Monitoring (FIM)</strong> solution. One useful behavioral pattern: uploaded files are initially written with the correct extension but a random unique filename, then renamed to the intended name only after the transfer completes. This two-step write-then-rename sequence can be correlated through USN Journal records or FIM alerts.</p><figure><img src="/assets/research/gotohttp-forensics-windows/img-22.png" alt="All file transfers visible in client message box during connection" loading="lazy"><figcaption>Figure 22: File transfers visible in the chat panel while GotoHTTP is running, no disk persistence</figcaption></figure><p>If GotoHTTP is still running at investigation time, file transfers are visible in the chat panel. However, no chat history is persisted to disk, once the process is terminated, that evidence is gone permanently.</p><figure><img src="/assets/research/gotohttp-forensics-windows/img-23.png" alt="Warning box displayed after clicking exit on GotoHTTP client" loading="lazy"><figcaption>Figure 23: Exit warning, keeping GotoHTTP running enables auto-start on next boot</figcaption></figure><figure><img src="/assets/research/gotohttp-forensics-windows/img-24.png" alt="GotoHTTP web message confirming unattended mode" loading="lazy"><figcaption>Figure 24: GotoHTTP web panel confirms it always operates in unattended mode</figcaption></figure><p>When the operator closes the GotoHTTP window, a popup warns that keeping the application running will auto-start it on the next boot, while closing it removes that persistence, though the service entry remains.</p>
+</section>
 
-        const Table = ({ headers, rows }) => (
-            <div className="res-table-wrap">
-                <table className="res-table">
-                    <thead><tr>{headers.map((h, i) => <th key={i}>{h}</th>)}</tr></thead>
-                    <tbody>{rows.map((row, i) => (
-                        <tr key={i}>{row.map((cell, j) => <td key={j} dangerouslySetInnerHTML={{ __html: cell }}></td>)}</tr>
-                    ))}</tbody>
-                </table>
-            </div>
-        );
+<section id="detection" aria-labelledby="detection-h">
+<h2 id="detection-h"><span class="num">04</span>Detection Summary</h2>
+<div class="callout callout-warn"><b>Caveat</b><p>GotoHTTP&#x27;s artifact footprint is minimal by design, no session logs, no chat history on disk, no file transfer events in standard Windows logs. Detection relies on telemetry quality.</p></div><p>Consolidated indicators and detection opportunities for GotoHTTP abuse on Windows endpoints:</p><ul><li><strong><code>gotohttp.ini</code> creation</strong> in the same directory as the GotoHTTP binary, contains relay host, Computer ID, and Access Code</li><li><strong>DNS queries and connections to <code>*.gotohttp.com</code></strong>, detectable via DNS logging, firewall logs, or network monitoring</li><li><strong>Windows service creation, &quot;TTXN GotoHTTP Agent&quot;</strong>, auto-start, SYSTEM context (Event ID 7045)</li><li><strong>Child process anomalies</strong>, system utilities (<code>regedit.exe</code>, <code>taskmgr.exe</code>, <code>cmd.exe</code>, etc.) spawned as children of the GotoHTTP binary (Sysmon Event ID 1 / Security Event 4688 with command-line logging)</li><li><strong>SuperTerminal indicator</strong>, <code>cmd.exe</code> spawning <code>chcp.com 65001</code> as a child of GotoHTTP</li><li><strong>USN Journal or FIM alerts</strong>, random-named temp files appearing then being renamed to their final filename, indicating an in-progress file upload via the transfer module</li></ul>
+</section>
 
-        const B = ({ children }) => <strong>{children}</strong>;
-        const C = ({ children }) => <code className="res-c">{children}</code>;
-
-        const IMG = '/assets/research/' + window.location.pathname.split('/').filter(p => p && p !== 'index.html').pop();
-
-        const App = () => {
-            const tocItems = [
-                { id: 'introduction',  label: 'Introduction',       icon: 'BookOpen'   },
-                { id: 'binary',        label: 'Binary Overview',    icon: 'FileCode'   },
-                { id: 'behavior',      label: 'Usage & Behavior',   icon: 'Monitor'    },
-                { id: 'detection',     label: 'Detection Summary',  icon: 'Shield'     },
-                { id: 'conclusion',    label: 'Conclusion',         icon: 'CheckCircle'},
-            ];
-
-            return (
-                <div style={{background:'var(--soc-bg)',minHeight:'100vh'}}>
-                    <nav className="soc-tb" aria-label="Site navigation">
-                        <div className="soc-tb-row">
-                            <a href="/" className="soc-live" style={{textDecoration:"none",color:"inherit"}}>UPLINK</a>
-                            <div className="soc-crumb hidden md:flex">
-                                <a href="/" style={{color:'var(--soc-ink3)',textDecoration:'none'}}>SOC</a>
-                                <span>/</span>
-                                <a href="/" style={{color:'var(--soc-ink3)',textDecoration:'none'}}>OPERATOR.PROFILE</a>
-                                <span>/</span>
-                                <a href="/research/index.html" style={{color:'var(--soc-ink3)',textDecoration:'none'}}>RESEARCH</a>
-                                <span>/</span>
-                                <b>GOTOHTTP.FORENSICS.WINDOWS</b>
-                            </div>
-                            <div style={{flex:1}} />
-                            <span className="sev cyan hidden md:inline-flex"><span className="dot"></span>TLP:CLEAR</span>
-                            <span className="sev cyan hidden md:inline-flex"><span className="dot"></span>DIGITAL FORENSICS</span>
-                            <span className="hidden md:block"><SocClock /></span><ThemeToggle />
-                        </div>
-                    </nav>
-
-                    <main id="main-content" className="soc-article animate-fadeIn">
-
-                        <div className="res-cover">
-                            <img src={`${IMG}/cover.png`} alt="Investigating GotoHTTP on Windows: Behavior, Forensic Artifacts &amp; Detection" />
-                            <div className="res-cover-overlay" />
-                            <div className="res-cover-content">
-                                <h1 className="res-cover-title">Investigating GotoHTTP on Windows: Behavior, Forensic Artifacts &amp; Detection</h1>
-                                <div className="res-cover-badges">
-                                    <span className="sev cyan"><span className="dot"></span>April 15, 2026</span>
-                                    <span className="sev cyan"><span className="dot"></span>Digital Forensics</span>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div className="res-meta-grid">
-                            <div><div className="res-meta-lbl">Author</div><div className="res-meta-val">Chicken0248</div></div>
-                            <div><div className="res-meta-lbl">Published</div><div className="res-meta-val">April 15, 2026</div></div>
-                            <div><div className="res-meta-lbl">Category</div><div className="res-meta-val" style={{color:'var(--soc-cy)'}}>Digital Forensics</div></div>
-                        </div>
-
-                        {/* Key takeaways (TL;DR fallback from listing JSON; pass items={[...]} for real takeaways) */}
-                        <KeyTakeaways items={[
-                            'GotoHTTP is a single signed binary that Defender blocks on download. It writes gotohttp.ini next to itself with the relay host, Computer ID and Access Code.',
-                            'Run as administrator, it installs an auto-start SYSTEM service named TTXN GotoHTTP Agent (Event ID 7045) and gives the operator unattended access with no prompt to the victim.',
-                            'Watch for DNS queries to *.gotohttp.com. Shortcut buttons spawn regedit, taskmgr or cmd as children of the binary, and SuperTerminal shows as cmd.exe running chcp.com 65001.',
-                            'No session logs, chat history or file transfer events reach disk. Chat lives in memory only, so it is lost once the process ends.',
-                            'File uploads can only be caught through the USN Journal or file integrity monitoring, which show temp files with random names renamed to the final filename.',
-                        ]} />
-
-                        <div className="res-toc" style={{marginTop:'20px',marginBottom:'24px'}}>
-                            <div className="res-toc-title">// TABLE OF CONTENTS</div>
-                            <div className="res-toc-grid">
-                                {tocItems.map((item, i) => (
-                                    <a key={item.id} href={`#${item.id}`} className="res-toc-item">
-                                        <span className="res-toc-num">{String(i+1).padStart(2,'0')}.</span>
-                                        <Icon name={item.icon} className="w-3.5 h-3.5" style={{color:'var(--soc-ink4)',flexShrink:0}} />
-                                        <span>{item.label}</span>
-                                    </a>
-                                ))}
-                            </div>
-                        </div>
-
-                        {/* ═══ INTRODUCTION ═══ */}
-                                                <Section id="introduction" title="Introduction" icon="BookOpen">
-                                                    <p className="text-gray-700 leading-relaxed">
-                                                        Hey everyone, Chicken0248 here. In this post, I'll be sharing my research on investigating <B>GotoHTTP</B>, a cross-platform Remote Monitoring and Management (RMM) tool that, once deployed on a target endpoint, behaves very much like a Remote Access Trojan (RAT). The entire session can be controlled through a web browser, which makes it both operationally convenient for attackers and an interesting target for forensic investigation.
-                                                    </p>
-                                                    <Img src="img-01.png" alt="GotoHTTP website" caption="Figure 1: GotoHTTP website" />
-                                                    <p className="text-gray-700 leading-relaxed">
-                                                        To control a machine running a GotoHTTP instance, or to download its binary, you can visit <a href="https://gotohttp.com/" target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:underline">gotohttp.com</a> and use the web interface from there.
-                                                    </p>
-                                                    <Img src="img-02.png" alt="Downloading GotoHTTP agent/client" caption="Figure 2: Downloading GotoHTTP agent/client" />
-                                                    <p className="text-gray-700 leading-relaxed">
-                                                        The GotoHTTP client binary is available at <C>https://gotohttp.com/goto/download.12x</C>. It supports a wide range of platforms: Windows, Linux (both ARM and AMD64), macOS, Android, and even Raspberry Pi.
-                                                    </p>
-                                                    <Img src="img-03.png" alt="Defender blocked GotoHTTP download - 1" caption="Figure 3: Windows Defender blocked, 1" />
-                                                    <Img src="img-04.png" alt="Defender blocked GotoHTTP download - 2" caption="Figure 4: Windows Defender blocked, 2" />
-                                                    <p className="text-gray-700 leading-relaxed">
-                                                        On Windows, Defender flags and blocks the binary immediately upon download. This is a bit unusual, Defender typically leaves other RMM tools like AnyDesk or TeamViewer alone. The aggressive detection likely reflects GotoHTTP's track record in malicious campaigns. In most legitimate environments, remote support is handled via TeamViewer, AnyDesk, Quick Assist, or RDP, so there is very little reason for GotoHTTP to appear on a corporate endpoint.
-                                                    </p>
-                                                </Section>
-                        
-                                                {/* ═══ BINARY OVERVIEW ═══ */}
-                                                <Section id="binary" title="Binary Overview" icon="FileCode">
-                                                    <Img src="img-05.png" alt="GotoHTTP Windows binary metadata" caption="Figure 5: GotoHTTP Windows binary metadata" />
-                                                    <Img src="img-06.png" alt="GotoHTTP Windows binary digital signature" caption="Figure 6: GotoHTTP Windows binary digital signature" />
-                                                    <p className="text-gray-700 leading-relaxed">
-                                                        Once downloaded (with Defender exclusion or in a lab environment), the Windows binary is a <B>self-contained standalone executable</B>, no installer, no additional dependencies. It is digitally signed by <B>"Hefei Pingbo Network Technology Co. Ltd."</B>, indicating Chinese origin. The GotoHTTP website contains Chinese text and references an ICP filing.
-                                                    </p>
-                                                    <p className="text-gray-700 leading-relaxed">
-                                                        The original filename is <C>GotoHTTP.exe</C>, with both the Product Name and File Description fields set to "GotoHTTP."
-                                                    </p>
-                                                </Section>
-                        
-                                                {/* ═══ USAGE & BEHAVIOR ═══ */}
-                                                <Section id="behavior" title="Usage & Behavior" icon="Monitor">
-                                                    <Img src="img-07.png" alt="gotohttp.ini creation" caption="Figure 7: gotohttp.ini creation in the same directory as the binary" />
-                                                    <Img src="img-08.png" alt="Content of gotohttp.ini" caption="Figure 8: Content of gotohttp.ini, sf, host, name (Computer ID), tmp (Access Code)" />
-                                                    <p className="text-gray-700 leading-relaxed">
-                                                        GotoHTTP is designed to run as Administrator. On first launch, the binary contacts the relay server to retrieve a <B>Computer ID</B> (9-digit code) and an <B>Access Code</B> (4-digit code). It then creates a configuration file, <C>gotohttp.ini</C>, in the same directory as the binary. This file contains four fields: <C>sf</C> (purpose unclear, likely a session or fingerprint value), <C>host</C> (the relay server, the observed subdomain was <C>hk</C>, suggesting a Hong Kong relay), <C>name</C> (the Computer ID), and <C>tmp</C> (the Access Code).
-                                                    </p>
-                                                    <Img src="img-09.png" alt="Type Computer ID and Access Code in GotoHTTP website to start control" caption="Figure 9: Enter Computer ID and Access Code on the GotoHTTP website to start control" />
-                                                    <p className="text-gray-700 leading-relaxed">
-                                                        To connect to a running GotoHTTP instance, the operator navigates to the GotoHTTP website, enters the Computer ID and Access Code, and clicks <B>"Start Control"</B>, gaining full administrator-level remote access. No prompt or consent is required on the victim's side.
-                                                    </p>
-                                                    <p className="text-gray-700 leading-relaxed">
-                                                        Before diving into what happens over an active session, let's first look at what the binary does immediately after launch.
-                                                    </p>
-                                                    <Img src="img-10.png" alt="Sysmon Event ID 1 reveals command line argument of GotoHTTP binary" caption="Figure 10: Sysmon Event ID 1, command line argument of the GotoHTTP binary" />
-                                                    <Img src="img-11.png" alt="System Event ID 7045 shows service creation" caption="Figure 11: System Event ID 7045, Windows service creation for 'TTXN GotoHTTP Agent'" />
-                                                    <p className="text-gray-700 leading-relaxed">
-                                                        When executed with administrator privileges, GotoHTTP escalates to <B>SYSTEM</B> and relaunches itself with the <C>server</C> argument. This creates a Windows service named <B>"TTXN GotoHTTP Agent"</B> with an auto-start configuration, running as SYSTEM on every boot without any user interaction. This service creation event is a key forensic indicator, alongside the <C>gotohttp.ini</C> file creation.
-                                                    </p>
-                                                    <Img src="img-12.png" alt="DNS request to *.gotohttp.com" caption="Figure 12: DNS request to *.gotohttp.com" />
-                                                    <Img src="img-13.png" alt="Another DNS request to *.gotohttp.com" caption="Figure 13: Additional DNS request to *.gotohttp.com" />
-                                                    <p className="text-gray-700 leading-relaxed">
-                                                        From a network perspective, the most reliable indicator is DNS queries to <C>*.gotohttp.com</C>. Since GotoHTTP is entirely browser-controlled via an HTTP relay, these queries will be present whenever the agent is running or being actively controlled.
-                                                    </p>
-                                                    <Img src="img-14.png" alt="Start control from browser, shortcut panel on right side" caption="Figure 14: Active session, browser control panel with one-click shortcuts" />
-                                                    <p className="text-gray-700 leading-relaxed">
-                                                        Once connected, there is no prompt or notification on the victim's side, this is unattended access by design, with full administrator privileges. On the controller's browser panel, a suite of one-click shortcuts is available:
-                                                    </p>
-                                                    <ul className="list-disc list-outside ml-5 space-y-1 text-gray-700">
-                                                        <li>Open Start Menu</li>
-                                                        <li>Go to Desktop</li>
-                                                        <li>Open File Explorer</li>
-                                                        <li>Open Run Dialog</li>
-                                                        <li>Open Command Prompt</li>
-                                                        <li>Open Registry Editor (<C>regedit</C>)</li>
-                                                        <li>Open Task Manager</li>
-                                                        <li>Open Control Panel</li>
-                                                        <li>Open Device Manager</li>
-                                                        <li>Open SuperTerminal (covered below)</li>
-                                                    </ul>
-                                                    <Img src="img-15.png" alt="Super Terminal" caption="Figure 15: SuperTerminal, server-side command execution, no visible window on victim's screen" />
-                                                    <p className="text-gray-700 leading-relaxed">
-                                                        The <B>SuperTerminal</B> solves the window visibility problem. Opening a regular Command Prompt through screen sharing would be visible to the victim. The SuperTerminal renders entirely on the controller's side, executing commands on the victim machine and returning output without any visible window appearing on the client end.
-                                                    </p>
-                                                    <Img src="img-16.png" alt="More advanced GotoHTTP capabilities" caption="Figure 16: Additional built-in capabilities, audio capture, screenshots, file transfer, video chat, messaging" />
-                                                    <p className="text-gray-700 leading-relaxed">
-                                                        Beyond screen sharing and the SuperTerminal, GotoHTTP includes built-in capabilities that put it firmly in RAT territory: <B>audio capture, screenshots, file transfer, video chat</B>, and the ability to send messages directly to the victim's screen.
-                                                    </p>
-                                                    <Img src="img-17.png" alt="Sending message from browser controller to client" caption="Figure 17: Sending a message from the controller's browser to the client machine" />
-                                                    <Img src="img-18.png" alt="Message box displayed on client" caption="Figure 18: Message box displayed on the client's screen" />
-                                                    <p className="text-gray-700 leading-relaxed">
-                                                        The built-in chat feature is illustrated above. Notably, no artifacts from this interaction are written to disk on the client side, the entire chat history lives in memory only.
-                                                    </p>
-                                                    <Img src="img-19.png" alt="Process Monitor showing process tree" caption="Figure 19: Process Monitor, system utilities spawned as direct child processes of GotoHTTP binary" />
-                                                    <p className="text-gray-700 leading-relaxed">
-                                                        If Sysmon or Security Event 4688 (with command-line auditing enabled) is deployed, every shortcut button click leaves a trace, the associated executable is spawned as a direct child process of the GotoHTTP binary. The SuperTerminal specifically produces <C>cmd.exe</C> with <C>chcp.com 65001</C> as a child, which is a reliable behavioral indicator that the feature was used.
-                                                    </p>
-                                                    <Img src="img-20.png" alt="File transfer UI" caption="Figure 20: File transfer, full read/write access via browser-based UI" />
-                                                    <p className="text-gray-700 leading-relaxed">
-                                                        For file transfer, the operator has full read/write access to the victim's filesystem, download, upload, create, rename, and delete, through a clean browser-based UI.
-                                                    </p>
-                                                    <Img src="img-21.png" alt="File transfer showing unique ID before renaming to original name" caption="Figure 21: Uploaded files written with a random unique name first, then renamed to the intended filename on completion" />
-                                                    <p className="text-gray-700 leading-relaxed">
-                                                        GotoHTTP generates no dedicated log entries or Windows events for file transfer operations. The only reliable ways to catch file activity are the <B>USN Journal</B> or a <B>File Integrity Monitoring (FIM)</B> solution. One useful behavioral pattern: uploaded files are initially written with the correct extension but a random unique filename, then renamed to the intended name only after the transfer completes. This two-step write-then-rename sequence can be correlated through USN Journal records or FIM alerts.
-                                                    </p>
-                                                    <Img src="img-22.png" alt="All file transfers visible in client message box during connection" caption="Figure 22: File transfers visible in the chat panel while GotoHTTP is running, no disk persistence" />
-                                                    <p className="text-gray-700 leading-relaxed">
-                                                        If GotoHTTP is still running at investigation time, file transfers are visible in the chat panel. However, no chat history is persisted to disk, once the process is terminated, that evidence is gone permanently.
-                                                    </p>
-                                                    <Img src="img-23.png" alt="Warning box displayed after clicking exit on GotoHTTP client" caption="Figure 23: Exit warning, keeping GotoHTTP running enables auto-start on next boot" />
-                                                    <Img src="img-24.png" alt="GotoHTTP web message confirming unattended mode" caption="Figure 24: GotoHTTP web panel confirms it always operates in unattended mode" />
-                                                    <p className="text-gray-700 leading-relaxed">
-                                                        When the operator closes the GotoHTTP window, a popup warns that keeping the application running will auto-start it on the next boot, while closing it removes that persistence, though the service entry remains.
-                                                    </p>
-                                                </Section>
-                        
-                                                {/* ═══ DETECTION SUMMARY ═══ */}
-                                                <Section id="detection" title="Detection Summary" icon="Shield">
-                                                    <Callout type="warning">
-                                                        <p>GotoHTTP's artifact footprint is minimal by design, no session logs, no chat history on disk, no file transfer events in standard Windows logs. Detection relies on telemetry quality.</p>
-                                                    </Callout>
-                                                    <p className="text-gray-700 leading-relaxed">Consolidated indicators and detection opportunities for GotoHTTP abuse on Windows endpoints:</p>
-                                                    <ul className="list-disc list-outside ml-5 space-y-2 text-gray-700">
-                                                        <li><B><C>gotohttp.ini</C> creation</B> in the same directory as the GotoHTTP binary, contains relay host, Computer ID, and Access Code</li>
-                                                        <li><B>DNS queries and connections to <C>*.gotohttp.com</C></B>, detectable via DNS logging, firewall logs, or network monitoring</li>
-                                                        <li><B>Windows service creation, "TTXN GotoHTTP Agent"</B>, auto-start, SYSTEM context (Event ID 7045)</li>
-                                                        <li><B>Child process anomalies</B>, system utilities (<C>regedit.exe</C>, <C>taskmgr.exe</C>, <C>cmd.exe</C>, etc.) spawned as children of the GotoHTTP binary (Sysmon Event ID 1 / Security Event 4688 with command-line logging)</li>
-                                                        <li><B>SuperTerminal indicator</B>, <C>cmd.exe</C> spawning <C>chcp.com 65001</C> as a child of GotoHTTP</li>
-                                                        <li><B>USN Journal or FIM alerts</B>, random-named temp files appearing then being renamed to their final filename, indicating an in-progress file upload via the transfer module</li>
-                                                    </ul>
-                                                </Section>
-                        
-                                                {/* ═══ CONCLUSION ═══ */}
-                                                <Section id="conclusion" title="Conclusion" icon="CheckCircle">
-                                                    <p className="text-gray-700 leading-relaxed">
-                                                        GotoHTTP is a lean, capable, and dangerously easy-to-deploy RMM tool that blurs the line between legitimate remote support software and a fully-featured RAT. Its broker-relay architecture, unattended access model, SYSTEM-level persistence via service installation, and built-in SuperTerminal make it attractive for threat actors who want to avoid deploying custom malware.
-                                                    </p>
-                                                    <p className="text-gray-700 leading-relaxed">
-                                                        From a defensive standpoint, the artifact footprint is minimal by design, no session logs, no chat history on disk, no file transfer events in standard Windows logs. Detection relies almost entirely on getting your telemetry right: DNS visibility, service creation monitoring, and process tree analysis via Sysmon. If you're not collecting those, GotoHTTP can operate with very little noise.
-                                                    </p>
-                                                    <p className="text-gray-700 leading-relaxed">
-                                                        Know your environment, baseline your RMM tool usage, and flag anything that doesn't belong.
-                                                    </p>
-                                                    <p className="text-gray-700 leading-relaxed">
-                                                        Thanks for reading, see you on the next one. peace! ✌️
-                                                    </p>
-                                                </Section>
-
-                        <div className="soc-ft">
-                            <a href="/research/index.html" style={{color:'var(--soc-ink4)',textDecoration:'none'}}>← ALL RESEARCH</a>
-                            <span style={{margin:'0 12px'}}>|</span>
-                            <a href="#" style={{color:'var(--soc-ink4)',textDecoration:'none'}}>↑ BACK TO TOP</a>
-                        </div>
-                    </main>
-                </div>
-            );
-        };
-
-        ReactDOM.createRoot(document.getElementById('root')).render(<App />);
-    </script>
+<section id="conclusion" aria-labelledby="conclusion-h">
+<h2 id="conclusion-h"><span class="num">05</span>Conclusion</h2>
+<p>GotoHTTP is a lean, capable, and dangerously easy-to-deploy RMM tool that blurs the line between legitimate remote support software and a fully-featured RAT. Its broker-relay architecture, unattended access model, SYSTEM-level persistence via service installation, and built-in SuperTerminal make it attractive for threat actors who want to avoid deploying custom malware.</p><p>From a defensive standpoint, the artifact footprint is minimal by design, no session logs, no chat history on disk, no file transfer events in standard Windows logs. Detection relies almost entirely on getting your telemetry right: DNS visibility, service creation monitoring, and process tree analysis via Sysmon. If you&#x27;re not collecting those, GotoHTTP can operate with very little noise.</p><p>Know your environment, baseline your RMM tool usage, and flag anything that doesn&#x27;t belong.</p><p>Thanks for reading, see you on the next one. peace! ✌️</p>
+</section>
+<div class="art-foot"><a class="link-ink" href="/research/index.html">← All research</a><a class="link-ink" href="#main">↑ Back to top</a></div>
+<nav class="pager" aria-label="More research"><a class="prev" href="/research/chrome-remote-desktop-forensics/index.html"><small>← Older</small><b>Chrome Remote Desktop RMM Investigation (Windows)</b></a><a class="next" href="/research/download-interrupt-reason-41/index.html"><small>Newer →</small><b>Browser Can Lie to You (Sometimes): An Odd Finding About Download Interrupt Reason 41</b></a></nav>
+<div class="author"><img src="/assets/img/face.jpg" alt="" width="56" height="56"><div><b>Warawut Manosong (Chicken0248)</b><p>DFIR analyst, blue team operator and threat hunter.</p></div></div>
+    </article>
+    <aside><nav class="toc" aria-label="On this page"><p class="toc-label">ON THIS PAGE</p><ol><li><a href="#introduction"><span>01</span>Introduction</a></li><li><a href="#binary"><span>02</span>Binary Overview</a></li><li><a href="#behavior"><span>03</span>Usage &amp; Behavior</a></li><li><a href="#detection"><span>04</span>Detection Summary</a></li><li><a href="#conclusion"><span>05</span>Conclusion</a></li></ol></nav></aside>
+  </div>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <span>Built by Warawut Manosong</span>
+    <a href="mailto:mr.warawut@chicken0248.fyi">mr.warawut@chicken0248.fyi</a>
+  </div>
+</footer>
 </body>
 </html>

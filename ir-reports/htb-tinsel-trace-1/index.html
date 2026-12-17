@@ -1,35 +1,24 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Operation Tinsel Trace I: IR Report | Chicken0248</title>
-    <meta name="description" content="A comprehensive incident response report investigating a 16-day multi-phase intrusion: insider-assisted binary exfiltration, cloud credential abuse, ZeroLogon domain compromise, and ransomware deployment." />
-    <meta property="og:type" content="article" />
-    <meta property="og:site_name" content="Chicken0248" />
-    <meta property="og:url" content="https://chicken0248.fyi/ir-reports/htb-tinsel-trace-1/" />
-    <meta property="og:title" content="Operation Tinsel Trace I: IR Report | Chicken0248" />
-    <meta property="og:description" content="A comprehensive incident response report investigating a 16-day multi-phase intrusion: insider-assisted binary exfiltration, cloud credential abuse, ZeroLogon domain compromise, and ransomware deployment." />
-    <meta property="og:image" content="https://chicken0248.fyi/assets/labs/htb-tinsel-trace-1.jpg" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:site" content="@Chicken_0248" />
-    <meta name="twitter:title" content="Operation Tinsel Trace I: IR Report | Chicken0248" />
-    <meta name="twitter:description" content="A comprehensive incident response report investigating a 16-day multi-phase intrusion: insider-assisted binary exfiltration, cloud credential abuse, ZeroLogon domain compromise, and ransomware deployment." />
-    <meta name="twitter:image" content="https://chicken0248.fyi/assets/labs/htb-tinsel-trace-1.jpg" />
-    <link rel="canonical" href="https://chicken0248.fyi/ir-reports/htb-tinsel-trace-1/" />
-    <link rel="icon" href="/chicken0248.png" type="image/png">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
-    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
-    <script src="https://unpkg.com/@babel/standalone@7.29.2/babel.min.js"></script>
-    <script src="https://unpkg.com/lucide@1.14.0/dist/umd/lucide.min.js"></script>
-    <link rel="stylesheet" href="/themes/soc.css">
-    <script src="/themes/soc-theme.js"></script>
-    <script src="/themes/soc-nav.js"></script>
-    <script src="/themes/soc-components.js"></script>
-    <script type="application/ld+json">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Operation Tinsel Trace I — IR Report · Chicken0248</title>
+<meta name="description" content="Hack The Box — Festive Sherlocks 2023.">
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="Chicken0248" />
+<meta property="og:url" content="https://chicken0248.fyi/ir-reports/htb-tinsel-trace-1/" />
+<meta property="og:title" content="Operation Tinsel Trace I: IR Report | Chicken0248" />
+<meta property="og:description" content="A comprehensive incident response report investigating a 16-day multi-phase intrusion: insider-assisted binary exfiltration, cloud credential abuse, ZeroLogon domain compromise, and ransomware deployment." />
+<meta property="og:image" content="https://chicken0248.fyi/assets/labs/htb-tinsel-trace-1.jpg" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:site" content="@Chicken_0248" />
+<meta name="twitter:title" content="Operation Tinsel Trace I: IR Report | Chicken0248" />
+<meta name="twitter:description" content="A comprehensive incident response report investigating a 16-day multi-phase intrusion: insider-assisted binary exfiltration, cloud credential abuse, ZeroLogon domain compromise, and ransomware deployment." />
+<meta name="twitter:image" content="https://chicken0248.fyi/assets/labs/htb-tinsel-trace-1.jpg" />
+<link rel="canonical" href="https://chicken0248.fyi/ir-reports/htb-tinsel-trace-1/" />
+<link rel="icon" href="/chicken0248.png" type="image/png">
+<script type="application/ld+json">
     {
       "@context": "https://schema.org",
       "@type": "BlogPosting",
@@ -55,509 +44,90 @@
       "dateModified": "2026-04-07"
     }
     </script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500;700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/site.css">
+<script src="/assets/js/site.js" defer></script>
 </head>
 <body>
-    <a href="#main-content" class="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-[100] focus:bg-white focus:px-4 focus:py-2 focus:rounded-lg focus:shadow-lg focus:text-blue-600 focus:font-semibold">Skip to content</a>
-    <noscript>
-        <style>body{font-family:system-ui,sans-serif;display:flex;align-items:center;justify-content:center;min-height:100vh;margin:0}</style>
-        <div style="text-align:center;padding:2rem"><h1>JavaScript required</h1><p>This site requires JavaScript to display content.</p><a href="https://chicken0248.fyi">chicken0248.fyi</a></div>
-    </noscript>
-    <div id="root"></div>
+<a class="skip" href="#main">Skip to content</a>
+<div class="progress" aria-hidden="true"></div>
+<header class="dark hero-band">
+  <div class="glow glow-article" aria-hidden="true"></div>
+  <div class="wrap">
+    <header class="site-header">
+      <a class="brand" href="/">Chicken0248<span>.</span></a>
+      <div class="header-right">
+        <nav class="navlinks" aria-label="Main"><a href="/reports/index.html" aria-current="page">Reports</a><a href="/research/index.html">Research</a><a href="/reviews/index.html">Reviews</a><a href="/#labs">Labs</a><a href="/#certifications">Certifications</a></nav>
+        <a class="btn btn-ink" href="mailto:mr.warawut@chicken0248.fyi">Contact</a>
+        <details class="menu">
+          <summary class="icon-btn" aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg></summary>
+          <nav class="menu-panel" aria-label="Main (mobile)"><a href="/reports/index.html" aria-current="page">Reports</a><a href="/research/index.html">Research</a><a href="/reviews/index.html">Reviews</a><a href="/#labs">Labs</a><a href="/#certifications">Certifications</a></nav>
+        </details>
+      </div>
+    </header>
+    <div class="art-hero">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/reports/index.html">Reports</a> / <span aria-current="page">Tinsel Trace I</span></nav>
+      <div class="kind"><span class="pill pill-ink">INCIDENT REPORT</span><span class="pill pill-dark">Hack The Box</span><span class="pill pill-tlp">Confidential</span></div>
+      <h1>Operation Tinsel Trace I — IR Report</h1>
+      <p class="dek">Hack The Box — Festive Sherlocks 2023</p>
+      <div class="art-meta"><span><b>April 7, 2026</b></span><span>15 min read</span><span>Warawut Manosong (Chicken0248)</span></div>
+      <dl class="facts facts-dark">
+        <div><dt>Incident ID</dt><dd>HTB-OpTinselTrace-2023</dd></div><div><dt>Date of report</dt><dd>April 7, 2026</dd></div><div><dt>Prepared by</dt><dd>Warawut Manosong (Chicken0248)</dd></div><div><dt>Classification</dt><dd>Confidential</dd></div>
+      </dl>
+    </div>
+  </div>
+</header>
+<main id="main">
+<div class="cover-band"><div class="wrap"><figure class="cover"><img src="/assets/labs/htb-tinsel-trace-1.jpg" alt="Operation Tinsel Trace I — IR Report" width="1200" height="630"></figure></div></div>
+<div class="wrap">
+  <div class="art-body">
+    <article class="prose">
+<details class="toc-mobile"><summary>On this page</summary><ol><li><a href="#executive-summary">Executive Summary</a></li><li><a href="#timeline">Timeline</a></li><li><a href="#scope-evidence">Scope &amp; Evidence</a></li><li><a href="#findings">Findings</a></li><li><a href="#iocs">Indicators of Compromise (IOCs)</a></li><li><a href="#recommendations">Recommendations</a></li><li><a href="#appendix">Appendix</a></li></ol></details>
 
-    <script type="text/babel">
-        const { useState, useEffect, useRef } = React;
 
-        const { SocClock, Icon, ThemeToggle, CodeBlock: CB, Img: ImgBase } = window.SocComponents;
+<section id="executive-summary" aria-labelledby="executive-summary-h">
+<h2 id="executive-summary-h"><span class="num">01</span>Executive Summary</h2>
+<p>Between <strong>November 27 and December 13, 2023</strong>, North Pole Operations sustained a coordinated, multi-phase intrusion attributed to the threat actor group <strong>the Grinch</strong>. The campaign began with a targeted social engineering operation against a privileged insider (referred to as <strong>Elfin</strong>) who was manipulated over two days into exfiltrating the <code>santa_deliveries</code> project binary.</p><p>That binary contained hardcoded credentials and a direct reference to an AWS S3 bucket (<code>papa-noel</code>), which the threat actor exploited the following day to harvest cloud-hosted assets. Among the retrieved files was <code>claus.py</code>, a script embedding AWS access and secret keys for the <code>elfadmin</code> account and a reference to a private bucket (<code>north-pole-private</code>). Using those keys, the threat actor pivoted to the private bucket and retrieved <code>bytesparkle.ovpn</code>: a VPN configuration file that provided authenticated access into the North Pole internal network.</p><p>With internal network access established, the threat actor staged a weaponized archive (<code>present_for_santa.zip</code>) on a file share accessible to <code>TINKERTECH-WKS001</code>. When the Santa Claus account opened the archive, a multi-stage infection chain (LNK shortcut → PowerShell → obfuscated VBScript → shellcode loader) executed, culminating in process injection into <code>svchost.exe</code> (PID 724) and a reverse shell back to the threat actor&#x27;s C2 infrastructure. From this position, Windows Defender exclusions were applied and LSASS was dumped via a renamed ProcDump binary, yielding credential material for subsequent phases.</p><p>On <strong>December 8, 2023</strong>, the threat actor pivoted laterally to the internal network printer (<strong>NorthPole HP LaserJet 4200n</strong>, <code>192.168.68.128</code>) and exploited the unauthenticated PJL interface on port 9100 to read files directly from its embedded filesystem. Nice and Naughty children&#x27;s lists, a pending employee termination notice, a scheduled Christmas announcement, and, critically, an SSH private key for the <code>christmas.gifts</code> server were exfiltrated via <code>FSUPLOAD</code> commands.</p><p>On <strong>December 13, 2023</strong>, the threat actor executed the final and most destructive phase. <strong>CVE-2020-1472 (ZeroLogon)</strong> was exploited from <code>192.168.68.200</code> against <code>DC01.northpole.local</code>, instantly resetting the domain controller&#x27;s machine account (<code>DC$</code>) and granting unauthenticated domain-level access. The <code>Bytesparkle</code> account was repurposed via a forced password reset, and an RDP session was established to the domain controller. A VNC backdoor (<code>svchost.exe</code> + <code>vnc2.dll</code>) and a <code>svc_vnc</code> scheduled task were deployed for persistent remote access. At <strong>11:03:20 UTC</strong>, the ransomware <code>splunk_svc.dll</code> was executed, encrypting files across the domain controller using a repeating XOR cipher and appending the <code>.xmax</code> extension. A ransom note demanding <strong>5,000,000 XMAS tokens</strong> to wallet <code>GR1NCH-5ANTA-2023XMAS</code> was deployed. Encryption completed at <strong>11:07:28 UTC</strong>.</p><p>The full attack chain (spanning <strong>16 days</strong> from initial social engineering to ransomware deployment) progressed entirely through exploitation of insider trust, misconfigured cloud storage, unpatched network services, and an unpatched domain controller. No zero-day capabilities were required at any stage.</p><h3 id="business-stakeholder-impact">Business &amp; Stakeholder Impact</h3><h4>1. Confidentiality</h4><p>The threat actor exfiltrated a substantial volume of sensitive organizational data across multiple phases. The <code>santa_deliveries</code> binary and associated <code>santa-list.csv</code> exposed recipient names, home addresses, gift assignments, and behavioral classifications. The printer&#x27;s onboard filesystem yielded children&#x27;s Nice and Naughty classification lists, a pending employee termination notice, a scheduled organizational announcement, and an SSH private key granting potential access to the <code>christmas.gifts</code> server. AWS-hosted operational scripts and configuration files, including credentials embedded in <code>claus.py</code>, were also retrieved in full.</p><h4>2. Integrity</h4><p><code>DC01.northpole.local</code> (the organization&#x27;s primary domain controller) was fully encrypted, with files across <strong>69 targeted extension categories</strong> rendered inaccessible. The <code>DC$</code> machine account and <code>Bytesparkle</code> domain account were both tampered with directly on the controller. A VNC backdoor and persistence scheduled task were installed.</p><h4>3. Availability</h4><p>Ransomware execution on the domain controller caused direct operational disruption. File recovery does not require ransom payment: the encryption scheme uses a trivially reversible repeating XOR cipher with the fully recovered key <code>EncryptingC4Fun!</code>, enabling complete decryption of all <code>.xmax</code> files.</p><h4>4. Reputational and Regulatory</h4><p>Exfiltration of children&#x27;s personal data from the Nice and Naughty lists (including names and behavioral records) may carry regulatory notification obligations. The disclosure of the <code>Announcment-25Dec.ps</code> organizational announcement prior to its scheduled release date represents an additional confidentiality breach.</p>
+</section>
 
-        const IMG = '/assets/reports/' + window.location.pathname.split('/').filter(p => p && p !== 'index.html').pop();
+<section id="timeline" aria-labelledby="timeline-h">
+<h2 id="timeline-h"><span class="num">02</span>Timeline</h2>
+<div class="table-wrap"><table><thead><tr><th scope="col">Date/Time (UTC)</th><th scope="col">Event</th><th scope="col">Source</th></tr></thead><tbody><tr><td>2023-11-27 17:27:26</td><td>The threat actor sent their first email to Elfin</td><td>em client on Elfin&#x27;s workstation</td></tr><tr><td>2023-11-28 09:56:11</td><td>Elfin replied to threat actor, inadvertently revealing access to a secret binary</td><td>em client on Elfin&#x27;s workstation</td></tr><tr><td>2023-11-28 11:42</td><td>The threat actor convinced Elfin to act against his employer. Elfin agreed</td><td>em client on Elfin&#x27;s workstation</td></tr><tr><td>2023-11-28 16:53–16:54</td><td>The threat actor guided Elfin toward exfiltrating the secret project</td><td>em client on Elfin&#x27;s workstation</td></tr><tr><td>2023-11-28 16:56:13</td><td>Elfin offered to share the <code>santa_deliveries</code> binary with the threat actor</td><td>em client on Elfin&#x27;s workstation</td></tr><tr><td>2023-11-28 17:01:29</td><td>Elfin compressed <code>santa_deliveries</code> into <code>santa_deliveries.zip</code></td><td>MFT and USN Journal — Elfin&#x27;s workstation</td></tr><tr><td>2023-11-28 17:01:46</td><td>Elfin sent <code>santa_deliveries.zip</code> (containing hardcoded credentials) to the threat actor</td><td>em client on Elfin&#x27;s workstation</td></tr><tr><td>2023-11-28 17:06:42</td><td>Elfin began searching for keywords related to misconduct cover-up and flights to Greece</td><td>Chrome browser history — Elfin&#x27;s workstation</td></tr><tr><td>2023-11-29 08:24:07</td><td>The threat actor automated bulk object retrieval from exposed S3 bucket (<code>papa-noel</code>)</td><td>AWS CloudTrail</td></tr><tr><td>2023-11-29 08:24:16</td><td>Automated S3 retrieval completed</td><td>AWS CloudTrail</td></tr><tr><td>2023-11-29 10:15:02</td><td>The threat actor probed access to private S3 bucket (<code>north-pole-private</code>)</td><td>AWS CloudTrail</td></tr><tr><td>2023-11-29 10:15:28</td><td>The threat actor used <code>elfadmin</code> access key to list objects in <code>north-pole-private</code></td><td>AWS CloudTrail</td></tr><tr><td>2023-11-29 10:16:30</td><td>The threat actor changed IP address to interact with <code>north-pole-private</code></td><td>AWS CloudTrail</td></tr><tr><td>2023-11-29 10:16:53</td><td>The threat actor retrieved <code>bytesparkle.ovpn</code> from <code>north-pole-private</code></td><td>AWS CloudTrail</td></tr><tr><td>2023-11-30 16:42:21</td><td>Santa Claus accessed <code>\\SANTA-FS\ImportantFiles</code> share and copied <code>present_for_santa.zip</code> to TINKERTECH-WKS001</td><td><code>santaclaus.bin</code></td></tr><tr><td>2023-11-30 16:42:23</td><td><code>present_for_santa.zip</code> was created on Santa&#x27;s Desktop on TINKERTECH-WKS001</td><td><code>santaclaus.bin</code></td></tr><tr><td>2023-11-30 16:42:28</td><td><code>present_for_santa.zip</code> was extracted</td><td><code>santaclaus.bin</code></td></tr><tr><td>2023-11-30 16:42</td><td>Santa Claus clicked the malicious LNK shortcut, triggering the infection chain</td><td><code>santaclaus.bin</code></td></tr><tr><td>2023-11-30 16:42:40–41</td><td>Shellcode loader (<code>present.exe</code>) was downloaded and executed on TINKERTECH-WKS001</td><td><code>santaclaus.bin</code></td></tr><tr><td>2023-11-30 16:42:5x</td><td>Event logs cleared on TINKERTECH-WKS001</td><td><code>santaclaus.bin</code></td></tr><tr><td>2023-11-30 16:43</td><td>The threat actor attempted to disable Windows Defender on TINKERTECH-WKS001 (failed)</td><td><code>santaclaus.bin</code></td></tr><tr><td>2023-11-30 16:43:12–15</td><td>The threat actor added <code>C:\Users\Public</code> to Windows Defender exclusion path</td><td><code>santaclaus.bin</code></td></tr><tr><td>2023-11-30 16:43:18</td><td>ProcDump was dropped as <code>PresentForNaughtyChild.exe</code> in the exclusion folder</td><td><code>santaclaus.bin</code></td></tr><tr><td>2023-11-30 16:43:27</td><td>ProcDump was used to dump LSASS memory to <code>stolen_gift.dmp</code></td><td><code>santaclaus.bin</code></td></tr><tr><td>2023-12-08 12:01:39</td><td>The threat actor port-scanned the NorthPole HP LaserJet 4200n printer (<code>192.168.68.128</code>), discovering ports 22 and 9100</td><td><code>networktraffic.pcapng</code></td></tr><tr><td>2023-12-08 12:02:14</td><td>The threat actor established a PJL session with the printer on port 9100</td><td><code>networktraffic.pcapng</code></td></tr><tr><td>2023-12-08 12:03:07 – 12:09:27</td><td>The threat actor used PJL FSUPLOAD to exfiltrate Christmas lists, a termination notice, an upcoming announcement, and the SSH private key</td><td><code>networktraffic.pcapng</code></td></tr><tr><td>2023-12-13 09:24:21</td><td>The threat actor exploited ZeroLogon (CVE-2020-1472) from <code>192.168.68.200</code> against DC01, resetting the <code>DC$</code> machine account password at 09:24:23</td><td><code>DC01.northpole.local-KAPE</code></td></tr><tr><td>2023-12-13 09:27:36</td><td>The threat actor reset the <code>Bytesparkle</code> account password using the local Administrator account on DC01</td><td><code>DC01.northpole.local-KAPE</code></td></tr><tr><td>2023-12-13 10:03 – 10:57:38</td><td>The threat actor established RDP to DC01 as Bytesparkle, dropped VNC backdoor, and created <code>svc_vnc</code> scheduled task for persistence</td><td><code>DC01.northpole.local-KAPE</code></td></tr><tr><td>2023-12-13 11:03:20 – 11:07:28</td><td>Ransomware (<code>splunk_svc.dll</code>) executed on DC01, dropping ransom note and encrypting all files with <code>.xmax</code> extension</td><td><code>DC01.northpole.local-KAPE</code></td></tr></tbody></table></div>
+</section>
 
-        const ReportSection = ({ id, title, icon, children }) => (
-            <section id={id} className="ir-section" style={{marginBottom:'32px'}}>
-                <div className="ir-section-title">
-                    <div className="ir-section-icon"><Icon name={icon} className="w-4 h-4" style={{color:'var(--soc-rd)'}} /></div>
-                    {title}
-                </div>
-                <div style={{display:'flex',flexDirection:'column',gap:'14px'}}>{children}</div>
-            </section>
-        );
+<section id="scope-evidence" aria-labelledby="scope-evidence-h">
+<h2 id="scope-evidence-h"><span class="num">03</span>Scope &amp; Evidence</h2>
+<h3 id="evidence">Evidence</h3><div class="table-wrap"><table><thead><tr><th scope="col">Evidence</th><th scope="col">Type</th><th scope="col">Details</th></tr></thead><tbody><tr><td><code>DESKTOP-D32FKTI</code> triage data</td><td>Triage Data</td><td>Elfin&#x27;s workstation</td></tr><tr><td><code>DESKTOP-D32FKTI</code> live response</td><td>Live Response</td><td>Elfin&#x27;s workstation</td></tr><tr><td>Sparky Cloud logs</td><td>AWS CloudTrail</td><td>eu-west-2 and eu-west-3</td></tr><tr><td><code>santaclaus.bin</code></td><td>Memory Dump</td><td>TINKERTECH-WKS001</td></tr><tr><td><code>networktraffic.pcapng</code></td><td>Network Traffic Capture (PCAP)</td><td>Printer traffic</td></tr><tr><td><code>DC01.northpole.local-KAPE</code></td><td>Triage Data</td><td>DC01</td></tr></tbody></table></div><h3 id="affected-systems-devices">Affected Systems &amp; Devices</h3><div class="table-wrap"><table><thead><tr><th scope="col">Hostname/Device Name</th><th scope="col">IP Address</th><th scope="col">OS</th><th scope="col">Role</th></tr></thead><tbody><tr><td>TINKERTECH-WKS001</td><td>192.168.68.4</td><td>Windows 10</td><td>Workstation used by Santa Claus</td></tr><tr><td>NorthPole HP LaserJet 4200n</td><td>192.168.68.128</td><td>—</td><td>Network Printer</td></tr><tr><td>DC01.northpole.local</td><td>192.168.68.11</td><td>Windows Server 2016</td><td>Primary Domain Controller (northpole.local)</td></tr></tbody></table></div><h3 id="affected-users">Affected Users</h3><div class="table-wrap"><table><thead><tr><th scope="col">Username</th><th scope="col">Compromised From</th><th scope="col">Details</th></tr></thead><tbody><tr><td>elf-admin</td><td>Hardcoded credentials in <code>santa_deliveries</code> binary</td><td>Leaked to the threat actor by Elfin</td></tr><tr><td>elfadmin</td><td>Hardcoded access and secret key in <code>claus.py</code></td><td>Exposed via <code>papa-noel</code> S3 bucket</td></tr><tr><td>Bytesparkle</td><td>Password forcibly reset on DC01</td><td>Domain account; repurposed by threat actor after ZeroLogon; used for RDP and ransomware deployment</td></tr><tr><td>Administrator</td><td>ZeroLogon vulnerability</td><td>Local Administrator on DC01; accessible after ZeroLogon reset of <code>DC$</code></td></tr><tr><td>DC$</td><td>ZeroLogon vulnerability</td><td>Machine account for DC01; Netlogon channel password reset to empty by CVE-2020-1472</td></tr></tbody></table></div><h3 id="files-stolen-exfiltrated">Files Stolen / Exfiltrated</h3><div class="table-wrap"><table><thead><tr><th scope="col">File Name / File Path</th><th scope="col">Source</th></tr></thead><tbody><tr><td><code>santa_deliveries</code></td><td>DESKTOP-D32FKTI triage data (Elfin&#x27;s workstation)</td></tr><tr><td><code>NPoleScripts/check.js</code></td><td><code>papa-noel</code> S3 bucket — AWS CloudTrail</td></tr><tr><td><code>NPoleScripts/backup.py</code></td><td><code>papa-noel</code> S3 bucket — AWS CloudTrail</td></tr><tr><td><code>NPoleScripts/santa_journey_log.csv</code></td><td><code>papa-noel</code> S3 bucket — AWS CloudTrail</td></tr><tr><td><code>NPoleScripts/disk.ps</code></td><td><code>papa-noel</code> S3 bucket — AWS CloudTrail</td></tr><tr><td><code>NPoleScripts/organise.rb</code></td><td><code>papa-noel</code> S3 bucket — AWS CloudTrail</td></tr><tr><td><code>NPoleScripts/claus.py</code></td><td><code>papa-noel</code> S3 bucket — AWS CloudTrail</td></tr><tr><td><code>NPoleScripts/update.sh</code></td><td><code>papa-noel</code> S3 bucket — AWS CloudTrail</td></tr><tr><td><code>santa-list.csv</code></td><td><code>papa-noel</code> S3 bucket — AWS CloudTrail</td></tr><tr><td><code>bytesparkle.ovpn</code></td><td><code>north-pole-private</code> S3 bucket — AWS CloudTrail</td></tr><tr><td><code>stolen_gift.dmp</code></td><td>LSASS dump on TINKERTECH-WKS001</td></tr><tr><td><code>0:/christmas/2023/Nice-kids/list1.txt</code></td><td>NorthPole HP LaserJet 4200n — PJL FSUPLOAD</td></tr><tr><td><code>0:/christmas/2023/Naughty-kids/list.txt</code></td><td>NorthPole HP LaserJet 4200n — PJL FSUPLOAD</td></tr><tr><td><code>0:/saveDevice/SavedJobs/InProgress/Layoff-notice/Personal-Notice-Employee43.pcl</code></td><td>NorthPole HP LaserJet 4200n — PJL FSUPLOAD</td></tr><tr><td><code>Announcment-25Dec.ps</code></td><td>NorthPole HP LaserJet 4200n — PJL FSUPLOAD</td></tr><tr><td><code>0:/Administration/securitykeys/ssh_systems/id_rsa</code></td><td>NorthPole HP LaserJet 4200n — PJL FSUPLOAD</td></tr></tbody></table></div>
+</section>
 
-        const SubSection = ({ title, children }) => (
-            <div style={{display:'flex',flexDirection:'column',gap:'10px'}}>
-                <h3 className="ir-subsection">{title}</h3>
-                {children}
-            </div>
-        );
+<section id="findings" aria-labelledby="findings-h">
+<h2 id="findings-h"><span class="num">04</span>Findings</h2>
+<h3 id="finding-1-insider-threat-leads-to-secret-binary-exfiltration">FINDING #1 — Insider Threat Leads to Secret Binary Exfiltration</h3><figure><img src="/assets/reports/htb-tinsel-trace-1/img-01.png" alt="Email thread recovered from DESKTOP-D32FKTI em client" loading="lazy"><figcaption>Email thread recovered from DESKTOP-D32FKTI em client</figcaption></figure><p>On <strong>November 27, 2023</strong>, the threat actor initiated contact with Elfin from the address <code>definitelynotthegrinch@gmail[.]com</code>, posing as &quot;Wendy Elflower&quot; and fabricating a shared familiarity: a classic pretexting technique to establish trust early in the social engineering chain.</p><figure><img src="/assets/reports/htb-tinsel-trace-1/img-02.png" alt="First email from threat actor to Elfin" loading="lazy"><figcaption>First email from threat actor to Elfin</figcaption></figure><figure><img src="/assets/reports/htb-tinsel-trace-1/img-03.png" alt="Email exchange — Elfin&#x27;s initial reply" loading="lazy"><figcaption>Email exchange — Elfin&#x27;s initial reply</figcaption></figure><figure><img src="/assets/reports/htb-tinsel-trace-1/img-04.png" alt="Continued email thread" loading="lazy"><figcaption>Continued email thread</figcaption></figure><p>Over the course of two days, the threat actor methodically cultivated the relationship, steering the conversation toward Elfin&#x27;s workplace grievances. This allowed Elfin to voluntarily disclose that he held access to confidential Secret Santa project assets.</p><figure><img src="/assets/reports/htb-tinsel-trace-1/img-05.png" alt="Email — threat actor frames exfiltration as self-liberation" loading="lazy"><figcaption>Email — threat actor frames exfiltration as self-liberation</figcaption></figure><figure><img src="/assets/reports/htb-tinsel-trace-1/img-06.png" alt="Email continuation" loading="lazy"><figcaption>Email continuation</figcaption></figure><p>Exploiting Elfin&#x27;s accumulated workplace resentment, the threat actor successfully convinced him to act against his employer&#x27;s interests.</p><figure><img src="/assets/reports/htb-tinsel-trace-1/img-07.png" alt="Elfin agrees to cooperate" loading="lazy"><figcaption>Elfin agrees to cooperate</figcaption></figure><figure><img src="/assets/reports/htb-tinsel-trace-1/img-08.png" alt="Threat actor probes for project details" loading="lazy"><figcaption>Threat actor probes for project details</figcaption></figure><figure><img src="/assets/reports/htb-tinsel-trace-1/img-09.png" alt="Elfin offers to send the binary" loading="lazy"><figcaption>Elfin offers to send the binary</figcaption></figure><figure><img src="/assets/reports/htb-tinsel-trace-1/img-10.png" alt="Elfin sends santa_deliveries.zip" loading="lazy"><figcaption>Elfin sends santa_deliveries.zip</figcaption></figure><p>At <strong>17:01:29 UTC</strong>, MFT and USN Journal records from <code>DESKTOP-D32FKTI</code> confirm that Elfin compressed <code>santa_deliveries</code> into <code>santa_deliveries.zip</code>. At <strong>17:01:46 UTC</strong>, the archive was transmitted to the threat actor via the em client.</p><figure><img src="/assets/reports/htb-tinsel-trace-1/img-11.png" alt="MFT/USN Journal record of zip creation and transmission" loading="lazy"><figcaption>MFT/USN Journal record of zip creation and transmission</figcaption></figure><p>Static analysis of the <code>santa_deliveries</code> binary revealed a hardcoded credential for the <code>elf-admin</code> account. Upon successful authentication, the binary retrieves <code>santa-list.csv</code> from the AWS S3 bucket at <code>https://papa-noel.s3.eu-west-3.amazonaws.com/santa-list.csv</code>.</p><figure><img src="/assets/reports/htb-tinsel-trace-1/img-12.png" alt="Binary static analysis — hardcoded elf-admin credential and S3 bucket reference" loading="lazy"><figcaption>Binary static analysis — hardcoded elf-admin credential and S3 bucket reference</figcaption></figure><figure><img src="/assets/reports/htb-tinsel-trace-1/img-13.png" alt="Binary output parsing santa-list.csv" loading="lazy"><figcaption>Binary output parsing santa-list.csv</figcaption></figure><p>Following the exfiltration, Chrome browser history recovered from <code>DESKTOP-D32FKTI</code> shows Elfin conducting searches related to circumventing corporate security controls, concealing insider activity, email deletion, and flights to Greece, indicating a clear attempt to cover his tracks and flee.</p><h3 id="finding-2-hardcoded-credentials-in-public-s3-bucket-enable-private-bucket-access-and-openvpn-configuration-exfiltration">FINDING #2 — Hardcoded Credentials in Public S3 Bucket Enable Private Bucket Access and OpenVPN Configuration Exfiltration</h3><figure><img src="/assets/reports/htb-tinsel-trace-1/img-14.png" alt="AWS CloudTrail — automated retrieval from papa-noel S3 bucket" loading="lazy"><figcaption>AWS CloudTrail — automated retrieval from papa-noel S3 bucket</figcaption></figure><p>On <strong>November 29, 2023</strong>, at <strong>08:24:07 UTC</strong>, AWS CloudTrail logs recorded an automated bulk retrieval from <code>191[.]101[.]31[.]57</code> targeting the publicly accessible <code>papa-noel</code> S3 bucket. The operation completed within nine seconds at <strong>08:24:16 UTC</strong>.</p><figure><img src="/assets/reports/htb-tinsel-trace-1/img-15.png" alt="CloudTrail — automated bulk S3 retrieval from papa-noel" loading="lazy"><figcaption>CloudTrail — automated bulk S3 retrieval from papa-noel</figcaption></figure><p>Among the files retrieved from <code>papa-noel</code> was <code>NPoleScripts/claus.py</code>, which contained hardcoded AWS access and secret keys belonging to the <code>elfadmin</code> account, along with a direct reference to the private S3 bucket <code>north-pole-private</code>.</p><figure><img src="/assets/reports/htb-tinsel-trace-1/img-16.png" alt="claus.py — hardcoded elfadmin AWS keys and north-pole-private reference" loading="lazy"><figcaption>claus.py — hardcoded elfadmin AWS keys and north-pole-private reference</figcaption></figure><p>At <strong>10:15:02 UTC</strong>, the threat actor began probing the <code>north-pole-private</code> bucket using <code>HeadBucket</code> and <code>GetBucketAcl</code> API calls. At <strong>10:15:28 UTC</strong>, the same <code>elfadmin</code> access key was used to successfully execute a <code>ListObjects</code> call against the bucket, confirming partial access.</p><figure><img src="/assets/reports/htb-tinsel-trace-1/img-17.png" alt="CloudTrail — HeadBucket, ListObjects against north-pole-private" loading="lazy"><figcaption>CloudTrail — HeadBucket, ListObjects against north-pole-private</figcaption></figure><p>At <strong>10:16:30 UTC</strong>, activity shifted to a second IP address, <code>45[.]133[.]193[.]41</code>, from which the threat actor retrieved <code>bytesparkle.ovpn</code> at <strong>10:16:53 UTC</strong>. The AWS CLI user-agent string captured (<code>aws-cli/2.12.0 Python/3.11.5 Linux/6.1.0-kali9-amd64</code>) is consistent with a Kali Linux host.</p><figure><img src="/assets/reports/htb-tinsel-trace-1/img-18.png" alt="CloudTrail — bytesparkle.ovpn retrieval from north-pole-private" loading="lazy"><figcaption>CloudTrail — bytesparkle.ovpn retrieval from north-pole-private</figcaption></figure><p>The <code>bytesparkle.ovpn</code> OpenVPN configuration file provided the threat actor with authenticated credentials and routing configuration to establish a VPN tunnel directly into the North Pole internal network. This exfiltrated configuration is assessed to be the <strong>primary access vector enabling all subsequent on-premises activity</strong>.</p><h3 id="finding-3-malicious-lnk-delivery-chain-leads-to-process-injection-and-credential-harvesting">FINDING #3 — Malicious LNK Delivery Chain Leads to Process Injection and Credential Harvesting</h3><figure><img src="/assets/reports/htb-tinsel-trace-1/img-19.png" alt="Internal network access via bytesparkle.ovpn" loading="lazy"><figcaption>Internal network access via bytesparkle.ovpn</figcaption></figure><figure><img src="/assets/reports/htb-tinsel-trace-1/img-20.png" alt="santaclaus.bin — present_for_santa.zip copied to Desktop" loading="lazy"><figcaption>santaclaus.bin — present_for_santa.zip copied to Desktop</figcaption></figure><p>With authenticated VPN access established, the threat actor pivoted from cloud-based operations to on-premises targets. On <strong>November 30, 2023</strong>, at <strong>16:42:21 UTC</strong>, memory forensics of <code>santaclaus.bin</code> show the Santa Claus account on <code>TINKERTECH-WKS001</code> accessing the <code>\\SANTA-FS\ImportantFiles</code> network share and copying <code>present_for_santa.zip</code> to the user&#x27;s Desktop.</p><figure><img src="/assets/reports/htb-tinsel-trace-1/img-21.png" alt="Archive extracted — contents showing click_for_present.lnk and present.vbs" loading="lazy"><figcaption>Archive extracted — contents showing click_for_present.lnk and present.vbs</figcaption></figure><p>At <strong>16:42:28 UTC</strong>, the archive was extracted to a <code>present_for_santa</code> folder on the Desktop. The archive contained two malicious files: <code>present.vbs</code>, a heavily obfuscated VBScript dropper, and <code>click_for_present.lnk</code>, a weaponized shortcut designed to trigger the infection chain.</p><figure><img src="/assets/reports/htb-tinsel-trace-1/img-22.png" alt="click_for_present.lnk details" loading="lazy"><figcaption>click_for_present.lnk details</figcaption></figure><figure><img src="/assets/reports/htb-tinsel-trace-1/img-23.png" alt="LNK target — PowerShell spawning cscript for present.vbs" loading="lazy"><figcaption>LNK target — PowerShell spawning cscript for present.vbs</figcaption></figure><p><code>click_for_present.lnk</code> when executed spawned a PowerShell command that recursively searched <code>C:\Users\</code> for any file matching <code>present*.vbs</code> and invoked it via <code>cscript</code>, executing <code>present.vbs</code> without requiring user awareness of the underlying payload.</p><figure><img src="/assets/reports/htb-tinsel-trace-1/img-24.png" alt="LNK execution chain details" loading="lazy"><figcaption>LNK execution chain details</figcaption></figure><figure><img src="/assets/reports/htb-tinsel-trace-1/img-25.png" alt="present.vbs obfuscated payload" loading="lazy"><figcaption>present.vbs obfuscated payload</figcaption></figure><figure><img src="/assets/reports/htb-tinsel-trace-1/img-26.png" alt="VBScript — present.exe download URL and execution" loading="lazy"><figcaption>VBScript — present.exe download URL and execution</figcaption></figure><p>The VBScript payload downloaded a shellcode loader (<code>present.exe</code>) from the C2 server at <code>77[.]74[.]198[.]52</code> via <code>hxxp[://]77.74.198.52/destroy_christmas/evil_present.jpg</code>, dropping it into the executing user&#x27;s temp directory before launching it to establish a reverse shell back to the C2.</p><figure><img src="/assets/reports/htb-tinsel-trace-1/img-27.png" alt="present.exe download from C2" loading="lazy"><figcaption>present.exe download from C2</figcaption></figure><figure><img src="/assets/reports/htb-tinsel-trace-1/img-28.png" alt="MFT records — present.exe written and executed" loading="lazy"><figcaption>MFT records — present.exe written and executed</figcaption></figure><p>MFT records corroborate that <code>present.exe</code> was written to disk at <strong>16:42:40 UTC</strong> and executed one second later. The shellcode loader retrieved a second-stage shellcode from the C2 on port 445 and injected it into the <code>svchost.exe</code> process (PID 724).</p><figure><img src="/assets/reports/htb-tinsel-trace-1/img-29.png" alt="Process start events in memory dump" loading="lazy"><figcaption>Process start events in memory dump</figcaption></figure><figure><img src="/assets/reports/htb-tinsel-trace-1/img-30.png" alt="Shellcode injection into svchost.exe (PID 724)" loading="lazy"><figcaption>Shellcode injection into svchost.exe (PID 724)</figcaption></figure><p>At approximately <strong>16:42:59 UTC</strong>, the threat actor executed a PowerShell command to clear all Windows event logs on <code>TINKERTECH-WKS001</code>.</p><figure><img src="/assets/reports/htb-tinsel-trace-1/img-31.png" alt="Event logs cleared via PowerShell" loading="lazy"><figcaption>Event logs cleared via PowerShell</figcaption></figure><p>At <strong>16:43:04 UTC</strong>, the threat actor attempted to disable Windows Defender via PowerShell, but the command failed due to a syntax error. At <strong>16:43:12 UTC</strong>, the threat actor added <code>C:\Users\Public</code> to the Windows Defender exclusion path instead.</p><figure><img src="/assets/reports/htb-tinsel-trace-1/img-32.png" alt="Windows Defender disable attempt — failed due to syntax error" loading="lazy"><figcaption>Windows Defender disable attempt — failed due to syntax error</figcaption></figure><figure><img src="/assets/reports/htb-tinsel-trace-1/img-33.png" alt="Defender disable command details" loading="lazy"><figcaption>Defender disable command details</figcaption></figure><figure><img src="/assets/reports/htb-tinsel-trace-1/img-34.png" alt="Defender exclusion path added — C:\Users\Public" loading="lazy"><figcaption>Defender exclusion path added — C:\Users\Public</figcaption></figure><figure><img src="/assets/reports/htb-tinsel-trace-1/img-35.png" alt="Windows Defender Event ID 5007 — exclusion applied" loading="lazy"><figcaption>Windows Defender Event ID 5007 — exclusion applied</figcaption></figure><p>At <strong>16:43:18 UTC</strong>, Sysinternals ProcDump was transferred onto the host as <code>C:\Users\Public\PresentForNaughtyChild.exe</code>. At <strong>16:43:27 UTC</strong>, it was invoked to dump the LSASS process memory to <code>C:\Users\Public\stolen_gift.dmp</code>.</p><figure><img src="/assets/reports/htb-tinsel-trace-1/img-36.png" alt="ProcDump dropped as PresentForNaughtyChild.exe" loading="lazy"><figcaption>ProcDump dropped as PresentForNaughtyChild.exe</figcaption></figure><figure><img src="/assets/reports/htb-tinsel-trace-1/img-37.png" alt="MFT — stolen_gift.dmp written to disk" loading="lazy"><figcaption>MFT — stolen_gift.dmp written to disk</figcaption></figure><h3 id="finding-4-printer-filesystem-exploitation-via-pjl-fsupload-leads-to-sensitive-document-and-ssh-key-exfiltration">FINDING #4 — Printer Filesystem Exploitation via PJL FSUPLOAD Leads to Sensitive Document and SSH Key Exfiltration</h3><figure><img src="/assets/reports/htb-tinsel-trace-1/img-38.png" alt="Port scan against NorthPole HP LaserJet 4200n" loading="lazy"><figcaption>Port scan against NorthPole HP LaserJet 4200n</figcaption></figure><figure><img src="/assets/reports/htb-tinsel-trace-1/img-39.png" alt="Port scan results — TCP 22 and 9100 open on printer" loading="lazy"><figcaption>Port scan results — TCP 22 and 9100 open on printer</figcaption></figure><p>On <strong>December 8, 2023</strong>, at <strong>12:01:39 UTC</strong>, the threat actor conducted a port scan against the <strong>NorthPole HP LaserJet 4200n</strong> printer (<code>192.168.68.128</code>). The scan revealed TCP 22 (SSH) and TCP 9100 (PJL interface entry point).</p><figure><img src="/assets/reports/htb-tinsel-trace-1/img-41.png" alt="PJL session established on port 9100" loading="lazy"><figcaption>PJL session established on port 9100</figcaption></figure><p>At <strong>12:02:14 UTC</strong>, the threat actor established a connection to the printer on port 9100, initiating a PJL session.</p><figure><img src="/assets/reports/htb-tinsel-trace-1/img-42.png" alt="PJL FSUPLOAD — Nice-kids list1.txt retrieved" loading="lazy"><figcaption>PJL FSUPLOAD — Nice-kids list1.txt retrieved</figcaption></figure><p>At <strong>12:03:07 UTC</strong>, the threat actor issued a PJL <code>FSUPLOAD</code> command to read <code>0:/christmas/2023/Nice-kids/list1.txt</code> directly from the printer&#x27;s internal filesystem, containing full names of children flagged as &quot;Nice.&quot;</p><figure><img src="/assets/reports/htb-tinsel-trace-1/img-43.png" alt="PJL FSUPLOAD — Naughty-kids list.txt retrieved" loading="lazy"><figcaption>PJL FSUPLOAD — Naughty-kids list.txt retrieved</figcaption></figure><p>At <strong>12:03:21 UTC</strong>, the threat actor followed up with a second <code>FSUPLOAD</code> request for <code>0:/christmas/2023/Naughty-kids/list.txt</code>.</p><figure><img src="/assets/reports/htb-tinsel-trace-1/img-44.png" alt="Personal-Notice-Employee43.pcl — termination notice for Elfin" loading="lazy"><figcaption>Personal-Notice-Employee43.pcl — termination notice for Elfin</figcaption></figure><p>At <strong>12:04:18 UTC</strong>, the threat actor identified and read <code>0:/saveDevice/SavedJobs/InProgress/Layoff-notice/Personal-Notice-Employee43.pcl</code>, revealing a <strong>termination notice for Elfin</strong>.</p><figure><img src="/assets/reports/htb-tinsel-trace-1/img-45.png" alt="Announcment-25Dec.ps identified in printer filesystem" loading="lazy"><figcaption>Announcment-25Dec.ps identified in printer filesystem</figcaption></figure><figure><img src="/assets/reports/htb-tinsel-trace-1/img-46.png" alt="Christmas announcement content retrieved" loading="lazy"><figcaption>Christmas announcement content retrieved</figcaption></figure><p>At <strong>12:08:14 UTC</strong>, the threat actor identified the PostScript scheduled print job <code>Announcment-25Dec.ps</code> and retrieved its contents via <code>FSUPLOAD</code> at <strong>12:08:18 UTC</strong>.</p><figure><img src="/assets/reports/htb-tinsel-trace-1/img-47.png" alt="SSH private key discovered" loading="lazy"><figcaption>SSH private key discovered</figcaption></figure><figure><img src="/assets/reports/htb-tinsel-trace-1/img-48.png" alt="Retrieval of SSH private key" loading="lazy"><figcaption>Retrieval of SSH private key</figcaption></figure><p>At <strong>12:09:12 UTC</strong>, the threat actor discovered an SSH backup private key at <code>0:/Administration/securitykeys/ssh_systems/id_rsa</code> and retrieved its contents at <strong>12:09:27 UTC</strong>. An attempt to delete the key at <strong>12:18:14 UTC</strong> failed.</p><figure><img src="/assets/reports/htb-tinsel-trace-1/img-49.png" alt="Attempted to delete SSH private key" loading="lazy"><figcaption>Attempted to delete SSH private key</figcaption></figure><h3 id="finding-5-zerologon-exploitation-leads-to-domain-compromise-and-ransomware-deployment">FINDING #5 — ZeroLogon Exploitation Leads to Domain Compromise and Ransomware Deployment</h3><p>Building on the credential material harvested from the LSASS dump and internal network persistence from prior phases, the threat actor executed the most destructive stage on <strong>December 13, 2023</strong>.</p><figure><img src="/assets/reports/htb-tinsel-trace-1/img-50.png" alt="CVE-2020-1472 ZeroLogon exploit against DC01.northpole.local" loading="lazy"><figcaption>CVE-2020-1472 ZeroLogon exploit against DC01.northpole.local</figcaption></figure><figure><img src="/assets/reports/htb-tinsel-trace-1/img-51.png" alt="ZeroLogon exploit — DC$ machine account password reset at 09:24:23" loading="lazy"><figcaption>ZeroLogon exploit — DC$ machine account password reset at 09:24:23</figcaption></figure><p>At <strong>09:24:21 UTC</strong>, the threat actor, operating from internal IP <code>192.168.68.200</code>, exploited <strong>CVE-2020-1472 (ZeroLogon)</strong> against <code>DC01.northpole.local</code>, successfully resetting the <code>DC$</code> machine account password at <strong>09:24:23 UTC</strong>.</p><figure><img src="/assets/reports/htb-tinsel-trace-1/img-53.png" alt="Malicious service executable file creation" loading="lazy"><figcaption>Malicious service executable file creation</figcaption></figure><figure><img src="/assets/reports/htb-tinsel-trace-1/img-52.png" alt="Service Path installed on DC at same time as ZeroLogon" loading="lazy"><figcaption>Service Path installed on DC at same time as ZeroLogon</figcaption></figure><figure><img src="/assets/reports/htb-tinsel-trace-1/img-54.png" alt="vulnerable_to_zerologon service installed and started on DC01" loading="lazy"><figcaption>vulnerable_to_zerologon service installed and started on DC01</figcaption></figure><p>As part of the exploitation chain, a malicious service named <code>vulnerable_to_zerologon</code> was installed on the domain controller, backed by the binary <code>hAvbdksT.exe</code>.</p><figure><img src="/assets/reports/htb-tinsel-trace-1/img-55.png" alt="Bytesparkle domain account password forcibly reset" loading="lazy"><figcaption>Bytesparkle domain account password forcibly reset</figcaption></figure><p>At <strong>09:27:36 UTC</strong>, leveraging the local Administrator account now accessible via the domain controller, the threat actor reset the password of the <code>Bytesparkle</code> domain account, repurposing it as a controlled credential.</p><figure><img src="/assets/reports/htb-tinsel-trace-1/img-56.png" alt="RDP session established to DC01 as Bytesparkle" loading="lazy"><figcaption>RDP session established to DC01 as Bytesparkle</figcaption></figure><p>At approximately <strong>10:03 UTC</strong>, the threat actor established an RDP session to <code>DC01.northpole.local</code> using the newly controlled <code>Bytesparkle</code> account.</p><figure><img src="/assets/reports/htb-tinsel-trace-1/img-57.png" alt="svchost.exe and vnc2.dll dropped to Downloads\svc" loading="lazy"><figcaption>svchost.exe and vnc2.dll dropped to Downloads\svc</figcaption></figure><figure><img src="/assets/reports/htb-tinsel-trace-1/img-58.png" alt="User executed svchost.exe — evidence from User Assist" loading="lazy"><figcaption>User executed svchost.exe — evidence from User Assist</figcaption></figure><p>At <strong>10:47 UTC</strong>, two suspicious files (a masqueraded <code>svchost.exe</code> and an accompanying <code>vnc2.dll</code>) were dropped into <code>C:\Users\bytesparkle\Downloads\svc</code>. Execution at <strong>10:53:21 UTC</strong> established a VNC-based remote access channel.</p><figure><img src="/assets/reports/htb-tinsel-trace-1/img-59.png" alt="Threat actor opened Task Scheduler" loading="lazy"><figcaption>Threat actor opened Task Scheduler</figcaption></figure><figure><img src="/assets/reports/htb-tinsel-trace-1/img-60.png" alt="Task Scheduler — svc_vnc task created" loading="lazy"><figcaption>Task Scheduler — svc_vnc task created</figcaption></figure><p>At <strong>10:57:38 UTC</strong>, the threat actor created a scheduled task named <code>svc_vnc</code>, establishing a persistence mechanism that would survive a reboot.</p><figure><img src="/assets/reports/htb-tinsel-trace-1/img-61.png" alt="Ransomware dropped on the DC" loading="lazy"><figcaption>Ransomware dropped on the DC</figcaption></figure><figure><img src="/assets/reports/htb-tinsel-trace-1/img-62.png" alt="Ransomware encryption routine started" loading="lazy"><figcaption>Ransomware encryption routine started</figcaption></figure><figure><img src="/assets/reports/htb-tinsel-trace-1/img-63.png" alt="Ransomware encryption routine ended" loading="lazy"><figcaption>Ransomware encryption routine ended</figcaption></figure><p>At <strong>11:00:16 UTC</strong>, the threat actor dropped the ransomware payload <code>splunk_svc.dll</code> into <code>C:\tmp</code>. Execution followed at <strong>11:03:20 UTC</strong>, deploying a ransom note to <code>C:\Users\bytesparkle\Desktop\README.txt</code> and beginning file encryption. All encrypted files had their extensions replaced with <code>.xmax</code>. The encryption process completed at <strong>11:07:28 UTC</strong>.</p><figure><img src="/assets/reports/htb-tinsel-trace-1/img-64.png" alt="Ransom note — GR1NCH-5ANTA-2023XMAS wallet, 5,000,000 XMAS tokens demand" loading="lazy"><figcaption>Ransom note deployed to C:\Users\bytesparkle\Desktop\README.txt</figcaption></figure><h3 id="malware-analysis-ransomware-analysis-splunk-svc-dll">MALWARE ANALYSIS — Ransomware Analysis: splunk_svc.dll</h3><p>Static analysis of <code>splunk_svc.dll</code> (executed at 11:03:20 UTC) reveals a self-contained recursive encryption routine consistent with the observed <code>.xmax</code> extension renaming and ransom note deployment.</p><figure><img src="/assets/reports/htb-tinsel-trace-1/img-65.png" alt="69 targeted extensions by this ransomware" loading="lazy"><figcaption>69 targeted extensions by this ransomware</figcaption></figure><p>The binary implements a depth-first directory walker using <code>FindNextFileW</code>, iterating through the filesystem and checking each discovered file against a hardcoded list of <strong>69 targeted extensions</strong>. The target list covers documents, source code, email stores, virtual machine disk images, databases, and archives.</p><figure><img src="/assets/reports/htb-tinsel-trace-1/img-66.png" alt="XOR cipher loop — 16-byte repeating key EncryptingC4Fun!" loading="lazy"><figcaption>XOR cipher loop — 16-byte repeating key EncryptingC4Fun!</figcaption></figure><p>For each matching file, the routine encrypts content byte-by-byte using a <strong>repeating 16-byte XOR cipher</strong>. The key (<code>EncryptingC4Fun!</code>) cycles across a 16-byte window. This encryption scheme is <strong>cryptographically trivial</strong>: XOR is symmetric, so the same operation restores plaintext, and the short repeating key is fully recoverable via known-plaintext attack.</p><figure><img src="/assets/reports/htb-tinsel-trace-1/img-67.png" alt="Ransomnote content" loading="lazy"><figcaption>Ransomnote content</figcaption></figure><p>The hardcoded ransom note demands <strong>5,000,000 XMAS tokens</strong> to wallet <code>GR1NCH-5ANTA-2023XMAS</code> and is signed &quot;The Grinch.&quot; The note is deployed to the current user&#x27;s Desktop after every encrypted file.</p>
+</section>
 
-        const ReportTable = ({ headers, rows, compact }) => (
-            <div className="ir-table-wrap">
-                <table className="ir-table" style={compact ? {fontSize:'11px'} : {}}>
-                    <thead><tr>{headers.map((h, i) => <th key={i}>{h}</th>)}</tr></thead>
-                    <tbody>{rows.map((row, i) => (
-                        <tr key={i}>{row.map((cell, j) => <td key={j} dangerouslySetInnerHTML={{ __html: cell }}></td>)}</tr>
-                    ))}</tbody>
-                </table>
-            </div>
-        );
+<section id="iocs" aria-labelledby="iocs-h">
+<h2 id="iocs-h"><span class="num">05</span>Indicators of Compromise (IOCs)</h2>
+<div class="table-wrap"><table><caption>IP Addresses</caption><thead><tr><th scope="col">Indicator</th><th scope="col">Context</th></tr></thead><tbody><tr><td><code>191[.]101[.]31[.]57</code></td><td>IP used for automated bulk retrieval from the <code>papa-noel</code> S3 bucket</td></tr><tr><td><code>45[.]133[.]193[.]41</code></td><td>IP used to access the <code>north-pole-private</code> S3 bucket and retrieve <code>bytesparkle.ovpn</code></td></tr><tr><td><code>77[.]74[.]198[.]52</code></td><td>C2 server (shellcode delivery on port 445, reverse shell on port 447)</td></tr><tr><td><code>172[.]17[.]79[.]133</code></td><td>Internal IP (additional activity)</td></tr><tr><td><code>192[.]168[.]68[.]200</code></td><td>Internal IP; ZeroLogon source against DC01</td></tr></tbody></table></div><div class="table-wrap"><table><caption>Email Addresses</caption><thead><tr><th scope="col">Indicator</th><th scope="col">Context</th></tr></thead><tbody><tr><td><code>definitelynotthegrinch@gmail[.]com</code></td><td>Threat actor email used to social engineer Elfin</td></tr></tbody></table></div><div class="table-wrap"><table><caption>URLs &amp; Domains</caption><thead><tr><th scope="col">Indicator</th><th scope="col">Context</th></tr></thead><tbody><tr><td><code>hxxp[://]77.74.198.52/destroy_christmas/evil_present.jpg</code></td><td>URL used by present.vbs to download shellcode loader</td></tr></tbody></table></div><div class="table-wrap"><table><caption>File Hashes (SHA256)</caption><thead><tr><th scope="col">Indicator</th><th scope="col">Context</th></tr></thead><tbody><tr><td><code>4ca68446b660675ac2cd37baf0c3a38f9c860d32730224fc6729140943c5f264</code></td><td><code>present_for_santa.zip</code></td></tr><tr><td><code>2997fc7a9a59ec7b98b307b1bec35743852f402f398361ce8b90d175f049d582</code></td><td><code>click_for_present.lnk</code></td></tr><tr><td><code>78ba1ea3ac992391010f23b346eedee69c383bc3fd2d3a125ede6cba3ce77243</code></td><td><code>present.vbs</code></td></tr><tr><td><code>6f48c94668fd48f42ef63ae30be60022d9ce95840e33fbc7efed56148051c9be</code></td><td><code>present.exe</code> (shellcode loader)</td></tr><tr><td><code>337c24c2e6016a9bdca30f2820df9c1dae7b827ad73c93a14e1dc78906b63890</code></td><td><code>PresentForNaughtyChild.exe</code> (Procdump)</td></tr><tr><td><code>943666ecc9dd5810c0b7e473e92604fdd54691fbfb101f9fec6e11d6c273233a</code></td><td><code>splunk_svc.dll</code> (ransomware)</td></tr><tr><td><code>34894ab9f37a7e80304b0541bce9dce0e7dda6401617509f88f0109f11ee1756</code></td><td><code>README.txt</code> (ransom note)</td></tr></tbody></table></div><div class="table-wrap"><table><caption>Other Indicators</caption><thead><tr><th scope="col">Indicator</th><th scope="col">Context</th></tr></thead><tbody><tr><td><code>CVE-2020-1472</code></td><td>ZeroLogon (Netlogon privilege escalation)</td></tr><tr><td><code>vulnerable_to_zerologon</code></td><td>Malicious service installed on DC01</td></tr><tr><td><code>hAvbdksT.exe</code></td><td>Binary backing the <code>vulnerable_to_zerologon</code> service</td></tr><tr><td><code>svc_vnc</code></td><td>Malicious scheduled task on DC01</td></tr><tr><td><code>svchost.exe</code></td><td> + <code>vnc2.dll</code>: VNC backdoor components dropped to <code>C:\Users\bytesparkle\Downloads\svc</code></td></tr><tr><td><code>stolen_gift.dmp</code></td><td>LSASS memory dump</td></tr><tr><td><code>.xmax</code></td><td>Ransomware file extension appended to all encrypted files</td></tr><tr><td><code>GR1NCH-5ANTA-2023XMAS</code></td><td>Threat actor cryptocurrency wallet</td></tr></tbody></table></div>
+</section>
 
-        const CodeBlock = (props) => <CB prefix="ir" {...props} />;
-        const Img = (props) => <ImgBase base={IMG} prefix="ir" {...props} />;
+<section id="recommendations" aria-labelledby="recommendations-h">
+<h2 id="recommendations-h"><span class="num">06</span>Recommendations</h2>
+<h3 id="immediate-tactical-fixes">Immediate Tactical Fixes</h3><ul><li><strong>Patch CVE-2020-1472 (ZeroLogon) immediately</strong><ul><li>Apply Microsoft&#x27;s August 2020 patch (KB4557222) and enforce &quot;enforcement mode&quot; (<code>FullSecureChannelProtection = 1</code>) across all domain controllers.</li><li>Audit all machine account Netlogon channel activity retroactively.</li></ul></li><li><strong>Rotate all compromised credentials</strong><ul><li>Credentials confirmed compromised: <code>elf-admin</code>, <code>elfadmin</code> AWS access/secret key pair, <code>Bytesparkle</code> domain account, <code>DC$</code> machine account, and the SSH private key retrieved from the printer.</li><li>Access to the <code>christmas.gifts</code> server must be assumed compromised until confirmed otherwise.</li></ul></li><li><strong>Purge VNC backdoor and persistence mechanism</strong><ul><li>Remove the VNC backdoor components (<code>svchost.exe</code> + <code>vnc2.dll</code>) and delete the <code>svc_vnc</code> scheduled task from <code>DC01.northpole.local</code>.</li><li>Perform a full sweep of all systems for additional persistence mechanisms.</li></ul></li><li><strong>Revoke and audit AWS IAM access</strong><ul><li>Immediately revoke the <code>elfadmin</code> IAM access/secret key pair.</li><li>Audit all CloudTrail logs for the <code>papa-noel</code> and <code>north-pole-private</code> S3 buckets.</li></ul></li><li><strong>Isolate and re-image affected systems</strong><ul><li>Isolate and re-image <code>TINKERTECH-WKS001</code>, <code>DC01.northpole.local</code>, and potentially the <code>christmas.gifts</code> server.</li><li>Domain re-promotion of DC01 should follow a clean rebuild, not an in-place remediation.</li></ul></li><li><strong>Disable PJL access on the printer</strong><ul><li>Immediately disable PJL filesystem commands (<code>FSUPLOAD</code>, <code>FSDIRLIST</code>) or firewall port 9100 to authorized print servers only.</li><li>Remove all sensitive files (SSH keys, HR documents) from the printer&#x27;s embedded filesystem.</li></ul></li></ul><h3 id="strategic-improvements">Strategic Improvements</h3><ul><li><strong>Eliminate hardcoded credentials in source code and binaries</strong><ul><li>Implement a secrets management solution (e.g., AWS Secrets Manager, HashiCorp Vault) for all credentials. Integrate pre-commit hooks and SAST tooling into development pipelines.</li></ul></li><li><strong>Enforce least-privilege access on cloud storage</strong><ul><li>All S3 buckets must be private by default. Enable S3 Block Public Access at the account level and conduct a full audit of all buckets for public exposure.</li></ul></li><li><strong>Implement an insider threat program</strong><ul><li>Establish user activity monitoring on endpoints with access to sensitive IP, DLP controls for outbound file transfers, and a clear off-boarding process that immediately revokes access.</li></ul></li><li><strong>Deploy email security controls</strong><ul><li>Implement email authentication (DMARC, DKIM, SPF) enforcement. Deploy a secure email gateway with anti-phishing capabilities and conduct regular social engineering awareness training.</li></ul></li><li><strong>Network segmentation and printer hardening</strong><ul><li>Segment IoT and peripheral devices into a dedicated VLAN with strict firewall rules. Disable legacy protocols (PJL, FTP) on all network-attached peripherals.</li></ul></li><li><strong>Establish a vulnerability management program with SLA enforcement</strong><ul><li>CVE-2020-1472 remained unpatched over three years after public disclosure. Implement patching SLAs: critical vulnerabilities (CVSS ≥ 9.0) within 7 days, high (CVSS 7.0–8.9) within 30 days.</li></ul></li><li><strong>Develop and test an incident response playbook</strong><ul><li>This incident spanned 16 days without triggering a detection or response. Develop formal IR playbooks covering ransomware, lateral movement, and cloud credential abuse scenarios.</li></ul></li></ul>
+</section>
 
-        const Finding = ({ number, title, children, variant }) => (
-            <div className="ir-finding" style={{display:'flex',flexDirection:'column',gap:'12px'}}>
-                <div className="ir-finding-header">
-                    <span className={`ir-finding-num${variant ? ' ' + variant : ''}`}>{variant === 'vi' ? 'MALWARE ANALYSIS' : `FINDING #${number}`}</span>
-                    <div className="ir-finding-title">{title}</div>
-                </div>
-                <div style={{display:'flex',flexDirection:'column',gap:'10px'}}>{children}</div>
-            </div>
-        );
-
-        const B = ({ children }) => <strong>{children}</strong>;
-        const C = ({ children }) => <code className="ir-c">{children}</code>;
-
-        const App = () => {
-            const tocItems = [
-                { id: 'executive-summary', label: 'Executive Summary',        icon: 'FileText' },
-                { id: 'timeline',          label: 'Timeline',                 icon: 'Clock' },
-                { id: 'scope-evidence',    label: 'Scope & Evidence',         icon: 'Database' },
-                { id: 'findings',          label: 'Findings',                 icon: 'Search' },
-                { id: 'iocs',              label: 'Indicators of Compromise', icon: 'AlertTriangle' },
-                { id: 'recommendations',   label: 'Recommendations',          icon: 'Shield' },
-                { id: 'appendix',          label: 'Appendix',                 icon: 'Paperclip' },
-            ];
-
-            return (
-                <div style={{minHeight:'100vh',background:'var(--soc-bg)'}}>
-                    <div className="soc-tb">
-                        <div className="soc-tb-row">
-                            <a href="/" className="soc-live" style={{textDecoration:"none",color:"inherit"}}>UPLINK</a>
-                            <span className="soc-crumb hidden md:flex">
-                                SOC <span style={{color:'var(--soc-ink4)',margin:'0 4px'}}>/</span>
-                                <a href="/" style={{color:'var(--soc-ink3)',textDecoration:'none'}}>OPERATOR.PROFILE</a>
-                                <span style={{color:'var(--soc-ink4)',margin:'0 4px'}}>/</span>
-                                <a href="/reports/" style={{color:'var(--soc-ink3)',textDecoration:'none'}}>REPORTS</a>
-                                <span style={{color:'var(--soc-ink4)',margin:'0 4px'}}>/</span>
-                                <b>TINSEL-TRACE-1</b>
-                            </span>
-                            <span className="hidden md:flex" style={{marginLeft:'auto',gap:'8px',alignItems:'center'}}>
-                                <span className="sev red"><span className="dot"></span>CONFIDENTIAL</span>
-                                <span className="sev green"><span className="dot"></span>CLOSED</span>
-                            </span>
-                            <span className="hidden md:block"><SocClock /></span>
-                            <span style={{flex:1}} className="md:hidden" />
-                            <ThemeToggle />
-                        </div>
-                    </div>
-
-                    <main id="main-content" className="soc-article soc-article-ir animate-fadeIn">
-
-                        <div className="ir-cover">
-                            <img src="/assets/labs/htb-tinsel-trace-1.jpg" alt="Operation Tinsel Trace I — IR Report" />
-                            <div className="ir-cover-overlay" />
-                            <div className="ir-cover-content">
-                                <h1 className="ir-cover-title">Operation Tinsel Trace I — IR Report</h1>
-                                <div style={{display:'flex',flexWrap:'wrap',gap:'8px'}}>
-                                    <span className="sev cyan"><span className="dot"></span>HTB-OpTinselTrace-2023</span>
-                                    <span className="sev amber"><span className="dot"></span>November – December 2023</span>
-                                    <span className="sev red"><span className="dot"></span>Confidential</span>
-                                    <span className="sev green"><span className="dot"></span>Closed</span>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div className="ir-meta-grid" style={{marginBottom:'20px'}}>
-                            <div><div className="ir-meta-lbl">Incident ID</div><div className="ir-meta-val">HTB-OpTinselTrace-2023</div></div>
-                            <div><div className="ir-meta-lbl">Date of Report</div><div className="ir-meta-val">April 7, 2026</div></div>
-                            <div><div className="ir-meta-lbl">Prepared By</div><div className="ir-meta-val">Warawut Manosong (Chicken0248)</div></div>
-                            <div><div className="ir-meta-lbl">Classification</div><div className="ir-meta-val" style={{color:'var(--soc-rd)'}}>Confidential</div></div>
-                        </div>
-
-                        <div className="ir-toc" style={{marginBottom:'28px'}}>
-                            <div className="ir-toc-title">Table of Contents</div>
-                            <div style={{display:'grid',gridTemplateColumns:'repeat(auto-fill,minmax(200px,1fr))',gap:'2px'}}>
-                                {tocItems.map((item, i) => (
-                                    <a key={item.id} href={`#${item.id}`} className="ir-toc-item">
-                                        <Icon name={item.icon} className="w-3.5 h-3.5" style={{color:'var(--soc-ink4)'}} />
-                                        <span className="ir-toc-num">{i + 1}.</span>
-                                        <span>{item.label}</span>
-                                    </a>
-                                ))}
-                            </div>
-                        </div>
-
-                        {/* ═══════════ EXECUTIVE SUMMARY ═══════════ */}
-                        <ReportSection id="executive-summary" title="Executive Summary" icon="FileText">
-                            <p className="ir-p">Between <B>November 27 and December 13, 2023</B>, North Pole Operations sustained a coordinated, multi-phase intrusion attributed to the threat actor group <B>the Grinch</B>. The campaign began with a targeted social engineering operation against a privileged insider (referred to as <B>Elfin</B>) who was manipulated over two days into exfiltrating the <C>santa_deliveries</C> project binary.</p>
-                            <p className="ir-p">That binary contained hardcoded credentials and a direct reference to an AWS S3 bucket (<C>papa-noel</C>), which the threat actor exploited the following day to harvest cloud-hosted assets. Among the retrieved files was <C>claus.py</C>, a script embedding AWS access and secret keys for the <C>elfadmin</C> account and a reference to a private bucket (<C>north-pole-private</C>). Using those keys, the threat actor pivoted to the private bucket and retrieved <C>bytesparkle.ovpn</C>: a VPN configuration file that provided authenticated access into the North Pole internal network.</p>
-                            <p className="ir-p">With internal network access established, the threat actor staged a weaponized archive (<C>present_for_santa.zip</C>) on a file share accessible to <C>TINKERTECH-WKS001</C>. When the Santa Claus account opened the archive, a multi-stage infection chain (LNK shortcut → PowerShell → obfuscated VBScript → shellcode loader) executed, culminating in process injection into <C>svchost.exe</C> (PID 724) and a reverse shell back to the threat actor's C2 infrastructure. From this position, Windows Defender exclusions were applied and LSASS was dumped via a renamed ProcDump binary, yielding credential material for subsequent phases.</p>
-                            <p className="ir-p">On <B>December 8, 2023</B>, the threat actor pivoted laterally to the internal network printer (<B>NorthPole HP LaserJet 4200n</B>, <C>192.168.68.128</C>) and exploited the unauthenticated PJL interface on port 9100 to read files directly from its embedded filesystem. Nice and Naughty children's lists, a pending employee termination notice, a scheduled Christmas announcement, and, critically, an SSH private key for the <C>christmas.gifts</C> server were exfiltrated via <C>FSUPLOAD</C> commands.</p>
-                            <p className="ir-p">On <B>December 13, 2023</B>, the threat actor executed the final and most destructive phase. <B>CVE-2020-1472 (ZeroLogon)</B> was exploited from <C>192.168.68.200</C> against <C>DC01.northpole.local</C>, instantly resetting the domain controller's machine account (<C>DC$</C>) and granting unauthenticated domain-level access. The <C>Bytesparkle</C> account was repurposed via a forced password reset, and an RDP session was established to the domain controller. A VNC backdoor (<C>svchost.exe</C> + <C>vnc2.dll</C>) and a <C>svc_vnc</C> scheduled task were deployed for persistent remote access. At <B>11:03:20 UTC</B>, the ransomware <C>splunk_svc.dll</C> was executed, encrypting files across the domain controller using a repeating XOR cipher and appending the <C>.xmax</C> extension. A ransom note demanding <B>5,000,000 XMAS tokens</B> to wallet <C>GR1NCH-5ANTA-2023XMAS</C> was deployed. Encryption completed at <B>11:07:28 UTC</B>.</p>
-                            <p className="ir-p">The full attack chain (spanning <B>16 days</B> from initial social engineering to ransomware deployment) progressed entirely through exploitation of insider trust, misconfigured cloud storage, unpatched network services, and an unpatched domain controller. No zero-day capabilities were required at any stage.</p>
-
-                            <SubSection title="Business &amp; Stakeholder Impact">
-                                <h4 className="ir-h4">1. Confidentiality</h4>
-                                <p className="ir-p">The threat actor exfiltrated a substantial volume of sensitive organizational data across multiple phases. The <C>santa_deliveries</C> binary and associated <C>santa-list.csv</C> exposed recipient names, home addresses, gift assignments, and behavioral classifications. The printer's onboard filesystem yielded children's Nice and Naughty classification lists, a pending employee termination notice, a scheduled organizational announcement, and an SSH private key granting potential access to the <C>christmas.gifts</C> server. AWS-hosted operational scripts and configuration files, including credentials embedded in <C>claus.py</C>, were also retrieved in full.</p>
-                                <h4 className="ir-h4">2. Integrity</h4>
-                                <p className="ir-p"><C>DC01.northpole.local</C> (the organization's primary domain controller) was fully encrypted, with files across <B>69 targeted extension categories</B> rendered inaccessible. The <C>DC$</C> machine account and <C>Bytesparkle</C> domain account were both tampered with directly on the controller. A VNC backdoor and persistence scheduled task were installed.</p>
-                                <h4 className="ir-h4">3. Availability</h4>
-                                <p className="ir-p">Ransomware execution on the domain controller caused direct operational disruption. File recovery does not require ransom payment: the encryption scheme uses a trivially reversible repeating XOR cipher with the fully recovered key <C>EncryptingC4Fun!</C>, enabling complete decryption of all <C>.xmax</C> files.</p>
-                                <h4 className="ir-h4">4. Reputational and Regulatory</h4>
-                                <p className="ir-p">Exfiltration of children's personal data from the Nice and Naughty lists (including names and behavioral records) may carry regulatory notification obligations. The disclosure of the <C>Announcment-25Dec.ps</C> organizational announcement prior to its scheduled release date represents an additional confidentiality breach.</p>
-                            </SubSection>
-                        </ReportSection>
-
-                        {/* ═══════════ TIMELINE ═══════════ */}
-                        <ReportSection id="timeline" title="Timeline" icon="Clock">
-                            <ReportTable
-                                headers={['Date/Time (UTC)', 'Event', 'Source']}
-                                rows={[
-                                    ['2023-11-27 17:27:26', 'The threat actor sent their first email to Elfin', "em client on Elfin's workstation"],
-                                    ['2023-11-28 09:56:11', 'Elfin replied to threat actor, inadvertently revealing access to a secret binary', "em client on Elfin's workstation"],
-                                    ['2023-11-28 11:42', 'The threat actor convinced Elfin to act against his employer. Elfin agreed', "em client on Elfin's workstation"],
-                                    ['2023-11-28 16:53–16:54', 'The threat actor guided Elfin toward exfiltrating the secret project', "em client on Elfin's workstation"],
-                                    ['2023-11-28 16:56:13', 'Elfin offered to share the <code class="ir-c">santa_deliveries</code> binary with the threat actor', "em client on Elfin's workstation"],
-                                    ['2023-11-28 17:01:29', 'Elfin compressed <code class="ir-c">santa_deliveries</code> into <code class="ir-c">santa_deliveries.zip</code>', "MFT and USN Journal — Elfin's workstation"],
-                                    ['2023-11-28 17:01:46', 'Elfin sent <code class="ir-c">santa_deliveries.zip</code> (containing hardcoded credentials) to the threat actor', "em client on Elfin's workstation"],
-                                    ['2023-11-28 17:06:42', 'Elfin began searching for keywords related to misconduct cover-up and flights to Greece', "Chrome browser history — Elfin's workstation"],
-                                    ['2023-11-29 08:24:07', 'The threat actor automated bulk object retrieval from exposed S3 bucket (<code class="ir-c">papa-noel</code>)', 'AWS CloudTrail'],
-                                    ['2023-11-29 08:24:16', 'Automated S3 retrieval completed', 'AWS CloudTrail'],
-                                    ['2023-11-29 10:15:02', 'The threat actor probed access to private S3 bucket (<code class="ir-c">north-pole-private</code>)', 'AWS CloudTrail'],
-                                    ['2023-11-29 10:15:28', 'The threat actor used <code class="ir-c">elfadmin</code> access key to list objects in <code class="ir-c">north-pole-private</code>', 'AWS CloudTrail'],
-                                    ['2023-11-29 10:16:30', 'The threat actor changed IP address to interact with <code class="ir-c">north-pole-private</code>', 'AWS CloudTrail'],
-                                    ['2023-11-29 10:16:53', 'The threat actor retrieved <code class="ir-c">bytesparkle.ovpn</code> from <code class="ir-c">north-pole-private</code>', 'AWS CloudTrail'],
-                                    ['2023-11-30 16:42:21', 'Santa Claus accessed <code class="ir-c">\\\\SANTA-FS\\ImportantFiles</code> share and copied <code class="ir-c">present_for_santa.zip</code> to TINKERTECH-WKS001', '<code class="ir-c">santaclaus.bin</code>'],
-                                    ['2023-11-30 16:42:23', '<code class="ir-c">present_for_santa.zip</code> was created on Santa\'s Desktop on TINKERTECH-WKS001', '<code class="ir-c">santaclaus.bin</code>'],
-                                    ['2023-11-30 16:42:28', '<code class="ir-c">present_for_santa.zip</code> was extracted', '<code class="ir-c">santaclaus.bin</code>'],
-                                    ['2023-11-30 16:42', 'Santa Claus clicked the malicious LNK shortcut, triggering the infection chain', '<code class="ir-c">santaclaus.bin</code>'],
-                                    ['2023-11-30 16:42:40–41', 'Shellcode loader (<code class="ir-c">present.exe</code>) was downloaded and executed on TINKERTECH-WKS001', '<code class="ir-c">santaclaus.bin</code>'],
-                                    ['2023-11-30 16:42:5x', 'Event logs cleared on TINKERTECH-WKS001', '<code class="ir-c">santaclaus.bin</code>'],
-                                    ['2023-11-30 16:43', 'The threat actor attempted to disable Windows Defender on TINKERTECH-WKS001 (failed)', '<code class="ir-c">santaclaus.bin</code>'],
-                                    ['2023-11-30 16:43:12–15', 'The threat actor added <code class="ir-c">C:\\Users\\Public</code> to Windows Defender exclusion path', '<code class="ir-c">santaclaus.bin</code>'],
-                                    ['2023-11-30 16:43:18', 'ProcDump was dropped as <code class="ir-c">PresentForNaughtyChild.exe</code> in the exclusion folder', '<code class="ir-c">santaclaus.bin</code>'],
-                                    ['2023-11-30 16:43:27', 'ProcDump was used to dump LSASS memory to <code class="ir-c">stolen_gift.dmp</code>', '<code class="ir-c">santaclaus.bin</code>'],
-                                    ['2023-12-08 12:01:39', 'The threat actor port-scanned the NorthPole HP LaserJet 4200n printer (<code class="ir-c">192.168.68.128</code>), discovering ports 22 and 9100', '<code class="ir-c">networktraffic.pcapng</code>'],
-                                    ['2023-12-08 12:02:14', 'The threat actor established a PJL session with the printer on port 9100', '<code class="ir-c">networktraffic.pcapng</code>'],
-                                    ['2023-12-08 12:03:07 – 12:09:27', 'The threat actor used PJL FSUPLOAD to exfiltrate Christmas lists, a termination notice, an upcoming announcement, and the SSH private key', '<code class="ir-c">networktraffic.pcapng</code>'],
-                                    ['2023-12-13 09:24:21', 'The threat actor exploited ZeroLogon (CVE-2020-1472) from <code class="ir-c">192.168.68.200</code> against DC01, resetting the <code class="ir-c">DC$</code> machine account password at 09:24:23', '<code class="ir-c">DC01.northpole.local-KAPE</code>'],
-                                    ['2023-12-13 09:27:36', 'The threat actor reset the <code class="ir-c">Bytesparkle</code> account password using the local Administrator account on DC01', '<code class="ir-c">DC01.northpole.local-KAPE</code>'],
-                                    ['2023-12-13 10:03 – 10:57:38', 'The threat actor established RDP to DC01 as Bytesparkle, dropped VNC backdoor, and created <code class="ir-c">svc_vnc</code> scheduled task for persistence', '<code class="ir-c">DC01.northpole.local-KAPE</code>'],
-                                    ['2023-12-13 11:03:20 – 11:07:28', 'Ransomware (<code class="ir-c">splunk_svc.dll</code>) executed on DC01, dropping ransom note and encrypting all files with <code class="ir-c">.xmax</code> extension', '<code class="ir-c">DC01.northpole.local-KAPE</code>'],
-                                ]}
-                            />
-                        </ReportSection>
-
-                        {/* ═══════════ SCOPE & EVIDENCE ═══════════ */}
-                        <ReportSection id="scope-evidence" title="Scope &amp; Evidence" icon="Database">
-                            <SubSection title="Evidence">
-                                <ReportTable
-                                    headers={['Evidence', 'Type', 'Details']}
-                                    rows={[
-                                        ['<code class="ir-c">DESKTOP-D32FKTI</code> triage data', 'Triage Data', "Elfin's workstation"],
-                                        ['<code class="ir-c">DESKTOP-D32FKTI</code> live response', 'Live Response', "Elfin's workstation"],
-                                        ['Sparky Cloud logs', 'AWS CloudTrail', 'eu-west-2 and eu-west-3'],
-                                        ['<code class="ir-c">santaclaus.bin</code>', 'Memory Dump', 'TINKERTECH-WKS001'],
-                                        ['<code class="ir-c">networktraffic.pcapng</code>', 'Network Traffic Capture (PCAP)', 'Printer traffic'],
-                                        ['<code class="ir-c">DC01.northpole.local-KAPE</code>', 'Triage Data', 'DC01'],
-                                    ]}
-                                />
-                            </SubSection>
-
-                            <SubSection title="Affected Systems &amp; Devices">
-                                <ReportTable
-                                    headers={['Hostname/Device Name', 'IP Address', 'OS', 'Role']}
-                                    rows={[
-                                        ['TINKERTECH-WKS001', '192.168.68.4', 'Windows 10', 'Workstation used by Santa Claus'],
-                                        ['NorthPole HP LaserJet 4200n', '192.168.68.128', '—', 'Network Printer'],
-                                        ['DC01.northpole.local', '192.168.68.11', 'Windows Server 2016', 'Primary Domain Controller (northpole.local)'],
-                                    ]}
-                                />
-                            </SubSection>
-
-                            <SubSection title="Affected Users">
-                                <ReportTable
-                                    headers={['Username', 'Compromised From', 'Details']}
-                                    rows={[
-                                        ['elf-admin', 'Hardcoded credentials in <code class="ir-c">santa_deliveries</code> binary', 'Leaked to the threat actor by Elfin'],
-                                        ['elfadmin', 'Hardcoded access and secret key in <code class="ir-c">claus.py</code>', 'Exposed via <code class="ir-c">papa-noel</code> S3 bucket'],
-                                        ['Bytesparkle', 'Password forcibly reset on DC01', 'Domain account; repurposed by threat actor after ZeroLogon; used for RDP and ransomware deployment'],
-                                        ['Administrator', 'ZeroLogon vulnerability', 'Local Administrator on DC01; accessible after ZeroLogon reset of <code class="ir-c">DC$</code>'],
-                                        ['DC$', 'ZeroLogon vulnerability', 'Machine account for DC01; Netlogon channel password reset to empty by CVE-2020-1472'],
-                                    ]}
-                                />
-                            </SubSection>
-
-                            <SubSection title="Files Stolen / Exfiltrated">
-                                <ReportTable compact={true}
-                                    headers={['File Name / File Path', 'Source']}
-                                    rows={[
-                                        ['<code class="ir-c">santa_deliveries</code>', "DESKTOP-D32FKTI triage data (Elfin's workstation)"],
-                                        ['<code class="ir-c">NPoleScripts/check.js</code>', '<code class="ir-c">papa-noel</code> S3 bucket — AWS CloudTrail'],
-                                        ['<code class="ir-c">NPoleScripts/backup.py</code>', '<code class="ir-c">papa-noel</code> S3 bucket — AWS CloudTrail'],
-                                        ['<code class="ir-c">NPoleScripts/santa_journey_log.csv</code>', '<code class="ir-c">papa-noel</code> S3 bucket — AWS CloudTrail'],
-                                        ['<code class="ir-c">NPoleScripts/disk.ps</code>', '<code class="ir-c">papa-noel</code> S3 bucket — AWS CloudTrail'],
-                                        ['<code class="ir-c">NPoleScripts/organise.rb</code>', '<code class="ir-c">papa-noel</code> S3 bucket — AWS CloudTrail'],
-                                        ['<code class="ir-c">NPoleScripts/claus.py</code>', '<code class="ir-c">papa-noel</code> S3 bucket — AWS CloudTrail'],
-                                        ['<code class="ir-c">NPoleScripts/update.sh</code>', '<code class="ir-c">papa-noel</code> S3 bucket — AWS CloudTrail'],
-                                        ['<code class="ir-c">santa-list.csv</code>', '<code class="ir-c">papa-noel</code> S3 bucket — AWS CloudTrail'],
-                                        ['<code class="ir-c">bytesparkle.ovpn</code>', '<code class="ir-c">north-pole-private</code> S3 bucket — AWS CloudTrail'],
-                                        ['<code class="ir-c">stolen_gift.dmp</code>', 'LSASS dump on TINKERTECH-WKS001'],
-                                        ['<code class="ir-c">0:/christmas/2023/Nice-kids/list1.txt</code>', 'NorthPole HP LaserJet 4200n — PJL FSUPLOAD'],
-                                        ['<code class="ir-c">0:/christmas/2023/Naughty-kids/list.txt</code>', 'NorthPole HP LaserJet 4200n — PJL FSUPLOAD'],
-                                        ['<code class="ir-c">0:/saveDevice/SavedJobs/InProgress/Layoff-notice/Personal-Notice-Employee43.pcl</code>', 'NorthPole HP LaserJet 4200n — PJL FSUPLOAD'],
-                                        ['<code class="ir-c">Announcment-25Dec.ps</code>', 'NorthPole HP LaserJet 4200n — PJL FSUPLOAD'],
-                                        ['<code class="ir-c">0:/Administration/securitykeys/ssh_systems/id_rsa</code>', 'NorthPole HP LaserJet 4200n — PJL FSUPLOAD'],
-                                    ]}
-                                />
-                            </SubSection>
-                        </ReportSection>
-
-                        {/* ═══════════ FINDINGS ═══════════ */}
-                        <ReportSection id="findings" title="Findings" icon="Search">
-
-                            <Finding number={1} title="Insider Threat Leads to Secret Binary Exfiltration">
-                                <Img src="img-01.png" alt="Email thread recovered from DESKTOP-D32FKTI em client" />
-                                <p className="ir-p">On <B>November 27, 2023</B>, the threat actor initiated contact with Elfin from the address <C>definitelynotthegrinch@gmail[.]com</C>, posing as "Wendy Elflower" and fabricating a shared familiarity: a classic pretexting technique to establish trust early in the social engineering chain.</p>
-                                <Img src="img-02.png" alt="First email from threat actor to Elfin" />
-                                <Img src="img-03.png" alt="Email exchange — Elfin's initial reply" />
-                                <Img src="img-04.png" alt="Continued email thread" />
-                                <p className="ir-p">Over the course of two days, the threat actor methodically cultivated the relationship, steering the conversation toward Elfin's workplace grievances. This allowed Elfin to voluntarily disclose that he held access to confidential Secret Santa project assets.</p>
-                                <Img src="img-05.png" alt="Email — threat actor frames exfiltration as self-liberation" />
-                                <Img src="img-06.png" alt="Email continuation" />
-                                <p className="ir-p">Exploiting Elfin's accumulated workplace resentment, the threat actor successfully convinced him to act against his employer's interests.</p>
-                                <Img src="img-07.png" alt="Elfin agrees to cooperate" />
-                                <Img src="img-08.png" alt="Threat actor probes for project details" />
-                                <Img src="img-09.png" alt="Elfin offers to send the binary" />
-                                <Img src="img-10.png" alt="Elfin sends santa_deliveries.zip" />
-                                <p className="ir-p">At <B>17:01:29 UTC</B>, MFT and USN Journal records from <C>DESKTOP-D32FKTI</C> confirm that Elfin compressed <C>santa_deliveries</C> into <C>santa_deliveries.zip</C>. At <B>17:01:46 UTC</B>, the archive was transmitted to the threat actor via the em client.</p>
-                                <Img src="img-11.png" alt="MFT/USN Journal record of zip creation and transmission" />
-                                <p className="ir-p">Static analysis of the <C>santa_deliveries</C> binary revealed a hardcoded credential for the <C>elf-admin</C> account. Upon successful authentication, the binary retrieves <C>santa-list.csv</C> from the AWS S3 bucket at <C>https://papa-noel.s3.eu-west-3.amazonaws.com/santa-list.csv</C>.</p>
-                                <Img src="img-12.png" alt="Binary static analysis — hardcoded elf-admin credential and S3 bucket reference" />
-                                <Img src="img-13.png" alt="Binary output parsing santa-list.csv" />
-                                <p className="ir-p">Following the exfiltration, Chrome browser history recovered from <C>DESKTOP-D32FKTI</C> shows Elfin conducting searches related to circumventing corporate security controls, concealing insider activity, email deletion, and flights to Greece, indicating a clear attempt to cover his tracks and flee.</p>
-                            </Finding>
-
-                            <Finding number={2} title="Hardcoded Credentials in Public S3 Bucket Enable Private Bucket Access and OpenVPN Configuration Exfiltration">
-                                <Img src="img-14.png" alt="AWS CloudTrail — automated retrieval from papa-noel S3 bucket" />
-                                <p className="ir-p">On <B>November 29, 2023</B>, at <B>08:24:07 UTC</B>, AWS CloudTrail logs recorded an automated bulk retrieval from <C>191[.]101[.]31[.]57</C> targeting the publicly accessible <C>papa-noel</C> S3 bucket. The operation completed within nine seconds at <B>08:24:16 UTC</B>.</p>
-                                <Img src="img-15.png" alt="CloudTrail — automated bulk S3 retrieval from papa-noel" />
-                                <p className="ir-p">Among the files retrieved from <C>papa-noel</C> was <C>NPoleScripts/claus.py</C>, which contained hardcoded AWS access and secret keys belonging to the <C>elfadmin</C> account, along with a direct reference to the private S3 bucket <C>north-pole-private</C>.</p>
-                                <Img src="img-16.png" alt="claus.py — hardcoded elfadmin AWS keys and north-pole-private reference" />
-                                <p className="ir-p">At <B>10:15:02 UTC</B>, the threat actor began probing the <C>north-pole-private</C> bucket using <C>HeadBucket</C> and <C>GetBucketAcl</C> API calls. At <B>10:15:28 UTC</B>, the same <C>elfadmin</C> access key was used to successfully execute a <C>ListObjects</C> call against the bucket, confirming partial access.</p>
-                                <Img src="img-17.png" alt="CloudTrail — HeadBucket, ListObjects against north-pole-private" />
-                                <p className="ir-p">At <B>10:16:30 UTC</B>, activity shifted to a second IP address, <C>45[.]133[.]193[.]41</C>, from which the threat actor retrieved <C>bytesparkle.ovpn</C> at <B>10:16:53 UTC</B>. The AWS CLI user-agent string captured (<C>aws-cli/2.12.0 Python/3.11.5 Linux/6.1.0-kali9-amd64</C>) is consistent with a Kali Linux host.</p>
-                                <Img src="img-18.png" alt="CloudTrail — bytesparkle.ovpn retrieval from north-pole-private" />
-                                <p className="ir-p">The <C>bytesparkle.ovpn</C> OpenVPN configuration file provided the threat actor with authenticated credentials and routing configuration to establish a VPN tunnel directly into the North Pole internal network. This exfiltrated configuration is assessed to be the <B>primary access vector enabling all subsequent on-premises activity</B>.</p>
-                            </Finding>
-
-                            <Finding number={3} title="Malicious LNK Delivery Chain Leads to Process Injection and Credential Harvesting">
-                                <Img src="img-19.png" alt="Internal network access via bytesparkle.ovpn" />
-                                <Img src="img-20.png" alt="santaclaus.bin — present_for_santa.zip copied to Desktop" />
-                                <p className="ir-p">With authenticated VPN access established, the threat actor pivoted from cloud-based operations to on-premises targets. On <B>November 30, 2023</B>, at <B>16:42:21 UTC</B>, memory forensics of <C>santaclaus.bin</C> show the Santa Claus account on <C>TINKERTECH-WKS001</C> accessing the <C>\\SANTA-FS\ImportantFiles</C> network share and copying <C>present_for_santa.zip</C> to the user's Desktop.</p>
-                                <Img src="img-21.png" alt="Archive extracted — contents showing click_for_present.lnk and present.vbs" />
-                                <p className="ir-p">At <B>16:42:28 UTC</B>, the archive was extracted to a <C>present_for_santa</C> folder on the Desktop. The archive contained two malicious files: <C>present.vbs</C>, a heavily obfuscated VBScript dropper, and <C>click_for_present.lnk</C>, a weaponized shortcut designed to trigger the infection chain.</p>
-                                <Img src="img-22.png" alt="click_for_present.lnk details" />
-                                <Img src="img-23.png" alt="LNK target — PowerShell spawning cscript for present.vbs" />
-                                <p className="ir-p"><C>click_for_present.lnk</C> when executed spawned a PowerShell command that recursively searched <C>C:\Users\</C> for any file matching <C>present*.vbs</C> and invoked it via <C>cscript</C>, executing <C>present.vbs</C> without requiring user awareness of the underlying payload.</p>
-                                <Img src="img-24.png" alt="LNK execution chain details" />
-                                <Img src="img-25.png" alt="present.vbs obfuscated payload" />
-                                <Img src="img-26.png" alt="VBScript — present.exe download URL and execution" />
-                                <p className="ir-p">The VBScript payload downloaded a shellcode loader (<C>present.exe</C>) from the C2 server at <C>77[.]74[.]198[.]52</C> via <C>hxxp[://]77.74.198.52/destroy_christmas/evil_present.jpg</C>, dropping it into the executing user's temp directory before launching it to establish a reverse shell back to the C2.</p>
-                                <Img src="img-27.png" alt="present.exe download from C2" />
-                                <Img src="img-28.png" alt="MFT records — present.exe written and executed" />
-                                <p className="ir-p">MFT records corroborate that <C>present.exe</C> was written to disk at <B>16:42:40 UTC</B> and executed one second later. The shellcode loader retrieved a second-stage shellcode from the C2 on port 445 and injected it into the <C>svchost.exe</C> process (PID 724).</p>
-                                <Img src="img-29.png" alt="Process start events in memory dump" />
-                                <Img src="img-30.png" alt="Shellcode injection into svchost.exe (PID 724)" />
-                                <p className="ir-p">At approximately <B>16:42:59 UTC</B>, the threat actor executed a PowerShell command to clear all Windows event logs on <C>TINKERTECH-WKS001</C>.</p>
-                                <Img src="img-31.png" alt="Event logs cleared via PowerShell" />
-                                <p className="ir-p">At <B>16:43:04 UTC</B>, the threat actor attempted to disable Windows Defender via PowerShell, but the command failed due to a syntax error. At <B>16:43:12 UTC</B>, the threat actor added <C>C:\Users\Public</C> to the Windows Defender exclusion path instead.</p>
-                                <Img src="img-32.png" alt="Windows Defender disable attempt — failed due to syntax error" />
-                                <Img src="img-33.png" alt="Defender disable command details" />
-                                <Img src="img-34.png" alt="Defender exclusion path added — C:\Users\Public" />
-                                <Img src="img-35.png" alt="Windows Defender Event ID 5007 — exclusion applied" />
-                                <p className="ir-p">At <B>16:43:18 UTC</B>, Sysinternals ProcDump was transferred onto the host as <C>C:\Users\Public\PresentForNaughtyChild.exe</C>. At <B>16:43:27 UTC</B>, it was invoked to dump the LSASS process memory to <C>C:\Users\Public\stolen_gift.dmp</C>.</p>
-                                <Img src="img-36.png" alt="ProcDump dropped as PresentForNaughtyChild.exe" />
-                                <Img src="img-37.png" alt="MFT — stolen_gift.dmp written to disk" />
-                            </Finding>
-
-                            <Finding number={4} title="Printer Filesystem Exploitation via PJL FSUPLOAD Leads to Sensitive Document and SSH Key Exfiltration">
-                                <Img src="img-38.png" alt="Port scan against NorthPole HP LaserJet 4200n" />
-                                <Img src="img-39.png" alt="Port scan results — TCP 22 and 9100 open on printer" />
-                                <p className="ir-p">On <B>December 8, 2023</B>, at <B>12:01:39 UTC</B>, the threat actor conducted a port scan against the <B>NorthPole HP LaserJet 4200n</B> printer (<C>192.168.68.128</C>). The scan revealed TCP 22 (SSH) and TCP 9100 (PJL interface entry point).</p>
-                                <Img src="img-41.png" alt="PJL session established on port 9100" />
-                                <p className="ir-p">At <B>12:02:14 UTC</B>, the threat actor established a connection to the printer on port 9100, initiating a PJL session.</p>
-                                <Img src="img-42.png" alt="PJL FSUPLOAD — Nice-kids list1.txt retrieved" />
-                                <p className="ir-p">At <B>12:03:07 UTC</B>, the threat actor issued a PJL <C>FSUPLOAD</C> command to read <C>0:/christmas/2023/Nice-kids/list1.txt</C> directly from the printer's internal filesystem, containing full names of children flagged as "Nice."</p>
-                                <Img src="img-43.png" alt="PJL FSUPLOAD — Naughty-kids list.txt retrieved" />
-                                <p className="ir-p">At <B>12:03:21 UTC</B>, the threat actor followed up with a second <C>FSUPLOAD</C> request for <C>0:/christmas/2023/Naughty-kids/list.txt</C>.</p>
-                                <Img src="img-44.png" alt="Personal-Notice-Employee43.pcl — termination notice for Elfin" />
-                                <p className="ir-p">At <B>12:04:18 UTC</B>, the threat actor identified and read <C>0:/saveDevice/SavedJobs/InProgress/Layoff-notice/Personal-Notice-Employee43.pcl</C>, revealing a <B>termination notice for Elfin</B>.</p>
-                                <Img src="img-45.png" alt="Announcment-25Dec.ps identified in printer filesystem" />
-                                <Img src="img-46.png" alt="Christmas announcement content retrieved" />
-                                <p className="ir-p">At <B>12:08:14 UTC</B>, the threat actor identified the PostScript scheduled print job <C>Announcment-25Dec.ps</C> and retrieved its contents via <C>FSUPLOAD</C> at <B>12:08:18 UTC</B>.</p>
-                                <Img src="img-47.png" alt="SSH private key discovered" />
-                                <Img src="img-48.png" alt="Retrieval of SSH private key" />
-                                <p className="ir-p">At <B>12:09:12 UTC</B>, the threat actor discovered an SSH backup private key at <C>0:/Administration/securitykeys/ssh_systems/id_rsa</C> and retrieved its contents at <B>12:09:27 UTC</B>. An attempt to delete the key at <B>12:18:14 UTC</B> failed.</p>
-                                <Img src="img-49.png" alt="Attempted to delete SSH private key" />
-                            </Finding>
-
-                            <Finding number={5} title="ZeroLogon Exploitation Leads to Domain Compromise and Ransomware Deployment">
-                                <p className="ir-p">Building on the credential material harvested from the LSASS dump and internal network persistence from prior phases, the threat actor executed the most destructive stage on <B>December 13, 2023</B>.</p>
-                                <Img src="img-50.png" alt="CVE-2020-1472 ZeroLogon exploit against DC01.northpole.local" />
-                                <Img src="img-51.png" alt="ZeroLogon exploit — DC$ machine account password reset at 09:24:23" />
-                                <p className="ir-p">At <B>09:24:21 UTC</B>, the threat actor, operating from internal IP <C>192.168.68.200</C>, exploited <B>CVE-2020-1472 (ZeroLogon)</B> against <C>DC01.northpole.local</C>, successfully resetting the <C>DC$</C> machine account password at <B>09:24:23 UTC</B>.</p>
-                                <Img src="img-53.png" alt="Malicious service executable file creation" />
-                                <Img src="img-52.png" alt="Service Path installed on DC at same time as ZeroLogon" />
-                                <Img src="img-54.png" alt="vulnerable_to_zerologon service installed and started on DC01" />
-                                <p className="ir-p">As part of the exploitation chain, a malicious service named <C>vulnerable_to_zerologon</C> was installed on the domain controller, backed by the binary <C>hAvbdksT.exe</C>.</p>
-                                <Img src="img-55.png" alt="Bytesparkle domain account password forcibly reset" />
-                                <p className="ir-p">At <B>09:27:36 UTC</B>, leveraging the local Administrator account now accessible via the domain controller, the threat actor reset the password of the <C>Bytesparkle</C> domain account, repurposing it as a controlled credential.</p>
-                                <Img src="img-56.png" alt="RDP session established to DC01 as Bytesparkle" />
-                                <p className="ir-p">At approximately <B>10:03 UTC</B>, the threat actor established an RDP session to <C>DC01.northpole.local</C> using the newly controlled <C>Bytesparkle</C> account.</p>
-                                <Img src="img-57.png" alt="svchost.exe and vnc2.dll dropped to Downloads\svc" />
-                                <Img src="img-58.png" alt="User executed svchost.exe — evidence from User Assist" />
-                                <p className="ir-p">At <B>10:47 UTC</B>, two suspicious files (a masqueraded <C>svchost.exe</C> and an accompanying <C>vnc2.dll</C>) were dropped into <C>C:\Users\bytesparkle\Downloads\svc</C>. Execution at <B>10:53:21 UTC</B> established a VNC-based remote access channel.</p>
-                                <Img src="img-59.png" alt="Threat actor opened Task Scheduler" />
-                                <Img src="img-60.png" alt="Task Scheduler — svc_vnc task created" />
-                                <p className="ir-p">At <B>10:57:38 UTC</B>, the threat actor created a scheduled task named <C>svc_vnc</C>, establishing a persistence mechanism that would survive a reboot.</p>
-                                <Img src="img-61.png" alt="Ransomware dropped on the DC" />
-                                <Img src="img-62.png" alt="Ransomware encryption routine started" />
-                                <Img src="img-63.png" alt="Ransomware encryption routine ended" />
-                                <p className="ir-p">At <B>11:00:16 UTC</B>, the threat actor dropped the ransomware payload <C>splunk_svc.dll</C> into <C>C:\tmp</C>. Execution followed at <B>11:03:20 UTC</B>, deploying a ransom note to <C>C:\Users\bytesparkle\Desktop\README.txt</C> and beginning file encryption. All encrypted files had their extensions replaced with <C>.xmax</C>. The encryption process completed at <B>11:07:28 UTC</B>.</p>
-                                <Img src="img-64.png" alt="Ransom note — GR1NCH-5ANTA-2023XMAS wallet, 5,000,000 XMAS tokens demand" caption="Ransom note deployed to C:\Users\bytesparkle\Desktop\README.txt" />
-                            </Finding>
-
-                            <Finding number={null} title={<>Ransomware Analysis: <code className="ir-c">splunk_svc.dll</code></>} variant="vi">
-                                <p className="ir-p">Static analysis of <C>splunk_svc.dll</C> (executed at 11:03:20 UTC) reveals a self-contained recursive encryption routine consistent with the observed <C>.xmax</C> extension renaming and ransom note deployment.</p>
-                                <Img src="img-65.png" alt="69 targeted extensions by this ransomware" />
-                                <p className="ir-p">The binary implements a depth-first directory walker using <C>FindNextFileW</C>, iterating through the filesystem and checking each discovered file against a hardcoded list of <B>69 targeted extensions</B>. The target list covers documents, source code, email stores, virtual machine disk images, databases, and archives.</p>
-                                <Img src="img-66.png" alt="XOR cipher loop — 16-byte repeating key EncryptingC4Fun!" />
-                                <p className="ir-p">For each matching file, the routine encrypts content byte-by-byte using a <B>repeating 16-byte XOR cipher</B>. The key (<C>EncryptingC4Fun!</C>) cycles across a 16-byte window. This encryption scheme is <B>cryptographically trivial</B>: XOR is symmetric, so the same operation restores plaintext, and the short repeating key is fully recoverable via known-plaintext attack.</p>
-                                <Img src="img-67.png" alt="Ransomnote content" />
-                                <p className="ir-p">The hardcoded ransom note demands <B>5,000,000 XMAS tokens</B> to wallet <C>GR1NCH-5ANTA-2023XMAS</C> and is signed "The Grinch." The note is deployed to the current user's Desktop after every encrypted file.</p>
-                            </Finding>
-                        </ReportSection>
-
-                        {/* ═══════════ IOCs ═══════════ */}
-                        <ReportSection id="iocs" title="Indicators of Compromise (IOCs)" icon="AlertTriangle">
-                            <div className="ir-ioc-panel">
-                                <div className="ir-ioc-title"><Icon name="Globe" className="w-3.5 h-3.5" style={{color:'var(--soc-rd)'}} />IP Addresses</div>
-                                <div className="ir-ioc-row"><C>191[.]101[.]31[.]57</C>: IP used for automated bulk retrieval from the <C>papa-noel</C> S3 bucket</div>
-                                <div className="ir-ioc-row"><C>45[.]133[.]193[.]41</C>: IP used to access the <C>north-pole-private</C> S3 bucket and retrieve <C>bytesparkle.ovpn</C></div>
-                                <div className="ir-ioc-row"><C>77[.]74[.]198[.]52</C>: C2 server (shellcode delivery on port 445, reverse shell on port 447)</div>
-                                <div className="ir-ioc-row"><C>172[.]17[.]79[.]133</C>: Internal IP (additional activity)</div>
-                                <div className="ir-ioc-row"><C>192[.]168[.]68[.]200</C>: Internal IP; ZeroLogon source against DC01</div>
-                            </div>
-
-                            <div className="ir-ioc-panel">
-                                <div className="ir-ioc-title"><Icon name="Mail" className="w-3.5 h-3.5" style={{color:'var(--soc-am)'}} />Email Addresses</div>
-                                <div className="ir-ioc-row"><C>definitelynotthegrinch@gmail[.]com</C>: Threat actor email used to social engineer Elfin</div>
-                            </div>
-
-                            <div className="ir-ioc-panel">
-                                <div className="ir-ioc-title"><Icon name="Link" className="w-3.5 h-3.5" style={{color:'var(--soc-cy)'}} />URLs &amp; Domains</div>
-                                <div className="ir-ioc-row" style={{wordBreak:'break-all'}}><C>hxxp[://]77.74.198.52/destroy_christmas/evil_present.jpg</C>: URL used by present.vbs to download shellcode loader</div>
-                            </div>
-
-                            <div className="ir-ioc-panel">
-                                <div className="ir-ioc-title"><Icon name="Hash" className="w-3.5 h-3.5" style={{color:'var(--soc-vi)'}} />File Hashes (SHA256)</div>
-                                <div className="ir-ioc-row" style={{wordBreak:'break-all'}}><C>4ca68446b660675ac2cd37baf0c3a38f9c860d32730224fc6729140943c5f264</C>: <C>present_for_santa.zip</C></div>
-                                <div className="ir-ioc-row" style={{wordBreak:'break-all'}}><C>2997fc7a9a59ec7b98b307b1bec35743852f402f398361ce8b90d175f049d582</C>: <C>click_for_present.lnk</C></div>
-                                <div className="ir-ioc-row" style={{wordBreak:'break-all'}}><C>78ba1ea3ac992391010f23b346eedee69c383bc3fd2d3a125ede6cba3ce77243</C>: <C>present.vbs</C></div>
-                                <div className="ir-ioc-row" style={{wordBreak:'break-all'}}><C>6f48c94668fd48f42ef63ae30be60022d9ce95840e33fbc7efed56148051c9be</C>: <C>present.exe</C> (shellcode loader)</div>
-                                <div className="ir-ioc-row" style={{wordBreak:'break-all'}}><C>337c24c2e6016a9bdca30f2820df9c1dae7b827ad73c93a14e1dc78906b63890</C>: <C>PresentForNaughtyChild.exe</C> (Procdump)</div>
-                                <div className="ir-ioc-row" style={{wordBreak:'break-all'}}><C>943666ecc9dd5810c0b7e473e92604fdd54691fbfb101f9fec6e11d6c273233a</C>: <C>splunk_svc.dll</C> (ransomware)</div>
-                                <div className="ir-ioc-row" style={{wordBreak:'break-all'}}><C>34894ab9f37a7e80304b0541bce9dce0e7dda6401617509f88f0109f11ee1756</C>: <C>README.txt</C> (ransom note)</div>
-                            </div>
-
-                            <div className="ir-ioc-panel">
-                                <div className="ir-ioc-title"><Icon name="AlertOctagon" className="w-3.5 h-3.5" style={{color:'var(--soc-gn)'}} />Other Indicators</div>
-                                <div className="ir-ioc-row"><C>CVE-2020-1472</C>: ZeroLogon (Netlogon privilege escalation)</div>
-                                <div className="ir-ioc-row"><C>vulnerable_to_zerologon</C>: Malicious service installed on DC01</div>
-                                <div className="ir-ioc-row"><C>hAvbdksT.exe</C>: Binary backing the <C>vulnerable_to_zerologon</C> service</div>
-                                <div className="ir-ioc-row"><C>svc_vnc</C>: Malicious scheduled task on DC01</div>
-                                <div className="ir-ioc-row"><C>svchost.exe</C> + <C>vnc2.dll</C>: VNC backdoor components dropped to <C>C:\Users\bytesparkle\Downloads\svc</C></div>
-                                <div className="ir-ioc-row"><C>stolen_gift.dmp</C>: LSASS memory dump</div>
-                                <div className="ir-ioc-row"><C>.xmax</C>: Ransomware file extension appended to all encrypted files</div>
-                                <div className="ir-ioc-row"><C>GR1NCH-5ANTA-2023XMAS</C>: Threat actor cryptocurrency wallet</div>
-                            </div>
-                        </ReportSection>
-
-                        {/* ═══════════ RECOMMENDATIONS ═══════════ */}
-                        <ReportSection id="recommendations" title="Recommendations" icon="Shield">
-                            <SubSection title="Immediate Tactical Fixes">
-                                <ul style={{paddingLeft:'20px',margin:'0'}}>
-                                    <li className="ir-li"><B>Patch CVE-2020-1472 (ZeroLogon) immediately</B><ul style={{paddingLeft:'20px',margin:'4px 0 0'}}>
-                                        <li className="ir-li">Apply Microsoft's August 2020 patch (KB4557222) and enforce "enforcement mode" (<C>FullSecureChannelProtection = 1</C>) across all domain controllers.</li>
-                                        <li className="ir-li">Audit all machine account Netlogon channel activity retroactively.</li>
-                                    </ul></li>
-                                    <li className="ir-li"><B>Rotate all compromised credentials</B><ul style={{paddingLeft:'20px',margin:'4px 0 0'}}>
-                                        <li className="ir-li">Credentials confirmed compromised: <C>elf-admin</C>, <C>elfadmin</C> AWS access/secret key pair, <C>Bytesparkle</C> domain account, <C>DC$</C> machine account, and the SSH private key retrieved from the printer.</li>
-                                        <li className="ir-li">Access to the <C>christmas.gifts</C> server must be assumed compromised until confirmed otherwise.</li>
-                                    </ul></li>
-                                    <li className="ir-li"><B>Purge VNC backdoor and persistence mechanism</B><ul style={{paddingLeft:'20px',margin:'4px 0 0'}}>
-                                        <li className="ir-li">Remove the VNC backdoor components (<C>svchost.exe</C> + <C>vnc2.dll</C>) and delete the <C>svc_vnc</C> scheduled task from <C>DC01.northpole.local</C>.</li>
-                                        <li className="ir-li">Perform a full sweep of all systems for additional persistence mechanisms.</li>
-                                    </ul></li>
-                                    <li className="ir-li"><B>Revoke and audit AWS IAM access</B><ul style={{paddingLeft:'20px',margin:'4px 0 0'}}>
-                                        <li className="ir-li">Immediately revoke the <C>elfadmin</C> IAM access/secret key pair.</li>
-                                        <li className="ir-li">Audit all CloudTrail logs for the <C>papa-noel</C> and <C>north-pole-private</C> S3 buckets.</li>
-                                    </ul></li>
-                                    <li className="ir-li"><B>Isolate and re-image affected systems</B><ul style={{paddingLeft:'20px',margin:'4px 0 0'}}>
-                                        <li className="ir-li">Isolate and re-image <C>TINKERTECH-WKS001</C>, <C>DC01.northpole.local</C>, and potentially the <C>christmas.gifts</C> server.</li>
-                                        <li className="ir-li">Domain re-promotion of DC01 should follow a clean rebuild, not an in-place remediation.</li>
-                                    </ul></li>
-                                    <li className="ir-li"><B>Disable PJL access on the printer</B><ul style={{paddingLeft:'20px',margin:'4px 0 0'}}>
-                                        <li className="ir-li">Immediately disable PJL filesystem commands (<C>FSUPLOAD</C>, <C>FSDIRLIST</C>) or firewall port 9100 to authorized print servers only.</li>
-                                        <li className="ir-li">Remove all sensitive files (SSH keys, HR documents) from the printer's embedded filesystem.</li>
-                                    </ul></li>
-                                </ul>
-                            </SubSection>
-
-                            <SubSection title="Strategic Improvements">
-                                <ul style={{paddingLeft:'20px',margin:'0'}}>
-                                    <li className="ir-li"><B>Eliminate hardcoded credentials in source code and binaries</B><ul style={{paddingLeft:'20px',margin:'4px 0 0'}}>
-                                        <li className="ir-li">Implement a secrets management solution (e.g., AWS Secrets Manager, HashiCorp Vault) for all credentials. Integrate pre-commit hooks and SAST tooling into development pipelines.</li>
-                                    </ul></li>
-                                    <li className="ir-li"><B>Enforce least-privilege access on cloud storage</B><ul style={{paddingLeft:'20px',margin:'4px 0 0'}}>
-                                        <li className="ir-li">All S3 buckets must be private by default. Enable S3 Block Public Access at the account level and conduct a full audit of all buckets for public exposure.</li>
-                                    </ul></li>
-                                    <li className="ir-li"><B>Implement an insider threat program</B><ul style={{paddingLeft:'20px',margin:'4px 0 0'}}>
-                                        <li className="ir-li">Establish user activity monitoring on endpoints with access to sensitive IP, DLP controls for outbound file transfers, and a clear off-boarding process that immediately revokes access.</li>
-                                    </ul></li>
-                                    <li className="ir-li"><B>Deploy email security controls</B><ul style={{paddingLeft:'20px',margin:'4px 0 0'}}>
-                                        <li className="ir-li">Implement email authentication (DMARC, DKIM, SPF) enforcement. Deploy a secure email gateway with anti-phishing capabilities and conduct regular social engineering awareness training.</li>
-                                    </ul></li>
-                                    <li className="ir-li"><B>Network segmentation and printer hardening</B><ul style={{paddingLeft:'20px',margin:'4px 0 0'}}>
-                                        <li className="ir-li">Segment IoT and peripheral devices into a dedicated VLAN with strict firewall rules. Disable legacy protocols (PJL, FTP) on all network-attached peripherals.</li>
-                                    </ul></li>
-                                    <li className="ir-li"><B>Establish a vulnerability management program with SLA enforcement</B><ul style={{paddingLeft:'20px',margin:'4px 0 0'}}>
-                                        <li className="ir-li">CVE-2020-1472 remained unpatched over three years after public disclosure. Implement patching SLAs: critical vulnerabilities (CVSS ≥ 9.0) within 7 days, high (CVSS 7.0–8.9) within 30 days.</li>
-                                    </ul></li>
-                                    <li className="ir-li"><B>Develop and test an incident response playbook</B><ul style={{paddingLeft:'20px',margin:'4px 0 0'}}>
-                                        <li className="ir-li">This incident spanned 16 days without triggering a detection or response. Develop formal IR playbooks covering ransomware, lateral movement, and cloud credential abuse scenarios.</li>
-                                    </ul></li>
-                                </ul>
-                            </SubSection>
-                        </ReportSection>
-
-                        {/* ═══════════ APPENDIX ═══════════ */}
-                        <ReportSection id="appendix" title="Appendix" icon="Paperclip">
-                            <SubSection title="Network Diagram">
-                                <Img src="img-68.png" alt="Network diagram — North Pole Operations infrastructure" caption="North Pole Operations — network diagram" />
-                            </SubSection>
-
-                            <SubSection title="File Recovery: .xmax Decryptor">
-                                <p className="ir-p">Because the ransomware uses a trivially reversible repeating XOR cipher with the hardcoded key <C>EncryptingC4Fun!</C>, all encrypted <C>.xmax</C> files can be fully recovered using the following Python script:</p>
-                                <CodeBlock language="Python">
-{`#!/usr/bin/env python3
-"""
+<section id="appendix" aria-labelledby="appendix-h">
+<h2 id="appendix-h"><span class="num">07</span>Appendix</h2>
+<h3 id="network-diagram">Network Diagram</h3><figure><img src="/assets/reports/htb-tinsel-trace-1/img-68.png" alt="Network diagram — North Pole Operations infrastructure" loading="lazy"><figcaption>North Pole Operations — network diagram</figcaption></figure><h3 id="file-recovery-xmax-decryptor">File Recovery: .xmax Decryptor</h3><p>Because the ransomware uses a trivially reversible repeating XOR cipher with the hardcoded key <code>EncryptingC4Fun!</code>, all encrypted <code>.xmax</code> files can be fully recovered using the following Python script:</p><pre class="has-copy"><span class="code-label">Python</span><code>#!/usr/bin/env python3
+&quot;&quot;&quot;
 .xmax File Decryptor — XOR key: EncryptingC4Fun!
-Usage: python xmax_decrypt.py <target_directory> [--dry-run]
-"""
+Usage: python xmax_decrypt.py &lt;target_directory&gt; [--dry-run]
+&quot;&quot;&quot;
 import os, sys, argparse, logging
 
-XOR_KEY = b"EncryptingC4Fun!"
-logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(levelname)s] %(message)s", datefmt="%Y-%m-%d %H:%M:%S")
+XOR_KEY = b&quot;EncryptingC4Fun!&quot;
+logging.basicConfig(level=logging.INFO, format=&quot;%(asctime)s [%(levelname)s] %(message)s&quot;, datefmt=&quot;%Y-%m-%d %H:%M:%S&quot;)
 log = logging.getLogger(__name__)
 
 def xor_decrypt(data, key):
@@ -567,37 +137,37 @@ def xor_decrypt(data, key):
 def find_xmax_files(root):
     for dirpath, _, filenames in os.walk(root):
         for fname in filenames:
-            if fname.endswith(".xmax"):
+            if fname.endswith(&quot;.xmax&quot;):
                 yield os.path.join(dirpath, fname)
 
 def decrypt_file(filepath, dry_run=False):
     original_path = filepath[:-5]
     if os.path.exists(original_path):
-        log.warning(f"Skipping — original already exists: {original_path}")
+        log.warning(f&quot;Skipping — original already exists: {original_path}&quot;)
         return False
     try:
-        with open(filepath, "rb") as f:
+        with open(filepath, &quot;rb&quot;) as f:
             encrypted_data = f.read()
         decrypted_data = xor_decrypt(encrypted_data, XOR_KEY)
         if dry_run:
-            log.info(f"[DRY RUN] Would restore: {filepath} -> {original_path}")
+            log.info(f&quot;[DRY RUN] Would restore: {filepath} -&gt; {original_path}&quot;)
             return True
-        with open(original_path, "wb") as f:
+        with open(original_path, &quot;wb&quot;) as f:
             f.write(decrypted_data)
         os.remove(filepath)
-        log.info(f"Restored: {original_path}")
+        log.info(f&quot;Restored: {original_path}&quot;)
         return True
     except (PermissionError, OSError) as e:
-        log.error(f"Error on {filepath}: {e}")
+        log.error(f&quot;Error on {filepath}: {e}&quot;)
     return False
 
 def main():
-    parser = argparse.ArgumentParser(description="Decrypt .xmax files using XOR key.")
-    parser.add_argument("target", help="Directory to scan")
-    parser.add_argument("--dry-run", action="store_true", help="Preview without making changes")
+    parser = argparse.ArgumentParser(description=&quot;Decrypt .xmax files using XOR key.&quot;)
+    parser.add_argument(&quot;target&quot;, help=&quot;Directory to scan&quot;)
+    parser.add_argument(&quot;--dry-run&quot;, action=&quot;store_true&quot;, help=&quot;Preview without making changes&quot;)
     args = parser.parse_args()
     if not os.path.isdir(args.target):
-        log.error(f"Target is not a valid directory: {args.target}")
+        log.error(f&quot;Target is not a valid directory: {args.target}&quot;)
         sys.exit(1)
     total = recovered = skipped = failed = 0
     for xmax_file in find_xmax_files(args.target):
@@ -606,32 +176,24 @@ def main():
         if result: recovered += 1
         elif os.path.exists(xmax_file[:-5]): skipped += 1
         else: failed += 1
-    log.info(f"Done — Total: {total} | Recovered: {recovered} | Skipped: {skipped} | Failed: {failed}")
+    log.info(f&quot;Done — Total: {total} | Recovered: {recovered} | Skipped: {skipped} | Failed: {failed}&quot;)
 
-if __name__ == "__main__":
-    main()`}
-                                </CodeBlock>
-                            </SubSection>
-
-                            <SubSection title="Reference">
-                                <ul style={{paddingLeft:'20px',margin:'0'}}>
-                                    <li className="ir-li"><a href="https://www.hackthebox.com/blog/christmas-event-2023" target="_blank" rel="noopener noreferrer" style={{color:'var(--soc-cy)',textDecoration:'none'}}>Operational Tinsel Trace: practice your DFIR skills with festive-themed Sherlocks — Hack The Box Blog ↗</a></li>
-                                </ul>
-                            </SubSection>
-                        </ReportSection>
-
-                        <div className="soc-ft">
-                            <a href="#" style={{color:'var(--soc-ink3)',textDecoration:'none',marginRight:'16px'}}>↑ Back to top</a>
-                            <a href="/reports/" style={{color:'var(--soc-ink3)',textDecoration:'none'}}>← All Reports</a>
-                            <span style={{margin:'0 16px',color:'var(--soc-line2)'}}>|</span>
-                            SOC · IR.REPORTS · CHICKEN0248
-                        </div>
-                    </main>
-                </div>
-            );
-        };
-
-        ReactDOM.createRoot(document.getElementById('root')).render(<App />);
-    </script>
+if __name__ == &quot;__main__&quot;:
+    main()</code></pre><h3 id="reference">Reference</h3><ul><li><a href="https://www.hackthebox.com/blog/christmas-event-2023" target="_blank" rel="noopener noreferrer">Operational Tinsel Trace: practice your DFIR skills with festive-themed Sherlocks — Hack The Box Blog ↗</a></li></ul>
+</section>
+<div class="art-foot"><a class="link-ink" href="/reports/index.html">← All reports</a><a class="link-ink" href="#main">↑ Back to top</a></div>
+<nav class="pager" aria-label="More reports"><a class="prev" href="/ir-reports/btlo-halloween-2025/index.html"><small>← Older</small><b>Zeta-9 Security Incident Report</b></a><a class="next" href="/reports/luminloader-uncover/index.html"><small>Newer →</small><b>LuminLoader: Inside an Operator&#x27;s Loader-Builder Workshop</b></a></nav>
+<div class="author"><img src="/assets/img/face.jpg" alt="" width="56" height="56"><div><b>Warawut Manosong (Chicken0248)</b><p>DFIR analyst, blue team operator and threat hunter.</p></div></div>
+    </article>
+    <aside><nav class="toc" aria-label="On this page"><p class="toc-label">ON THIS PAGE</p><ol><li><a href="#executive-summary"><span>01</span>Executive Summary</a></li><li><a href="#timeline"><span>02</span>Timeline</a></li><li><a href="#scope-evidence"><span>03</span>Scope &amp; Evidence</a></li><li><a href="#findings"><span>04</span>Findings</a></li><li><a href="#iocs"><span>05</span>Indicators of Compromise (IOCs)</a></li><li><a href="#recommendations"><span>06</span>Recommendations</a></li><li><a href="#appendix"><span>07</span>Appendix</a></li></ol></nav></aside>
+  </div>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <span>Built by Warawut Manosong</span>
+    <a href="mailto:mr.warawut@chicken0248.fyi">mr.warawut@chicken0248.fyi</a>
+  </div>
+</footer>
 </body>
 </html>

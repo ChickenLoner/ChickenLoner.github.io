@@ -1,32 +1,24 @@
-﻿<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PWFA Review: Practical Windows Forensic Analyst | Chicken0248</title>
-    <meta name="description" content="A detailed review of the Blue Cape Security Practical Windows Forensic Analyst (PWFA): covering the PWF course, FOR200 investigation scenarios, the unique timeline-based exam format, and honest tips for passing." />
-    <meta property="og:type" content="article" />
-    <meta property="og:site_name" content="Chicken0248" />
-    <meta property="og:url" content="https://chicken0248.fyi/reviews/pwfa/" />
-    <meta property="og:title" content="New Forensics Certification from Blue Cape Security? I got it, here is my review." />
-    <meta property="og:description" content="A detailed review of the Blue Cape Security Practical Windows Forensic Analyst (PWFA): covering the PWF course, FOR200 investigation scenarios, the unique timeline-based exam format, and honest tips for passing." />
-    <meta property="og:image" content="https://chicken0248.fyi/reviews/pwfa/cover.png" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:site" content="@Chicken_0248" />
-    <meta name="twitter:title" content="New Forensics Certification from Blue Cape Security? I got it, here is my review." />
-    <meta name="twitter:description" content="A detailed review of the Blue Cape Security Practical Windows Forensic Analyst (PWFA): covering the PWF course, FOR200 investigation scenarios, the unique timeline-based exam format, and honest tips for passing." />
-    <meta name="twitter:image" content="https://chicken0248.fyi/reviews/pwfa/cover.png" />
-    <link rel="canonical" href="https://chicken0248.fyi/reviews/pwfa/" />
-    <link rel="icon" href="/chicken0248.png" type="image/png">
-    <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
-    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
-    <script src="https://unpkg.com/@babel/standalone@7.29.2/babel.min.js"></script>
-    <script src="https://unpkg.com/lucide@1.14.0/dist/umd/lucide.min.js"></script>
-    <link rel="stylesheet" href="/themes/soc.css">
-    <script src="/themes/soc-theme.js"></script>
-    <script src="/themes/soc-nav.js"></script>
-    <script src="/themes/soc-components.js"></script>
-    <script type="application/ld+json">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>New Forensics Certification from Blue Cape Security? I Got It — Here Is My Review. · Chicken0248</title>
+<meta name="description" content="A detailed review and guide on the Practical Windows Forensics Analyst certification, The beginner to intemediate level certification for Windows forensics.">
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="Chicken0248" />
+<meta property="og:url" content="https://chicken0248.fyi/reviews/pwfa/" />
+<meta property="og:title" content="New Forensics Certification from Blue Cape Security? I got it, here is my review." />
+<meta property="og:description" content="A detailed review of the Blue Cape Security Practical Windows Forensic Analyst (PWFA): covering the PWF course, FOR200 investigation scenarios, the unique timeline-based exam format, and honest tips for passing." />
+<meta property="og:image" content="https://chicken0248.fyi/reviews/pwfa/cover.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:site" content="@Chicken_0248" />
+<meta name="twitter:title" content="New Forensics Certification from Blue Cape Security? I got it, here is my review." />
+<meta name="twitter:description" content="A detailed review of the Blue Cape Security Practical Windows Forensic Analyst (PWFA): covering the PWF course, FOR200 investigation scenarios, the unique timeline-based exam format, and honest tips for passing." />
+<meta name="twitter:image" content="https://chicken0248.fyi/reviews/pwfa/cover.png" />
+<link rel="canonical" href="https://chicken0248.fyi/reviews/pwfa/" />
+<link rel="icon" href="/chicken0248.png" type="image/png">
+<script type="application/ld+json">
     {
       "@context": "https://schema.org",
       "@type": "BlogPosting",
@@ -52,387 +44,88 @@
       "dateModified": "2025-10-01"
     }
     </script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500;700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/site.css">
+<script src="/assets/js/site.js" defer></script>
 </head>
 <body>
-        <a href="#main-content"
-       class="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-[100] focus:bg-white focus:px-4 focus:py-2 focus:rounded-lg focus:shadow-lg focus:text-blue-600 focus:font-semibold">
-      Skip to content
-    </a>    <noscript>
-      <style>body{font-family:system-ui,sans-serif;display:flex;align-items:center;justify-content:center;min-height:100vh;margin:0}</style>
-      <div style="text-align:center;padding:2rem">
-        <h1>JavaScript required</h1>
-        <p>This site requires JavaScript to display content. Please enable it in your browser settings.</p>
-        <a href="https://chicken0248.fyi">chicken0248.fyi</a>
+<a class="skip" href="#main">Skip to content</a>
+<div class="progress" aria-hidden="true"></div>
+<header class="dark hero-band">
+  <div class="glow glow-article" aria-hidden="true"></div>
+  <div class="wrap">
+    <header class="site-header">
+      <a class="brand" href="/">Chicken0248<span>.</span></a>
+      <div class="header-right">
+        <nav class="navlinks" aria-label="Main"><a href="/reports/index.html">Reports</a><a href="/research/index.html">Research</a><a href="/reviews/index.html" aria-current="page">Reviews</a><a href="/#labs">Labs</a><a href="/#certifications">Certifications</a></nav>
+        <a class="btn btn-ink" href="mailto:mr.warawut@chicken0248.fyi">Contact</a>
+        <details class="menu">
+          <summary class="icon-btn" aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg></summary>
+          <nav class="menu-panel" aria-label="Main (mobile)"><a href="/reports/index.html">Reports</a><a href="/research/index.html">Research</a><a href="/reviews/index.html" aria-current="page">Reviews</a><a href="/#labs">Labs</a><a href="/#certifications">Certifications</a></nav>
+        </details>
       </div>
-    </noscript><div id="root"></div>
-
-    <script type="text/babel">
-        const { useState, useEffect, useRef } = React;
-
-        const { SocClock, Icon, Section, Fig, resetFigCount, TipList, B, A, Code , ThemeToggle, KeyTakeaways } = window.SocComponents;
-
-        /* ── Reusable Components ── */
-
-        const Callout = ({ children }) => (
-            <blockquote className="bg-amber-50 border-l-4 border-amber-400 rounded-r-xl px-5 py-4 my-4 text-gray-700 italic text-sm leading-relaxed">
-                {children}
-            </blockquote>
-        );
-
-        const renderStars = (rating) => {
-            const full = Math.floor(rating);
-            const half = rating - full >= 0.5;
-            return '★'.repeat(full) + (half ? '½' : '') + '☆'.repeat(5 - full - (half ? 1 : 0));
-        };
-
-        /* ── App ── */
-
-        const App = () => {
-            const [meta, setMeta] = useState(null);
-
-            useEffect(() => {
-                fetch('/data/reviews.json')
-                    .then(r => r.json())
-                    .then(data => {
-                        const entry = data.find(r => r.url.includes('/' + window.location.pathname.split('/').filter(p => p && p !== 'index.html').pop() + '/'));
-                        if (entry) setMeta(entry);
-                    })
-                    .catch(() => {});
-            }, []);
-
-            resetFigCount();
-
-            const tocItems = [
-                { id: 'introduction',    label: 'Introduction',              icon: 'BookOpen'      },
-                { id: 'pwf-course',      label: 'PWF Course Review',         icon: 'GraduationCap' },
-                { id: 'for200-labs',     label: 'FOR200 Lab Review',          icon: 'FlaskConical'  },
-                { id: 'exam-experience', label: 'Exam Experience & Review',   icon: 'ClipboardList' },
-                { id: 'exam-tips',       label: 'Exam Tips & Key Takeaways',  icon: 'Lightbulb'     },
-            ];
-
-            return (
-                <div style={{background:'var(--soc-bg)',minHeight:'100vh'}}>
-
-                                        {/* SOC Topbar */}
-                    <nav className="soc-tb" aria-label="Site navigation">
-                        <div className="soc-tb-row">
-                            <a href="/" className="soc-live" style={{textDecoration:"none",color:"inherit"}}>UPLINK</a>
-                            <div className="soc-crumb hidden md:flex">
-                                <a href="/" style={{color:'var(--soc-ink3)',textDecoration:'none'}}>SOC</a>
-                                <span>/</span>
-                                <a href="/" style={{color:'var(--soc-ink3)',textDecoration:'none'}}>OPERATOR.PROFILE</a>
-                                <span>/</span>
-                                <a href="/reviews/index.html" style={{color:'var(--soc-ink3)',textDecoration:'none'}}>REVIEWS</a>
-                                <span>/</span>
-                                <b>PWFA</b>
-                            </div>
-                            <div style={{flex:1}} />
-                            <span className="sev cyan hidden md:inline-flex"><span className="dot"></span>TLP:CLEAR</span>
-                            <span className="sev amber hidden md:inline-flex"><span className="dot"></span>CERT.REVIEW</span>
-                            <span className="hidden md:block"><SocClock /></span><ThemeToggle />
-                        </div>
-                    </nav>
-
-                    <main id="main-content" className="soc-article animate-fadeIn">
-
-                                                {/* Cover */}
-                        <div className="res-cover">
-                            <img src="cover.png" alt="Practical Windows Forensic Analyst (PWFA) Certificate" />
-                            <div className="res-cover-overlay" />
-                            <div className="res-cover-content">
-                                <h1 className="res-cover-title">New Forensics Certification from Blue Cape Security? I Got It — Here Is My Review.</h1>
-                                <div className="res-cover-badges">
-                                    <span className="sev cyan"><span className="dot"></span>October 2025</span>
-                                    <span className="sev amber"><span className="dot"></span>Blue Cape Security</span>
-                                    <span className="sev green"><span className="dot"></span>Passed</span>
-                                </div>
-                            </div>
-                        </div>
-
-                                                {/* Metadata */}
-                        <div className="res-meta-grid">
-                            <div><div className="res-meta-lbl">Certification</div><div className="res-meta-val">PWFA</div></div>
-                            <div><div className="res-meta-lbl">Provider</div><div className="res-meta-val">Blue Cape Security</div></div>
-                            <div><div className="res-meta-lbl">Difficulty</div><div className="res-meta-val" style={{color:'var(--soc-am)'}}>{meta?.difficulty ?? '—'}</div></div>
-                            <div><div className="res-meta-lbl">Rating</div>
-                                <div className="res-meta-val">
-                                    {meta?.rating ? (
-                                        <span style={{display:'flex',alignItems:'center',gap:'4px'}}>
-                                            <span style={{color:'var(--soc-am)'}}>{renderStars(meta.rating)}</span>
-                                            <span style={{color:'var(--soc-ink3)',fontSize:'11px'}}>{meta.rating.toFixed(1)}/5.0</span>
-                                        </span>
-                                    ) : <span style={{color:'var(--soc-ink4)'}}>—</span>}
-                                </div>
-                            </div>
-                        </div>
-
-                        {/* Key takeaways (TL;DR fallback from listing JSON; pass items={[...]} for real takeaways) */}
-                        <KeyTakeaways items={[
-                            'The exam deliverable is a timeline (XLSX preferred) plus technical analysis, not a report. You have 7 days and need 70% to pass, and 85% or more earns a challenge coin.',
-                            'Scoring is roughly two thirds technical analysis and one third timeline quality, so explain what the attacker did instead of only listing events.',
-                            'I passed with a strong timeline score but a weak analysis score, which cost me the coin, because I skipped practicing timelines in the FOR200 labs.',
-                            'The Analyst I package ($697) bundles the PWF course, four FOR200 scenarios, 150 lab hours and 2 exam attempts. The course is great for beginners and repetitive for experienced analysts.',
-                            'Do the FOR200 scenarios in the order FOR004, FOR001, FOR002, FOR003 for rising difficulty, and use them to rehearse timeline building.',
-                        ]} />
-
-                                                {/* Table of Contents */}
-                        <div className="res-toc">
-                            <div className="res-toc-title">// TABLE OF CONTENTS</div>
-                            <div className="res-toc-grid">
-                                {tocItems.map((item, i) => (
-                                    <a key={item.id} href={`#${item.id}`} className="res-toc-item">
-                                        <span className="res-toc-num">{String(i+1).padStart(2,'0')}.</span>
-                                        <Icon name={item.icon} className="w-3.5 h-3.5" style={{color:'var(--soc-ink4)',flexShrink:0}} />
-                                        <span>{item.label}</span>
-                                    </a>
-                                ))}
-                            </div>
-                        </div>
-
-                        {/* ═══════════ INTRODUCTION ═══════════ */}
-                        <Section id="introduction" title="Introduction" icon="BookOpen">
-                            <p className="text-gray-700 leading-relaxed">
-                                Hello everyone, it's me <B>Chicken0248</B> with a review of the first-ever forensics certification exam from{' '}
-                                <A href="https://bluecapesecurity.com/">Blue Cape Security</A>:{' '}
-                                the <B>Practical Windows Forensic Analyst (PWFA)</B>. This exam was announced in August 2025 and has a very unique format: one that requires you to apply your Windows forensics methodology to the fullest to pass.
-                            </p>
-
-                            <Fig src="image-1.png" alt="Blue Cape Security platform overview" />
-
-                            <p className="text-gray-700 leading-relaxed">
-                                Blue Cape Security is a well-known blue team training and consulting company. It offers several packages:
-                            </p>
-                            <ul className="list-disc list-outside ml-5 space-y-1 text-gray-700">
-                                <li><B>Analyst I ($697):</B> includes the 201 Practical Windows Forensics (PWF) course, 4 forensic investigation scenarios (FOR200), and 2 PWFA exam attempts</li>
-                                <li><B>Analyst II ($997):</B> includes the 301 Advanced DFIR course and 3 Advanced DFIR investigation scenarios (IR300). This package does not include the PWFA exam, though it's possible Blue Cape Security will release an advanced certification down the road, but that's just my guess ¯\_(ツ)_/¯</li>
-                                <li><B>Hero Bundle ($1,297):</B> includes everything in Analyst I and Analyst II, plus the 101 Enterprise Security Fundamentals course</li>
-                            </ul>
-                            <p className="text-gray-700 leading-relaxed">
-                                I only purchased the Analyst I package during a discount, so I'll be reviewing the PWF course, the FOR200 labs, and the exam. Let's see what this package has to offer.
-                            </p>
-
-                            <Fig src="image-2.png" alt="Analyst I package details" />
-
-                            <p className="text-gray-700 leading-relaxed">
-                                <A href="https://bluecapesecurity.com/analyst1/">Analyst I</A> is also known as the <B>Core Forensic Track</B>. It comes with 12 months of on-demand access to the course and <B>150 hours of lab access</B>. Once you purchase it, the 12-month access timer starts immediately.
-                            </p>
-
-                            <Fig src="image-3.png" alt="Blue Cape Security learning pathway" />
-
-                            <p className="text-gray-700 leading-relaxed">
-                                Here is the pathway Blue Cape Security lays out for you: start with the PWF course to learn the fundamentals, then apply your knowledge through the FOR200 investigation scenarios, and finally validate your skills in the PWFA exam. It's a clean, logical progression, and I'll cover each step in that order.
-                            </p>
-                            <p className="text-gray-700 leading-relaxed">
-                                R U READY? LET'S GO.
-                            </p>
-                        </Section>
-
-                        {/* ═══════════ PWF COURSE REVIEW ═══════════ */}
-                        <Section id="pwf-course" title="PWF Course Review" icon="GraduationCap">
-                            <Fig src="image-4.png" alt="PWF course landing page" />
-
-                            <Fig src="image-5.png" alt="PWF course syllabus" />
-
-                            <p className="text-gray-700 leading-relaxed">
-                                The PWF course is designed to teach the fundamentals of Windows forensics. It starts with the data collection process (how to acquire and triage disk images with KAPE) then walks through key Windows forensics artifacts, timeline construction, and a brief introduction to report writing. You can read the full syllabus here:{' '}
-                                <A href="https://docs.google.com/spreadsheets/d/1qQlfIsjiGj-o8DKcYk9haY7dfHhyAqer/view?gid=1355574215#gid=1355574215">course syllabus (Google Sheets)</A>.
-                            </p>
-                            <p className="text-gray-700 leading-relaxed">
-                                The majority of the course is video-based, recorded by <B>Markus Schober</B>, the CEO of Blue Cape Security, and likely the face you'll be most familiar with from this company.
-                            </p>
-                            <p className="text-gray-700 leading-relaxed">
-                                The course is excellent for <B>absolute beginners</B> who want to learn Windows forensics. It covers what each key Windows artifact does without going too deep, and teaches you how to parse them with free, industry-recognized tools and interpret the results. That said, it does move quickly through certain areas.
-                            </p>
-
-                            <Fig src="image-6.png" alt="Further reading resources at the bottom of each lesson" />
-
-                            <p className="text-gray-700 leading-relaxed">
-                                Many topics include extra resources at the bottom of each video under a <B>"Further Reading"</B> section for those who want to go deeper into each artifact's background. I highly recommend taking the time to read them. They're great.
-                            </p>
-
-                            <Fig src="image-7.png" alt="PWF course browser-based lab environment" />
-
-                            <p className="text-gray-700 leading-relaxed">
-                                The course also includes labs you can follow along with for each topic, accessible entirely in your browser: no extra tools or VM required. One thing I don't love is the time limit: you have to extend your session every hour, and if you don't finish in time you'll need to relaunch the instance. (I haven't tested whether in-progress work is fully lost on relaunch.)
-                            </p>
-                            <p className="text-gray-700 leading-relaxed">
-                                What I <em>do</em> like is the <B>Stop feature</B>, which lets you pause your running lab and have all parsed artifacts preserved when you resume it later.
-                            </p>
-                            <p className="text-gray-700 leading-relaxed">
-                                One more thing worth mentioning: the course includes a <B>Windows Forensics cheat sheet</B> covering all the key artifacts taught throughout. It's a handy reference, and it'll also come in useful during the PWFA exam itself. 😄
-                            </p>
-                            <p className="text-gray-700 leading-relaxed">
-                                Honestly, I did pick up a few fundamentals I'd been glossing over for years. But the course got a bit repetitive for me since I was already familiar with most of the artifacts and tools. The report writing module was also quite vague: I was expecting something closer to an industry-standard forensics report, but it's only briefly touched on.
-                            </p>
-                            <p className="text-gray-700 leading-relaxed">
-                                The evidence acquisition section is similarly surface-level, covering FTK Imager for full disk and memory images, and VM acquisition. Alternative tools and methods aren't discussed, so you'll need to research those on your own.
-                            </p>
-                            <p className="text-gray-700 leading-relaxed">
-                                If I had to score it: <B>4.5 ⭐ / 5 ⭐ for complete beginners</B>, and <B>2 ⭐ / 5 ⭐ for seasoned analysts</B>. In my opinion, experienced analysts should skip straight to a more advanced course.
-                            </p>
-                            <p className="text-gray-700 leading-relaxed">
-                                Now let's talk about the FOR200 investigation scenarios.
-                            </p>
-                        </Section>
-
-                        {/* ═══════════ FOR200 LAB REVIEW ═══════════ */}
-                        <Section id="for200-labs" title="FOR200 Lab Review" icon="FlaskConical">
-                            <Fig src="image-8.png" alt="FOR200 investigation scenarios overview" />
-
-                            <p className="text-gray-700 leading-relaxed">
-                                The FOR200 Investigation Scenarios are lab-based forensic cases designed to let you practice Windows forensics skills and methodology. There are <B>four scenarios</B> in total.
-                            </p>
-
-                            <Fig src="image-9.png" alt="FOR200 scenario difficulty levels" />
-
-                            <p className="text-gray-700 leading-relaxed">
-                                The difficulty varies across scenarios (from Beginner to Advanced) and all labs are browser-accessible, just like the PWF course.
-                            </p>
-
-                            <Fig src="image-10.png" alt="Shared lab directory with artifacts from all four scenarios" />
-
-                            <p className="text-gray-700 leading-relaxed">
-                                All artifacts from all four scenarios are accessible from the <B>same shared directory</B>, so you can effectively work through every scenario from a single VM instance. You just need to keep extending your session each hour.
-                            </p>
-                            <p className="text-gray-700 leading-relaxed">
-                                The lab instances run very smoothly: no lag or freezing in my experience. A stable internet connection is all you need to work comfortably and practice your timelining.
-                            </p>
-                            <p className="text-gray-700 leading-relaxed">
-                                One important note on difficulty order: despite the numbering, FOR001–FOR004 don't scale in difficulty sequentially. If you want to go from easier to harder, I recommend: <B>FOR004 → FOR001 → FOR002 → FOR003</B>.
-                            </p>
-                            <p className="text-gray-700 leading-relaxed">
-                                Since the PWF course covers disk and memory image analysis, each scenario provides a <B>full disk image</B>, a <B>full memory dump</B>, or both, depending on the case. Some scenarios have multiple systems. Getting comfortable with all of these is essential preparation for the PWFA exam.
-                            </p>
-
-                            <Fig src="image-11.png" alt="FOR200 scenario course structure with case information and quiz" />
-
-                            <p className="text-gray-700 leading-relaxed">
-                                Each scenario is structured as its own course. You'll receive a case brief, conduct your analysis, then complete a quiz to confirm your findings. (Blue Cape Security uses their course platform for everything, the exam included.)
-                            </p>
-                            <p className="text-gray-700 leading-relaxed">
-                                Blue Cape Security also encourages you to build your own timeline and perform independent analysis. They provide a <B>reference timeline and summary report</B> for comparison afterward, which is a genuinely valuable learning tool. That said, don't treat their version as the absolute ground truth: some artifacts are intentionally omitted to keep the timeline readable.
-                            </p>
-
-                            <Fig src="image-12.png" alt="Timeline download resource in FOR200" />
-
-                            <p className="text-gray-700 leading-relaxed">
-                                I recommend downloading the timeline provided in <B>FOR004</B>, keeping only the header row, and using it as your template for building your own timelines. Once you're done, compare your version with theirs to see what you may have missed: it's a great way to reinforce your learning.
-                            </p>
-                            <p className="text-gray-700 leading-relaxed">
-                                For real-world incidents involving multiple analysts, the CrowdStrike DFIR tracker is a solid option:{' '}
-                                <A href="https://www.crowdstrike.com/en-us/blog/crowdstrike-releases-digital-forensics-and-incident-response-tracker/">CrowdStrike DFIR Tracker</A>.
-                            </p>
-
-                            <Fig src="image-13.png" alt="Walkthrough videos by Markus at the end of FOR200" />
-
-                            <p className="text-gray-700 leading-relaxed">
-                                At the end of each scenario, Blue Cape Security provides <B>walkthrough videos</B> recorded by Markus himself, a great resource to validate your findings and methodology before sitting the exam.
-                            </p>
-                            <p className="text-gray-700 leading-relaxed">
-                                I made a significant mistake here that you should avoid: I only completed one lab and never practiced building a proper timeline. That meant I had to figure out Blue Cape Security's preferred timeline format during the actual exam, which made my experience considerably harder than it needed to be. Learn from my mistake.
-                            </p>
-
-                            <Fig src="image-14.png" alt="Badge and certificate awarded after completing each FOR200 scenario quiz" />
-
-                            <p className="text-gray-700 leading-relaxed">
-                                Before moving on to the exam, note that you'll earn a <B>badge and certificate</B> for passing the quiz in each scenario. Collect them all and post them on LinkedIn to show what you can do!
-                            </p>
-                        </Section>
-
-                        {/* ═══════════ EXAM EXPERIENCE & REVIEW ═══════════ */}
-                        <Section id="exam-experience" title="Exam Experience & Review" icon="ClipboardList">
-                            <Fig src="image-15.png" alt="Analyst I Training Track — pre-exam checklist and gateway" />
-
-                            <p className="text-gray-700 leading-relaxed">
-                                After purchasing the Analyst I package, three courses are added to your account: the PWF course, FOR200, and the <B>Analyst I Training Track</B>, which acts as a pre-exam checklist and the gateway to the exam itself. You can review the exam overview, requirements, and grading and retake policy in Section 3 of this course before starting.
-                            </p>
-                            <p className="text-gray-700 leading-relaxed">
-                                Originally, I planned to take the exam in the same month I purchased it: I assumed, incorrectly, that the deliverable would be a report similar to the HTB CDSA exam. Once I realized the submission is a <B>timeline in XLSX format</B> (DOCX is technically accepted but XLSX is preferred), I postponed until late September and started the exam then.
-                            </p>
-
-                            <Fig src="image-16.png" alt="PWFA exam start — now available anytime without pre-booking" />
-
-                            <p className="text-gray-700 leading-relaxed">
-                                At launch, you had to book an exam slot in advance, but that requirement has since been removed. You can now start the exam at any time. Once started, you're enrolled in a dedicated exam course where you'll find the core logistics, the tools list, submission requirements, technical requirements, the grading breakdown, a lab VM, the case scenario, and your exam objectives.
-                            </p>
-
-                            <Fig src="image-17.png" alt="Exam confirmation email with instructions and exam objectives" />
-
-                            <p className="text-gray-700 leading-relaxed">
-                                A confirmation email is also sent to remind you of everything you need to deliver. As you can see, I started the exam during my lunch break on Monday, 30th September. I read through everything carefully to understand the deliverables and all exam objectives, then launched the lab VM and started parsing artifacts while building my initial hypothesis. I then wrapped up for the rest of the workday.
-                            </p>
-                            <p className="text-gray-700 leading-relaxed">
-                                In the evening, I worked through each artifact methodically. But as I mentioned earlier: I hadn't practiced building a timeline before the exam, and that caught up with me. I spent most of the night struggling with the format until I settled on an approach: add every relevant entry, keep only what's tied to the incident, group supporting artifacts together, sort chronologically to see the full picture, and repeat until it's coherent.
-                            </p>
-
-                            <Fig src="image-18.png" alt="Timeline submitted via the course assignment section" />
-
-                            <p className="text-gray-700 leading-relaxed">
-                                I spent the whole night completing my timeline, then submitted a first draft through the <B>assignment section</B> of the exam course. (Blue Cape Security uses their platform's assignment feature as the submission form.) After submitting, you'll receive another email confirming receipt. Importantly, <B>grading only begins after the 7-day exam window closes</B>, and you can retract and resubmit a revised timeline at any point before then.
-                            </p>
-                            <p className="text-gray-700 leading-relaxed">
-                                I took a vacation day to recover from the sleepless night, but when I woke up I realized the exhaustion had caused me to miss several important pieces of evidence. I retracted my submission, filled in the gaps, and rested. The following day I planned to do a thorough final review, but work completely overwhelmed me, and I couldn't focus at all. At that point I just wanted it to be over, and submitted my timeline with barely enough technical analysis to pass.
-                            </p>
-
-                            <Fig src="image-19.png" alt="Exam grading breakdown — technical analysis vs. timeline weighting" />
-
-                            <p className="text-gray-700 leading-relaxed">
-                                On grading: you need at least <B>70%</B> to pass. Your score comes from two parts: <B>technical analysis (66%)</B> and <B>timeline quality (33%)</B>. The analysis carries significantly more weight, so you need to show your reasoning clearly, not just list events. Score above <B>85%</B> and you'll receive the exclusive <B>PWFA challenge coin + swag</B>, plus an additional line on your certificate.
-                            </p>
-
-                            <Fig src="image-20.png" alt="Exam result email received on Friday" />
-
-                            <p className="text-gray-700 leading-relaxed">
-                                I expected to receive results the week after my exam window closed, but I actually got the email on <B>Friday</B>: they may have noticed I had already submitted and graded it early. Either way, I was fine with that.
-                            </p>
-                            <p className="text-gray-700 leading-relaxed">
-                                As you can see, I performed well on the timeline portion but scored poorly on technical analysis, which was expected given how I'd rushed it. That gap cost me the challenge coin, but honestly, if I were in the same situation again, I'd still submit the same report. At least it was over. 😄
-                            </p>
-
-                            <Fig src="image-21.png" alt="Digital certificate with option to order a printed copy" />
-
-                            <p className="text-gray-700 leading-relaxed">
-                                The result email included a link to my <B>digital certificate</B>, along with the option to order a <B>printed version</B> directly from the same service.
-                            </p>
-
-                            <Fig src="image-22.png" alt="Markus congratulating on Blue Cape Security Discord" />
-
-                            <p className="text-gray-700 leading-relaxed">
-                                After I posted my result on LinkedIn, Markus congratulated me in the Blue Cape Security Discord and encouraged others to try the exam as well. I genuinely appreciate this kind of community culture: it's the same vibe as CyberDefenders, where the community rallies around certified members and encourages others to give it a go.
-                            </p>
-                        </Section>
-
-                        {/* ═══════════ EXAM TIPS ═══════════ */}
-                        <Section id="exam-tips" title="Exam Tips & Key Takeaways" icon="Lightbulb">
-                            <div className="bg-amber-50 rounded-2xl border border-amber-200 p-6">
-                                <TipList items={[
-                                    'Familiarize yourself with timeline building. Use the FOR200 scenarios to practice your timelining before exam day: this is the single most important thing you can do.',
-                                    'Don\'t be lazy like me 😄: explain in detail what the threat actor did, based on your timeline, and present it as fact. No guessing.',
-                                    'Try sketching a quick flowchart by hand to understand what happened. It helps you see the big picture instead of keeping everything in your head, which will overwhelm you fast.',
-                                    'Read the exam objectives carefully. Your analysis and timeline need to address them directly.',
-                                    'Don\'t rush to write your summary first. Build out the relevant timeline entries first, then analyze what happened: this keeps you from tunnel-visioning on incomplete parts of the picture and losing the big picture.',
-                                    'You have 7 days. Don\'t hurry to submit. Submit when your timeline is complete (or near-complete), and plan your week so you balance your day job and exam time effectively.',
-                                    'Treat the exam like another FOR200 scenario, just another Monday. The exam is not hard and is beginner-friendly, but you need to see the whole picture to reach the right conclusion.',
-                                ]} />
-                            </div>
-                            <p className="text-gray-700 leading-relaxed">
-                                That's it for today, I hope you enjoyed it. Peace out~ ✌️
-                            </p>
-                        </Section>
-
-                                                {/* Footer */}
-                        <div className="soc-ft">
-                            <a href="/reviews/index.html" style={{color:'var(--soc-ink4)',textDecoration:'none'}}>← ALL REVIEWS</a>
-                            <span style={{margin:'0 12px'}}>|</span>
-                            <a href="#" style={{color:'var(--soc-ink4)',textDecoration:'none'}}>↑ BACK TO TOP</a>
-                        </div>
-
-                    </main>
-                </div>
-            );
-        };
-
-        ReactDOM.createRoot(document.getElementById('root')).render(<App />);
-    </script>
+    </header>
+    <div class="art-hero">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/reviews/index.html">Reviews</a> / <span aria-current="page">PWFA</span></nav>
+      <div class="art-hero-review"><div class="cert-logo lg has-img"><img src="/assets/badges/pwfa.png" alt="PWFA badge"></div><div><div class="kind"><span class="pill pill-ink">EXAM REVIEW</span><span class="pill pill-dark">Blue Cape Security</span><span class="pill pill-dark">Passed</span></div></div></div>
+      <h1>New Forensics Certification from Blue Cape Security? I Got It — Here Is My Review.</h1>
+      <p class="dek">A detailed review and guide on the Practical Windows Forensics Analyst certification, The beginner to intemediate level certification for Windows forensics. Covers course material, exam preparation, exam experience and tips.</p>
+      <div class="art-meta"><span><b>October 2025</b></span><span>10 min read</span><span>Warawut Manosong</span></div>
+    </div>
+  </div>
+</header>
+<main id="main">
+<div class="cover-band"><div class="wrap"><figure class="cover"><img src="cover.png" alt="Practical Windows Forensic Analyst (PWFA) Certificate" width="1200" height="630"></figure></div></div>
+<div class="wrap">
+  <div class="art-body">
+    <article class="prose">
+<details class="toc-mobile"><summary>On this page</summary><ol><li><a href="#introduction">Introduction</a></li><li><a href="#pwf-course">PWF Course Review</a></li><li><a href="#for200-labs">FOR200 Lab Review</a></li><li><a href="#exam-experience">Exam Experience &amp; Review</a></li><li><a href="#exam-tips">Exam Tips &amp; Key Takeaways</a></li></ol></details>
+<dl class="facts">
+  <div><dt>Certification</dt><dd>PWFA</dd></div>
+  <div><dt>Provider</dt><dd>Blue Cape Security</dd></div>
+  <div><dt>Difficulty</dt><dd data-review-field="difficulty">Beginner</dd></div>
+  <div><dt>Rating</dt><dd><span class="stars" data-review-field="stars" aria-label="4.7 out of 5">★★★★½</span> <span data-review-field="rating">4.7</span>/5</dd></div>
+</dl>
+<aside class="takeaways" aria-labelledby="kt"><p class="lbl" id="kt">Key takeaways</p><ul><li>The exam deliverable is a timeline (XLSX preferred) plus technical analysis, not a report. You have 7 days and need 70% to pass, and 85% or more earns a challenge coin.</li><li>Scoring is roughly two thirds technical analysis and one third timeline quality, so explain what the attacker did instead of only listing events.</li><li>I passed with a strong timeline score but a weak analysis score, which cost me the coin, because I skipped practicing timelines in the FOR200 labs.</li><li>The Analyst I package ($697) bundles the PWF course, four FOR200 scenarios, 150 lab hours and 2 exam attempts. The course is great for beginners and repetitive for experienced analysts.</li><li>Do the FOR200 scenarios in the order FOR004, FOR001, FOR002, FOR003 for rising difficulty, and use them to rehearse timeline building.</li></ul></aside>
+<section id="introduction" aria-labelledby="introduction-h">
+<h2 id="introduction-h"><span class="num">01</span>Introduction</h2>
+<p>Hello everyone, it&#x27;s me <strong>Chicken0248</strong> with a review of the first-ever forensics certification exam from <a href="https://bluecapesecurity.com/" target="_blank" rel="noopener noreferrer">Blue Cape Security</a>: the <strong>Practical Windows Forensic Analyst (PWFA)</strong>. This exam was announced in August 2025 and has a very unique format: one that requires you to apply your Windows forensics methodology to the fullest to pass.</p><figure><img src="image-1.png" alt="Blue Cape Security platform overview" loading="lazy"><figcaption><b>Figure 1</b>Blue Cape Security platform overview</figcaption></figure><p>Blue Cape Security is a well-known blue team training and consulting company. It offers several packages:</p><ul><li><strong>Analyst I ($697):</strong> includes the 201 Practical Windows Forensics (PWF) course, 4 forensic investigation scenarios (FOR200), and 2 PWFA exam attempts</li><li><strong>Analyst II ($997):</strong> includes the 301 Advanced DFIR course and 3 Advanced DFIR investigation scenarios (IR300). This package does not include the PWFA exam, though it&#x27;s possible Blue Cape Security will release an advanced certification down the road, but that&#x27;s just my guess ¯\_(ツ)_/¯</li><li><strong>Hero Bundle ($1,297):</strong> includes everything in Analyst I and Analyst II, plus the 101 Enterprise Security Fundamentals course</li></ul><p>I only purchased the Analyst I package during a discount, so I&#x27;ll be reviewing the PWF course, the FOR200 labs, and the exam. Let&#x27;s see what this package has to offer.</p><figure><img src="image-2.png" alt="Analyst I package details" loading="lazy"><figcaption><b>Figure 2</b>Analyst I package details</figcaption></figure><p><a href="https://bluecapesecurity.com/analyst1/" target="_blank" rel="noopener noreferrer">Analyst I</a> is also known as the <strong>Core Forensic Track</strong>. It comes with 12 months of on-demand access to the course and <strong>150 hours of lab access</strong>. Once you purchase it, the 12-month access timer starts immediately.</p><figure><img src="image-3.png" alt="Blue Cape Security learning pathway" loading="lazy"><figcaption><b>Figure 3</b>Blue Cape Security learning pathway</figcaption></figure><p>Here is the pathway Blue Cape Security lays out for you: start with the PWF course to learn the fundamentals, then apply your knowledge through the FOR200 investigation scenarios, and finally validate your skills in the PWFA exam. It&#x27;s a clean, logical progression, and I&#x27;ll cover each step in that order.</p><p>R U READY? LET&#x27;S GO.</p>
+</section>
+
+<section id="pwf-course" aria-labelledby="pwf-course-h">
+<h2 id="pwf-course-h"><span class="num">02</span>PWF Course Review</h2>
+<figure><img src="image-4.png" alt="PWF course landing page" loading="lazy"><figcaption><b>Figure 4</b>PWF course landing page</figcaption></figure><figure><img src="image-5.png" alt="PWF course syllabus" loading="lazy"><figcaption><b>Figure 5</b>PWF course syllabus</figcaption></figure><p>The PWF course is designed to teach the fundamentals of Windows forensics. It starts with the data collection process (how to acquire and triage disk images with KAPE) then walks through key Windows forensics artifacts, timeline construction, and a brief introduction to report writing. You can read the full syllabus here: <a href="https://docs.google.com/spreadsheets/d/1qQlfIsjiGj-o8DKcYk9haY7dfHhyAqer/view?gid=1355574215#gid=1355574215" target="_blank" rel="noopener noreferrer">course syllabus (Google Sheets)</a>.</p><p>The majority of the course is video-based, recorded by <strong>Markus Schober</strong>, the CEO of Blue Cape Security, and likely the face you&#x27;ll be most familiar with from this company.</p><p>The course is excellent for <strong>absolute beginners</strong> who want to learn Windows forensics. It covers what each key Windows artifact does without going too deep, and teaches you how to parse them with free, industry-recognized tools and interpret the results. That said, it does move quickly through certain areas.</p><figure><img src="image-6.png" alt="Further reading resources at the bottom of each lesson" loading="lazy"><figcaption><b>Figure 6</b>Further reading resources at the bottom of each lesson</figcaption></figure><p>Many topics include extra resources at the bottom of each video under a <strong>&quot;Further Reading&quot;</strong> section for those who want to go deeper into each artifact&#x27;s background. I highly recommend taking the time to read them. They&#x27;re great.</p><figure><img src="image-7.png" alt="PWF course browser-based lab environment" loading="lazy"><figcaption><b>Figure 7</b>PWF course browser-based lab environment</figcaption></figure><p>The course also includes labs you can follow along with for each topic, accessible entirely in your browser: no extra tools or VM required. One thing I don&#x27;t love is the time limit: you have to extend your session every hour, and if you don&#x27;t finish in time you&#x27;ll need to relaunch the instance. (I haven&#x27;t tested whether in-progress work is fully lost on relaunch.)</p><p>What I <em>do</em> like is the <strong>Stop feature</strong>, which lets you pause your running lab and have all parsed artifacts preserved when you resume it later.</p><p>One more thing worth mentioning: the course includes a <strong>Windows Forensics cheat sheet</strong> covering all the key artifacts taught throughout. It&#x27;s a handy reference, and it&#x27;ll also come in useful during the PWFA exam itself. 😄</p><p>Honestly, I did pick up a few fundamentals I&#x27;d been glossing over for years. But the course got a bit repetitive for me since I was already familiar with most of the artifacts and tools. The report writing module was also quite vague: I was expecting something closer to an industry-standard forensics report, but it&#x27;s only briefly touched on.</p><p>The evidence acquisition section is similarly surface-level, covering FTK Imager for full disk and memory images, and VM acquisition. Alternative tools and methods aren&#x27;t discussed, so you&#x27;ll need to research those on your own.</p><p>If I had to score it: <strong>4.5 ⭐ / 5 ⭐ for complete beginners</strong>, and <strong>2 ⭐ / 5 ⭐ for seasoned analysts</strong>. In my opinion, experienced analysts should skip straight to a more advanced course.</p><p>Now let&#x27;s talk about the FOR200 investigation scenarios.</p>
+</section>
+
+<section id="for200-labs" aria-labelledby="for200-labs-h">
+<h2 id="for200-labs-h"><span class="num">03</span>FOR200 Lab Review</h2>
+<figure><img src="image-8.png" alt="FOR200 investigation scenarios overview" loading="lazy"><figcaption><b>Figure 8</b>FOR200 investigation scenarios overview</figcaption></figure><p>The FOR200 Investigation Scenarios are lab-based forensic cases designed to let you practice Windows forensics skills and methodology. There are <strong>four scenarios</strong> in total.</p><figure><img src="image-9.png" alt="FOR200 scenario difficulty levels" loading="lazy"><figcaption><b>Figure 9</b>FOR200 scenario difficulty levels</figcaption></figure><p>The difficulty varies across scenarios (from Beginner to Advanced) and all labs are browser-accessible, just like the PWF course.</p><figure><img src="image-10.png" alt="Shared lab directory with artifacts from all four scenarios" loading="lazy"><figcaption><b>Figure 10</b>Shared lab directory with artifacts from all four scenarios</figcaption></figure><p>All artifacts from all four scenarios are accessible from the <strong>same shared directory</strong>, so you can effectively work through every scenario from a single VM instance. You just need to keep extending your session each hour.</p><p>The lab instances run very smoothly: no lag or freezing in my experience. A stable internet connection is all you need to work comfortably and practice your timelining.</p><p>One important note on difficulty order: despite the numbering, FOR001–FOR004 don&#x27;t scale in difficulty sequentially. If you want to go from easier to harder, I recommend: <strong>FOR004 → FOR001 → FOR002 → FOR003</strong>.</p><p>Since the PWF course covers disk and memory image analysis, each scenario provides a <strong>full disk image</strong>, a <strong>full memory dump</strong>, or both, depending on the case. Some scenarios have multiple systems. Getting comfortable with all of these is essential preparation for the PWFA exam.</p><figure><img src="image-11.png" alt="FOR200 scenario course structure with case information and quiz" loading="lazy"><figcaption><b>Figure 11</b>FOR200 scenario course structure with case information and quiz</figcaption></figure><p>Each scenario is structured as its own course. You&#x27;ll receive a case brief, conduct your analysis, then complete a quiz to confirm your findings. (Blue Cape Security uses their course platform for everything, the exam included.)</p><p>Blue Cape Security also encourages you to build your own timeline and perform independent analysis. They provide a <strong>reference timeline and summary report</strong> for comparison afterward, which is a genuinely valuable learning tool. That said, don&#x27;t treat their version as the absolute ground truth: some artifacts are intentionally omitted to keep the timeline readable.</p><figure><img src="image-12.png" alt="Timeline download resource in FOR200" loading="lazy"><figcaption><b>Figure 12</b>Timeline download resource in FOR200</figcaption></figure><p>I recommend downloading the timeline provided in <strong>FOR004</strong>, keeping only the header row, and using it as your template for building your own timelines. Once you&#x27;re done, compare your version with theirs to see what you may have missed: it&#x27;s a great way to reinforce your learning.</p><p>For real-world incidents involving multiple analysts, the CrowdStrike DFIR tracker is a solid option: <a href="https://www.crowdstrike.com/en-us/blog/crowdstrike-releases-digital-forensics-and-incident-response-tracker/" target="_blank" rel="noopener noreferrer">CrowdStrike DFIR Tracker</a>.</p><figure><img src="image-13.png" alt="Walkthrough videos by Markus at the end of FOR200" loading="lazy"><figcaption><b>Figure 13</b>Walkthrough videos by Markus at the end of FOR200</figcaption></figure><p>At the end of each scenario, Blue Cape Security provides <strong>walkthrough videos</strong> recorded by Markus himself, a great resource to validate your findings and methodology before sitting the exam.</p><p>I made a significant mistake here that you should avoid: I only completed one lab and never practiced building a proper timeline. That meant I had to figure out Blue Cape Security&#x27;s preferred timeline format during the actual exam, which made my experience considerably harder than it needed to be. Learn from my mistake.</p><figure><img src="image-14.png" alt="Badge and certificate awarded after completing each FOR200 scenario quiz" loading="lazy"><figcaption><b>Figure 14</b>Badge and certificate awarded after completing each FOR200 scenario quiz</figcaption></figure><p>Before moving on to the exam, note that you&#x27;ll earn a <strong>badge and certificate</strong> for passing the quiz in each scenario. Collect them all and post them on LinkedIn to show what you can do!</p>
+</section>
+
+<section id="exam-experience" aria-labelledby="exam-experience-h">
+<h2 id="exam-experience-h"><span class="num">04</span>Exam Experience &amp; Review</h2>
+<figure><img src="image-15.png" alt="Analyst I Training Track — pre-exam checklist and gateway" loading="lazy"><figcaption><b>Figure 15</b>Analyst I Training Track — pre-exam checklist and gateway</figcaption></figure><p>After purchasing the Analyst I package, three courses are added to your account: the PWF course, FOR200, and the <strong>Analyst I Training Track</strong>, which acts as a pre-exam checklist and the gateway to the exam itself. You can review the exam overview, requirements, and grading and retake policy in Section 3 of this course before starting.</p><p>Originally, I planned to take the exam in the same month I purchased it: I assumed, incorrectly, that the deliverable would be a report similar to the HTB CDSA exam. Once I realized the submission is a <strong>timeline in XLSX format</strong> (DOCX is technically accepted but XLSX is preferred), I postponed until late September and started the exam then.</p><figure><img src="image-16.png" alt="PWFA exam start — now available anytime without pre-booking" loading="lazy"><figcaption><b>Figure 16</b>PWFA exam start — now available anytime without pre-booking</figcaption></figure><p>At launch, you had to book an exam slot in advance, but that requirement has since been removed. You can now start the exam at any time. Once started, you&#x27;re enrolled in a dedicated exam course where you&#x27;ll find the core logistics, the tools list, submission requirements, technical requirements, the grading breakdown, a lab VM, the case scenario, and your exam objectives.</p><figure><img src="image-17.png" alt="Exam confirmation email with instructions and exam objectives" loading="lazy"><figcaption><b>Figure 17</b>Exam confirmation email with instructions and exam objectives</figcaption></figure><p>A confirmation email is also sent to remind you of everything you need to deliver. As you can see, I started the exam during my lunch break on Monday, 30th September. I read through everything carefully to understand the deliverables and all exam objectives, then launched the lab VM and started parsing artifacts while building my initial hypothesis. I then wrapped up for the rest of the workday.</p><p>In the evening, I worked through each artifact methodically. But as I mentioned earlier: I hadn&#x27;t practiced building a timeline before the exam, and that caught up with me. I spent most of the night struggling with the format until I settled on an approach: add every relevant entry, keep only what&#x27;s tied to the incident, group supporting artifacts together, sort chronologically to see the full picture, and repeat until it&#x27;s coherent.</p><figure><img src="image-18.png" alt="Timeline submitted via the course assignment section" loading="lazy"><figcaption><b>Figure 18</b>Timeline submitted via the course assignment section</figcaption></figure><p>I spent the whole night completing my timeline, then submitted a first draft through the <strong>assignment section</strong> of the exam course. (Blue Cape Security uses their platform&#x27;s assignment feature as the submission form.) After submitting, you&#x27;ll receive another email confirming receipt. Importantly, <strong>grading only begins after the 7-day exam window closes</strong>, and you can retract and resubmit a revised timeline at any point before then.</p><p>I took a vacation day to recover from the sleepless night, but when I woke up I realized the exhaustion had caused me to miss several important pieces of evidence. I retracted my submission, filled in the gaps, and rested. The following day I planned to do a thorough final review, but work completely overwhelmed me, and I couldn&#x27;t focus at all. At that point I just wanted it to be over, and submitted my timeline with barely enough technical analysis to pass.</p><figure><img src="image-19.png" alt="Exam grading breakdown — technical analysis vs. timeline weighting" loading="lazy"><figcaption><b>Figure 19</b>Exam grading breakdown — technical analysis vs. timeline weighting</figcaption></figure><p>On grading: you need at least <strong>70%</strong> to pass. Your score comes from two parts: <strong>technical analysis (66%)</strong> and <strong>timeline quality (33%)</strong>. The analysis carries significantly more weight, so you need to show your reasoning clearly, not just list events. Score above <strong>85%</strong> and you&#x27;ll receive the exclusive <strong>PWFA challenge coin + swag</strong>, plus an additional line on your certificate.</p><figure><img src="image-20.png" alt="Exam result email received on Friday" loading="lazy"><figcaption><b>Figure 20</b>Exam result email received on Friday</figcaption></figure><p>I expected to receive results the week after my exam window closed, but I actually got the email on <strong>Friday</strong>: they may have noticed I had already submitted and graded it early. Either way, I was fine with that.</p><p>As you can see, I performed well on the timeline portion but scored poorly on technical analysis, which was expected given how I&#x27;d rushed it. That gap cost me the challenge coin, but honestly, if I were in the same situation again, I&#x27;d still submit the same report. At least it was over. 😄</p><figure><img src="image-21.png" alt="Digital certificate with option to order a printed copy" loading="lazy"><figcaption><b>Figure 21</b>Digital certificate with option to order a printed copy</figcaption></figure><p>The result email included a link to my <strong>digital certificate</strong>, along with the option to order a <strong>printed version</strong> directly from the same service.</p><figure><img src="image-22.png" alt="Markus congratulating on Blue Cape Security Discord" loading="lazy"><figcaption><b>Figure 22</b>Markus congratulating on Blue Cape Security Discord</figcaption></figure><p>After I posted my result on LinkedIn, Markus congratulated me in the Blue Cape Security Discord and encouraged others to try the exam as well. I genuinely appreciate this kind of community culture: it&#x27;s the same vibe as CyberDefenders, where the community rallies around certified members and encourages others to give it a go.</p>
+</section>
+
+<section id="exam-tips" aria-labelledby="exam-tips-h">
+<h2 id="exam-tips-h"><span class="num">05</span>Exam Tips &amp; Key Takeaways</h2>
+<div class="callout callout-warn"><ul><li>Familiarize yourself with timeline building. Use the FOR200 scenarios to practice your timelining before exam day: this is the single most important thing you can do.</li><li>Don&#x27;t be lazy like me 😄: explain in detail what the threat actor did, based on your timeline, and present it as fact. No guessing.</li><li>Try sketching a quick flowchart by hand to understand what happened. It helps you see the big picture instead of keeping everything in your head, which will overwhelm you fast.</li><li>Read the exam objectives carefully. Your analysis and timeline need to address them directly.</li><li>Don&#x27;t rush to write your summary first. Build out the relevant timeline entries first, then analyze what happened: this keeps you from tunnel-visioning on incomplete parts of the picture and losing the big picture.</li><li>You have 7 days. Don&#x27;t hurry to submit. Submit when your timeline is complete (or near-complete), and plan your week so you balance your day job and exam time effectively.</li><li>Treat the exam like another FOR200 scenario, just another Monday. The exam is not hard and is beginner-friendly, but you need to see the whole picture to reach the right conclusion.</li></ul></div><p>That&#x27;s it for today, I hope you enjoyed it. Peace out~ ✌️</p>
+</section>
+<div class="art-foot"><a class="link-ink" href="/reviews/index.html">← All reviews</a><a class="link-ink" href="#main">↑ Back to top</a></div>
+<nav class="pager" aria-label="More reviews"><a class="prev" href="/reviews/celms/index.html"><small>← Older review</small><b>Review — CyberWarFare Labs : Certified Enterprise Lateral Movement Specialist [CELMS], When lateral movement also have a course and exam!</b></a><a class="next" href="/reviews/cbteamerx/index.html"><small>Newer review →</small><b>CBTeamerX Exam Review &amp; How to prepare yourself for this exam</b></a></nav>
+<div class="author"><img src="/assets/img/face.jpg" alt="" width="56" height="56"><div><b>Warawut Manosong (Chicken0248)</b><p>DFIR analyst, blue team operator and threat hunter.</p></div></div>
+    </article>
+    <aside><nav class="toc" aria-label="On this page"><p class="toc-label">ON THIS PAGE</p><ol><li><a href="#introduction"><span>01</span>Introduction</a></li><li><a href="#pwf-course"><span>02</span>PWF Course Review</a></li><li><a href="#for200-labs"><span>03</span>FOR200 Lab Review</a></li><li><a href="#exam-experience"><span>04</span>Exam Experience &amp; Review</a></li><li><a href="#exam-tips"><span>05</span>Exam Tips &amp; Key Takeaways</a></li></ol></nav></aside>
+  </div>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <span>Built by Warawut Manosong</span>
+    <a href="mailto:mr.warawut@chicken0248.fyi">mr.warawut@chicken0248.fyi</a>
+  </div>
+</footer>
 </body>
 </html>

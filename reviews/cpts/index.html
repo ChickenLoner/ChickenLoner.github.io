@@ -1,32 +1,24 @@
-﻿<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>HTB CPTS Review: HackTheBox Certified Penetration Testing Specialist | Chicken0248</title>
-    <meta name="description" content="A review of the HTB CPTS certification covering the Penetration Tester path modules, 3-day exam experience, 150+ page report submission, and tips for blue teamers taking on red team territory." />
-    <meta property="og:type" content="article" />
-    <meta property="og:site_name" content="Chicken0248" />
-    <meta property="og:url" content="https://chicken0248.fyi/reviews/cpts/" />
-    <meta property="og:title" content="HackTheBox Certified Penetration Testing Specialist (CPTS): Review and Exam Guide" />
-    <meta property="og:description" content="A review of the HTB CPTS certification covering the Penetration Tester path modules, 3-day exam experience, 150+ page report submission, and tips for blue teamers taking on red team territory." />
-    <meta property="og:image" content="https://chicken0248.fyi/reviews/cpts/cover.jpg" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:site" content="@Chicken_0248" />
-    <meta name="twitter:title" content="HackTheBox Certified Penetration Testing Specialist (CPTS): Review and Exam Guide" />
-    <meta name="twitter:description" content="A review of the HTB CPTS certification covering the Penetration Tester path modules, 3-day exam experience, 150+ page report submission, and tips for blue teamers taking on red team territory." />
-    <meta name="twitter:image" content="https://chicken0248.fyi/reviews/cpts/cover.jpg" />
-    <link rel="canonical" href="https://chicken0248.fyi/reviews/cpts/" />
-    <link rel="icon" href="/chicken0248.png" type="image/png">
-    <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
-    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
-    <script src="https://unpkg.com/@babel/standalone@7.29.2/babel.min.js"></script>
-    <script src="https://unpkg.com/lucide@1.14.0/dist/umd/lucide.min.js"></script>
-    <link rel="stylesheet" href="/themes/soc.css">
-    <script src="/themes/soc-theme.js"></script>
-    <script src="/themes/soc-nav.js"></script>
-    <script src="/themes/soc-components.js"></script>
-    <script type="application/ld+json">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HackTheBox Certified Penetration Testing Specialist (CPTS): Review and Exam Guide · Chicken0248</title>
+<meta name="description" content="A review of the HTB CPTS certification covering the Penetration Tester path modules.">
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="Chicken0248" />
+<meta property="og:url" content="https://chicken0248.fyi/reviews/cpts/" />
+<meta property="og:title" content="HackTheBox Certified Penetration Testing Specialist (CPTS): Review and Exam Guide" />
+<meta property="og:description" content="A review of the HTB CPTS certification covering the Penetration Tester path modules, 3-day exam experience, 150+ page report submission, and tips for blue teamers taking on red team territory." />
+<meta property="og:image" content="https://chicken0248.fyi/reviews/cpts/cover.jpg" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:site" content="@Chicken_0248" />
+<meta name="twitter:title" content="HackTheBox Certified Penetration Testing Specialist (CPTS): Review and Exam Guide" />
+<meta name="twitter:description" content="A review of the HTB CPTS certification covering the Penetration Tester path modules, 3-day exam experience, 150+ page report submission, and tips for blue teamers taking on red team territory." />
+<meta name="twitter:image" content="https://chicken0248.fyi/reviews/cpts/cover.jpg" />
+<link rel="canonical" href="https://chicken0248.fyi/reviews/cpts/" />
+<link rel="icon" href="/chicken0248.png" type="image/png">
+<script type="application/ld+json">
     {
       "@context": "https://schema.org",
       "@type": "BlogPosting",
@@ -52,302 +44,83 @@
       "dateModified": "2026-05-01"
     }
     </script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500;700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/site.css">
+<script src="/assets/js/site.js" defer></script>
 </head>
 <body>
-    <a href="#main-content"
-       class="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-[100] focus:bg-white focus:px-4 focus:py-2 focus:rounded-lg focus:shadow-lg focus:text-blue-600 focus:font-semibold">
-      Skip to content
-    </a>
-    <noscript>
-      <style>body{font-family:system-ui,sans-serif;display:flex;align-items:center;justify-content:center;min-height:100vh;margin:0}</style>
-      <div style="text-align:center;padding:2rem">
-        <h1>JavaScript required</h1>
-        <p>This site requires JavaScript to display content. Please enable it in your browser settings.</p>
-        <a href="https://chicken0248.fyi">chicken0248.fyi</a>
+<a class="skip" href="#main">Skip to content</a>
+<div class="progress" aria-hidden="true"></div>
+<header class="dark hero-band">
+  <div class="glow glow-article" aria-hidden="true"></div>
+  <div class="wrap">
+    <header class="site-header">
+      <a class="brand" href="/">Chicken0248<span>.</span></a>
+      <div class="header-right">
+        <nav class="navlinks" aria-label="Main"><a href="/reports/index.html">Reports</a><a href="/research/index.html">Research</a><a href="/reviews/index.html" aria-current="page">Reviews</a><a href="/#labs">Labs</a><a href="/#certifications">Certifications</a></nav>
+        <a class="btn btn-ink" href="mailto:mr.warawut@chicken0248.fyi">Contact</a>
+        <details class="menu">
+          <summary class="icon-btn" aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg></summary>
+          <nav class="menu-panel" aria-label="Main (mobile)"><a href="/reports/index.html">Reports</a><a href="/research/index.html">Research</a><a href="/reviews/index.html" aria-current="page">Reviews</a><a href="/#labs">Labs</a><a href="/#certifications">Certifications</a></nav>
+        </details>
       </div>
-    </noscript>
-    <div id="root"></div>
+    </header>
+    <div class="art-hero">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/reviews/index.html">Reviews</a> / <span aria-current="page">HTB CPTS</span></nav>
+      <div class="art-hero-review"><div class="cert-logo lg has-img"><img class="plate" src="/assets/badges/cpts.png" alt="HTB CPTS badge"></div><div><div class="kind"><span class="pill pill-ink">EXAM REVIEW</span><span class="pill pill-dark">HackTheBox</span><span class="pill pill-dark">Passed</span></div></div></div>
+      <h1>HackTheBox Certified Penetration Testing Specialist (CPTS): Review and Exam Guide</h1>
+      <p class="dek">A review of the HTB CPTS certification covering the Penetration Tester path modules, 3-day exam experience, 150+ page report submission, and tips for blue teamers taking on red team territory.</p>
+      <div class="art-meta"><span><b>May 2026</b></span><span>10 min read</span><span>Warawut Manosong</span></div>
+    </div>
+  </div>
+</header>
+<main id="main">
+<div class="cover-band"><div class="wrap"><figure class="cover"><img src="cover.jpg" alt="HTB Certified Penetration Testing Specialist certificate" width="1200" height="630"></figure></div></div>
+<div class="wrap">
+  <div class="art-body">
+    <article class="prose">
+<details class="toc-mobile"><summary>On this page</summary><ol><li><a href="#introduction">Introduction</a></li><li><a href="#exam-prep">Exam Preparation</a></li><li><a href="#exam-experience">Exam Experience</a></li><li><a href="#exam-tips">Exam Tips &amp; Key Takeaways</a></li></ol></details>
+<dl class="facts">
+  <div><dt>Certification</dt><dd>HTB CPTS</dd></div>
+  <div><dt>Provider</dt><dd>HackTheBox</dd></div>
+  <div><dt>Difficulty</dt><dd data-review-field="difficulty">Intermediate</dd></div>
+  <div><dt>Rating</dt><dd><span class="stars" data-review-field="stars" aria-label="4.8 out of 5">★★★★½</span> <span data-review-field="rating">4.8</span>/5</dd></div>
+</dl>
+<aside class="takeaways" aria-labelledby="kt"><p class="lbl" id="kt">Key takeaways</p><ul><li>You must finish the 28-module Penetration Tester job-role path first, which costs about 1,970 Cubes, before you can sit the exam.</li><li>The exam is an enterprise network: 14 flags, at least 12 needed to pass, and a customer-ready report due within 10 days.</li><li>I took it from a DFIR background, got all flags in about two days, and submitted a 150+ page report.</li><li>Double pivoting and file transfers are mandatory skills, so practice Ligolo-ng in the labs. Skip RustScan because the HTB VPN cannot handle its speed.</li><li>The standalone-machine CPTS prep path in HTB Labs did little for me. HTB ProLabs are a better match for multi-host practice.</li></ul></aside>
+<section id="introduction" aria-labelledby="introduction-h">
+<h2 id="introduction-h"><span class="num">01</span>Introduction</h2>
+<p>Hello everyone, Chicken0248 here. In this blog I&#x27;ll be talking about how to prepare for the CPTS exam from HackTheBox, the most popular professional cybersecurity certification from one of the most well-known platforms in the space.</p><p>Coming from a blue team / DFIR background, this certification is not something to be taken lightly. It requires a completely different set of skills. Without further ado, let&#x27;s jump right in.</p>
+</section>
 
-    <script type="text/babel">
-        const { useState, useEffect, useRef } = React;
+<section id="exam-prep" aria-labelledby="exam-prep-h">
+<h2 id="exam-prep-h"><span class="num">02</span>Exam Preparation</h2>
+<figure><img src="image-1.png" alt="HTB Penetration Tester path overview" loading="lazy"><figcaption><b>Figure 1</b>HTB Penetration Tester path overview</figcaption></figure><p>To take the CPTS exam, you need to complete its job-role path first: the Penetration Tester path. It consists of 28 modules and will cost around 1,970 Cubes.</p><ul><li>7 x Tier 0 = 70 Cubes</li><li>4 x Tier I = 200 Cubes</li><li>17 x Tier II = 1,700 Cubes</li></ul><p>On top of that, completing all modules gives you 450 Cubes back and roughly 70% completion progress on the Web Penetration Tester path.</p><p>Let me tell you, each module is no joke. They contain a wealth of information that is directly required for the exam itself. On top of that, every single one gave me new ideas about possible attack surfaces and privilege escalation paths that may not be well known to blue teamers.</p><figure><img src="image-2.png" alt="CPTS exam knowledge domains overview" loading="lazy"><figcaption><b>Figure 2</b>CPTS exam knowledge domains overview</figcaption></figure><p>Before diving into which modules to pay close attention to, let&#x27;s look at the exam page to see the knowledge domains covered. To sum it up, the exam covers:</p><ul><li>Web application attacks</li><li>Linux &amp; Windows privilege escalation</li><li>Active Directory attacks</li><li>Pivoting &amp; Lateral Movement</li><li>Post-exploitation</li></ul><p>And I can guarantee you, they did it justice. You will be tested thoroughly, and sometimes you will doubt yourself if you go into the exam unprepared.</p><p>Here are the modules I recommend spending serious time on:</p><ul><li><a href="https://academy.hackthebox.com/app/module/112" target="_blank" rel="noopener noreferrer"><strong>Footprinting</strong></a> - you&#x27;ll learn to enumerate many network protocols such as FTP, SMB, NFS, DNS, SMTP, SNMP, MySQL/MSSQL and more. Important foundational knowledge for penetration testing.</li><li><a href="https://academy.hackthebox.com/app/module/144" target="_blank" rel="noopener noreferrer"><strong>Information Gathering - Web Edition</strong></a> - you&#x27;ll learn how to conduct web recon including DNS enumeration, web crawling, analysis of web archives and HTTP headers, and fingerprinting web technologies. A foundation for basic web pentesting.</li><li><a href="https://academy.hackthebox.com/app/module/24" target="_blank" rel="noopener noreferrer"><strong>File Transfers</strong></a> - you&#x27;ll learn various ways to transfer files between machines. There&#x27;s a lot of useful technique here that you&#x27;ll put to use directly in the exam.</li><li><a href="https://academy.hackthebox.com/app/module/147" target="_blank" rel="noopener noreferrer"><strong>Password Attacks</strong></a> - you&#x27;ll learn the fundamentals of password attacks: cracking, spraying, stuffing, and Windows/Linux-specific attacks. Getting valid credentials is required to move laterally or gain a foothold, so this one matters.</li><li><a href="https://academy.hackthebox.com/app/module/116" target="_blank" rel="noopener noreferrer"><strong>Attacking Common Services</strong></a> - you&#x27;ll learn how to attack common services such as FTP, SMB, SQL databases, RDP, DNS, and SMTP. Think of it as the second step, an extension of the Footprinting module.</li><li><a href="https://academy.hackthebox.com/app/module/158" target="_blank" rel="noopener noreferrer"><strong>Pivoting, Tunneling, and Port Forwarding</strong></a> - you&#x27;ll learn how to pivot. To pass the exam, double-pivoting is a must. The tools taught here are not the most beginner-friendly, so I recommend using the labs to practice Ligolo-ng or Ligolo-MP effectively.</li><li><a href="https://academy.hackthebox.com/app/module/143" target="_blank" rel="noopener noreferrer"><strong>Active Directory Enumeration &amp; Attacks</strong></a> - you&#x27;ll learn the fundamentals of AD enumeration and attacks, which prove useful again and again in the actual exam. Spend your time here and digest everything.</li><li><a href="https://academy.hackthebox.com/app/module/33" target="_blank" rel="noopener noreferrer"><strong>SQL Injection Fundamentals</strong></a> - you&#x27;ll learn the fundamentals of SQL injection attacks and how to conduct them. After finishing this module, spend extra time on the SQLMap Essentials module as well.</li><li><a href="https://academy.hackthebox.com/app/module/23" target="_blank" rel="noopener noreferrer"><strong>File Inclusion</strong></a> - you&#x27;ll learn a few techniques for file inclusion attacks.</li><li><a href="https://academy.hackthebox.com/app/module/136" target="_blank" rel="noopener noreferrer"><strong>File Upload Attacks</strong></a> - you&#x27;ll learn file upload attacks and a few bypass techniques.</li><li><a href="https://academy.hackthebox.com/app/module/113" target="_blank" rel="noopener noreferrer"><strong>Attacking Common Applications</strong></a> - you&#x27;ll learn various common application attacks including CMS platforms like WordPress, Joomla, and Drupal, as well as Splunk, Jenkins, Tomcat, PRTG Network Monitor, GitLab, osticket, and more.</li><li><a href="https://academy.hackthebox.com/app/module/51" target="_blank" rel="noopener noreferrer"><strong>Linux Privilege Escalation</strong></a> - self-explanatory.</li><li><a href="https://academy.hackthebox.com/app/module/67" target="_blank" rel="noopener noreferrer"><strong>Windows Privilege Escalation</strong></a> - self-explanatory.</li><li><a href="https://academy.hackthebox.com/app/module/162" target="_blank" rel="noopener noreferrer"><strong>Documentation &amp; Reporting</strong></a> - self-explanatory.</li><li><a href="https://academy.hackthebox.com/app/module/163" target="_blank" rel="noopener noreferrer"><strong>Attacking Enterprise Networks</strong></a> - the ultimate test that summarizes your journey in a single module. It lets you recap and practice in a larger network. The scale is not the same as the exam, but it is still important to practice this one.</li></ul><p>That&#x27;s a lot to go through, but it is necessary because the CPTS exam is no joke.</p><p>What about the CPTS preparation path on the HTB Labs platform? Honestly, I don&#x27;t think it prepares you for the CPTS exam all that much. It consists of standalone machines, while in the actual exam you&#x27;re dealing with a full enterprise network with multiple endpoints that you need to compromise to pass.</p><p>So if you&#x27;re looking for additional labs to practice outside of the path, HTB ProLabs is your best bet, as it consists of multiple endpoints.</p><figure><img src="image-3.png" alt="HTB ProLabs section" loading="lazy"><figcaption><b>Figure 3</b>HTB ProLabs section</figcaption></figure><p>With that said, let&#x27;s jump right into the exam experience.</p>
+</section>
 
-        const { SocClock, Icon, Section, Fig, resetFigCount, TipList, B, A, Code, ThemeToggle, KeyTakeaways } = window.SocComponents;
+<section id="exam-experience" aria-labelledby="exam-experience-h">
+<h2 id="exam-experience-h"><span class="num">03</span>Exam Experience</h2>
+<figure><img src="image-4.png" alt="CPTS exam portal start screen" loading="lazy"><figcaption><b>Figure 4</b>CPTS exam portal start screen</figcaption></figure><p>I started my exam on 2nd May 2026. A lot of enumeration happened on that first day, which had me digging through notes I wrote back during my OSCP cramming days and revisiting parts of the Penetration Tester path to refresh some techniques I thought would work.</p><p>After wrestling with each endpoint, going back and forth with all the credentials I had gathered, and pushing through some self-doubt, I finally obtained all the flags on 4th May 2026. For reference, you need at least 12 out of 14 flags while documenting everything in a customer-ready report within 10 days. Looking back at it, I think I did pretty well considering I came from a DFIR background.</p><figure><img src="image-5.png" alt="CPTS flag submission progress" loading="lazy"><figcaption><b>Figure 5</b>CPTS flag submission progress</figcaption></figure><figure><img src="image-6.png" alt="All flags captured" loading="lazy"><figcaption><b>Figure 6</b>All flags captured</figcaption></figure><p>I submitted my report on 8th May 2026, which came out to over 150 pages. More flags mean more findings, and more findings mean more documentation. That&#x27;s just how it works. I&#x27;ve seen many people stop at flag 12, but I wanted a perfect score so I wouldn&#x27;t have any regrets.</p><p>One thing I forgot to mention: for the report, I used <a href="https://sysreptor.com/" target="_blank" rel="noopener noreferrer">Sysreptor</a>, and honestly, why not? It carried me through CDSA, CJCA, and now CPTS. Without it, my Word would have crashed repeatedly and I probably wouldn&#x27;t have finished in time, and might have even failed on formatting alone. 🤣</p><figure><img src="image-7.png" alt="Sysreptor report in progress" loading="lazy"><figcaption><b>Figure 7</b>Sysreptor report in progress</figcaption></figure><p>Once the report was submitted, VPN access to the exam environment was cut off and it was just a waiting game from there, as results are announced in batches.</p><figure><img src="image-8.png" alt="Exam status: awaiting review" loading="lazy"><figcaption><b>Figure 8</b>Exam status: awaiting review</figcaption></figure><figure><img src="image-9.png" alt="Waiting for results notification" loading="lazy"><figcaption><b>Figure 9</b>Waiting for results notification</figcaption></figure><p>Five days later, I got my result back during a Thai holiday. Just like that, another cert added to the collection.</p><figure><img src="image-10.png" alt="CPTS result notification email" loading="lazy"><figcaption><b>Figure 10</b>CPTS result notification email</figcaption></figure><figure><img src="image-11.png" alt="CPTS certificate on Credly" loading="lazy"><figcaption><b>Figure 11</b>CPTS certificate on Credly</figcaption></figure><p>After claiming the cert, the role is automatically assigned to your Discord profile without needing to manually type a verification command anymore.</p><figure><img src="image-12.png" alt="CPTS Discord role assigned" loading="lazy"><figcaption><b>Figure 12</b>CPTS Discord role assigned</figcaption></figure><p>You can also visit your exam history page to read the feedback provided. I won&#x27;t be sharing mine here.</p>
+</section>
 
-        const Callout = ({ children }) => (
-            <blockquote className="bg-amber-50 border-l-4 border-amber-400 rounded-r-xl px-5 py-4 my-4 text-gray-700 italic text-sm leading-relaxed">
-                {children}
-            </blockquote>
-        );
-
-        const renderStars = (rating) => {
-            const full = Math.floor(rating);
-            const half = rating - full >= 0.5;
-            return '★'.repeat(full) + (half ? '½' : '') + '☆'.repeat(5 - full - (half ? 1 : 0));
-        };
-
-        const App = () => {
-            const [meta, setMeta] = useState(null);
-
-            useEffect(() => {
-                fetch('/data/reviews.json')
-                    .then(r => r.json())
-                    .then(data => {
-                        const entry = data.find(r => r.url.includes('/' + window.location.pathname.split('/').filter(p => p && p !== 'index.html').pop() + '/'));
-                        if (entry) setMeta(entry);
-                    })
-                    .catch(() => {});
-            }, []);
-
-            resetFigCount();
-
-            const tocItems = [
-                { id: 'introduction',    label: 'Introduction',              icon: 'BookOpen'      },
-                { id: 'exam-prep',       label: 'Exam Preparation',          icon: 'GraduationCap' },
-                { id: 'exam-experience', label: 'Exam Experience',            icon: 'ClipboardList' },
-                { id: 'exam-tips',       label: 'Exam Tips & Key Takeaways', icon: 'Lightbulb'     },
-            ];
-
-            return (
-                <div style={{background:'var(--soc-bg)',minHeight:'100vh'}}>
-
-                    {/* SOC Topbar */}
-                    <nav className="soc-tb" aria-label="Site navigation">
-                        <div className="soc-tb-row">
-                            <a href="/" className="soc-live" style={{textDecoration:"none",color:"inherit"}}>UPLINK</a>
-                            <div className="soc-crumb hidden md:flex">
-                                <a href="/" style={{color:'var(--soc-ink3)',textDecoration:'none'}}>SOC</a>
-                                <span>/</span>
-                                <a href="/" style={{color:'var(--soc-ink3)',textDecoration:'none'}}>OPERATOR.PROFILE</a>
-                                <span>/</span>
-                                <a href="/reviews/index.html" style={{color:'var(--soc-ink3)',textDecoration:'none'}}>REVIEWS</a>
-                                <span>/</span>
-                                <b>CPTS</b>
-                            </div>
-                            <div style={{flex:1}} />
-                            <span className="sev cyan hidden md:inline-flex"><span className="dot"></span>TLP:CLEAR</span>
-                            <span className="sev amber hidden md:inline-flex"><span className="dot"></span>CERT.REVIEW</span>
-                            <span className="hidden md:block"><SocClock /></span><ThemeToggle />
-                        </div>
-                    </nav>
-
-                    <main id="main-content" className="soc-article animate-fadeIn">
-
-                        {/* Cover */}
-                        <div className="res-cover">
-                            <img src="cover.jpg" alt="HTB Certified Penetration Testing Specialist certificate" />
-                            <div className="res-cover-overlay" />
-                            <div className="res-cover-content">
-                                <h1 className="res-cover-title">HackTheBox Certified Penetration Testing Specialist (CPTS): Review and Exam Guide</h1>
-                                <div className="res-cover-badges">
-                                    <span className="sev cyan"><span className="dot"></span>May 2026</span>
-                                    <span className="sev red"><span className="dot"></span>HackTheBox</span>
-                                    <span className="sev green"><span className="dot"></span>Passed</span>
-                                </div>
-                            </div>
-                        </div>
-
-                        {/* Metadata */}
-                        <div className="res-meta-grid">
-                            <div><div className="res-meta-lbl">Certification</div><div className="res-meta-val">HTB CPTS</div></div>
-                            <div><div className="res-meta-lbl">Provider</div><div className="res-meta-val">HackTheBox</div></div>
-                            <div><div className="res-meta-lbl">Difficulty</div><div className="res-meta-val" style={{color:'var(--soc-am)'}}>{meta?.difficulty ?? '—'}</div></div>
-                            <div><div className="res-meta-lbl">Rating</div>
-                                <div className="res-meta-val">
-                                    {meta?.rating ? (
-                                        <span style={{display:'flex',alignItems:'center',gap:'4px'}}>
-                                            <span style={{color:'var(--soc-am)'}}>{renderStars(meta.rating)}</span>
-                                            <span style={{color:'var(--soc-ink3)',fontSize:'11px'}}>{meta.rating.toFixed(1)}/5.0</span>
-                                        </span>
-                                    ) : <span style={{color:'var(--soc-ink4)'}}>—</span>}
-                                </div>
-                            </div>
-                        </div>
-
-                        {/* Key takeaways (TL;DR fallback from listing JSON; pass items={[...]} for real takeaways) */}
-                        <KeyTakeaways items={[
-                            'You must finish the 28-module Penetration Tester job-role path first, which costs about 1,970 Cubes, before you can sit the exam.',
-                            'The exam is an enterprise network: 14 flags, at least 12 needed to pass, and a customer-ready report due within 10 days.',
-                            'I took it from a DFIR background, got all flags in about two days, and submitted a 150+ page report.',
-                            'Double pivoting and file transfers are mandatory skills, so practice Ligolo-ng in the labs. Skip RustScan because the HTB VPN cannot handle its speed.',
-                            'The standalone-machine CPTS prep path in HTB Labs did little for me. HTB ProLabs are a better match for multi-host practice.',
-                        ]} />
-
-                        {/* Table of Contents */}
-                        <div className="res-toc">
-                            <div className="res-toc-title">// TABLE OF CONTENTS</div>
-                            <div className="res-toc-grid">
-                                {tocItems.map((item, i) => (
-                                    <a key={item.id} href={`#${item.id}`} className="res-toc-item">
-                                        <span className="res-toc-num">{String(i+1).padStart(2,'0')}.</span>
-                                        <Icon name={item.icon} className="w-3.5 h-3.5" style={{color:'var(--soc-ink4)',flexShrink:0}} />
-                                        <span>{item.label}</span>
-                                    </a>
-                                ))}
-                            </div>
-                        </div>
-
-                        {/* ═══════════ INTRODUCTION ═══════════ */}
-                        <Section id="introduction" title="Introduction" icon="BookOpen">
-                            <p className="text-gray-700 leading-relaxed">
-                                Hello everyone, Chicken0248 here. In this blog I'll be talking about how to prepare for the CPTS exam from HackTheBox, the most popular professional cybersecurity certification from one of the most well-known platforms in the space.
-                            </p>
-                            <p className="text-gray-700 leading-relaxed">
-                                Coming from a blue team / DFIR background, this certification is not something to be taken lightly. It requires a completely different set of skills. Without further ado, let's jump right in.
-                            </p>
-                        </Section>
-
-                        {/* ═══════════ EXAM PREPARATION ═══════════ */}
-                        <Section id="exam-prep" title="Exam Preparation" icon="GraduationCap">
-                            <Fig src="image-1.png" alt="HTB Penetration Tester path overview" />
-
-                            <p className="text-gray-700 leading-relaxed">
-                                To take the CPTS exam, you need to complete its job-role path first: the Penetration Tester path. It consists of 28 modules and will cost around 1,970 Cubes.
-                            </p>
-                            <ul className="list-disc list-outside ml-5 space-y-1 text-gray-700">
-                                <li>7 x Tier 0 = 70 Cubes</li>
-                                <li>4 x Tier I = 200 Cubes</li>
-                                <li>17 x Tier II = 1,700 Cubes</li>
-                            </ul>
-                            <p className="text-gray-700 leading-relaxed">
-                                On top of that, completing all modules gives you 450 Cubes back and roughly 70% completion progress on the Web Penetration Tester path.
-                            </p>
-                            <p className="text-gray-700 leading-relaxed">
-                                Let me tell you, each module is no joke. They contain a wealth of information that is directly required for the exam itself. On top of that, every single one gave me new ideas about possible attack surfaces and privilege escalation paths that may not be well known to blue teamers.
-                            </p>
-
-                            <Fig src="image-2.png" alt="CPTS exam knowledge domains overview" />
-
-                            <p className="text-gray-700 leading-relaxed">
-                                Before diving into which modules to pay close attention to, let's look at the exam page to see the knowledge domains covered. To sum it up, the exam covers:
-                            </p>
-                            <ul className="list-disc list-outside ml-5 space-y-1 text-gray-700">
-                                <li>Web application attacks</li>
-                                <li>Linux &amp; Windows privilege escalation</li>
-                                <li>Active Directory attacks</li>
-                                <li>Pivoting &amp; Lateral Movement</li>
-                                <li>Post-exploitation</li>
-                            </ul>
-                            <p className="text-gray-700 leading-relaxed">
-                                And I can guarantee you, they did it justice. You will be tested thoroughly, and sometimes you will doubt yourself if you go into the exam unprepared.
-                            </p>
-                            <p className="text-gray-700 leading-relaxed">
-                                Here are the modules I recommend spending serious time on:
-                            </p>
-                            <ul className="list-disc list-outside ml-5 space-y-2 text-gray-700">
-                                <li><A href="https://academy.hackthebox.com/app/module/112"><B>Footprinting</B></A> - you'll learn to enumerate many network protocols such as FTP, SMB, NFS, DNS, SMTP, SNMP, MySQL/MSSQL and more. Important foundational knowledge for penetration testing.</li>
-                                <li><A href="https://academy.hackthebox.com/app/module/144"><B>Information Gathering - Web Edition</B></A> - you'll learn how to conduct web recon including DNS enumeration, web crawling, analysis of web archives and HTTP headers, and fingerprinting web technologies. A foundation for basic web pentesting.</li>
-                                <li><A href="https://academy.hackthebox.com/app/module/24"><B>File Transfers</B></A> - you'll learn various ways to transfer files between machines. There's a lot of useful technique here that you'll put to use directly in the exam.</li>
-                                <li><A href="https://academy.hackthebox.com/app/module/147"><B>Password Attacks</B></A> - you'll learn the fundamentals of password attacks: cracking, spraying, stuffing, and Windows/Linux-specific attacks. Getting valid credentials is required to move laterally or gain a foothold, so this one matters.</li>
-                                <li><A href="https://academy.hackthebox.com/app/module/116"><B>Attacking Common Services</B></A> - you'll learn how to attack common services such as FTP, SMB, SQL databases, RDP, DNS, and SMTP. Think of it as the second step, an extension of the Footprinting module.</li>
-                                <li><A href="https://academy.hackthebox.com/app/module/158"><B>Pivoting, Tunneling, and Port Forwarding</B></A> - you'll learn how to pivot. To pass the exam, double-pivoting is a must. The tools taught here are not the most beginner-friendly, so I recommend using the labs to practice Ligolo-ng or Ligolo-MP effectively.</li>
-                                <li><A href="https://academy.hackthebox.com/app/module/143"><B>Active Directory Enumeration &amp; Attacks</B></A> - you'll learn the fundamentals of AD enumeration and attacks, which prove useful again and again in the actual exam. Spend your time here and digest everything.</li>
-                                <li><A href="https://academy.hackthebox.com/app/module/33"><B>SQL Injection Fundamentals</B></A> - you'll learn the fundamentals of SQL injection attacks and how to conduct them. After finishing this module, spend extra time on the SQLMap Essentials module as well.</li>
-                                <li><A href="https://academy.hackthebox.com/app/module/23"><B>File Inclusion</B></A> - you'll learn a few techniques for file inclusion attacks.</li>
-                                <li><A href="https://academy.hackthebox.com/app/module/136"><B>File Upload Attacks</B></A> - you'll learn file upload attacks and a few bypass techniques.</li>
-                                <li><A href="https://academy.hackthebox.com/app/module/113"><B>Attacking Common Applications</B></A> - you'll learn various common application attacks including CMS platforms like WordPress, Joomla, and Drupal, as well as Splunk, Jenkins, Tomcat, PRTG Network Monitor, GitLab, osticket, and more.</li>
-                                <li><A href="https://academy.hackthebox.com/app/module/51"><B>Linux Privilege Escalation</B></A> - self-explanatory.</li>
-                                <li><A href="https://academy.hackthebox.com/app/module/67"><B>Windows Privilege Escalation</B></A> - self-explanatory.</li>
-                                <li><A href="https://academy.hackthebox.com/app/module/162"><B>Documentation &amp; Reporting</B></A> - self-explanatory.</li>
-                                <li><A href="https://academy.hackthebox.com/app/module/163"><B>Attacking Enterprise Networks</B></A> - the ultimate test that summarizes your journey in a single module. It lets you recap and practice in a larger network. The scale is not the same as the exam, but it is still important to practice this one.</li>
-                            </ul>
-                            <p className="text-gray-700 leading-relaxed">
-                                That's a lot to go through, but it is necessary because the CPTS exam is no joke.
-                            </p>
-                            <p className="text-gray-700 leading-relaxed">
-                                What about the CPTS preparation path on the HTB Labs platform? Honestly, I don't think it prepares you for the CPTS exam all that much. It consists of standalone machines, while in the actual exam you're dealing with a full enterprise network with multiple endpoints that you need to compromise to pass.
-                            </p>
-                            <p className="text-gray-700 leading-relaxed">
-                                So if you're looking for additional labs to practice outside of the path, HTB ProLabs is your best bet, as it consists of multiple endpoints.
-                            </p>
-
-                            <Fig src="image-3.png" alt="HTB ProLabs section" />
-
-                            <p className="text-gray-700 leading-relaxed">
-                                With that said, let's jump right into the exam experience.
-                            </p>
-                        </Section>
-
-                        {/* ═══════════ EXAM EXPERIENCE ═══════════ */}
-                        <Section id="exam-experience" title="Exam Experience" icon="ClipboardList">
-                            <Fig src="image-4.png" alt="CPTS exam portal start screen" />
-
-                            <p className="text-gray-700 leading-relaxed">
-                                I started my exam on 2nd May 2026. A lot of enumeration happened on that first day, which had me digging through notes I wrote back during my OSCP cramming days and revisiting parts of the Penetration Tester path to refresh some techniques I thought would work.
-                            </p>
-                            <p className="text-gray-700 leading-relaxed">
-                                After wrestling with each endpoint, going back and forth with all the credentials I had gathered, and pushing through some self-doubt, I finally obtained all the flags on 4th May 2026. For reference, you need at least 12 out of 14 flags while documenting everything in a customer-ready report within 10 days. Looking back at it, I think I did pretty well considering I came from a DFIR background.
-                            </p>
-
-                            <Fig src="image-5.png" alt="CPTS flag submission progress" />
-
-                            <Fig src="image-6.png" alt="All flags captured" />
-
-                            <p className="text-gray-700 leading-relaxed">
-                                I submitted my report on 8th May 2026, which came out to over 150 pages. More flags mean more findings, and more findings mean more documentation. That's just how it works. I've seen many people stop at flag 12, but I wanted a perfect score so I wouldn't have any regrets.
-                            </p>
-                            <p className="text-gray-700 leading-relaxed">
-                                One thing I forgot to mention: for the report, I used <A href="https://sysreptor.com/">Sysreptor</A>, and honestly, why not? It carried me through CDSA, CJCA, and now CPTS. Without it, my Word would have crashed repeatedly and I probably wouldn't have finished in time, and might have even failed on formatting alone. 🤣
-                            </p>
-
-                            <Fig src="image-7.png" alt="Sysreptor report in progress" />
-
-                            <p className="text-gray-700 leading-relaxed">
-                                Once the report was submitted, VPN access to the exam environment was cut off and it was just a waiting game from there, as results are announced in batches.
-                            </p>
-
-                            <Fig src="image-8.png" alt="Exam status: awaiting review" />
-
-                            <Fig src="image-9.png" alt="Waiting for results notification" />
-
-                            <p className="text-gray-700 leading-relaxed">
-                                Five days later, I got my result back during a Thai holiday. Just like that, another cert added to the collection.
-                            </p>
-
-                            <Fig src="image-10.png" alt="CPTS result notification email" />
-
-                            <Fig src="image-11.png" alt="CPTS certificate on Credly" />
-
-                            <p className="text-gray-700 leading-relaxed">
-                                After claiming the cert, the role is automatically assigned to your Discord profile without needing to manually type a verification command anymore.
-                            </p>
-
-                            <Fig src="image-12.png" alt="CPTS Discord role assigned" />
-
-                            <p className="text-gray-700 leading-relaxed">
-                                You can also visit your exam history page to read the feedback provided. I won't be sharing mine here.
-                            </p>
-                        </Section>
-
-                        {/* ═══════════ EXAM TIPS ═══════════ */}
-                        <Section id="exam-tips" title="Exam Tips &amp; Key Takeaways" icon="Lightbulb">
-                            <div className="bg-amber-50 rounded-2xl border border-amber-200 p-6">
-                                <TipList items={[
-                                    'The exam is fairly linear. Do not jump ahead chasing other flags before completing the current objective. You simply won\'t find them until you\'re meant to.',
-                                    'Take screenshots as you go, along with the commands and their outputs.',
-                                    'Some applications and services are there for a reason. You might not think they are useful at first, but sometimes they end up being the key to moving forward.',
-                                    'Double pivoting and file transfer techniques are a must to learn before going into the exam.',
-                                    'Sometimes there are multiple ways to exploit the same vulnerability. If one approach fails, look for another PoC or even write your own.',
-                                    'If you have a valid domain user credential, do not forget to run BloodHound.',
-                                    'If you cannot get a reverse shell due to connection issues from double pivoting or any other reason, consider creating a backdoor admin account and logging in using that instead. 😉',
-                                    'Avoid using RustScan. The HTB VPN simply cannot handle the scan speed and it will cause more problems, costing you important information.',
-                                    <span>Use <A href="https://github.com/Syslifters/sysreptor">SysReptor</A> for report writing. It has an HTB exam template ready to go.</span>,
-                                ]} />
-                            </div>
-                        </Section>
-
-                        {/* Footer */}
-                        <div className="soc-ft">
-                            <a href="/reviews/index.html" style={{color:'var(--soc-ink4)',textDecoration:'none'}}>← ALL REVIEWS</a>
-                            <span style={{margin:'0 12px'}}>|</span>
-                            <a href="#" style={{color:'var(--soc-ink4)',textDecoration:'none'}}>↑ BACK TO TOP</a>
-                        </div>
-
-                    </main>
-                </div>
-            );
-        };
-
-        ReactDOM.createRoot(document.getElementById('root')).render(<App />);
-    </script>
+<section id="exam-tips" aria-labelledby="exam-tips-h">
+<h2 id="exam-tips-h"><span class="num">04</span>Exam Tips &amp; Key Takeaways</h2>
+<div class="callout callout-warn"><ul><li>The exam is fairly linear. Do not jump ahead chasing other flags before completing the current objective. You simply won&#x27;t find them until you&#x27;re meant to.</li><li>Take screenshots as you go, along with the commands and their outputs.</li><li>Some applications and services are there for a reason. You might not think they are useful at first, but sometimes they end up being the key to moving forward.</li><li>Double pivoting and file transfer techniques are a must to learn before going into the exam.</li><li>Sometimes there are multiple ways to exploit the same vulnerability. If one approach fails, look for another PoC or even write your own.</li><li>If you have a valid domain user credential, do not forget to run BloodHound.</li><li>If you cannot get a reverse shell due to connection issues from double pivoting or any other reason, consider creating a backdoor admin account and logging in using that instead. 😉</li><li>Avoid using RustScan. The HTB VPN simply cannot handle the scan speed and it will cause more problems, costing you important information.</li><li>Use <a href="https://github.com/Syslifters/sysreptor" target="_blank" rel="noopener noreferrer">SysReptor</a> for report writing. It has an HTB exam template ready to go.</li></ul></div>
+</section>
+<div class="art-foot"><a class="link-ink" href="/reviews/index.html">← All reviews</a><a class="link-ink" href="#main">↑ Back to top</a></div>
+<nav class="pager" aria-label="More reviews"><a class="prev" href="/reviews/gcfe/index.html"><small>← Older review</small><b>GIAC Certified Forensics Examiner (GCFE) — My First GIAC Certification Review</b></a><a class="next" href="/reviews/csoa/index.html"><small>Newer review →</small><b>Hackviser CSOA Review: The Path is Solid, The Exam is Not</b></a></nav>
+<div class="author"><img src="/assets/img/face.jpg" alt="" width="56" height="56"><div><b>Warawut Manosong (Chicken0248)</b><p>DFIR analyst, blue team operator and threat hunter.</p></div></div>
+    </article>
+    <aside><nav class="toc" aria-label="On this page"><p class="toc-label">ON THIS PAGE</p><ol><li><a href="#introduction"><span>01</span>Introduction</a></li><li><a href="#exam-prep"><span>02</span>Exam Preparation</a></li><li><a href="#exam-experience"><span>03</span>Exam Experience</a></li><li><a href="#exam-tips"><span>04</span>Exam Tips &amp; Key Takeaways</a></li></ol></nav></aside>
+  </div>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <span>Built by Warawut Manosong</span>
+    <a href="mailto:mr.warawut@chicken0248.fyi">mr.warawut@chicken0248.fyi</a>
+  </div>
+</footer>
 </body>
 </html>

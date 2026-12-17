@@ -5,7 +5,7 @@ Read before generating or changing report covers, evidence figures, or diagrams,
 ## Cover and template drift
 
 - **Problem:** Newly invented covers drift from the site's established report style.
-- **Prevention:** Reuse `banner.py` and the existing report chrome: title placement, badges, and corner brackets. Use the existing Qilin and LuminLoader reports as references rather than designing another variant.
+- **Prevention:** Reuse `banner.py` and the existing report chrome: title placement, badges, and corner brackets. Use the existing Qilin and LuminLoader reports as references rather than designing another variant. Pass the full report title as `--subtitle` so the banner carries it under the divider; a banner with only the short name and no title reads as incomplete.
 - **Verification:** Inspect the generated image, then screenshot it in both the report header and the listing card.
 
 ## Rendering and cropping
@@ -17,11 +17,17 @@ Read before generating or changing report covers, evidence figures, or diagrams,
 ## Evidence figure style
 
 - **Problem:** Generic neon card grids look unlike the site's analyst work products.
-- **Prevention:** Prefer analyst-style terminal excerpts or hand-drawn layouts. For Form B, keep log and script evidence in the site's `CodeBlock` components rather than window-style images, as specified in `SKILL.md`.
+- **Prevention:** Prefer analyst-style terminal excerpts or hand-drawn layouts. For Form B, keep log and script evidence in `pre.has-copy` code blocks rather than window-style images, as specified in `SKILL.md`.
 - **Verification:** Compare the rendered figure with the appropriate existing report examples.
 
 ## Missing captions
 
 - **Problem:** An `<img caption="...">` attribute does not render a caption.
-- **Prevention:** Use the template's image component or `<figure>` with `<figcaption>`.
+- **Prevention:** Use `<figure>` with `<img>` and a `<figcaption>` in the new plain-HTML template.
 - **Verification:** Confirm the caption is visible on the rendered page.
+
+## Diagram theme: always white
+
+- **Problem:** `render_diagram.mjs` used to force `S.theme="dark"` when the diagram JSON had no theme, so diagrams came out dark even when the author wants white. The author wants the white (light) theme for every diagram.
+- **Prevention:** `render_diagram.mjs` now defaults `S.theme` to `"light"`. Keep it light. If a diagram JSON ever sets `"theme":"dark"` explicitly, that overrides; otherwise do not reintroduce a dark default.
+- **Verification:** Render and screenshot the SVG. The background should be light (`#e3e7ec`) with white cards, not the dark `#0b1220` palette.

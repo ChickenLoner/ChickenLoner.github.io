@@ -1,35 +1,24 @@
-﻿<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Deep dive into RustDesk RMM Investigation &amp; Forensics on Windows | Chicken0248</title>
-    <meta name="description" content="Deep dive into RustDesk forensic investigation on Windows, examining installation artifacts, logging behavior, connection analysis, file transfer detection, configuration encryption/decryption, and CLI functionality." />
-    <meta property="og:type" content="article" />
-    <meta property="og:site_name" content="Chicken0248" />
-    <meta property="og:url" content="https://chicken0248.fyi/research/rustdesk-forensics-windows/" />
-    <meta property="og:title" content="Deep dive into RustDesk RMM Investigation &amp; Forensics on Windows" />
-    <meta property="og:description" content="Deep dive into RustDesk forensic investigation on Windows, examining installation artifacts, logging behavior, connection analysis, file transfer detection, configuration encryption/decryption, and CLI functionality." />
-    <meta property="og:image" content="https://chicken0248.fyi/assets/research/rustdesk-forensics-windows/social.png" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:site" content="@Chicken_0248" />
-    <meta name="twitter:title" content="Deep dive into RustDesk RMM Investigation &amp; Forensics on Windows" />
-    <meta name="twitter:description" content="Deep dive into RustDesk forensic investigation on Windows, examining installation artifacts, logging behavior, connection analysis, file transfer detection, configuration encryption/decryption, and CLI functionality." />
-    <meta name="twitter:image" content="https://chicken0248.fyi/assets/research/rustdesk-forensics-windows/social.png" />
-    <link rel="canonical" href="https://chicken0248.fyi/research/rustdesk-forensics-windows/" />
-    <link rel="icon" href="/chicken0248.png" type="image/png">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
-    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
-    <script src="https://unpkg.com/@babel/standalone@7.29.2/babel.min.js"></script>
-    <script src="https://unpkg.com/lucide@1.14.0/dist/umd/lucide.min.js"></script>
-    <link rel="stylesheet" href="/themes/soc.css">
-    <script src="/themes/soc-theme.js"></script>
-    <script src="/themes/soc-nav.js"></script>
-    <script src="/themes/soc-components.js"></script>
-    <script type="application/ld+json">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deep dive into RustDesk RMM Investigation &amp; Forensics on Windows · Chicken0248</title>
+<meta name="description" content="Examining RustDesk installation artifacts, logging, connection analysis, encryption, and CLI functionality.">
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="Chicken0248" />
+<meta property="og:url" content="https://chicken0248.fyi/research/rustdesk-forensics-windows/" />
+<meta property="og:title" content="Deep dive into RustDesk RMM Investigation &amp; Forensics on Windows" />
+<meta property="og:description" content="Deep dive into RustDesk forensic investigation on Windows, examining installation artifacts, logging behavior, connection analysis, file transfer detection, configuration encryption/decryption, and CLI functionality." />
+<meta property="og:image" content="https://chicken0248.fyi/assets/research/rustdesk-forensics-windows/social.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:site" content="@Chicken_0248" />
+<meta name="twitter:title" content="Deep dive into RustDesk RMM Investigation &amp; Forensics on Windows" />
+<meta name="twitter:description" content="Deep dive into RustDesk forensic investigation on Windows, examining installation artifacts, logging behavior, connection analysis, file transfer detection, configuration encryption/decryption, and CLI functionality." />
+<meta name="twitter:image" content="https://chicken0248.fyi/assets/research/rustdesk-forensics-windows/social.png" />
+<link rel="canonical" href="https://chicken0248.fyi/research/rustdesk-forensics-windows/" />
+<link rel="icon" href="/chicken0248.png" type="image/png">
+<script type="application/ld+json">
     {
       "@context": "https://schema.org",
       "@type": "BlogPosting",
@@ -55,499 +44,103 @@
       "dateModified": "2026-01-29"
     }
     </script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500;700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/site.css">
+<script src="/assets/js/site.js" defer></script>
 </head>
 <body>
-    <a href="#main-content" class="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-[100] focus:bg-white focus:px-4 focus:py-2 focus:rounded-lg focus:shadow-lg focus:text-blue-600 focus:font-semibold">Skip to content</a>
-    <noscript>
-        <style>body{font-family:system-ui,sans-serif;display:flex;align-items:center;justify-content:center;min-height:100vh;margin:0}</style>
-        <div style="text-align:center;padding:2rem"><h1>JavaScript required</h1><p>This site requires JavaScript to display content.</p><a href="https://chicken0248.fyi">chicken0248.fyi</a></div>
-    </noscript>
-    <div id="root"></div>
-    <script type="text/babel">
-        const { useState, useEffect, useRef } = React;
+<a class="skip" href="#main">Skip to content</a>
+<div class="progress" aria-hidden="true"></div>
+<header class="dark hero-band">
+  <div class="glow glow-article" aria-hidden="true"></div>
+  <div class="wrap">
+    <header class="site-header">
+      <a class="brand" href="/">Chicken0248<span>.</span></a>
+      <div class="header-right">
+        <nav class="navlinks" aria-label="Main"><a href="/reports/index.html">Reports</a><a href="/research/index.html" aria-current="page">Research</a><a href="/reviews/index.html">Reviews</a><a href="/#labs">Labs</a><a href="/#certifications">Certifications</a></nav>
+        <a class="btn btn-ink" href="mailto:mr.warawut@chicken0248.fyi">Contact</a>
+        <details class="menu">
+          <summary class="icon-btn" aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg></summary>
+          <nav class="menu-panel" aria-label="Main (mobile)"><a href="/reports/index.html">Reports</a><a href="/research/index.html" aria-current="page">Research</a><a href="/reviews/index.html">Reviews</a><a href="/#labs">Labs</a><a href="/#certifications">Certifications</a></nav>
+        </details>
+      </div>
+    </header>
+    <div class="art-hero">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/research/index.html">Research</a> / <span aria-current="page">RustDesk</span></nav>
+      <div class="kind"><span class="pill pill-ink">RESEARCH</span><span class="pill pill-dark">Digital Forensics</span><span class="pill pill-tlp">TLP:CLEAR</span></div>
+      <h1>Deep dive into RustDesk RMM Investigation &amp; Forensics on Windows</h1>
+      <p class="dek">Examining RustDesk installation artifacts, logging, connection analysis, encryption, and CLI functionality</p>
+      <div class="art-meta"><span><b>January 29, 2026</b></span><span>10 min read</span><span>Chicken0248</span></div>
+    </div>
+  </div>
+</header>
+<main id="main">
+<div class="cover-band"><div class="wrap"><figure class="cover"><img src="/assets/research/rustdesk-forensics-windows/cover.png" alt="Deep dive into RustDesk RMM Investigation &amp; Forensics on Windows" width="1200" height="630"></figure></div></div>
+<div class="wrap">
+  <div class="art-body">
+    <article class="prose">
+<details class="toc-mobile"><summary>On this page</summary><ol><li><a href="#introduction">Introduction</a></li><li><a href="#terminology">Terminology</a></li><li><a href="#behavior">Examining RustDesk Usage and Behavior</a></li><li><a href="#cli">RustDesk Command-Line Interface (CLI)</a></li><li><a href="#connections">Investigate RustDesk Connection</a></li><li><a href="#file-transfer">Investigate File Transfer Activity over RustDesk</a></li><li><a href="#unattended">Investigate RustDesk Connection via Unattended Access</a></li><li><a href="#self-hosting">Self-Hosting and Custom Client Configuration</a></li><li><a href="#decrypt">Decrypt RustDesk Configuration (ID and Password)</a></li></ol></details>
 
-        const { SocClock, Icon, Section, CodeBlock, Img: ImgBase , ThemeToggle, KeyTakeaways } = window.SocComponents;
-        const Img = (props) => <ImgBase base={IMG} {...props} />;
+<aside class="takeaways" aria-labelledby="kt"><p class="lbl" id="kt">Key takeaways</p><ul><li>The folder C:\Users\%username%\AppData\Local\rustdesk shows RustDesk was run, and the install folder identifies which account installed it.</li><li>The primary log is rustdesk_rCURRENT.log. It records the connecting public IP before a session is even accepted, but unlike AnyDesk it never logs the remote RustDesk ID.</li><li>EXE installs produce two Event ID 7045 entries with the same service name. The MSI installer produces only one.</li><li>Clipboard file transfers leave no file path in the logs, and there are no entries for folder creation or file deletion. Fill the gap with file creation monitoring and network analysis.</li><li>RustDesk.toml stores the ID and password encrypted. Decrypting it needs the target machine&#x27;s MachineGuid from HKLM\SOFTWARE\Microsoft\Cryptography.</li></ul></aside>
+<section id="introduction" aria-labelledby="introduction-h">
+<h2 id="introduction-h"><span class="num">01</span>Introduction</h2>
+<p>Hello everyone, it&#x27;s me Chicken0248 again. In this blog I&#x27;ll share my research on investigating <strong>RustDesk RMM</strong>, covering its normal behavior, installation artifacts, CLI capabilities, connection forensics, file transfer investigation, and configuration decryption.</p><p>RustDesk is an <strong>open-source cross-platform remote desktop software</strong> written in Rust that also offers self-hosting capability. It allows users to remotely control another device over a network by specifying the target device&#x27;s ID. Because it is cross-platform, the remote device does not need to run the same OS, as long as RustDesk is installed and running with the correct ID provided, a remote session can be established regardless of the OS.</p><figure><img src="/assets/research/rustdesk-forensics-windows/img-01.png" alt="Dr.Web research: fraudsters use remote administration software to steal money" loading="lazy"><figcaption>Fraudsters steal money using remote administration software, Dr.Web research</figcaption></figure><p>Since RustDesk is practically free, easy to use, and reliable, it can be abused for initial access by scammers and in some cases for persistence. There are documented cases of fraudsters tricking users into installing RustDesk to steal money and sensitive data, making RustDesk forensics knowledge valuable for any investigator.</p><figure><img src="/assets/research/rustdesk-forensics-windows/img-02.png" alt="RustDesk GitHub releases page with scammer disclaimer" loading="lazy"><figcaption>RustDesk GitHub releases, open source, CLI-downloadable; developers added a scammer disclaimer</figcaption></figure><p>Being open source, RustDesk is available on its <a href="https://github.com/rustdesk/rustdesk/releases" target="_blank" rel="noopener noreferrer">GitHub releases page</a> and downloadable via CLI, perfect for automation scripts. Both EXE (32-bit) and MSI (64-bit) installers are available for Windows, and this blog covers both.</p>
+</section>
 
-        const SubSection = ({ title, children }) => (
-            <div style={{display:'flex',flexDirection:'column',gap:'10px'}}>
-                <h3 className="res-subsection">{title}</h3>
-                {children}
-            </div>
-        );
+<section id="terminology" aria-labelledby="terminology-h">
+<h2 id="terminology-h"><span class="num">02</span>Terminology</h2>
+<p>Key terms used throughout this blog:</p><div class="table-wrap"><table><thead><tr><th scope="col">Term</th><th scope="col">Definition</th></tr></thead><tbody><tr><td><strong>Remote device</strong></td><td>The device that requests a connection to take control over another device, in this research, Kali Linux</td></tr><tr><td><strong>End device</strong></td><td>The local device that accepts a connection request, in this research, Windows VM</td></tr><tr><td><strong>ID</strong></td><td>The unique identifier for each RustDesk instance, required to establish connections between devices</td></tr></tbody></table></div>
+</section>
 
-        const Callout = ({ type = "info", children }) => {
-            const icons = { info: "Info", warning: "AlertTriangle", tip: "Lightbulb" };
-            const cols  = { info: 'var(--soc-cy)', warning: 'var(--soc-am)', tip: 'var(--soc-gn)' };
-            return (
-                <div className={`res-callout ${type}`}>
-                    <span className="res-callout-icon"><Icon name={icons[type]} className="w-4 h-4" style={{color:cols[type]}} /></span>
-                    <div>{children}</div>
-                </div>
-            );
-        };
+<section id="behavior" aria-labelledby="behavior-h">
+<h2 id="behavior-h"><span class="num">03</span>Examining RustDesk Usage and Behavior</h2>
+<div class="callout callout-note"><b>Note</b><p>This blog focuses on RustDesk&#x27;s <strong>core functionality relevant to DFIR analysis</strong>, not a full feature guide.</p></div><h3 id="basic-behavior-and-file-metadata">Basic Behavior and File Metadata</h3><figure><img src="/assets/research/rustdesk-forensics-windows/img-03.png" alt="RustDesk x86-64, x86-32, and MSI installer binaries" loading="lazy"><figcaption>RustDesk Windows binaries downloaded from GitHub releases: x86-64, x86-32, and MSI installer</figcaption></figure><p>The metadata of RustDesk binaries contains the <strong>product name, file description, version, original filename, and copyright information</strong>.</p><figure><img src="/assets/research/rustdesk-forensics-windows/img-04.png" alt="RustDesk digitally signed by Open Source Developer Huabing Zhou" loading="lazy"><figcaption>All RustDesk binaries are digitally signed by &#x27;Open Source Developer, Huabing Zhou&#x27;</figcaption></figure><p>All examined binaries are <strong>digitally signed</strong>, with the signer listed as <strong>&quot;Open Source Developer, Huabing Zhou&quot;</strong>.</p><figure><img src="/assets/research/rustdesk-forensics-windows/img-05.png" alt="MSI installer created with WiX Toolset, author PURSLANE" loading="lazy"><figcaption>MSI installer metadata, created with WiX Toolset, author listed as &#x27;PURSLANE&#x27;</figcaption></figure><p>The MSI installer was created using the <strong>WiX Toolset</strong> and lists <strong>&quot;PURSLANE&quot;</strong> as the author.</p><figure><img src="/assets/research/rustdesk-forensics-windows/img-06.png" alt="RustDesk UI showing device ID and one-time password" loading="lazy"><figcaption>RustDesk UI, device ID and one-time password (OTP) displayed on launch</figcaption></figure><p>Once launched, RustDesk displays an <strong>ID</strong> and a <strong>one-time password (OTP)</strong>. These can be used to access the target system without requiring manual acceptance. The forensic implications are discussed in the connections section.</p><figure><img src="/assets/research/rustdesk-forensics-windows/img-07.png" alt="AppData Local rustdesk directory created after launching" loading="lazy"><figcaption>C:\\Users\\%username%\\AppData\\Local\\rustdesk, created after first launch, contains all required files</figcaption></figure><p>After launching, RustDesk creates <code>C:\Users\%username%\AppData\Local\rustdesk</code> containing all required files.</p><figure><img src="/assets/research/rustdesk-forensics-windows/img-08.png" alt="rustdesk.exe extracted to AppData Local and becomes primary binary" loading="lazy"><figcaption>rustdesk.exe extracted to AppData\\Local\\rustdesk, becomes the primary binary for all operations</figcaption></figure><p>RustDesk then executes <code>rustdesk.exe</code> from <code>C:\Users\%username%\AppData\Local\rustdesk</code>. This directory is a <strong>key forensic artifact</strong> to determine if RustDesk was ever run on the system.</p><h3 id="log-and-configuration-files">Log and Configuration Files</h3><figure><img src="/assets/research/rustdesk-forensics-windows/img-09.png" alt="AppData Roaming RustDesk with config and log subdirectories" loading="lazy"><figcaption>C:\\Users\\%username%\\AppData\\Roaming\\RustDesk, config and log subdirectories</figcaption></figure><p>RustDesk also creates a folder under <code>C:\Users\%username%\AppData\Roaming</code>, organized into <code>config</code> and <code>log</code> subdirectories.</p><figure><img src="/assets/research/rustdesk-forensics-windows/img-10.png" alt="RustDesk.toml containing encrypted unique ID, password, and salt" loading="lazy"><figcaption>RustDesk.toml, unique ID stored encrypted with password and salt</figcaption></figure><p>The <code>RustDesk.toml</code> file in the <code>config</code> directory stores the device&#x27;s unique ID in <strong>encrypted form</strong> with a corresponding password and salt. Decryption is covered in the final section.</p><figure><img src="/assets/research/rustdesk-forensics-windows/img-11.png" alt="Log directory with rustdesk_rCURRENT.log and PID-TID-timestamp files" loading="lazy"><figcaption>Log directory, rustdesk_rCURRENT.log plus per-process files named by PID, TID, and UNIX timestamp</figcaption></figure><p>Once <code>rustdesk.exe</code> runs, a log file is created under the <code>log</code> directory. Additional configuration files are named using the <strong>PID, TID, and execution timestamp</strong> of the running instance.</p><figure><img src="/assets/research/rustdesk-forensics-windows/img-12.png" alt="rustdesk_rCURRENT.log with local timezone timestamps and component info" loading="lazy"><figcaption>rustdesk_rCURRENT.log, main access log, timestamps in local timezone</figcaption></figure><p><code>rustdesk_rCURRENT.log</code> is the primary log file. Events are timestamped in the <strong>system&#x27;s local timezone</strong> and include which RustDesk component triggered each event. Compared to AnyDesk, RustDesk&#x27;s logging is relatively limited.</p><figure><img src="/assets/research/rustdesk-forensics-windows/img-13.png" alt="RustDesk FAQ page showing log file locations per OS" loading="lazy"><figcaption>RustDesk documentation, log file locations vary by operating system</figcaption></figure><p>Log file locations vary across operating systems per the RustDesk documentation.</p><h3 id="installation-behavior-exe-installer">Installation Behavior, EXE Installer</h3><figure><img src="/assets/research/rustdesk-forensics-windows/img-14.png" alt="RustDesk installation via GUI or CLI requiring admin privileges" loading="lazy"><figcaption>RustDesk installation requires administrator privileges, available via GUI or CLI</figcaption></figure><p>Installation requires <strong>administrator privileges</strong>. Default installation path: <code>C:\Program Files\RustDesk</code> (both EXE and MSI use the same path).</p><figure><img src="/assets/research/rustdesk-forensics-windows/img-15.png" alt="RustDesk_install.bat in TEMP running reg add, sc.exe, netsh, VBScript" loading="lazy"><figcaption>RustDesk_install.bat in %TEMP%, performs reg add, sc.exe, netsh, and VBScript shortcut creation</figcaption></figure><p>During installation, <code>RustDesk_install.bat</code> is created in <code>%TEMP%</code> and executed. It performs:</p><ul><li><code>reg add</code> commands to create the <code>RustDesk</code> uninstall entry</li><li>Three VBScript files to create shortcuts: <code>RustDesk_mk_shortcut.vbs</code>, <code>RustDesk_uninstall_shortcut.vbs</code>, <code>RustDesk_tray_shortcut.vbs</code></li><li><code>sc.exe</code> to remove any existing service, create a new one (initial config phase), then create it again with <code>--service</code> flag for normal operation</li><li><code>netsh</code> to add firewall rules for <code>RustDesk.exe</code></li></ul><figure><img src="/assets/research/rustdesk-forensics-windows/img-16.png" alt="HKCR registry key and netsh firewall rule created by installer" loading="lazy"><figcaption>Installer creates HKCR registry key and netsh firewall rule</figcaption></figure><p>Two service creation events using the same service name occur during EXE installation, resulting in <strong>two Event ID 7045 entries</strong>.</p><figure><img src="/assets/research/rustdesk-forensics-windows/img-17.png" alt="Event ID 7045 Service Installed for RustDesk in System.evtx" loading="lazy"><figcaption>System.evtx, Event ID 7045 (Service Installed) for RustDesk</figcaption></figure><figure><img src="/assets/research/rustdesk-forensics-windows/img-18.png" alt="Second Event ID 7045 during EXE installation" loading="lazy"><figcaption>Two Event ID 7045 entries are expected during EXE installation (config import + normal service)</figcaption></figure><figure><img src="/assets/research/rustdesk-forensics-windows/img-19.png" alt="RustDesk Service in services.msc" loading="lazy"><figcaption>&#x27;RustDesk Service&#x27; visible in services.msc</figcaption></figure><figure><img src="/assets/research/rustdesk-forensics-windows/img-20.png" alt="Tray icon shortcut in global startup folder" loading="lazy"><figcaption>Tray icon shortcut created in global startup folder</figcaption></figure><figure><img src="/assets/research/rustdesk-forensics-windows/img-21.png" alt="install folder in AppData Roaming RustDesk" loading="lazy"><figcaption>&#x27;install&#x27; folder in AppData\\Roaming\\RustDesk, confirms which user account performed the installation</figcaption></figure><p>The <code>install</code> folder created during installation is a key indicator for confirming which user account installed RustDesk on the device.</p><h3 id="installed-file-structure">Installed File Structure</h3><figure><img src="/assets/research/rustdesk-forensics-windows/img-22.png" alt="RustDesk installation directory contents" loading="lazy"><figcaption>Installation directory, largely identical to portable version except for the Uninstall shortcut</figcaption></figure><figure><img src="/assets/research/rustdesk-forensics-windows/img-23.png" alt="Uninstall shortcut runs rustdesk.exe --uninstall" loading="lazy"><figcaption>Uninstall shortcut executes rustdesk.exe --uninstall</figcaption></figure><figure><img src="/assets/research/rustdesk-forensics-windows/img-24.png" alt="LocalService AppData with RustDesk config from service context" loading="lazy"><figcaption>LocalService account AppData, RustDesk log and config files created when running as a Windows service</figcaption></figure><p>When RustDesk runs as a Windows service, additional log and config files are created under the <strong>Local Service</strong> account at <code>C:\Windows\ServiceProfiles\LocalService\AppData\Roaming\RustDesk\</code>.</p><figure><img src="/assets/research/rustdesk-forensics-windows/img-25.png" alt="MSI installer behavior: no batch scripts, direct registry, single Event ID 7045" loading="lazy"><figcaption>MSI installer, direct registry modification, single Event ID 7045 (no batch scripts)</figcaption></figure><p>The MSI installer performs similar actions but modifies registry directly without batch scripts, producing only <strong>a single Event ID 7045</strong>.</p><h3 id="uninstall-behavior">Uninstall Behavior</h3><figure><img src="/assets/research/rustdesk-forensics-windows/img-26.png" alt="RustDesk uninstall via shortcut or --uninstall flag" loading="lazy"><figcaption>Uninstall via shortcut or rustdesk.exe --uninstall</figcaption></figure><figure><img src="/assets/research/rustdesk-forensics-windows/img-27.png" alt="RustDesk_uninstall.bat created in TEMP" loading="lazy"><figcaption>RustDesk_uninstall.bat in %TEMP%, removes service, certificate, printer, registry entries, shortcuts</figcaption></figure><p>EXE uninstallation creates <code>RustDesk_uninstall.bat</code> in <code>%TEMP%</code> which removes the service, certificate, printer, registry entries, and shortcuts.</p><figure><img src="/assets/research/rustdesk-forensics-windows/img-28.png" alt="MSI uninstallation via msiexec /X" loading="lazy"><figcaption>MSI uninstallation via msiexec /X</figcaption></figure>
+</section>
 
-        const Table = ({ headers, rows }) => (
-            <div className="res-table-wrap">
-                <table className="res-table">
-                    <thead><tr>{headers.map((h, i) => <th key={i}>{h}</th>)}</tr></thead>
-                    <tbody>{rows.map((row, i) => (
-                        <tr key={i}>{row.map((cell, j) => <td key={j} dangerouslySetInnerHTML={{ __html: cell }}></td>)}</tr>
-                    ))}</tbody>
-                </table>
-            </div>
-        );
+<section id="cli" aria-labelledby="cli-h">
+<h2 id="cli-h"><span class="num">04</span>RustDesk Command-Line Interface (CLI)</h2>
+<figure><img src="/assets/research/rustdesk-forensics-windows/img-29.png" alt="RustDesk official CLI documentation" loading="lazy"><figcaption>RustDesk client documentation, documented CLI flags</figcaption></figure><p>RustDesk provides CLI functionality enabling automation of installation and execution, useful for legitimate administration but also an abuse vector for threat actors.</p><figure><img src="/assets/research/rustdesk-forensics-windows/img-30.png" alt="RustDesk source code showing additional undocumented CLI flags" loading="lazy"><figcaption>RustDesk source code reveals additional CLI flags beyond the documentation</figcaption></figure><p>Reviewing the open-source code reveals additional undocumented commands:</p><ul><li><code>--connect</code>, Initiate a session to a specified RustDesk ID</li><li><code>--file-transfer</code>, Start a file transfer-only session</li><li><code>--port-forward</code>, Establish port forwarding</li><li><code>--elevate</code>, Execute with elevated privileges</li><li><code>--run-as-system</code>, Run under the SYSTEM account</li><li><code>--portable-service</code>, Run as a portable service with elevation</li><li><code>--install-service</code>, Install as a system service</li><li><code>--service</code>, Run in service mode</li></ul><figure><img src="/assets/research/rustdesk-forensics-windows/img-31.png" alt="RustDesk FAQ: no console output on Windows" loading="lazy"><figcaption>RustDesk FAQ, no standard console output on Windows</figcaption></figure><figure><img src="/assets/research/rustdesk-forensics-windows/img-32.png" alt="Piping rustdesk output to more command" loading="lazy"><figcaption>Pipe to &#x27;more&#x27; to view CLI output: rustdesk.exe --get-id | more</figcaption></figure><div class="callout callout-key"><b>Key point</b><p>RustDesk on Windows does not produce console output by default. Pipe output to another utility (e.g., <code>| more</code>) to view CLI results.</p></div>
+</section>
 
-        const B = ({ children }) => <strong>{children}</strong>;
-        const C = ({ children }) => <code className="res-c">{children}</code>;
+<section id="connections" aria-labelledby="connections-h">
+<h2 id="connections-h"><span class="num">05</span>Investigate RustDesk Connection</h2>
+<figure><img src="/assets/research/rustdesk-forensics-windows/img-33.png" alt="Remote device entering RustDesk ID to initiate connection" loading="lazy"><figcaption>Initiating a connection by specifying the target&#x27;s RustDesk ID</figcaption></figure><p>To initiate a remote connection, the remote device must specify the correct <strong>RustDesk ID</strong>, and the RustDesk client must be actively running on the end device.</p><figure><img src="/assets/research/rustdesk-forensics-windows/img-34.png" alt="Prompt for password if the remote connection user has OTP or password for unattended access" loading="lazy"><figcaption>Prompt for password if the remote connection user has OTP or password for unattended access</figcaption></figure><p>The connecting client first communicates with the relay/rendezvous server to locate the endpoint. If the connecting user has the <strong>OTP</strong> or if <strong>unattended access</strong> is configured, the connection can be established without manual acceptance.</p><figure><img src="/assets/research/rustdesk-forensics-windows/img-35.png" alt="Accept or Accept and elevate options on end device" loading="lazy"><figcaption>End device prompt, &#x27;Accept&#x27; or &#x27;Accept and elevate&#x27; with administrator privileges</figcaption></figure><h3 id="connection-logging">Connection Logging</h3><figure><img src="/assets/research/rustdesk-forensics-windows/img-36.png" alt="Public IP already logged before session accepted" loading="lazy"><figcaption>Public IP of connecting device is logged BEFORE the session is accepted</figcaption></figure><p>Even before a session is accepted, <code>rustdesk_rCURRENT.log</code> already records the <strong>public IP address</strong> of the connecting device or private IP address if it&#x27;s happened to come from the same subnet.</p><figure><img src="/assets/research/rustdesk-forensics-windows/img-37.png" alt="Additional log entries after Accept, but no RustDesk ID logged" loading="lazy"><figcaption>After Accept, more entries written, but RustDesk ID of connecting device is NOT logged</figcaption></figure><p>Unlike AnyDesk, RustDesk does <strong>not log the connecting device&#x27;s RustDesk ID</strong>. The only external identifier consistently recorded is the <strong>public IP address</strong>.</p><figure><img src="/assets/research/rustdesk-forensics-windows/img-38.png" alt="Clipboard manager log created in AppData Roaming rustdesk log cm" loading="lazy"><figcaption>Clipboard manager log at %APPDATA%\\rustdesk\\log\\cm, created when clipboard sync is used</figcaption></figure><figure><img src="/assets/research/rustdesk-forensics-windows/img-39.png" alt="Session termination log sequence" loading="lazy"><figcaption>Session termination sequence in rustdesk_rCURRENT.log</figcaption></figure><p>Key search terms for <code>rustdesk_rCURRENT.log</code>:</p><div class="table-wrap"><table><thead><tr><th scope="col">Keyword</th><th scope="col">Source</th><th scope="col">Meaning</th></tr></thead><tbody><tr><td><code>Connection opened from</code></td><td>src/server/connection.rs</td><td>Public IP + timestamp of connection request</td></tr><tr><td><code>new wakelock</code></td><td>src/platform/mod.rs</td><td>Session established; <code>require display on: true</code> = screen-sharing session</td></tr><tr><td><code>drop wakelock</code></td><td>src/server/connection.rs</td><td>Session ended</td></tr></tbody></table></div><div class="callout callout-warn"><b>Caveat</b><p>RustDesk&#x27;s limited logging significantly restricts investigative visibility. Supplement with <strong>Windows audit policies</strong>, <strong>Sysmon</strong>, and <strong>firewall/network logs</strong>.</p></div><h3 id="log-rotation">Log Rotation</h3><figure><img src="/assets/research/rustdesk-forensics-windows/img-40.png" alt="Old log renamed to timestamped filename on new RustDesk launch" loading="lazy"><figcaption>On new RustDesk launch, old log renamed to rustdesk_rYYYY-MM-DD_HH-MM-SS.log</figcaption></figure><figure><img src="/assets/research/rustdesk-forensics-windows/img-41.png" alt="Same log rotation for clipboard manager logs" loading="lazy"><figcaption>Log rotation also applies to clipboard manager logs</figcaption></figure><p>When RustDesk restarts, <code>rustdesk_rCURRENT.log</code> is renamed to <code>rustdesk_rYYYY-MM-DD_HH-MM-SS.log</code>. The same applies to all other logs including clipboard manager logs as shown in the image above as the example.</p>
+</section>
 
-        const IMG = '/assets/research/' + window.location.pathname.split('/').filter(p => p && p !== 'index.html').pop();
+<section id="file-transfer" aria-labelledby="file-transfer-h">
+<h2 id="file-transfer-h"><span class="num">06</span>Investigate File Transfer Activity over RustDesk</h2>
+<figure><img src="/assets/research/rustdesk-forensics-windows/img-42.png" alt="RustDesk file transfer utility overview" loading="lazy"><figcaption>RustDesk built-in file transfer utility</figcaption></figure><p>RustDesk has a built-in file transfer utility allowing file transfer between two devices.</p><h3 id="file-transfer-via-file-manager">File Transfer via File Manager</h3><figure><img src="/assets/research/rustdesk-forensics-windows/img-43.png" alt="File transfer creates a separate session in the log" loading="lazy"><figcaption>File transfer session creates a separate connection event in rustdesk_rCURRENT.log</figcaption></figure><p>File transfer creates a <strong>separate session</strong> from the remote-control session, a new connection request event appears in the log.</p><figure><img src="/assets/research/rustdesk-forensics-windows/img-44.png" alt="RustDesk file manager UI" loading="lazy"><figcaption>RustDesk file manager, browse, upload, download, create folders, delete files</figcaption></figure><figure><img src="/assets/research/rustdesk-forensics-windows/img-45.png" alt="Demo of file operations on end device" loading="lazy"><figcaption>Demo: download, upload, new folder, delete file on end device</figcaption></figure><figure><img src="/assets/research/rustdesk-forensics-windows/img-46.png" alt="new read File entry in log showing path and size of downloaded file" loading="lazy"><figcaption>&#x27;new read File:&#x27; in access log, full path and size of file downloaded from end device</figcaption></figure><p>When a file is <strong>downloaded from the end device</strong>, the access log records the full path and size with <code>new read File:</code>. Note: there are <strong>no explicit log entries for folder creation or file deletion</strong>.</p><figure><img src="/assets/research/rustdesk-forensics-windows/img-47.png" alt="new write File in clipboard manager log for file uploaded to end device" loading="lazy"><figcaption>Clipboard manager log, &#x27;new write File:&#x27; for files uploaded to the end device</figcaption></figure><p>When a file is <strong>uploaded to the end device</strong>, it is logged in the clipboard manager log with <code>new write File:</code>.</p><figure><img src="/assets/research/rustdesk-forensics-windows/img-48.png" alt="File transfer session closed log" loading="lazy"><figcaption>File transfer session closed, no monitor exit events (differentiates from remote-control session)</figcaption></figure><h3 id="file-transfer-via-clipboard">File Transfer via Clipboard</h3><figure><img src="/assets/research/rustdesk-forensics-windows/img-49.png" alt="Clipboard-based file transfer log events" loading="lazy"><figcaption>Clipboard-based transfer, no file path logged, but transfer events are detectable</figcaption></figure><p>File transfer via clipboard leaves <strong>no file path</strong> in logs, but you can detect it:</p><ul><li><code>server_file_content_request</code> + <code>client_file_content_response</code> → file sent to remote device</li><li><code>client_file_contents_request</code> + <code>server_file_contents_response</code> → file downloaded from remote</li></ul><h3 id="file-transfer-via-file-transfer-cli">File Transfer via --file-transfer CLI</h3><figure><img src="/assets/research/rustdesk-forensics-windows/img-50.png" alt="rustdesk --file-transfer ID command" loading="lazy"><figcaption>rustdesk --file-transfer &lt;ID&gt;, requests a file transfer-only session</figcaption></figure><figure><img src="/assets/research/rustdesk-forensics-windows/img-51.png" alt="File transfer only session: no remote control" loading="lazy"><figcaption>File transfer-only session: files transferred and deleted, but no remote control</figcaption></figure><figure><img src="/assets/research/rustdesk-forensics-windows/img-52.png" alt="Transfer chisel from remote system to target and download credential file from target to remote" loading="lazy"><figcaption>Transfer chisel from remote system to target and download credential file from target to remote</figcaption></figure><figure><img src="/assets/research/rustdesk-forensics-windows/img-53.png" alt="File transfer activities event that could be seen from log file" loading="lazy"><figcaption>File transfer activities event that could be seen from log file</figcaption></figure><figure><img src="/assets/research/rustdesk-forensics-windows/img-54.png" alt="File transferred from remote host logged in clipboard manager" loading="lazy"><figcaption>File transferred from remote host logged in clipboard manager</figcaption></figure><p><code>rustdesk --file-transfer &lt;ID&gt;</code> creates a file transfer-only session. The same logging methodology applies for identifying download/upload activity.</p><div class="callout callout-warn"><b>Caveat</b><p>Clipboard-based transfers leave <strong>no file path</strong> in logs. Use <strong>file creation event monitoring</strong> and <strong>network activity analysis</strong> to compensate.</p></div>
+</section>
 
-        const App = () => {
-            const tocItems = [
-                { id: 'introduction', label: 'Introduction', icon: 'BookOpen' },
-                { id: 'terminology', label: 'Terminology', icon: 'BookMarked' },
-                { id: 'behavior', label: 'RustDesk Usage & Behavior', icon: 'Monitor' },
-                { id: 'cli', label: 'RustDesk CLI', icon: 'Terminal' },
-                { id: 'connections', label: 'Investigate RustDesk Connection', icon: 'Network' },
-                { id: 'file-transfer', label: 'Investigate File Transfer', icon: 'FolderOpen' },
-                { id: 'unattended', label: 'Investigate Unattended Access', icon: 'Lock' },
-                { id: 'self-hosting', label: 'Self-Hosting & Custom Client', icon: 'Server' },
-                { id: 'decrypt', label: 'Decrypt RustDesk Configuration', icon: 'Key' },
-            ];
+<section id="unattended" aria-labelledby="unattended-h">
+<h2 id="unattended-h"><span class="num">07</span>Investigate RustDesk Connection via Unattended Access</h2>
+<figure><img src="/assets/research/rustdesk-forensics-windows/img-55.png" alt="RustDesk permanent password setup via GUI" loading="lazy"><figcaption>RustDesk permanent password setup, configurable via GUI or --password CLI flag</figcaption></figure><p>RustDesk supports <strong>Unattended Access</strong> via a permanent password (set via GUI or <code>--password</code> flag). The password is stored encrypted in <code>RustDesk.toml</code>.</p><figure><img src="/assets/research/rustdesk-forensics-windows/img-56.png" alt="RustDesk client deployment automation script in documentation" loading="lazy"><figcaption>RustDesk docs provide client deployment scripts, threat actors can copy and abuse these directly</figcaption></figure><p>The RustDesk documentation provides ready-made automation scripts for client deployment, a threat actor can copy this script, set their desired password, and optionally add a local administrator account creation.</p><figure><img src="/assets/research/rustdesk-forensics-windows/img-57.png" alt="permanent-password update logged in LocalService RustDesk log" loading="lazy"><figcaption>LocalService RustDesk log, explicit &#x27;permanent-password&#x27; update event</figcaption></figure><p>When setting a password with the service installed, a log entry is written to <code>C:\Windows\ServiceProfiles\LocalService\AppData\Roaming\RustDesk\log\server\RustDesk_rCurrent.log</code>, explicit enough to confirm a permanent password was configured.</p><figure><img src="/assets/research/rustdesk-forensics-windows/img-58.png" alt="Encrypted password stored in RustDesk.toml" loading="lazy"><figcaption>Encrypted password stored in RustDesk.toml</figcaption></figure><figure><img src="/assets/research/rustdesk-forensics-windows/img-59.png" alt="Unattended access connection logged in LocalService service log" loading="lazy"><figcaption>Unattended access connection logged in LocalService RustDesk service log (not user AppData)</figcaption></figure><p>Unattended connections are handled by the RustDesk service instance and logged at <code>C:\Windows\ServiceProfiles\LocalService\AppData\Roaming\RustDesk\log\server</code>.</p>
+</section>
 
-            return (
-                <div style={{background:'var(--soc-bg)',minHeight:'100vh'}}>
-                    <nav className="soc-tb" aria-label="Site navigation">
-                        <div className="soc-tb-row">
-                            <a href="/" className="soc-live" style={{textDecoration:"none",color:"inherit"}}>UPLINK</a>
-                            <div className="soc-crumb hidden md:flex">
-                                <a href="/" style={{color:'var(--soc-ink3)',textDecoration:'none'}}>SOC</a>
-                                <span>/</span>
-                                <a href="/" style={{color:'var(--soc-ink3)',textDecoration:'none'}}>OPERATOR.PROFILE</a>
-                                <span>/</span>
-                                <a href="/research/index.html" style={{color:'var(--soc-ink3)',textDecoration:'none'}}>RESEARCH</a>
-                                <span>/</span>
-                                <b>RUSTDESK.FORENSICS.WINDOWS</b>
-                            </div>
-                            <div style={{flex:1}} />
-                            <span className="sev cyan hidden md:inline-flex"><span className="dot"></span>TLP:CLEAR</span>
-                            <span className="sev cyan hidden md:inline-flex"><span className="dot"></span>DIGITAL FORENSICS</span>
-                            <span className="hidden md:block"><SocClock /></span><ThemeToggle />
-                        </div>
-                    </nav>
+<section id="self-hosting" aria-labelledby="self-hosting-h">
+<h2 id="self-hosting-h"><span class="num">08</span>Self-Hosting and Custom Client Configuration</h2>
+<figure><img src="/assets/research/rustdesk-forensics-windows/img-60.png" alt="RustDesk pricing page showing free vs paid plans" loading="lazy"><figcaption>RustDesk pricing, free self-hosting has limitations; paid plans unlock Custom Client Generator</figcaption></figure><p>The free self-hosting plan has these limitations: no audit logging, no web management console, no MFA/2FA, and limited device management. Paid plans unlock the <strong>Custom Client Generator</strong>.</p><figure><img src="/assets/research/rustdesk-forensics-windows/img-61.png" alt="RustDesk custom client configuration documentation" loading="lazy"><figcaption>Custom Client Generator, embedded server config, custom branding, locked settings</figcaption></figure><p>From a threat modeling perspective, the Custom Client Generator enables threat actors to:</p><ul><li>Create malicious clients connecting to attacker-controlled infrastructure</li><li>Deploy branded installers disguised as legitimate IT tools</li><li>Lock server configuration to prevent victims identifying the malicious backend</li><li>Bypass user suspicion with legitimate-looking software behavior</li></ul><p>This blurs the boundary between legitimate RMM tools and malicious remote access implants.</p>
+</section>
 
-                    <main id="main-content" className="soc-article animate-fadeIn">
-
-                        <div className="res-cover">
-                            <img src={`${IMG}/cover.png`} alt="Deep dive into RustDesk RMM Investigation &amp; Forensics on Windows" />
-                            <div className="res-cover-overlay" />
-                            <div className="res-cover-content">
-                                <h1 className="res-cover-title">Deep dive into RustDesk RMM Investigation &amp; Forensics on Windows</h1>
-                                <div className="res-cover-badges">
-                                    <span className="sev cyan"><span className="dot"></span>January 29, 2026</span>
-                                    <span className="sev cyan"><span className="dot"></span>Digital Forensics</span>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div className="res-meta-grid">
-                            <div><div className="res-meta-lbl">Author</div><div className="res-meta-val">Chicken0248</div></div>
-                            <div><div className="res-meta-lbl">Published</div><div className="res-meta-val">January 29, 2026</div></div>
-                            <div><div className="res-meta-lbl">Originally on</div><a href="https://medium.com/@chaoskist/deep-dive-into-rustdesk-rmm-investigation-forensics-on-windows-6d8ba816a11e" target="_blank" rel="noopener noreferrer" className="res-meta-link">Medium ↗</a></div>
-                            <div><div className="res-meta-lbl">Category</div><div className="res-meta-val" style={{color:'var(--soc-cy)'}}>Digital Forensics</div></div>
-                        </div>
-
-                        {/* Key takeaways (TL;DR fallback from listing JSON; pass items={[...]} for real takeaways) */}
-                        <KeyTakeaways items={[
-                            'The folder C:\\Users\\%username%\\AppData\\Local\\rustdesk shows RustDesk was run, and the install folder identifies which account installed it.',
-                            'The primary log is rustdesk_rCURRENT.log. It records the connecting public IP before a session is even accepted, but unlike AnyDesk it never logs the remote RustDesk ID.',
-                            'EXE installs produce two Event ID 7045 entries with the same service name. The MSI installer produces only one.',
-                            'Clipboard file transfers leave no file path in the logs, and there are no entries for folder creation or file deletion. Fill the gap with file creation monitoring and network analysis.',
-                            'RustDesk.toml stores the ID and password encrypted. Decrypting it needs the target machine\'s MachineGuid from HKLM\\SOFTWARE\\Microsoft\\Cryptography.',
-                        ]} />
-
-                        <div className="res-toc" style={{marginTop:'20px',marginBottom:'24px'}}>
-                            <div className="res-toc-title">// TABLE OF CONTENTS</div>
-                            <div className="res-toc-grid">
-                                {tocItems.map((item, i) => (
-                                    <a key={item.id} href={`#${item.id}`} className="res-toc-item">
-                                        <span className="res-toc-num">{String(i+1).padStart(2,'0')}.</span>
-                                        <Icon name={item.icon} className="w-3.5 h-3.5" style={{color:'var(--soc-ink4)',flexShrink:0}} />
-                                        <span>{item.label}</span>
-                                    </a>
-                                ))}
-                            </div>
-                        </div>
-
-                        {/* ═══ INTRODUCTION ═══ */}
-                                                <Section id="introduction" title="Introduction" icon="BookOpen">
-                                                    <p className="text-gray-700 leading-relaxed">
-                                                        Hello everyone, it's me Chicken0248 again. In this blog I'll share my research on investigating <B>RustDesk RMM</B>, covering its normal behavior, installation artifacts, CLI capabilities, connection forensics, file transfer investigation, and configuration decryption.
-                                                    </p>
-                                                    <p className="text-gray-700 leading-relaxed">
-                                                        RustDesk is an <B>open-source cross-platform remote desktop software</B> written in Rust that also offers self-hosting capability. It allows users to remotely control another device over a network by specifying the target device's ID. Because it is cross-platform, the remote device does not need to run the same OS, as long as RustDesk is installed and running with the correct ID provided, a remote session can be established regardless of the OS.
-                                                    </p>
-                                                    <Img src="img-01.png" alt="Dr.Web research: fraudsters use remote administration software to steal money" caption="Fraudsters steal money using remote administration software, Dr.Web research" />
-                                                    <p className="text-gray-700 leading-relaxed">
-                                                        Since RustDesk is practically free, easy to use, and reliable, it can be abused for initial access by scammers and in some cases for persistence. There are documented cases of fraudsters tricking users into installing RustDesk to steal money and sensitive data, making RustDesk forensics knowledge valuable for any investigator.
-                                                    </p>
-                                                    <Img src="img-02.png" alt="RustDesk GitHub releases page with scammer disclaimer" caption="RustDesk GitHub releases, open source, CLI-downloadable; developers added a scammer disclaimer" />
-                                                    <p className="text-gray-700 leading-relaxed">
-                                                        Being open source, RustDesk is available on its <a href="https://github.com/rustdesk/rustdesk/releases" target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:underline">GitHub releases page</a> and downloadable via CLI, perfect for automation scripts. Both EXE (32-bit) and MSI (64-bit) installers are available for Windows, and this blog covers both.
-                                                    </p>
-                                                </Section>
-                        
-                                                {/* ═══ TERMINOLOGY ═══ */}
-                                                <Section id="terminology" title="Terminology" icon="BookMarked">
-                                                    <p className="text-gray-700 leading-relaxed">Key terms used throughout this blog:</p>
-                                                    <Table
-                                                        headers={['Term', 'Definition']}
-                                                        rows={[
-                                                            ['<strong>Remote device</strong>', 'The device that requests a connection to take control over another device, in this research, Kali Linux'],
-                                                            ['<strong>End device</strong>', 'The local device that accepts a connection request, in this research, Windows VM'],
-                                                            ['<strong>ID</strong>', 'The unique identifier for each RustDesk instance, required to establish connections between devices'],
-                                                        ]}
-                                                    />
-                                                </Section>
-                        
-                                                {/* ═══ BEHAVIOR ═══ */}
-                                                <Section id="behavior" title="Examining RustDesk Usage and Behavior" icon="Monitor">
-                                                    <Callout type="info">
-                                                        <p>This blog focuses on RustDesk's <B>core functionality relevant to DFIR analysis</B>, not a full feature guide.</p>
-                                                    </Callout>
-                        
-                                                    <SubSection title="Basic Behavior and File Metadata">
-                                                        <Img src="img-03.png" alt="RustDesk x86-64, x86-32, and MSI installer binaries" caption="RustDesk Windows binaries downloaded from GitHub releases: x86-64, x86-32, and MSI installer" />
-                                                        <p className="text-gray-700 leading-relaxed">
-                                                            The metadata of RustDesk binaries contains the <B>product name, file description, version, original filename, and copyright information</B>.
-                                                        </p>
-                                                        <Img src="img-04.png" alt="RustDesk digitally signed by Open Source Developer Huabing Zhou" caption="All RustDesk binaries are digitally signed by 'Open Source Developer, Huabing Zhou'" />
-                                                        <p className="text-gray-700 leading-relaxed">
-                                                            All examined binaries are <B>digitally signed</B>, with the signer listed as <B>"Open Source Developer, Huabing Zhou"</B>.
-                                                        </p>
-                                                        <Img src="img-05.png" alt="MSI installer created with WiX Toolset, author PURSLANE" caption="MSI installer metadata, created with WiX Toolset, author listed as 'PURSLANE'" />
-                                                        <p className="text-gray-700 leading-relaxed">
-                                                            The MSI installer was created using the <B>WiX Toolset</B> and lists <B>"PURSLANE"</B> as the author.
-                                                        </p>
-                                                        <Img src="img-06.png" alt="RustDesk UI showing device ID and one-time password" caption="RustDesk UI, device ID and one-time password (OTP) displayed on launch" />
-                                                        <p className="text-gray-700 leading-relaxed">
-                                                            Once launched, RustDesk displays an <B>ID</B> and a <B>one-time password (OTP)</B>. These can be used to access the target system without requiring manual acceptance. The forensic implications are discussed in the connections section.
-                                                        </p>
-                                                        <Img src="img-07.png" alt="AppData Local rustdesk directory created after launching" caption="C:\\Users\\%username%\\AppData\\Local\\rustdesk, created after first launch, contains all required files" />
-                                                        <p className="text-gray-700 leading-relaxed">
-                                                            After launching, RustDesk creates <C>C:\Users\%username%\AppData\Local\rustdesk</C> containing all required files.
-                                                        </p>
-                                                        <Img src="img-08.png" alt="rustdesk.exe extracted to AppData Local and becomes primary binary" caption="rustdesk.exe extracted to AppData\\Local\\rustdesk, becomes the primary binary for all operations" />
-                                                        <p className="text-gray-700 leading-relaxed">
-                                                            RustDesk then executes <C>rustdesk.exe</C> from <C>C:\Users\%username%\AppData\Local\rustdesk</C>. This directory is a <B>key forensic artifact</B> to determine if RustDesk was ever run on the system.
-                                                        </p>
-                                                    </SubSection>
-                        
-                                                    <SubSection title="Log and Configuration Files">
-                                                        <Img src="img-09.png" alt="AppData Roaming RustDesk with config and log subdirectories" caption="C:\\Users\\%username%\\AppData\\Roaming\\RustDesk, config and log subdirectories" />
-                                                        <p className="text-gray-700 leading-relaxed">
-                                                            RustDesk also creates a folder under <C>C:\Users\%username%\AppData\Roaming</C>, organized into <C>config</C> and <C>log</C> subdirectories.
-                                                        </p>
-                                                        <Img src="img-10.png" alt="RustDesk.toml containing encrypted unique ID, password, and salt" caption="RustDesk.toml, unique ID stored encrypted with password and salt" />
-                                                        <p className="text-gray-700 leading-relaxed">
-                                                            The <C>RustDesk.toml</C> file in the <C>config</C> directory stores the device's unique ID in <B>encrypted form</B> with a corresponding password and salt. Decryption is covered in the final section.
-                                                        </p>
-                                                        <Img src="img-11.png" alt="Log directory with rustdesk_rCURRENT.log and PID-TID-timestamp files" caption="Log directory, rustdesk_rCURRENT.log plus per-process files named by PID, TID, and UNIX timestamp" />
-                                                        <p className="text-gray-700 leading-relaxed">
-                                                            Once <C>rustdesk.exe</C> runs, a log file is created under the <C>log</C> directory. Additional configuration files are named using the <B>PID, TID, and execution timestamp</B> of the running instance.
-                                                        </p>
-                                                        <Img src="img-12.png" alt="rustdesk_rCURRENT.log with local timezone timestamps and component info" caption="rustdesk_rCURRENT.log, main access log, timestamps in local timezone" />
-                                                        <p className="text-gray-700 leading-relaxed">
-                                                            <C>rustdesk_rCURRENT.log</C> is the primary log file. Events are timestamped in the <B>system's local timezone</B> and include which RustDesk component triggered each event. Compared to AnyDesk, RustDesk's logging is relatively limited.
-                                                        </p>
-                                                        <Img src="img-13.png" alt="RustDesk FAQ page showing log file locations per OS" caption="RustDesk documentation, log file locations vary by operating system" />
-                                                        <p className="text-gray-700 leading-relaxed">
-                                                            Log file locations vary across operating systems per the RustDesk documentation.
-                                                        </p>
-                                                    </SubSection>
-                        
-                                                    <SubSection title="Installation Behavior, EXE Installer">
-                                                        <Img src="img-14.png" alt="RustDesk installation via GUI or CLI requiring admin privileges" caption="RustDesk installation requires administrator privileges, available via GUI or CLI" />
-                                                        <p className="text-gray-700 leading-relaxed">
-                                                            Installation requires <B>administrator privileges</B>. Default installation path: <C>C:\Program Files\RustDesk</C> (both EXE and MSI use the same path).
-                                                        </p>
-                                                        <Img src="img-15.png" alt="RustDesk_install.bat in TEMP running reg add, sc.exe, netsh, VBScript" caption="RustDesk_install.bat in %TEMP%, performs reg add, sc.exe, netsh, and VBScript shortcut creation" />
-                                                        <p className="text-gray-700 leading-relaxed">
-                                                            During installation, <C>RustDesk_install.bat</C> is created in <C>%TEMP%</C> and executed. It performs:
-                                                        </p>
-                                                        <ul className="list-disc list-outside ml-5 space-y-1 text-gray-700">
-                                                            <li><C>reg add</C> commands to create the <C>RustDesk</C> uninstall entry</li>
-                                                            <li>Three VBScript files to create shortcuts: <C>RustDesk_mk_shortcut.vbs</C>, <C>RustDesk_uninstall_shortcut.vbs</C>, <C>RustDesk_tray_shortcut.vbs</C></li>
-                                                            <li><C>sc.exe</C> to remove any existing service, create a new one (initial config phase), then create it again with <C>--service</C> flag for normal operation</li>
-                                                            <li><C>netsh</C> to add firewall rules for <C>RustDesk.exe</C></li>
-                                                        </ul>
-                                                        <Img src="img-16.png" alt="HKCR registry key and netsh firewall rule created by installer" caption="Installer creates HKCR registry key and netsh firewall rule" />
-                                                        <p className="text-gray-700 leading-relaxed">
-                                                            Two service creation events using the same service name occur during EXE installation, resulting in <B>two Event ID 7045 entries</B>.
-                                                        </p>
-                                                        <Img src="img-17.png" alt="Event ID 7045 Service Installed for RustDesk in System.evtx" caption="System.evtx, Event ID 7045 (Service Installed) for RustDesk" />
-                                                        <Img src="img-18.png" alt="Second Event ID 7045 during EXE installation" caption="Two Event ID 7045 entries are expected during EXE installation (config import + normal service)" />
-                                                        <Img src="img-19.png" alt="RustDesk Service in services.msc" caption="'RustDesk Service' visible in services.msc" />
-                                                        <Img src="img-20.png" alt="Tray icon shortcut in global startup folder" caption="Tray icon shortcut created in global startup folder" />
-                                                        <Img src="img-21.png" alt="install folder in AppData Roaming RustDesk" caption="'install' folder in AppData\\Roaming\\RustDesk, confirms which user account performed the installation" />
-                                                        <p className="text-gray-700 leading-relaxed">
-                                                            The <C>install</C> folder created during installation is a key indicator for confirming which user account installed RustDesk on the device.
-                                                        </p>
-                                                    </SubSection>
-                        
-                                                    <SubSection title="Installed File Structure">
-                                                        <Img src="img-22.png" alt="RustDesk installation directory contents" caption="Installation directory, largely identical to portable version except for the Uninstall shortcut" />
-                                                        <Img src="img-23.png" alt="Uninstall shortcut runs rustdesk.exe --uninstall" caption="Uninstall shortcut executes rustdesk.exe --uninstall" />
-                                                        <Img src="img-24.png" alt="LocalService AppData with RustDesk config from service context" caption="LocalService account AppData, RustDesk log and config files created when running as a Windows service" />
-                                                        <p className="text-gray-700 leading-relaxed">
-                                                            When RustDesk runs as a Windows service, additional log and config files are created under the <B>Local Service</B> account at <C>C:\Windows\ServiceProfiles\LocalService\AppData\Roaming\RustDesk\</C>.
-                                                        </p>
-                                                        <Img src="img-25.png" alt="MSI installer behavior: no batch scripts, direct registry, single Event ID 7045" caption="MSI installer, direct registry modification, single Event ID 7045 (no batch scripts)" />
-                                                        <p className="text-gray-700 leading-relaxed">
-                                                            The MSI installer performs similar actions but modifies registry directly without batch scripts, producing only <B>a single Event ID 7045</B>.
-                                                        </p>
-                                                    </SubSection>
-                        
-                                                    <SubSection title="Uninstall Behavior">
-                                                        <Img src="img-26.png" alt="RustDesk uninstall via shortcut or --uninstall flag" caption="Uninstall via shortcut or rustdesk.exe --uninstall" />
-                                                        <Img src="img-27.png" alt="RustDesk_uninstall.bat created in TEMP" caption="RustDesk_uninstall.bat in %TEMP%, removes service, certificate, printer, registry entries, shortcuts" />
-                                                        <p className="text-gray-700 leading-relaxed">
-                                                            EXE uninstallation creates <C>RustDesk_uninstall.bat</C> in <C>%TEMP%</C> which removes the service, certificate, printer, registry entries, and shortcuts.
-                                                        </p>
-                                                        <Img src="img-28.png" alt="MSI uninstallation via msiexec /X" caption="MSI uninstallation via msiexec /X" />
-                                                    </SubSection>
-                                                </Section>
-                        
-                                                {/* ═══ CLI ═══ */}
-                                                <Section id="cli" title="RustDesk Command-Line Interface (CLI)" icon="Terminal">
-                                                    <Img src="img-29.png" alt="RustDesk official CLI documentation" caption="RustDesk client documentation, documented CLI flags" />
-                                                    <p className="text-gray-700 leading-relaxed">
-                                                        RustDesk provides CLI functionality enabling automation of installation and execution, useful for legitimate administration but also an abuse vector for threat actors.
-                                                    </p>
-                                                    <Img src="img-30.png" alt="RustDesk source code showing additional undocumented CLI flags" caption="RustDesk source code reveals additional CLI flags beyond the documentation" />
-                                                    <p className="text-gray-700 leading-relaxed">
-                                                        Reviewing the open-source code reveals additional undocumented commands:
-                                                    </p>
-                                                    <ul className="list-disc list-outside ml-5 space-y-1 text-gray-700">
-                                                        <li><C>--connect</C>, Initiate a session to a specified RustDesk ID</li>
-                                                        <li><C>--file-transfer</C>, Start a file transfer-only session</li>
-                                                        <li><C>--port-forward</C>, Establish port forwarding</li>
-                                                        <li><C>--elevate</C>, Execute with elevated privileges</li>
-                                                        <li><C>--run-as-system</C>, Run under the SYSTEM account</li>
-                                                        <li><C>--portable-service</C>, Run as a portable service with elevation</li>
-                                                        <li><C>--install-service</C>, Install as a system service</li>
-                                                        <li><C>--service</C>, Run in service mode</li>
-                                                    </ul>
-                                                    <Img src="img-31.png" alt="RustDesk FAQ: no console output on Windows" caption="RustDesk FAQ, no standard console output on Windows" />
-                                                    <Img src="img-32.png" alt="Piping rustdesk output to more command" caption="Pipe to 'more' to view CLI output: rustdesk.exe --get-id | more" />
-                                                    <Callout type="tip">
-                                                        <p>RustDesk on Windows does not produce console output by default. Pipe output to another utility (e.g., <C>| more</C>) to view CLI results.</p>
-                                                    </Callout>
-                                                </Section>
-                        
-                                                {/* ═══ CONNECTIONS ═══ */}
-                                                <Section id="connections" title="Investigate RustDesk Connection" icon="Network">
-                                                    <Img src="img-33.png" alt="Remote device entering RustDesk ID to initiate connection" caption="Initiating a connection by specifying the target's RustDesk ID" />
-                                                    <p className="text-gray-700 leading-relaxed">
-                                                        To initiate a remote connection, the remote device must specify the correct <B>RustDesk ID</B>, and the RustDesk client must be actively running on the end device.
-                                                    </p>
-                                                    <Img src="img-34.png" alt="Prompt for password if the remote connection user has OTP or password for unattended access" caption="Prompt for password if the remote connection user has OTP or password for unattended access" />
-                                                    <p className="text-gray-700 leading-relaxed">
-                                                        The connecting client first communicates with the relay/rendezvous server to locate the endpoint. If the connecting user has the <B>OTP</B> or if <B>unattended access</B> is configured, the connection can be established without manual acceptance.
-                                                    </p>
-                                                    <Img src="img-35.png" alt="Accept or Accept and elevate options on end device" caption="End device prompt, 'Accept' or 'Accept and elevate' with administrator privileges" />
-                        
-                                                    <SubSection title="Connection Logging">
-                                                        <Img src="img-36.png" alt="Public IP already logged before session accepted" caption="Public IP of connecting device is logged BEFORE the session is accepted" />
-                                                        <p className="text-gray-700 leading-relaxed">
-                                                            Even before a session is accepted, <C>rustdesk_rCURRENT.log</C> already records the <B>public IP address</B> of the connecting device or private IP address if it's happened to come from the same subnet.
-                                                        </p>
-                                                        <Img src="img-37.png" alt="Additional log entries after Accept, but no RustDesk ID logged" caption="After Accept, more entries written, but RustDesk ID of connecting device is NOT logged" />
-                                                        <p className="text-gray-700 leading-relaxed">
-                                                            Unlike AnyDesk, RustDesk does <B>not log the connecting device's RustDesk ID</B>. The only external identifier consistently recorded is the <B>public IP address</B>.
-                                                        </p>
-                                                        <Img src="img-38.png" alt="Clipboard manager log created in AppData Roaming rustdesk log cm" caption="Clipboard manager log at %APPDATA%\\rustdesk\\log\\cm, created when clipboard sync is used" />
-                                                        <Img src="img-39.png" alt="Session termination log sequence" caption="Session termination sequence in rustdesk_rCURRENT.log" />
-                                                        <p className="text-gray-700 leading-relaxed">Key search terms for <C>rustdesk_rCURRENT.log</C>:</p>
-                                                        <Table
-                                                            headers={['Keyword', 'Source', 'Meaning']}
-                                                            rows={[
-                                                                ['<code>Connection opened from</code>', 'src/server/connection.rs', 'Public IP + timestamp of connection request'],
-                                                                ['<code>new wakelock</code>', 'src/platform/mod.rs', 'Session established; <code>require display on: true</code> = screen-sharing session'],
-                                                                ['<code>drop wakelock</code>', 'src/server/connection.rs', 'Session ended'],
-                                                            ]}
-                                                        />
-                                                        <Callout type="warning">
-                                                            <p>RustDesk's limited logging significantly restricts investigative visibility. Supplement with <B>Windows audit policies</B>, <B>Sysmon</B>, and <B>firewall/network logs</B>.</p>
-                                                        </Callout>
-                                                    </SubSection>
-                        
-                                                    <SubSection title="Log Rotation">
-                                                        <Img src="img-40.png" alt="Old log renamed to timestamped filename on new RustDesk launch" caption="On new RustDesk launch, old log renamed to rustdesk_rYYYY-MM-DD_HH-MM-SS.log" />
-                                                        <Img src="img-41.png" alt="Same log rotation for clipboard manager logs" caption="Log rotation also applies to clipboard manager logs" />
-                                                        <p className="text-gray-700 leading-relaxed">
-                                                            When RustDesk restarts, <C>rustdesk_rCURRENT.log</C> is renamed to <C>rustdesk_rYYYY-MM-DD_HH-MM-SS.log</C>. The same applies to all other logs including clipboard manager logs as shown in the image above as the example.
-                                                        </p>
-                                                    </SubSection>
-                                                </Section>
-                        
-                                                {/* ═══ FILE TRANSFER ═══ */}
-                                                <Section id="file-transfer" title="Investigate File Transfer Activity over RustDesk" icon="FolderOpen">
-                                                    <Img src="img-42.png" alt="RustDesk file transfer utility overview" caption="RustDesk built-in file transfer utility" />
-                                                    <p className="text-gray-700 leading-relaxed">
-                                                        RustDesk has a built-in file transfer utility allowing file transfer between two devices.
-                                                    </p>
-                        
-                                                    <SubSection title="File Transfer via File Manager">
-                                                        <Img src="img-43.png" alt="File transfer creates a separate session in the log" caption="File transfer session creates a separate connection event in rustdesk_rCURRENT.log" />
-                                                        <p className="text-gray-700 leading-relaxed">
-                                                            File transfer creates a <B>separate session</B> from the remote-control session, a new connection request event appears in the log.
-                                                        </p>
-                                                        <Img src="img-44.png" alt="RustDesk file manager UI" caption="RustDesk file manager, browse, upload, download, create folders, delete files" />
-                                                        <Img src="img-45.png" alt="Demo of file operations on end device" caption="Demo: download, upload, new folder, delete file on end device" />
-                                                        <Img src="img-46.png" alt="new read File entry in log showing path and size of downloaded file" caption="'new read File:' in access log, full path and size of file downloaded from end device" />
-                                                        <p className="text-gray-700 leading-relaxed">
-                                                            When a file is <B>downloaded from the end device</B>, the access log records the full path and size with <C>new read File:</C>. Note: there are <B>no explicit log entries for folder creation or file deletion</B>.
-                                                        </p>
-                                                        <Img src="img-47.png" alt="new write File in clipboard manager log for file uploaded to end device" caption="Clipboard manager log, 'new write File:' for files uploaded to the end device" />
-                                                        <p className="text-gray-700 leading-relaxed">
-                                                            When a file is <B>uploaded to the end device</B>, it is logged in the clipboard manager log with <C>new write File:</C>.
-                                                        </p>
-                                                        <Img src="img-48.png" alt="File transfer session closed log" caption="File transfer session closed, no monitor exit events (differentiates from remote-control session)" />
-                                                    </SubSection>
-                        
-                                                    <SubSection title="File Transfer via Clipboard">
-                                                        <Img src="img-49.png" alt="Clipboard-based file transfer log events" caption="Clipboard-based transfer, no file path logged, but transfer events are detectable" />
-                                                        <p className="text-gray-700 leading-relaxed">
-                                                            File transfer via clipboard leaves <B>no file path</B> in logs, but you can detect it:
-                                                        </p>
-                                                        <ul className="list-disc list-outside ml-5 space-y-1 text-gray-700">
-                                                            <li><C>server_file_content_request</C> + <C>client_file_content_response</C> → file sent to remote device</li>
-                                                            <li><C>client_file_contents_request</C> + <C>server_file_contents_response</C> → file downloaded from remote</li>
-                                                        </ul>
-                                                    </SubSection>
-                        
-                                                    <SubSection title="File Transfer via --file-transfer CLI">
-                                                        <Img src="img-50.png" alt="rustdesk --file-transfer ID command" caption="rustdesk --file-transfer &lt;ID&gt;, requests a file transfer-only session" />
-                                                        <Img src="img-51.png" alt="File transfer only session: no remote control" caption="File transfer-only session: files transferred and deleted, but no remote control" />
-                                                        <Img src="img-52.png" alt="Transfer chisel from remote system to target and download credential file from target to remote" caption="Transfer chisel from remote system to target and download credential file from target to remote" />
-                                                        <Img src="img-53.png" alt="File transfer activities event that could be seen from log file" caption="File transfer activities event that could be seen from log file" />
-                                                        <Img src="img-54.png" alt="File transferred from remote host logged in clipboard manager" caption="File transferred from remote host logged in clipboard manager" />
-                                                        <p className="text-gray-700 leading-relaxed">
-                                                            <C>rustdesk --file-transfer &lt;ID&gt;</C> creates a file transfer-only session. The same logging methodology applies for identifying download/upload activity.
-                                                        </p>
-                                                        <Callout type="warning">
-                                                            <p>Clipboard-based transfers leave <B>no file path</B> in logs. Use <B>file creation event monitoring</B> and <B>network activity analysis</B> to compensate.</p>
-                                                        </Callout>
-                                                    </SubSection>
-                                                </Section>
-                        
-                                                {/* ═══ UNATTENDED ═══ */}
-                                                <Section id="unattended" title="Investigate RustDesk Connection via Unattended Access" icon="Lock">
-                                                    <Img src="img-55.png" alt="RustDesk permanent password setup via GUI" caption="RustDesk permanent password setup, configurable via GUI or --password CLI flag" />
-                                                    <p className="text-gray-700 leading-relaxed">
-                                                        RustDesk supports <B>Unattended Access</B> via a permanent password (set via GUI or <C>--password</C> flag). The password is stored encrypted in <C>RustDesk.toml</C>.
-                                                    </p>
-                                                    <Img src="img-56.png" alt="RustDesk client deployment automation script in documentation" caption="RustDesk docs provide client deployment scripts, threat actors can copy and abuse these directly" />
-                                                    <p className="text-gray-700 leading-relaxed">
-                                                        The RustDesk documentation provides ready-made automation scripts for client deployment, a threat actor can copy this script, set their desired password, and optionally add a local administrator account creation.
-                                                    </p>
-                                                    <Img src="img-57.png" alt="permanent-password update logged in LocalService RustDesk log" caption="LocalService RustDesk log, explicit 'permanent-password' update event" />
-                                                    <p className="text-gray-700 leading-relaxed">
-                                                        When setting a password with the service installed, a log entry is written to <C>C:\Windows\ServiceProfiles\LocalService\AppData\Roaming\RustDesk\log\server\RustDesk_rCurrent.log</C>, explicit enough to confirm a permanent password was configured.
-                                                    </p>
-                                                    <Img src="img-58.png" alt="Encrypted password stored in RustDesk.toml" caption="Encrypted password stored in RustDesk.toml" />
-                                                    <Img src="img-59.png" alt="Unattended access connection logged in LocalService service log" caption="Unattended access connection logged in LocalService RustDesk service log (not user AppData)" />
-                                                    <p className="text-gray-700 leading-relaxed">
-                                                        Unattended connections are handled by the RustDesk service instance and logged at <C>C:\Windows\ServiceProfiles\LocalService\AppData\Roaming\RustDesk\log\server</C>.
-                                                    </p>
-                                                </Section>
-                        
-                                                {/* ═══ SELF-HOSTING ═══ */}
-                                                <Section id="self-hosting" title="Self-Hosting and Custom Client Configuration" icon="Server">
-                                                    <Img src="img-60.png" alt="RustDesk pricing page showing free vs paid plans" caption="RustDesk pricing, free self-hosting has limitations; paid plans unlock Custom Client Generator" />
-                                                    <p className="text-gray-700 leading-relaxed">
-                                                        The free self-hosting plan has these limitations: no audit logging, no web management console, no MFA/2FA, and limited device management. Paid plans unlock the <B>Custom Client Generator</B>.
-                                                    </p>
-                                                    <Img src="img-61.png" alt="RustDesk custom client configuration documentation" caption="Custom Client Generator, embedded server config, custom branding, locked settings" />
-                                                    <p className="text-gray-700 leading-relaxed">
-                                                        From a threat modeling perspective, the Custom Client Generator enables threat actors to:
-                                                    </p>
-                                                    <ul className="list-disc list-outside ml-5 space-y-1 text-gray-700">
-                                                        <li>Create malicious clients connecting to attacker-controlled infrastructure</li>
-                                                        <li>Deploy branded installers disguised as legitimate IT tools</li>
-                                                        <li>Lock server configuration to prevent victims identifying the malicious backend</li>
-                                                        <li>Bypass user suspicion with legitimate-looking software behavior</li>
-                                                    </ul>
-                                                    <p className="text-gray-700 leading-relaxed">
-                                                        This blurs the boundary between legitimate RMM tools and malicious remote access implants.
-                                                    </p>
-                                                </Section>
-                        
-                                                {/* ═══ DECRYPT ═══ */}
-                                                <Section id="decrypt" title="Decrypt RustDesk Configuration (ID and Password)" icon="Key">
-                                                    <Img src="img-62.png" alt="RustDesk.toml showing encrypted ID with 00 prefix" caption="RustDesk.toml, encrypted ID: 00 prefix + base64-encoded XSalsa20-Poly1305 ciphertext" />
-                                                    <Img src="img-63.png" alt="Encrypted password in RustDesk.toml" caption="Encrypted password in RustDesk.toml, same format as ID" />
-                                                    <p className="text-gray-700 leading-relaxed">
-                                                        RustDesk encrypts both the stored <B>ID and password</B>. Understanding this allows analysts to recover these values during a forensic investigation.
-                                                    </p>
-                        
-                                                    <SubSection title="Encryption Process">
-                                                        <ol className="list-decimal list-outside ml-5 space-y-1 text-gray-700">
-                                                            <li>Retrieve the device ID or password value</li>
-                                                            <li>Encrypt using <B>XSalsa20-Poly1305</B> cipher</li>
-                                                            <li>Derive the key from the <B>machine UUID</B></li>
-                                                            <li>Use a static 24-byte <B>nonce of all zeros</B> (0x00 × 24)</li>
-                                                            <li>Encode the ciphertext with <B>base64</B></li>
-                                                            <li>Prepend <C>00</C> to the base64 string</li>
-                                                        </ol>
-                                                        <CodeBlock language="text">{`Format: 00<base64_encoded_ciphertext>`}</CodeBlock>
-                                                    </SubSection>
-                        
-                                                    <Img src="img-64.png" alt="Python decryption script for RustDesk configuration" caption="Python decryption script, requires Machine UUID and encrypted config string or file path" />
-                                                    <p className="text-gray-700 leading-relaxed">
-                                                        I wrote a Python decryption script available at <a href="https://github.com/ChickenLoner/rustdesk-decrypt" target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:underline">github.com/ChickenLoner/rustdesk-decrypt</a>. It requires the system <B>Machine UUID</B> and the path to the config file (or the encrypted string directly).
-                                                    </p>
-                                                    <Callout type="warning">
-                                                        <p><B>Critical limitation:</B> You need the <B>Machine UUID of the specific compromised system</B> to decrypt its RustDesk config. Obtain it from: <C>HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Cryptography\MachineGuid</C>.</p>
-                                                    </Callout>
-                        
-                                                    <SubSection title="Bonus: Folder Creation by Flag">
-                                                        <Img src="img-65.png" alt="Wrong flag causes folder named -- to be created" caption="Even a wrong CLI flag causes RustDesk to create a folder named '--', useful for MFT analysis" />
-                                                        <p className="text-gray-700 leading-relaxed">
-                                                            Even providing an incorrect flag causes RustDesk to create a folder named <C>--</C>. Use <B>MFT analysis or file creation monitoring</B> to identify what CLI flags were used with RustDesk.
-                                                        </p>
-                                                    </SubSection>
-                        
-                                                    <div className="bg-white rounded-2xl border border-gray-200 p-6 shadow-sm">
-                                                        <h3 className="text-lg font-bold text-gray-800 mb-4">Resources</h3>
-                                                        <ul className="space-y-1 text-sm text-blue-600">
-                                                            {[
-                                                                ['https://github.com/rustdesk/rustdesk', 'rustdesk/rustdesk, GitHub'],
-                                                                ['https://news.drweb.com/show/?i=14755', 'Dr.Web, Fraudsters use remote administration software'],
-                                                                ['https://blackpointcyber.com/blog/chromeloader-telegram-rustdesk-tailscale-soc-incidents-blackpoint-apg/', 'Blackpoint Cyber, RustDesk in SOC Incidents'],
-                                                                ['https://asec.ahnlab.com/en/84729/', 'AhnLab ASEC, RustDesk threat analysis'],
-                                                                ['https://github.com/rustdesk/rustdesk/wiki/FAQ', 'RustDesk FAQ (GitHub Wiki)'],
-                                                                ['https://rustdesk.com/docs/en/self-host/client-configuration/', 'RustDesk Client Configuration Docs'],
-                                                            ].map(([url, label]) => (
-                                                                <li key={url}><a href={url} target="_blank" rel="noopener noreferrer" className="hover:underline">{label}</a></li>
-                                                            ))}
-                                                        </ul>
-                                                    </div>
-                                                </Section>
-
-                        <div className="soc-ft">
-                            <a href="/research/index.html" style={{color:'var(--soc-ink4)',textDecoration:'none'}}>← ALL RESEARCH</a>
-                            <span style={{margin:'0 12px'}}>|</span>
-                            <a href="#" style={{color:'var(--soc-ink4)',textDecoration:'none'}}>↑ BACK TO TOP</a>
-                        </div>
-                    </main>
-                </div>
-            );
-        };
-
-        ReactDOM.createRoot(document.getElementById('root')).render(<App />);
-    </script>
+<section id="decrypt" aria-labelledby="decrypt-h">
+<h2 id="decrypt-h"><span class="num">09</span>Decrypt RustDesk Configuration (ID and Password)</h2>
+<figure><img src="/assets/research/rustdesk-forensics-windows/img-62.png" alt="RustDesk.toml showing encrypted ID with 00 prefix" loading="lazy"><figcaption>RustDesk.toml, encrypted ID: 00 prefix + base64-encoded XSalsa20-Poly1305 ciphertext</figcaption></figure><figure><img src="/assets/research/rustdesk-forensics-windows/img-63.png" alt="Encrypted password in RustDesk.toml" loading="lazy"><figcaption>Encrypted password in RustDesk.toml, same format as ID</figcaption></figure><p>RustDesk encrypts both the stored <strong>ID and password</strong>. Understanding this allows analysts to recover these values during a forensic investigation.</p><h3 id="encryption-process">Encryption Process</h3><ol><li>Retrieve the device ID or password value</li><li>Encrypt using <strong>XSalsa20-Poly1305</strong> cipher</li><li>Derive the key from the <strong>machine UUID</strong></li><li>Use a static 24-byte <strong>nonce of all zeros</strong> (0x00 × 24)</li><li>Encode the ciphertext with <strong>base64</strong></li><li>Prepend <code>00</code> to the base64 string</li></ol><pre class="has-copy"><span class="code-label">text</span><code>Format: 00&lt;base64_encoded_ciphertext&gt;</code></pre><figure><img src="/assets/research/rustdesk-forensics-windows/img-64.png" alt="Python decryption script for RustDesk configuration" loading="lazy"><figcaption>Python decryption script, requires Machine UUID and encrypted config string or file path</figcaption></figure><p>I wrote a Python decryption script available at <a href="https://github.com/ChickenLoner/rustdesk-decrypt" target="_blank" rel="noopener noreferrer">github.com/ChickenLoner/rustdesk-decrypt</a>. It requires the system <strong>Machine UUID</strong> and the path to the config file (or the encrypted string directly).</p><div class="callout callout-warn"><b>Caveat</b><p><strong>Critical limitation:</strong> You need the <strong>Machine UUID of the specific compromised system</strong> to decrypt its RustDesk config. Obtain it from: <code>HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Cryptography\MachineGuid</code>.</p></div><h3 id="bonus-folder-creation-by-flag">Bonus: Folder Creation by Flag</h3><figure><img src="/assets/research/rustdesk-forensics-windows/img-65.png" alt="Wrong flag causes folder named -- to be created" loading="lazy"><figcaption>Even a wrong CLI flag causes RustDesk to create a folder named &#x27;--&#x27;, useful for MFT analysis</figcaption></figure><p>Even providing an incorrect flag causes RustDesk to create a folder named <code>--</code>. Use <strong>MFT analysis or file creation monitoring</strong> to identify what CLI flags were used with RustDesk.</p><h3 id="resources">Resources</h3><ul><li><a href="https://github.com/rustdesk/rustdesk" target="_blank" rel="noopener noreferrer">rustdesk/rustdesk, GitHub</a></li><li><a href="https://news.drweb.com/show/?i=14755" target="_blank" rel="noopener noreferrer">Dr.Web, Fraudsters use remote administration software</a></li><li><a href="https://blackpointcyber.com/blog/chromeloader-telegram-rustdesk-tailscale-soc-incidents-blackpoint-apg/" target="_blank" rel="noopener noreferrer">Blackpoint Cyber, RustDesk in SOC Incidents</a></li><li><a href="https://asec.ahnlab.com/en/84729/" target="_blank" rel="noopener noreferrer">AhnLab ASEC, RustDesk threat analysis</a></li><li><a href="https://github.com/rustdesk/rustdesk/wiki/FAQ" target="_blank" rel="noopener noreferrer">RustDesk FAQ (GitHub Wiki)</a></li><li><a href="https://rustdesk.com/docs/en/self-host/client-configuration/" target="_blank" rel="noopener noreferrer">RustDesk Client Configuration Docs</a></li></ul>
+</section>
+<div class="art-foot"><a class="link-ink" href="/research/index.html">← All research</a><a class="link-ink" href="#main">↑ Back to top</a></div>
+<nav class="pager" aria-label="More research"><a class="prev" href="/research/anydesk-forensics-windows/index.html"><small>← Older</small><b>Deep dive into AnyDesk Investigation &amp; Forensics on Windows</b></a><a class="next" href="/research/chrome-remote-desktop-forensics/index.html"><small>Newer →</small><b>Chrome Remote Desktop RMM Investigation (Windows)</b></a></nav>
+<div class="author"><img src="/assets/img/face.jpg" alt="" width="56" height="56"><div><b>Warawut Manosong (Chicken0248)</b><p>DFIR analyst, blue team operator and threat hunter.</p></div></div>
+    </article>
+    <aside><nav class="toc" aria-label="On this page"><p class="toc-label">ON THIS PAGE</p><ol><li><a href="#introduction"><span>01</span>Introduction</a></li><li><a href="#terminology"><span>02</span>Terminology</a></li><li><a href="#behavior"><span>03</span>Examining RustDesk Usage and Behavior</a></li><li><a href="#cli"><span>04</span>RustDesk Command-Line Interface (CLI)</a></li><li><a href="#connections"><span>05</span>Investigate RustDesk Connection</a></li><li><a href="#file-transfer"><span>06</span>Investigate File Transfer Activity over RustDesk</a></li><li><a href="#unattended"><span>07</span>Investigate RustDesk Connection via Unattended Access</a></li><li><a href="#self-hosting"><span>08</span>Self-Hosting and Custom Client Configuration</a></li><li><a href="#decrypt"><span>09</span>Decrypt RustDesk Configuration (ID and Password)</a></li></ol></nav></aside>
+  </div>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <span>Built by Warawut Manosong</span>
+    <a href="mailto:mr.warawut@chicken0248.fyi">mr.warawut@chicken0248.fyi</a>
+  </div>
+</footer>
 </body>
 </html>

@@ -1,32 +1,24 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Passed OSCP+ as a Blue Teamer: What It Took? | Chicken0248</title>
-    <meta name="description" content="A review of my OSCP+ certification journey as a blue teamer and GRC analyst: covering how I got a free bootcamp, my one-month crash preparation, the exam experience, and honest tips on whether OSCP is worth pursuing." />
-    <meta property="og:type" content="article" />
-    <meta property="og:site_name" content="Chicken0248" />
-    <meta property="og:url" content="https://chicken0248.fyi/reviews/oscp/" />
-    <meta property="og:title" content="Passed OSCP+ as a Blue Teamer: What It Took?" />
-    <meta property="og:description" content="A review of my OSCP+ certification journey as a blue teamer and GRC analyst: covering how I got a free bootcamp, my one-month crash preparation, the exam experience, and honest tips on whether OSCP is worth pursuing." />
-    <meta property="og:image" content="https://chicken0248.fyi/reviews/oscp/cover.png" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:site" content="@Chicken_0248" />
-    <meta name="twitter:title" content="Passed OSCP+ as a Blue Teamer: What It Took?" />
-    <meta name="twitter:description" content="A review of my OSCP+ certification journey as a blue teamer and GRC analyst: covering how I got a free bootcamp, my one-month crash preparation, the exam experience, and honest tips on whether OSCP is worth pursuing." />
-    <meta name="twitter:image" content="https://chicken0248.fyi/reviews/oscp/cover.png" />
-    <link rel="canonical" href="https://chicken0248.fyi/reviews/oscp/" />
-    <link rel="icon" href="/chicken0248.png" type="image/png">
-    <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
-    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
-    <script src="https://unpkg.com/@babel/standalone@7.29.2/babel.min.js"></script>
-    <script src="https://unpkg.com/lucide@1.14.0/dist/umd/lucide.min.js"></script>
-    <link rel="stylesheet" href="/themes/soc.css">
-    <script src="/themes/soc-theme.js"></script>
-    <script src="/themes/soc-nav.js"></script>
-    <script src="/themes/soc-components.js"></script>
-    <script type="application/ld+json">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Passed OSCP+ as a Blue Teamer — What It Took? · Chicken0248</title>
+<meta name="description" content="A review of my OSCP certification journey, covering my exam preparation, exam experience, preparation tips, and whether it&#x27;s worth it in 2025-2026.">
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="Chicken0248" />
+<meta property="og:url" content="https://chicken0248.fyi/reviews/oscp/" />
+<meta property="og:title" content="Passed OSCP+ as a Blue Teamer: What It Took?" />
+<meta property="og:description" content="A review of my OSCP+ certification journey as a blue teamer and GRC analyst: covering how I got a free bootcamp, my one-month crash preparation, the exam experience, and honest tips on whether OSCP is worth pursuing." />
+<meta property="og:image" content="https://chicken0248.fyi/reviews/oscp/cover.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:site" content="@Chicken_0248" />
+<meta name="twitter:title" content="Passed OSCP+ as a Blue Teamer: What It Took?" />
+<meta name="twitter:description" content="A review of my OSCP+ certification journey as a blue teamer and GRC analyst: covering how I got a free bootcamp, my one-month crash preparation, the exam experience, and honest tips on whether OSCP is worth pursuing." />
+<meta name="twitter:image" content="https://chicken0248.fyi/reviews/oscp/cover.png" />
+<link rel="canonical" href="https://chicken0248.fyi/reviews/oscp/" />
+<link rel="icon" href="/chicken0248.png" type="image/png">
+<script type="application/ld+json">
     {
       "@context": "https://schema.org",
       "@type": "BlogPosting",
@@ -52,334 +44,83 @@
       "dateModified": "2025-05-01"
     }
     </script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500;700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/site.css">
+<script src="/assets/js/site.js" defer></script>
 </head>
 <body>
-        <a href="#main-content"
-       class="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-[100] focus:bg-white focus:px-4 focus:py-2 focus:rounded-lg focus:shadow-lg focus:text-blue-600 focus:font-semibold">
-      Skip to content
-    </a>    <noscript>
-      <style>body{font-family:system-ui,sans-serif;display:flex;align-items:center;justify-content:center;min-height:100vh;margin:0}</style>
-      <div style="text-align:center;padding:2rem">
-        <h1>JavaScript required</h1>
-        <p>This site requires JavaScript to display content. Please enable it in your browser settings.</p>
-        <a href="https://chicken0248.fyi">chicken0248.fyi</a>
+<a class="skip" href="#main">Skip to content</a>
+<div class="progress" aria-hidden="true"></div>
+<header class="dark hero-band">
+  <div class="glow glow-article" aria-hidden="true"></div>
+  <div class="wrap">
+    <header class="site-header">
+      <a class="brand" href="/">Chicken0248<span>.</span></a>
+      <div class="header-right">
+        <nav class="navlinks" aria-label="Main"><a href="/reports/index.html">Reports</a><a href="/research/index.html">Research</a><a href="/reviews/index.html" aria-current="page">Reviews</a><a href="/#labs">Labs</a><a href="/#certifications">Certifications</a></nav>
+        <a class="btn btn-ink" href="mailto:mr.warawut@chicken0248.fyi">Contact</a>
+        <details class="menu">
+          <summary class="icon-btn" aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg></summary>
+          <nav class="menu-panel" aria-label="Main (mobile)"><a href="/reports/index.html">Reports</a><a href="/research/index.html">Research</a><a href="/reviews/index.html" aria-current="page">Reviews</a><a href="/#labs">Labs</a><a href="/#certifications">Certifications</a></nav>
+        </details>
       </div>
-    </noscript><div id="root"></div>
+    </header>
+    <div class="art-hero">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/reviews/index.html">Reviews</a> / <span aria-current="page">OSCP</span></nav>
+      <div class="art-hero-review"><div class="cert-logo lg has-img"><img src="/assets/badges/oscp.png" alt="OSCP+ badge"></div><div><div class="kind"><span class="pill pill-ink">EXAM REVIEW</span><span class="pill pill-dark">OffSec</span><span class="pill pill-dark">Passed</span></div></div></div>
+      <h1>Passed OSCP+ as a Blue Teamer — What It Took?</h1>
+      <p class="dek">A review of my OSCP certification journey, covering my exam preparation, exam experience, preparation tips, and whether it&#x27;s worth it in 2025-2026.</p>
+      <div class="art-meta"><span><b>May 2025</b></span><span>5 min read</span><span>Warawut Manosong</span></div>
+    </div>
+  </div>
+</header>
+<main id="main">
+<div class="cover-band"><div class="wrap"><figure class="cover"><img src="cover.png" alt="OffSec OSCP+ certification badge" width="1200" height="630"></figure></div></div>
+<div class="wrap">
+  <div class="art-body">
+    <article class="prose">
+<details class="toc-mobile"><summary>On this page</summary><ol><li><a href="#introduction">Introduction</a></li><li><a href="#preparation">Preparation</a></li><li><a href="#exam-experience">Exam Experience</a></li><li><a href="#tips">Tips &amp; Key Takeaways</a></li></ol></details>
+<dl class="facts">
+  <div><dt>Certification</dt><dd>OSCP+</dd></div>
+  <div><dt>Provider</dt><dd>OffSec</dd></div>
+  <div><dt>Difficulty</dt><dd data-review-field="difficulty">Intermediate</dd></div>
+  <div><dt>Rating</dt><dd><span class="stars" data-review-field="stars" aria-label="4.0 out of 5">★★★★☆</span> <span data-review-field="rating">4.0</span>/5</dd></div>
+</dl>
+<aside class="takeaways" aria-labelledby="kt"><p class="lbl" id="kt">Key takeaways</p><ul><li>I passed OSCP+ as a blue teamer and GRC analyst on a single attempt, with only about one month of real prep out of a 90-day lab window.</li><li>Since November 2024 the AD set is assumed breach: you get starting credentials and each machine scores independently. 70 points are needed to pass.</li><li>Challenge labs OSCP A, B and C were the most useful part for me, teaching Ligolo-ng tunneling and which tools break through a pivot.</li><li>Take breaks when stuck, snapshot your VM before and after the exam, and do not update Kali before exam day.</li><li>At $1,749 it is worth it if someone else pays, and in Thailand it is a requirement for government pentest contracts. Out of pocket, cheaper options teach similar methodology.</li></ul></aside>
+<section id="introduction" aria-labelledby="introduction-h">
+<h2 id="introduction-h"><span class="num">01</span>Introduction</h2>
+<figure><img src="cover.png" alt="OffSec OSCP+ certification badge" loading="lazy"><figcaption><b>Figure 1</b>OffSec OSCP+ certification badge</figcaption></figure><p>OffSec&#x27;s OSCP is the <strong>minimum required certification for pentesting government systems in Thailand</strong>: including banking. Pentesting firms bidding on government contracts must have a certain number of OSCP-certified staff, so many companies sponsor their junior employees to meet the quota. Some firms run 20+ certified personnel just to stay eligible for e-bidding. This makes OSCP both a professional standard and a pricing lever, and as OffSec likes to say, they &quot;continue to add value to the cybersecurity community.&quot; The most noticeable value? The <strong>price keeps increasing every year</strong>.</p><p>As a blue teamer working primarily as a GRC analyst, I had no personal reason to pursue OSCP, until 2024. I received an invitation from the <strong>National Intelligence Agency</strong> to participate in a private CTF, where the top 15 contestants would be awarded an <strong>OSCP bootcamp with PEN-200 course &amp; cert exam bundle</strong>. I placed in the top 15, received the package, and suddenly had 3 months of lab access and an exam slot. The catch: I spent most of those months working on other certifications, leaving me roughly <strong>one month of real preparation</strong> before the exam.</p>
+</section>
 
-    <script type="text/babel">
-        const { useState, useEffect, useRef } = React;
+<section id="preparation" aria-labelledby="preparation-h">
+<h2 id="preparation-h"><span class="num">02</span>Preparation</h2>
+<figure><img src="image-2.png" alt="OSCP+ changes announced November 2024 — AD assumed breach" loading="lazy"><figcaption><b>Figure 2</b>OSCP+ changes announced November 2024 — AD assumed breach</figcaption></figure><p>In <strong>November 2024</strong>, OffSec updated the OSCP exam and rebranded it as <strong>OSCP+</strong>, a time-limited certification that expires every 3 years and can be renewed via the OffSec CPE program or by passing a same-level or higher OffSec exam. The key exam change: the <strong>Active Directory set now uses an assumed breach scenario</strong>. You&#x27;re given initial credentials rather than needing to crack an entry point from scratch, and you no longer need to fully compromise the domain to earn the AD points: each machine in the set can be scored independently.</p><p>This change removed the biggest frustration point in the old format (gaining foothold on the first AD machine) and made the AD set a far more enjoyable starting section.</p><figure><img src="image-3.png" alt="OffSec Course &amp; Cert Exam Bundle timeline — 90 days lab + 120 days to book" loading="lazy"><figcaption><b>Figure 3</b>OffSec Course &amp; Cert Exam Bundle timeline — 90 days lab + 120 days to book</figcaption></figure><p>When you purchase the OffSec Course &amp; Cert Exam Bundle, you receive <strong>90 days of lab access</strong>, followed by a <strong>120-day window to book your exam</strong>, giving you up to 7 months total from purchase to exam if you plan carefully.</p><figure><img src="image-4.png" alt="Bootcamp start date 20 January 2025 — lab expiry 20 April 2025" loading="lazy"><figcaption><b>Figure 4</b>Bootcamp start date 20 January 2025 — lab expiry 20 April 2025</figcaption></figure><p>Our bootcamp cohort started on <strong>20 January 2025</strong>, meaning lab access expired on <strong>20 April 2025</strong>. I attended the 7-day bootcamp, then spent the next two months on other certifications, leaving me a single month to actually prepare.</p><figure><img src="image-5.png" alt="Laptop broke in March — forced to use Proving Ground Practice and Pwnbox" loading="lazy"><figcaption><b>Figure 5</b>Laptop broke in March — forced to use Proving Ground Practice and Pwnbox</figcaption></figure><p>Then my laptop (a 6-year-old machine that had been with me since freshman year) died on me in March, right after my HTB CDSA exam. R.I.P. With no personal machine, I was forced to practice using the provided <strong>Kali Linux on Proving Ground Practice</strong> for OffSec labs and <strong>Pwnbox</strong> for HackTheBox. Not ideal, but workable.</p><p>Fortunately, I was able to go home during Songkran holiday (13–16 April), where my dad had a new laptop waiting for me. I could start the challenge labs again from <strong>17 April</strong>, 3 days before expiry. In those 3 days I rushed through <strong>OSCP A, B, C, Zeus, and Relia</strong> (I didn&#x27;t finish Relia), but completing A, B, and C was the most valuable part: I learned to use <strong>Ligolo-ng</strong> for tunneling, how to compromise a domain controller, which file transfer techniques work inside a tunneled network, and which tools break when routed through a pivot.</p><figure><img src="image-6.png" alt="TJ Null list vs LainKusanagi OSCP-like list comparison" loading="lazy"><figcaption><b>Figure 6</b>TJ Null list vs LainKusanagi OSCP-like list comparison</figcaption></figure><blockquote><p>Experienced pentesters will say the challenge labs are a poor representation of the exam, and that&#x27;s partially true. But for inexperienced learners, they&#x27;re still a valuable hands-on exercise, especially now that OffSec updated them to match the assumed breach format.</p></blockquote><p>For external practice, I combined two machine lists:</p><ul><li><strong>TJ Null&#x27;s NetSecFocus Trophy Room</strong>, the classic OSCP-prep list, though many consider it too complex for what the actual exam tests.</li><li><strong>LainKusanagi&#x27;s OSCP-like list</strong>, a refined version that removes machines that are too hard for OSCP scope and keeps what&#x27;s most relevant.</li></ul><p>I used both together to maximise exposure to different service types and exploitation techniques. The goal wasn&#x27;t just to capture flags: it was to encounter as many different scenarios as possible before the exam.</p>
+</section>
 
-        const { SocClock, Icon, Section, Fig, resetFigCount, TipList, B, A, Code , ThemeToggle, KeyTakeaways } = window.SocComponents;
+<section id="exam-experience" aria-labelledby="exam-experience-h">
+<h2 id="exam-experience-h"><span class="num">03</span>Exam Experience</h2>
+<figure><img src="image-7.png" alt="OSCP exam day — 17 May 2025" loading="lazy"><figcaption><b>Figure 7</b>OSCP exam day — 17 May 2025</figcaption></figure><p>I booked my exam for <strong>17 May 2025</strong>, which turned out to be my dad&#x27;s birthday. He sent me money to go eat my favourite food, so I went into the exam well fed, well rested, and with a clear head.</p><h3 id="exam-timeline">Exam Timeline</h3><ol class="timeline"><li><time>Hour 0: Start</time><p>Started with the <strong>AD set</strong>. Obtained the first flag within an hour, slower than it could have been, as I was writing detailed notes for the report simultaneously.</p></li><li><time>~Hour 1–3: AD Set</time><p>Hit a wall on the second machine. Took a break, came back with a fresh perspective, found the clue I&#x27;d missed, and gained access. Within 10 minutes of being on the second machine I had compromised the domain controller. <strong>AD set complete in ~3 hours.</strong></p></li><li><time>Hour 3 onwards: Standalone Machines</time><p>Moved to standalone machines. Took periodic breaks whenever I got stuck: each time returning with fresh eyes and finding new clues I&#x27;d missed before.</p></li><li><time>9:41 PM: Minimum score reached</time><p>Passed the <strong>70-point minimum</strong> required to submit a passing report.</p></li><li><time>10:05 PM: 80/100</time><p>Fully compromised 2 standalone machines on top of the AD set. One machine remained.</p></li><li><time>~Midnight: Exam ended (10 hrs total)</time><p>Spent 2 more hours on the final machine without finding a way in. Made the call to end the exam and told the proctor I was done. Took a VM snapshot before shutting down: this later saved significant time during report writing.</p></li><li><time>Next day: Report</time><p>Submitted the report at around 4–5 PM on 18 May.</p></li><li><time>Following Monday, 6 PM: Result</time><p><strong>Passed.</strong></p></li></ol><figure><img src="image-8.png" alt="OSCP exam progress notes" loading="lazy"><figcaption><b>Figure 8</b>OSCP exam progress notes</figcaption></figure><p>A few things I noticed during the exam that I&#x27;d underestimated beforehand:</p><ul><li><strong>Breaks are not optional.</strong> Every time I stepped away from a stuck machine and came back, I found something I&#x27;d missed. The problem isn&#x27;t always knowledge: it&#x27;s noise. Fresh eyes remove the clutter.</li><li><strong>Knowing when to move on matters.</strong> Some machines have more rabbit holes than others. Recognising when you&#x27;ve exhausted reasonable avenues on one machine and switching to another is a skill in itself.</li><li><strong>Take that VM snapshot.</strong> I took a snapshot before shutting down for sleep, which preserved my environment exactly as it was post-exploitation. This made the report writing the next day significantly easier and faster.</li></ul>
+</section>
 
-        /* ── Reusable Components ── */
-
-        const Callout = ({ color = "orange", children }) => {
-            const styles = {
-                orange: "bg-orange-50 border-orange-400 text-gray-700",
-                amber:  "bg-amber-50  border-amber-400  text-gray-700",
-                blue:   "bg-blue-50   border-blue-400   text-gray-700",
-                green:  "bg-green-50  border-green-400  text-gray-700",
-            };
-            return (
-                <blockquote className={`border-l-4 rounded-r-xl px-5 py-4 my-4 italic text-sm leading-relaxed ${styles[color]}`}>
-                    {children}
-                </blockquote>
-            );
-        };
-
-        const renderStars = (rating) => {
-            const full = Math.floor(rating);
-            const half = rating - full >= 0.5;
-            return '★'.repeat(full) + (half ? '½' : '') + '☆'.repeat(5 - full - (half ? 1 : 0));
-        };
-
-        /* ── Timeline Item ── */
-        const TimelineItem = ({ date, children }) => (
-            <div className="flex gap-4">
-                <div className="flex flex-col items-center">
-                    <div className="w-3 h-3 rounded-full bg-orange-400 mt-1 flex-shrink-0" />
-                    <div className="w-0.5 bg-orange-200 flex-1 mt-1" />
-                </div>
-                <div className="pb-6">
-                    <span className="text-xs font-mono text-orange-600 font-semibold">{date}</span>
-                    <div className="text-gray-700 mt-0.5">{children}</div>
-                </div>
-            </div>
-        );
-
-        /* ── App ── */
-
-        const App = () => {
-            const [meta, setMeta] = useState(null);
-
-            useEffect(() => {
-                fetch('/data/reviews.json')
-                    .then(r => r.json())
-                    .then(data => {
-                        const entry = data.find(r => r.url.includes('/' + window.location.pathname.split('/').filter(p => p && p !== 'index.html').pop() + '/'));
-                        if (entry) setMeta(entry);
-                    })
-                    .catch(() => {});
-            }, []);
-
-            resetFigCount();
-
-            const tocItems = [
-                { id: 'introduction',    label: 'Introduction',              icon: 'BookOpen'      },
-                { id: 'preparation',     label: 'Preparation',               icon: 'ListChecks'    },
-                { id: 'exam-experience', label: 'Exam Experience',           icon: 'ClipboardList' },
-                { id: 'tips',            label: 'Tips & Key Takeaways',      icon: 'Lightbulb'     },
-            ];
-
-            return (
-                <div style={{background:'var(--soc-bg)',minHeight:'100vh'}}>
-
-                                        {/* SOC Topbar */}
-                    <nav className="soc-tb" aria-label="Site navigation">
-                        <div className="soc-tb-row">
-                            <a href="/" className="soc-live" style={{textDecoration:"none",color:"inherit"}}>UPLINK</a>
-                            <div className="soc-crumb hidden md:flex">
-                                <a href="/" style={{color:'var(--soc-ink3)',textDecoration:'none'}}>SOC</a>
-                                <span>/</span>
-                                <a href="/" style={{color:'var(--soc-ink3)',textDecoration:'none'}}>OPERATOR.PROFILE</a>
-                                <span>/</span>
-                                <a href="/reviews/index.html" style={{color:'var(--soc-ink3)',textDecoration:'none'}}>REVIEWS</a>
-                                <span>/</span>
-                                <b>OSCP+</b>
-                            </div>
-                            <div style={{flex:1}} />
-                            <span className="sev cyan hidden md:inline-flex"><span className="dot"></span>TLP:CLEAR</span>
-                            <span className="sev amber hidden md:inline-flex"><span className="dot"></span>CERT.REVIEW</span>
-                            <span className="hidden md:block"><SocClock /></span><ThemeToggle />
-                        </div>
-                    </nav>
-
-                    <main id="main-content" className="soc-article animate-fadeIn">
-
-                                                {/* Cover */}
-                        <div className="res-cover">
-                            <img src="cover.png" alt="OffSec OSCP+ certification badge" />
-                            <div className="res-cover-overlay" />
-                            <div className="res-cover-content">
-                                <h1 className="res-cover-title">Passed OSCP+ as a Blue Teamer — What It Took?</h1>
-                                <div className="res-cover-badges">
-                                    <span className="sev cyan"><span className="dot"></span>May 2025</span>
-                                    <span className="sev amber"><span className="dot"></span>OffSec</span>
-                                    <span className="sev green"><span className="dot"></span>Passed</span>
-                                </div>
-                            </div>
-                        </div>
-
-                                                {/* Metadata */}
-                        <div className="res-meta-grid">
-                            <div><div className="res-meta-lbl">Certification</div><div className="res-meta-val">OSCP+</div></div>
-                            <div><div className="res-meta-lbl">Provider</div><div className="res-meta-val">OffSec</div></div>
-                            <div><div className="res-meta-lbl">Difficulty</div><div className="res-meta-val" style={{color:'var(--soc-am)'}}>{meta?.difficulty ?? '—'}</div></div>
-                            <div><div className="res-meta-lbl">Rating</div>
-                                <div className="res-meta-val">
-                                    {meta?.rating ? (
-                                        <span style={{display:'flex',alignItems:'center',gap:'4px'}}>
-                                            <span style={{color:'var(--soc-am)'}}>{renderStars(meta.rating)}</span>
-                                            <span style={{color:'var(--soc-ink3)',fontSize:'11px'}}>{meta.rating.toFixed(1)}/5.0</span>
-                                        </span>
-                                    ) : <span style={{color:'var(--soc-ink4)'}}>—</span>}
-                                </div>
-                            </div>
-                        </div>
-
-                        {/* Key takeaways (TL;DR fallback from listing JSON; pass items={[...]} for real takeaways) */}
-                        <KeyTakeaways items={[
-                            'I passed OSCP+ as a blue teamer and GRC analyst on a single attempt, with only about one month of real prep out of a 90-day lab window.',
-                            'Since November 2024 the AD set is assumed breach: you get starting credentials and each machine scores independently. 70 points are needed to pass.',
-                            'Challenge labs OSCP A, B and C were the most useful part for me, teaching Ligolo-ng tunneling and which tools break through a pivot.',
-                            'Take breaks when stuck, snapshot your VM before and after the exam, and do not update Kali before exam day.',
-                            'At $1,749 it is worth it if someone else pays, and in Thailand it is a requirement for government pentest contracts. Out of pocket, cheaper options teach similar methodology.',
-                        ]} />
-
-                                                {/* Table of Contents */}
-                        <div className="res-toc">
-                            <div className="res-toc-title">// TABLE OF CONTENTS</div>
-                            <div className="res-toc-grid">
-                                {tocItems.map((item, i) => (
-                                    <a key={item.id} href={`#${item.id}`} className="res-toc-item">
-                                        <span className="res-toc-num">{String(i+1).padStart(2,'0')}.</span>
-                                        <Icon name={item.icon} className="w-3.5 h-3.5" style={{color:'var(--soc-ink4)',flexShrink:0}} />
-                                        <span>{item.label}</span>
-                                    </a>
-                                ))}
-                            </div>
-                        </div>
-
-                        {/* ═══════════ INTRODUCTION ═══════════ */}
-                        <Section id="introduction" title="Introduction" icon="BookOpen">
-                            <Fig src="cover.png" alt="OffSec OSCP+ certification badge" />
-
-                            <p className="text-gray-700 leading-relaxed">
-                                OffSec's OSCP is the <B>minimum required certification for pentesting government systems in Thailand</B>: including banking. Pentesting firms bidding on government contracts must have a certain number of OSCP-certified staff, so many companies sponsor their junior employees to meet the quota. Some firms run 20+ certified personnel just to stay eligible for e-bidding. This makes OSCP both a professional standard and a pricing lever, and as OffSec likes to say, they "continue to add value to the cybersecurity community." The most noticeable value? The <B>price keeps increasing every year</B>.
-                            </p>
-                            <p className="text-gray-700 leading-relaxed">
-                                As a blue teamer working primarily as a GRC analyst, I had no personal reason to pursue OSCP, until 2024. I received an invitation from the <B>National Intelligence Agency</B> to participate in a private CTF, where the top 15 contestants would be awarded an <B>OSCP bootcamp with PEN-200 course &amp; cert exam bundle</B>. I placed in the top 15, received the package, and suddenly had 3 months of lab access and an exam slot. The catch: I spent most of those months working on other certifications, leaving me roughly <B>one month of real preparation</B> before the exam.
-                            </p>
-                        </Section>
-
-                        {/* ═══════════ PREPARATION ═══════════ */}
-                        <Section id="preparation" title="Preparation" icon="ListChecks">
-                            <Fig src="image-2.png" alt="OSCP+ changes announced November 2024 — AD assumed breach" />
-
-                            <p className="text-gray-700 leading-relaxed">
-                                In <B>November 2024</B>, OffSec updated the OSCP exam and rebranded it as <B>OSCP+</B>, a time-limited certification that expires every 3 years and can be renewed via the OffSec CPE program or by passing a same-level or higher OffSec exam. The key exam change: the <B>Active Directory set now uses an assumed breach scenario</B>. You're given initial credentials rather than needing to crack an entry point from scratch, and you no longer need to fully compromise the domain to earn the AD points: each machine in the set can be scored independently.
-                            </p>
-                            <p className="text-gray-700 leading-relaxed">
-                                This change removed the biggest frustration point in the old format (gaining foothold on the first AD machine) and made the AD set a far more enjoyable starting section.
-                            </p>
-
-                            <Fig src="image-3.png" alt="OffSec Course & Cert Exam Bundle timeline — 90 days lab + 120 days to book" />
-
-                            <p className="text-gray-700 leading-relaxed">
-                                When you purchase the OffSec Course &amp; Cert Exam Bundle, you receive <B>90 days of lab access</B>, followed by a <B>120-day window to book your exam</B>, giving you up to 7 months total from purchase to exam if you plan carefully.
-                            </p>
-
-                            <Fig src="image-4.png" alt="Bootcamp start date 20 January 2025 — lab expiry 20 April 2025" />
-
-                            <p className="text-gray-700 leading-relaxed">
-                                Our bootcamp cohort started on <B>20 January 2025</B>, meaning lab access expired on <B>20 April 2025</B>. I attended the 7-day bootcamp, then spent the next two months on other certifications, leaving me a single month to actually prepare.
-                            </p>
-
-                            <Fig src="image-5.png" alt="Laptop broke in March — forced to use Proving Ground Practice and Pwnbox" />
-
-                            <p className="text-gray-700 leading-relaxed">
-                                Then my laptop (a 6-year-old machine that had been with me since freshman year) died on me in March, right after my HTB CDSA exam. R.I.P. With no personal machine, I was forced to practice using the provided <B>Kali Linux on Proving Ground Practice</B> for OffSec labs and <B>Pwnbox</B> for HackTheBox. Not ideal, but workable.
-                            </p>
-                            <p className="text-gray-700 leading-relaxed">
-                                Fortunately, I was able to go home during Songkran holiday (13–16 April), where my dad had a new laptop waiting for me. I could start the challenge labs again from <B>17 April</B>, 3 days before expiry. In those 3 days I rushed through <B>OSCP A, B, C, Zeus, and Relia</B> (I didn't finish Relia), but completing A, B, and C was the most valuable part: I learned to use <B>Ligolo-ng</B> for tunneling, how to compromise a domain controller, which file transfer techniques work inside a tunneled network, and which tools break when routed through a pivot.
-                            </p>
-
-                            <Fig src="image-6.png" alt="TJ Null list vs LainKusanagi OSCP-like list comparison" />
-
-                            <Callout color="orange">
-                                Experienced pentesters will say the challenge labs are a poor representation of the exam, and that's partially true. But for inexperienced learners, they're still a valuable hands-on exercise, especially now that OffSec updated them to match the assumed breach format.
-                            </Callout>
-
-                            <p className="text-gray-700 leading-relaxed">
-                                For external practice, I combined two machine lists:
-                            </p>
-                            <ul className="list-disc list-outside ml-5 space-y-1.5 text-gray-700">
-                                <li><B>TJ Null's NetSecFocus Trophy Room</B>, the classic OSCP-prep list, though many consider it too complex for what the actual exam tests.</li>
-                                <li><B>LainKusanagi's OSCP-like list</B>, a refined version that removes machines that are too hard for OSCP scope and keeps what's most relevant.</li>
-                            </ul>
-                            <p className="text-gray-700 leading-relaxed">
-                                I used both together to maximise exposure to different service types and exploitation techniques. The goal wasn't just to capture flags: it was to encounter as many different scenarios as possible before the exam.
-                            </p>
-                        </Section>
-
-                        {/* ═══════════ EXAM EXPERIENCE ═══════════ */}
-                        <Section id="exam-experience" title="Exam Experience" icon="ClipboardList">
-                            <Fig src="image-7.png" alt="OSCP exam day — 17 May 2025" />
-
-                            <p className="text-gray-700 leading-relaxed">
-                                I booked my exam for <B>17 May 2025</B>, which turned out to be my dad's birthday. He sent me money to go eat my favourite food, so I went into the exam well fed, well rested, and with a clear head.
-                            </p>
-
-                            <div className="bg-white rounded-2xl border border-gray-200 p-5 shadow-sm">
-                                <h3 className="font-bold text-gray-800 mb-4 flex items-center gap-2">
-                                    <Icon name="Clock" className="w-4 h-4 text-orange-600" />
-                                    Exam Timeline
-                                </h3>
-                                <div>
-                                    <TimelineItem date="Hour 0: Start">
-                                        Started with the <B>AD set</B>. Obtained the first flag within an hour, slower than it could have been, as I was writing detailed notes for the report simultaneously.
-                                    </TimelineItem>
-                                    <TimelineItem date="~Hour 1–3: AD Set">
-                                        Hit a wall on the second machine. Took a break, came back with a fresh perspective, found the clue I'd missed, and gained access. Within 10 minutes of being on the second machine I had compromised the domain controller. <B>AD set complete in ~3 hours.</B>
-                                    </TimelineItem>
-                                    <TimelineItem date="Hour 3 onwards: Standalone Machines">
-                                        Moved to standalone machines. Took periodic breaks whenever I got stuck: each time returning with fresh eyes and finding new clues I'd missed before.
-                                    </TimelineItem>
-                                    <TimelineItem date="9:41 PM: Minimum score reached">
-                                        Passed the <B>70-point minimum</B> required to submit a passing report.
-                                    </TimelineItem>
-                                    <TimelineItem date="10:05 PM: 80/100">
-                                        Fully compromised 2 standalone machines on top of the AD set. One machine remained.
-                                    </TimelineItem>
-                                    <TimelineItem date="~Midnight: Exam ended (10 hrs total)">
-                                        Spent 2 more hours on the final machine without finding a way in. Made the call to end the exam and told the proctor I was done. Took a VM snapshot before shutting down: this later saved significant time during report writing.
-                                    </TimelineItem>
-                                    <TimelineItem date="Next day: Report">
-                                        Submitted the report at around 4–5 PM on 18 May.
-                                    </TimelineItem>
-                                    <TimelineItem date="Following Monday, 6 PM: Result">
-                                        <B>Passed.</B>
-                                    </TimelineItem>
-                                </div>
-                            </div>
-
-                            <Fig src="image-8.png" alt="OSCP exam progress notes" />
-
-                            <p className="text-gray-700 leading-relaxed">
-                                A few things I noticed during the exam that I'd underestimated beforehand:
-                            </p>
-                            <ul className="list-disc list-outside ml-5 space-y-1.5 text-gray-700">
-                                <li>
-                                    <B>Breaks are not optional.</B> Every time I stepped away from a stuck machine and came back, I found something I'd missed. The problem isn't always knowledge: it's noise. Fresh eyes remove the clutter.
-                                </li>
-                                <li>
-                                    <B>Knowing when to move on matters.</B> Some machines have more rabbit holes than others. Recognising when you've exhausted reasonable avenues on one machine and switching to another is a skill in itself.
-                                </li>
-                                <li>
-                                    <B>Take that VM snapshot.</B> I took a snapshot before shutting down for sleep, which preserved my environment exactly as it was post-exploitation. This made the report writing the next day significantly easier and faster.
-                                </li>
-                            </ul>
-                        </Section>
-
-                        {/* ═══════════ TIPS ═══════════ */}
-                        <Section id="tips" title="Tips &amp; Key Takeaways" icon="Lightbulb">
-                            <div className="bg-orange-50 rounded-2xl border border-orange-200 p-6">
-                                <TipList items={[
-                                    <span><B>Do not update &amp; upgrade your Kali machine before exam day.</B> It will likely break something: tools, scripts, dependencies. Freeze your environment before the exam.</span>,
-                                    <span>If you're running Python exploit scripts, use a <B>virtual environment</B>. System Python conflicts will waste your time at the worst moments.</span>,
-                                    <span>Take a <B>snapshot of your best working environment</B> before the exam starts. Suspend can fail; a snapshot won't.</span>,
-                                    <span>Take a <B>snapshot after the exam</B> before shutting down. Your post-exploitation environment is your report source: don't lose it.</span>,
-                                    <span>Use <B>separate terminal tabs or tmux panes per machine</B>: 3 tabs for the AD set, 3 per standalone. Context switching between machines without losing your terminal state is crucial.</span>,
-                                    <span>If you have challenge lab access, <B>do OSCP A, B, C</B> at minimum. Learn which tools break through a tunnel, how to pivot with Ligolo-ng, and how to transfer large files across a tunneled network. These lessons don't come from reading: they come from doing.</span>,
-                                    <span><B>Don't use labs just to capture flags.</B> Try different tools to achieve the same result. Practice what you'd do if your primary tool fails in the exam, because it might.</span>,
-                                    <span><B>Track your time on stuck problems.</B> If you've spent more time than feels reasonable on one machine, rest and come back with a clear head. Mental fatigue is a progress multiplier in the wrong direction.</span>,
-                                    <span><B>Scan all ports at least twice.</B> A missed open port can cost you hours. Re-run your scans with different flags or timing options to cross-validate.</span>,
-                                    <span><B>Initial access is the hardest part.</B> It requires thorough enumeration and sometimes a calculated guess. Once you're in, privilege escalation is usually far more approachable.</span>,
-                                    <span>Keep <B>two notes per machine</B>: one for everything that led to success (commands, steps, exact output), and one for what you tried, what you found, and what didn't work. The second note is your sanity check when you circle back.</span>,
-                                    <span><B>Learn to research on the fly.</B> Your notes won't cover everything. Being able to quickly find and evaluate the right information for an unfamiliar service or vulnerability is more valuable than memorising techniques.</span>,
-                                    <span><B>Sleep.</B> The exam is 24 hours for a reason.</span>,
-                                    <span><B>Drink water. Eat proper food.</B> No, seriously.</span>,
-                                ]} />
-                            </div>
-
-                            <div className="bg-white rounded-2xl border border-gray-200 p-5 shadow-sm mt-4">
-                                <h3 className="font-bold text-gray-800 mb-2 flex items-center gap-2">
-                                    <Icon name="DollarSign" className="w-4 h-4 text-orange-600" />
-                                    Is OSCP Worth It?
-                                </h3>
-                                <p className="text-gray-700 text-sm leading-relaxed">
-                                    <B>If someone is paying for you</B>: do it. The HR value and the learning opportunity are both real, and in markets like Thailand where OSCP is a government contracting requirement, having it opens doors nothing else does. <B>If you're paying out of pocket</B>, think hard: at $1,749 USD, this is not a casual purchase. The exam is not impossible or otherworldly, the old saying still holds: <em>"enumeration is the key."</em> But the price-to-learning ratio has cheaper alternatives that will teach you much of the same methodology.
-                                </p>
-                            </div>
-
-                            <p className="text-gray-700 leading-relaxed">
-                                That's it for my OSCP review. Peace~ ✌️
-                            </p>
-                        </Section>
-
-                                                {/* Footer */}
-                        <div className="soc-ft">
-                            <a href="/reviews/index.html" style={{color:'var(--soc-ink4)',textDecoration:'none'}}>← ALL REVIEWS</a>
-                            <span style={{margin:'0 12px'}}>|</span>
-                            <a href="#" style={{color:'var(--soc-ink4)',textDecoration:'none'}}>↑ BACK TO TOP</a>
-                        </div>
-
-                    </main>
-                </div>
-            );
-        };
-
-        ReactDOM.createRoot(document.getElementById('root')).render(<App />);
-    </script>
+<section id="tips" aria-labelledby="tips-h">
+<h2 id="tips-h"><span class="num">04</span>Tips &amp; Key Takeaways</h2>
+<div class="callout callout-warn"><ul><li><strong>Do not update &amp; upgrade your Kali machine before exam day.</strong> It will likely break something: tools, scripts, dependencies. Freeze your environment before the exam.</li><li>If you&#x27;re running Python exploit scripts, use a <strong>virtual environment</strong>. System Python conflicts will waste your time at the worst moments.</li><li>Take a <strong>snapshot of your best working environment</strong> before the exam starts. Suspend can fail; a snapshot won&#x27;t.</li><li>Take a <strong>snapshot after the exam</strong> before shutting down. Your post-exploitation environment is your report source: don&#x27;t lose it.</li><li>Use <strong>separate terminal tabs or tmux panes per machine</strong>: 3 tabs for the AD set, 3 per standalone. Context switching between machines without losing your terminal state is crucial.</li><li>If you have challenge lab access, <strong>do OSCP A, B, C</strong> at minimum. Learn which tools break through a tunnel, how to pivot with Ligolo-ng, and how to transfer large files across a tunneled network. These lessons don&#x27;t come from reading: they come from doing.</li><li><strong>Don&#x27;t use labs just to capture flags.</strong> Try different tools to achieve the same result. Practice what you&#x27;d do if your primary tool fails in the exam, because it might.</li><li><strong>Track your time on stuck problems.</strong> If you&#x27;ve spent more time than feels reasonable on one machine, rest and come back with a clear head. Mental fatigue is a progress multiplier in the wrong direction.</li><li><strong>Scan all ports at least twice.</strong> A missed open port can cost you hours. Re-run your scans with different flags or timing options to cross-validate.</li><li><strong>Initial access is the hardest part.</strong> It requires thorough enumeration and sometimes a calculated guess. Once you&#x27;re in, privilege escalation is usually far more approachable.</li><li>Keep <strong>two notes per machine</strong>: one for everything that led to success (commands, steps, exact output), and one for what you tried, what you found, and what didn&#x27;t work. The second note is your sanity check when you circle back.</li><li><strong>Learn to research on the fly.</strong> Your notes won&#x27;t cover everything. Being able to quickly find and evaluate the right information for an unfamiliar service or vulnerability is more valuable than memorising techniques.</li><li><strong>Sleep.</strong> The exam is 24 hours for a reason.</li><li><strong>Drink water. Eat proper food.</strong> No, seriously.</li></ul></div><h3 id="is-oscp-worth-it">Is OSCP Worth It?</h3><p><strong>If someone is paying for you</strong>: do it. The HR value and the learning opportunity are both real, and in markets like Thailand where OSCP is a government contracting requirement, having it opens doors nothing else does. <strong>If you&#x27;re paying out of pocket</strong>, think hard: at $1,749 USD, this is not a casual purchase. The exam is not impossible or otherworldly, the old saying still holds: <em>&quot;enumeration is the key.&quot;</em> But the price-to-learning ratio has cheaper alternatives that will teach you much of the same methodology.</p><p>That&#x27;s it for my OSCP review. Peace~ ✌️</p>
+</section>
+<div class="art-foot"><a class="link-ink" href="/reviews/index.html">← All reviews</a><a class="link-ink" href="#main">↑ Back to top</a></div>
+<nav class="pager" aria-label="More reviews"><a class="prev" href="/reviews/cceh/index.html"><small>← Older review</small><b>So I tried Cyber5W — Certified Evidence Handler (CCEH) exam, How was it?</b></a><a class="next" href="/reviews/cpta/index.html"><small>Newer review →</small><b>Review — CyberWarFare Labs : Certified Purple Team Analyst [CPTA v2], My First Purple Team Certification</b></a></nav>
+<div class="author"><img src="/assets/img/face.jpg" alt="" width="56" height="56"><div><b>Warawut Manosong (Chicken0248)</b><p>DFIR analyst, blue team operator and threat hunter.</p></div></div>
+    </article>
+    <aside><nav class="toc" aria-label="On this page"><p class="toc-label">ON THIS PAGE</p><ol><li><a href="#introduction"><span>01</span>Introduction</a></li><li><a href="#preparation"><span>02</span>Preparation</a></li><li><a href="#exam-experience"><span>03</span>Exam Experience</a></li><li><a href="#tips"><span>04</span>Tips &amp; Key Takeaways</a></li></ol></nav></aside>
+  </div>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <span>Built by Warawut Manosong</span>
+    <a href="mailto:mr.warawut@chicken0248.fyi">mr.warawut@chicken0248.fyi</a>
+  </div>
+</footer>
 </body>
 </html>

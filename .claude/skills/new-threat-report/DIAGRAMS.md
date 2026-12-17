@@ -13,4 +13,4 @@ Practical limits:
 - Defang IPs. Render to an image and look for truncation before publishing (qlmanage crops non-square SVGs, so pad to a square viewBox for the check).
 - Use a zone per trust boundary (browser, backend, toolchain). For Form A, skip the legend on the second diagram; the first already has one.
 
-For Form A, save as `assets/reports/<slug>/workshop-diagram.svg` and `component-diagram.svg` with their `.json` beside them, and embed each SVG with the scrollable `ir-figure` block in the template (the min-width keeps text readable on phones).
+For Form A, save as `assets/reports/<slug>/workshop-diagram.svg` and `component-diagram.svg` with their `.json` beside them, and embed each SVG as `<figure><img src="…" alt="…" loading="lazy"><figcaption><b>…</b>…</figcaption></figure>` (the shared `site.css` scales images to the prose column; link the full-size SVG as well when labels need zooming).

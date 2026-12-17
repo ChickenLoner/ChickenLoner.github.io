@@ -1,283 +1,205 @@
-﻿<!DOCTYPE html>
+<!doctype html>
+<!--
+  TEMPLATE: Threat / incident report
+  Built from /reports/zimbra-scancontrol-campaign/. Add the entry to data/reports.json, then run:
+  node scripts/generate_pages.mjs
+  Form A and Form B section orders live in PLATFORM-REPORT.md and CASE-REPORT.md.
+  How to use:
+    1. Copy this file to /reports/<slug>/index.html
+    2. Replace every {{PLACEHOLDER}}. Delete any block marked OPTIONAL that you do not need.
+    3. Keep section ids, the TOC links and the mobile TOC in the same order.
+  Rules: no inline style="", no extra CSS files. Everything comes from /assets/css/site.css.
+-->
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{{TITLE}} | Chicken0248</title>
-    <meta name="description" content="{{DESCRIPTION}}" />
-    <meta property="og:type" content="article" />
-    <meta property="og:site_name" content="Chicken0248" />
-    <meta property="og:url" content="https://chicken0248.fyi/reports/{{SLUG}}/" />
-    <meta property="og:title" content="{{TITLE}}" />
-    <meta property="og:description" content="{{DESCRIPTION}}" />
-    <meta property="og:image" content="https://chicken0248.fyi/{{COVER_PATH}}" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:site" content="@Chicken_0248" />
-    <meta name="twitter:title" content="{{TITLE}}" />
-    <meta name="twitter:description" content="{{DESCRIPTION}}" />
-    <meta name="twitter:image" content="https://chicken0248.fyi/{{COVER_PATH}}" />
-    <link rel="canonical" href="https://chicken0248.fyi/reports/{{SLUG}}/" />
-    <link rel="icon" href="/chicken0248.png" type="image/png">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
-    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
-    <script src="https://unpkg.com/@babel/standalone@7.29.2/babel.min.js"></script>
-    <script src="https://unpkg.com/lucide@1.14.0/dist/umd/lucide.min.js"></script>
-    <link rel="stylesheet" href="/themes/soc.css">
-    <script src="/themes/soc-theme.js"></script>
-    <script src="/themes/soc-nav.js"></script>
-    <script src="/themes/soc-components.js"></script>
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "BlogPosting",
-      "headline": "{{TITLE}}",
-      "description": "{{DESCRIPTION}}",
-      "image": "https://chicken0248.fyi/{{COVER_PATH}}",
-      "author": { "@type": "Person", "name": "Chicken0248", "url": "https://chicken0248.fyi/" },
-      "publisher": { "@type": "Person", "name": "Chicken0248", "url": "https://chicken0248.fyi/" },
-      "datePublished": "{{DATE_ISO}}",
-      "dateModified": "{{DATE_ISO}}",
-      "mainEntityOfPage": { "@type": "WebPage", "@id": "https://chicken0248.fyi/reports/{{SLUG}}/" },
-      "url": "https://chicken0248.fyi/reports/{{SLUG}}/"
-    }
-    </script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{TITLE}} · Chicken0248</title>
+<meta name="description" content="{{ONE_LINE_SUMMARY}}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500;700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/site.css">
+<script src="/assets/js/site.js" defer></script>
 </head>
 <body>
-    <a href="#main-content" class="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-[100] focus:bg-white focus:px-4 focus:py-2 focus:rounded-lg focus:shadow-lg focus:text-blue-600 focus:font-semibold">Skip to content</a>
-    <noscript>
-        <style>body{font-family:system-ui,sans-serif;display:flex;align-items:center;justify-content:center;min-height:100vh;margin:0}</style>
-        <div style="text-align:center;padding:2rem"><h1>JavaScript required</h1><p>This site requires JavaScript to display content.</p><a href="https://chicken0248.fyi">chicken0248.fyi</a></div>
-    </noscript>
-    <div id="root"></div>
+<a class="skip" href="#main">Skip to content</a>
+<div class="progress" aria-hidden="true"></div>
+<header class="dark hero-band">
+  <div class="glow glow-article" aria-hidden="true"></div>
+  <div class="wrap">
+    <header class="site-header">
+      <a class="brand" href="/">Chicken0248<span>.</span></a>
+      <div class="header-right">
+        <nav class="navlinks" aria-label="Main"><a href="/reports/index.html" aria-current="page">Reports</a><a href="/research/index.html">Research</a><a href="/reviews/index.html">Reviews</a><a href="/#labs">Labs</a><a href="/#certifications">Certifications</a></nav>
+        <a class="btn btn-ink" href="mailto:mr.warawut@chicken0248.fyi">Contact</a>
+        <details class="menu">
+          <summary class="icon-btn" aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg></summary>
+          <nav class="menu-panel" aria-label="Main (mobile)"><a href="/reports/index.html">Reports</a><a href="/research/index.html">Research</a><a href="/reviews/index.html">Reviews</a><a href="/#labs">Labs</a><a href="/#certifications">Certifications</a></nav>
+        </details>
+      </div>
+    </header>
+    <div class="art-hero">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/reports/index.html">Reports</a> / <span aria-current="page">{{SHORT_TITLE}}</span></nav>
+      <div class="kind"><span class="pill pill-ink">{{THREAT RESEARCH|INCIDENT REPORT}}</span><span class="pill pill-dark">{{PLATFORM}}</span><span class="pill pill-tlp">TLP:CLEAR</span></div>
+      <h1>{{TITLE}}</h1>
+      <p class="dek">{{ONE_LINE_SUMMARY}}</p>
+      <div class="art-meta"><span><b>{{MONTH D, YYYY}}</b></span><span>{{N}} min read</span><span>Warawut Manosong (Chicken0248)</span></div>
+      <!-- Report facts on the dark hero. 2 to 4 items. -->
+      <dl class="facts facts-dark">
+        <div><dt>Platform</dt><dd>{{PLATFORM}}</dd></div>
+        <div><dt>Date of report</dt><dd>{{MONTH D, YYYY}}</dd></div>
+        <div><dt>Prepared by</dt><dd>Warawut Manosong (Chicken0248)</dd></div>
+        <div><dt>Classification</dt><dd>TLP:CLEAR</dd></div>
+      </dl>
+    </div>
+  </div>
+</header>
+<main id="main">
+<!-- Cover: 1200x630 image. OPTIONAL: delete the whole cover-band div if there is no cover. -->
+<div class="cover-band"><div class="wrap"><figure class="cover"><img src="{{COVER_PATH}}" alt="{{COVER_ALT}}" width="1200" height="630"></figure></div></div>
+<div class="wrap">
+  <div class="art-body">
+    <article class="prose">
+<!-- Mobile TOC: shown under 1024px. Same items as the sidebar TOC, without numbers. -->
+<details class="toc-mobile"><summary>On this page</summary><ol>
+  <li><a href="#summary">Case Summary</a></li>
+  <li><a href="#initial-access">Initial Access</a></li>
+  <li><a href="#execution">Execution</a></li>
+  <li><a href="#persistence">Persistence</a></li>
+  <li><a href="#timeline">Timeline</a></li>
+  <li><a href="#indicators">Indicators</a></li>
+  <li><a href="#detections">Detections</a></li>
+  <li><a href="#appendix-attack">MITRE ATT&amp;CK</a></li>
+  <li><a href="#scope">Scope</a></li>
+</ol></details>
+<!-- Key takeaways: 3 to 5 short points. Plain sentences, the facts a reader should leave with. -->
+<aside class="takeaways" aria-labelledby="kt"><p class="lbl" id="kt">Key takeaways</p><ul>
+  <li>{{TAKEAWAY_1}}</li>
+  <li>{{TAKEAWAY_2}}</li>
+  <li>{{TAKEAWAY_3}}</li>
+</ul></aside>
 
-    <script type="text/babel">
-        const { useState, useEffect, useRef } = React;
+<!-- Section 01. id must match the TOC. The h2 id is the section id + "-h". -->
+<section id="summary" aria-labelledby="summary-h">
+<h2 id="summary-h"><span class="num">01</span>Case Summary</h2>
+<p>{{WHAT HAPPENED, WHAT IS CONFIRMED, WHAT IS NOT}}</p>
+<!-- Attack chain: one short step per item. The last item is highlighted. -->
+<ol class="chain">
+  <li>{{STEP_1}}</li>
+  <li>{{STEP_2}}</li>
+  <li>{{OUTCOME}}</li>
+</ol>
+<!-- Figure: numbered by hand. Put images next to index.html or under /assets/<type>/<slug>/ -->
+<figure><img src="{{IMAGE_PATH}}" alt="{{IMAGE_ALT}}" loading="lazy"><figcaption><b>Figure 1</b>{{CAPTION}}</figcaption></figure>
+</section>
 
-        const { SocClock, Icon, ThemeToggle, CodeBlock: CB, Img: ImgBase, KeyTakeaways } = window.SocComponents;
+<!-- Section 02. id must match the TOC. The h2 id is the section id + "-h". -->
+<section id="initial-access" aria-labelledby="initial-access-h">
+<h2 id="initial-access-h"><span class="num">02</span>Initial Access</h2>
+<p>{{HOW THEY GOT IN}}</p>
+<!-- Code block: the label is optional, site.js adds the Copy button to pre.has-copy. Escape < > & inside. -->
+<pre class="has-copy"><span class="code-label">{{CODE_LABEL}}</span><code>{{CODE}}</code></pre>
+<p>Technique: <span class="ttp">{{T1190}}</span></p>
+</section>
 
-        // Auto-derived from URL — no placeholder needed
-        const IMG = '/assets/reports/' + window.location.pathname.split('/').filter(p => p && p !== 'index.html').pop();
+<!-- Section 03. id must match the TOC. The h2 id is the section id + "-h". -->
+<section id="execution" aria-labelledby="execution-h">
+<h2 id="execution-h"><span class="num">03</span>Execution</h2>
+<p>{{WHAT RAN, AS WHO}}</p>
+<!-- Callouts: pick one. note = extra context, warn = caveat or limit, key = the point to remember. -->
+<div class="callout callout-note"><b>Note</b><p>{{NOTE_TEXT}}</p></div>
+<div class="callout callout-warn"><b>Caveat</b><p>{{CAVEAT_TEXT}}</p></div>
+<div class="callout callout-key"><b>Key point</b><p>{{KEY_POINT_TEXT}}</p></div>
+</section>
 
-        // ── Inline components (copy verbatim, do not modify) ──
+<!-- Section 04. id must match the TOC. The h2 id is the section id + "-h". -->
+<section id="persistence" aria-labelledby="persistence-h">
+<h2 id="persistence-h"><span class="num">04</span>Persistence</h2>
+<p>{{HOW IT SURVIVES REBOOT}}</p>
+</section>
 
-        const ReportSection = ({ id, title, icon, children }) => (
-            <section id={id} className="ir-section" style={{marginBottom:'32px'}}>
-                <div className="ir-section-title">
-                    <div className="ir-section-icon"><Icon name={icon} className="w-4 h-4" style={{color:'var(--soc-rd)'}} /></div>
-                    {title}
-                </div>
-                <div style={{display:'flex',flexDirection:'column',gap:'14px'}}>{children}</div>
-            </section>
-        );
+<!-- Section 05. id must match the TOC. The h2 id is the section id + "-h". -->
+<section id="timeline" aria-labelledby="timeline-h">
+<h2 id="timeline-h"><span class="num">05</span>Timeline</h2>
+<!-- Timeline: times in UTC, oldest first. -->
+<ol class="timeline">
+  <li><time datetime="{{YYYY-MM-DDTHH:MM:SSZ}}">{{YYYY-MM-DD HH:MM UTC}}</time><p>{{EVENT}}</p></li>
+  <li><time datetime="{{YYYY-MM-DDTHH:MM:SSZ}}">{{YYYY-MM-DD HH:MM UTC}}</time><p>{{EVENT}}</p></li>
+</ol>
+<!-- Long timelines: use a table with .t-time on the time column instead. -->
+<div class="table-wrap"><table>
+<thead><tr><th>Time (UTC)</th><th>Event</th><th>Source</th></tr></thead>
+<tbody><tr><td class="t-time">{{YYYY-MM-DD HH:MM:SS}}</td><td>{{EVENT}}</td><td>{{LOG/ARTIFACT}}</td></tr></tbody>
+</table></div>
+</section>
 
-        const SubSection = ({ title, children }) => (
-            <div style={{display:'flex',flexDirection:'column',gap:'10px'}}>
-                <h3 className="ir-subsection">{title}</h3>
-                {children}
-            </div>
-        );
+<!-- Section 06. id must match the TOC. The h2 id is the section id + "-h". -->
+<section id="indicators" aria-labelledby="indicators-h">
+<h2 id="indicators-h"><span class="num">06</span>Indicators</h2>
+<!-- IOCs: defang network indicators (hxxp, [.]). Hashes use .hash so they wrap on phones. -->
+<div class="table-wrap"><table>
+<caption>Indicators of compromise</caption>
+<thead><tr><th>Type</th><th>Indicator</th><th>Context</th></tr></thead>
+<tbody>
+<tr><td>IPv4</td><td><code class="ioc">{{1.2.3[.]4}}</code></td><td>{{ROLE}}</td></tr>
+<tr><td>SHA-256</td><td><span class="hash">{{SHA256}}</span></td><td>{{FILE NAME}}</td></tr>
+<tr><td>Path</td><td><code class="ioc">{{/path/to/file}}</code></td><td>{{ROLE}}</td></tr>
+</tbody></table></div>
+<p class="ioc-note">{{WHERE THE FULL IOC LIST LIVES, OR "None of these indicators are live."}}</p>
+</section>
 
-        const ReportTable = ({ headers, rows, compact }) => (
-            <div className="ir-table-wrap">
-                <table className="ir-table" style={compact ? {fontSize:'11px'} : {}}>
-                    <thead><tr>{headers.map((h, i) => <th key={i}>{h}</th>)}</tr></thead>
-                    <tbody>{rows.map((row, i) => (
-                        <tr key={i}>{row.map((cell, j) => <td key={j} dangerouslySetInnerHTML={{ __html: cell }}></td>)}</tr>
-                    ))}</tbody>
-                </table>
-            </div>
-        );
+<!-- Section 07. id must match the TOC. The h2 id is the section id + "-h". -->
+<section id="detections" aria-labelledby="detections-h">
+<h2 id="detections-h"><span class="num">07</span>Detections</h2>
+<h3 id="det-{{NAME}}">{{DETECTION NAME}}</h3>
+<p>{{WHAT IT CATCHES AND FALSE POSITIVES}}</p>
+<!-- Code block: the label is optional, site.js adds the Copy button to pre.has-copy. Escape < > & inside. -->
+<pre class="has-copy"><span class="code-label">{{SIGMA / KQL / SPL}}</span><code>{{CODE}}</code></pre>
+</section>
 
-        const CodeBlock = (props) => <CB prefix="ir" {...props} />;
-        const Img = (props) => <ImgBase base={IMG} prefix="ir" {...props} />;
+<!-- Section 08. id must match the TOC. The h2 id is the section id + "-h". -->
+<section id="appendix-attack" aria-labelledby="appendix-attack-h">
+<h2 id="appendix-attack-h"><span class="num">08</span>MITRE ATT&amp;CK</h2>
+<!-- ATT&CK: one row per technique seen. .tactic on the tactic, .ttp on the ID (link to attack.mitre.org). -->
+<div class="table-wrap"><table>
+<thead><tr><th>Tactic</th><th>Technique</th><th>ID</th><th>Evidence</th></tr></thead>
+<tbody>
+<tr><td class="tactic">{{Initial Access}}</td><td>{{Exploit Public-Facing Application}}</td><td><a class="ttp" href="https://attack.mitre.org/techniques/{{T1190}}/">{{T1190}}</a></td><td>{{WHAT SHOWS IT}}</td></tr>
+</tbody></table></div>
+</section>
 
-        const Finding = ({ number, title, children, variant }) => (
-            <div className="ir-finding" style={{display:'flex',flexDirection:'column',gap:'12px'}}>
-                <div className="ir-finding-header">
-                    <span className={`ir-finding-num${variant ? ' ' + variant : ''}`}>{variant === 'vi' ? 'MALWARE ANALYSIS' : `FINDING #${number}`}</span>
-                    <div className="ir-finding-title">{title}</div>
-                </div>
-                <div style={{display:'flex',flexDirection:'column',gap:'10px'}}>{children}</div>
-            </div>
-        );
+<!-- Section 09. id must match the TOC. The h2 id is the section id + "-h". -->
+<section id="scope" aria-labelledby="scope-h">
+<h2 id="scope-h"><span class="num">09</span>Scope</h2>
+<div class="callout callout-scope"><b>Scope</b><p>{{WHAT THIS REPORT COVERS AND WHAT IT DOES NOT}}</p></div>
+</section>
 
-        const B = ({ children }) => <strong>{children}</strong>;
-        const C = ({ children }) => <code className="ir-c">{children}</code>;
-
-        // ── App ──
-
-        const App = () => {
-            // Section order follows the Zeltser CTI report template. Do not drop sections; write "None observed" instead.
-            const tocItems = [
-                { id: 'introduction',        label: 'Introduction',              icon: 'FileText'     },
-                { id: 'platform',            label: 'Inside the Platform',       icon: 'Layers'       },
-                { id: 'infrastructure',      label: 'Infrastructure and Activity',icon: 'Server'       },
-                { id: 'defence',             label: 'Defending Against It',      icon: 'Shield'       },
-                { id: 'conclusion',          label: 'Attribution and Conclusion',icon: 'Fingerprint'  },
-                { id: 'appendix-indicators', label: 'Appendix A: Indicators',    icon: 'AlertTriangle'},
-                { id: 'appendix-attack',     label: 'Appendix B: ATT&CK',        icon: 'Crosshair'    },
-                { id: 'appendix-limitations',label: 'Appendix C: Limitations',   icon: 'AlertOctagon' },
-            ];
-
-            return (
-                <div style={{minHeight:'100vh',background:'var(--soc-bg)'}}>
-
-                    <div className="soc-tb">
-                        <div className="soc-tb-row">
-                            <a href="/" className="soc-live" style={{textDecoration:"none",color:"inherit"}}>UPLINK</a>
-                            <span className="soc-crumb hidden md:flex">
-                                SOC <span style={{color:'var(--soc-ink4)',margin:'0 4px'}}>/</span>
-                                <a href="/" style={{color:'var(--soc-ink3)',textDecoration:'none'}}>OPERATOR.PROFILE</a>
-                                <span style={{color:'var(--soc-ink4)',margin:'0 4px'}}>/</span>
-                                <a href="/reports/" style={{color:'var(--soc-ink3)',textDecoration:'none'}}>REPORTS</a>
-                                <span style={{color:'var(--soc-ink4)',margin:'0 4px'}}>/</span>
-                                <b>{{SLUG_UPPER}}</b>
-                            </span>
-                            <span className="hidden md:flex" style={{marginLeft:'auto',gap:'8px',alignItems:'center'}}>
-                                <span className="sev cyan"><span className="dot"></span>TLP:CLEAR</span>
-                                <span className="sev amber"><span className="dot"></span>HUNT.OPENDIR</span>
-                            </span>
-                            <span className="hidden md:block"><SocClock /></span>
-                            <span style={{flex:1}} className="md:hidden" />
-                            <ThemeToggle />
-                        </div>
-                    </div>
-
-                    <main id="main-content" className="soc-article soc-article-ir animate-fadeIn">
-
-                        {/* Cover. {{COVER_PATH}} = assets/reports/<slug>/cover.png, 1800x600, made with .claude/skills/new-threat-report/cover.py (see SKILL.md Step 3). The page crops it to about 1000x333 from the bottom and overlays the title and badges bottom-left. No IP on the image. */}
-                        <div className="ir-cover">
-                            <img src="/{{COVER_PATH}}" alt="{{TITLE}}" />
-                            <div className="ir-cover-overlay" />
-                            <div className="ir-cover-content">
-                                <h1 className="ir-cover-title">{{TITLE}}</h1>
-                                <div style={{display:'flex',flexWrap:'wrap',gap:'8px'}}>
-                                    <span className="sev cyan"><span className="dot"></span>Open directory</span>
-                                    <span className="sev amber"><span className="dot"></span>{{DATE_RANGE}}</span>
-                                    <span className="sev cyan"><span className="dot"></span>TLP:CLEAR</span>
-                                </div>
-                            </div>
-                        </div>
-
-                        {/* Meta grid. {{COLLECTED}}/{{TOTAL}} = files saved / files listed, e.g. 725/727 */}
-                        <div className="ir-meta-grid" style={{marginBottom:'20px'}}>
-                            <div><div className="ir-meta-lbl">Platform</div><div className="ir-meta-val">{{PLATFORM_NAME}}</div></div>
-                            <div><div className="ir-meta-lbl">Date of Report</div><div className="ir-meta-val">{{REPORT_DATE}}</div></div>
-                            <div><div className="ir-meta-lbl">Prepared By</div><div className="ir-meta-val">Warawut Manosong (Chicken0248)</div></div>
-                            <div><div className="ir-meta-lbl">Classification</div><div className="ir-meta-val" style={{color:'var(--soc-cy)'}}>TLP:CLEAR</div></div>
-                        </div>
-
-                        {/* Key takeaways: 3-5 bullets. */}
-                        <KeyTakeaways items={[
-                            '{{TAKEAWAY_1}}',
-                            '{{TAKEAWAY_2}}',
-                            '{{TAKEAWAY_3}}',
-                        ]} />
-
-                        <div className="ir-toc" style={{marginTop:'20px',marginBottom:'28px'}}>
-                            <div className="ir-toc-title">Table of Contents</div>
-                            <div style={{display:'grid',gridTemplateColumns:'repeat(auto-fill,minmax(200px,1fr))',gap:'2px'}}>
-                                {tocItems.map((item, i) => (
-                                    <a key={item.id} href={`#${item.id}`} className="ir-toc-item">
-                                        <Icon name={item.icon} className="w-3.5 h-3.5" style={{color:'var(--soc-ink4)'}} />
-                                        <span className="ir-toc-num">{i + 1}.</span>
-                                        <span>{item.label}</span>
-                                    </a>
-                                ))}
-                            </div>
-                        </div>
-
-                        {/* ═══════════ RULES (delete this comment before publishing) ═══════════
-                            1. No victim data. Summarise it ("N victim records, N countries"); never name or quote it.
-                            2. No hash or sample uploads to VirusTotal or any public scanner. Say so in Methodology.
-                            3. No exposed credentials, tokens or live-session cookies. Say "present", never the value.
-                            4. Write "staged", not "exploited", unless result files exist. Cite the file.
-                            5. Say "operator", not "APT"/actor name, without confirmed attribution.
-                            6. Every claim cites the evidence path or says it is inferred.
-                            7. Indicators: network only (defanged). No file-hash list. No "live infrastructure" banner.
-                            8. Components: same as IR pages (ReportSection, SubSection, ReportTable, Finding, CodeBlock, Img, B, C).
-                            ════════════════════════════════════════════════════════════════════ */}
-
-                        {/* Narrative body (Hunt.io style): one event per paragraph, report voice, real evidence figures. Reference implementation: reports/luminloader-uncover/index.html */}
-
-                        <ReportSection id="introduction" title="Introduction" icon="FileText">
-                            <p className="ir-p">{{WHAT_THE_DIRECTORY_HELD_AND_WHY_IT_MATTERS}}</p>
-                            <p className="ir-p">{{WHAT_THE_DIRECTORY_DOES_NOT_CONFIRM_VICTIM_KNOWN_GROUP_AND_THE_CONFIDENCE_STATEMENT}}</p>
-                        </ReportSection>
-
-                        <ReportSection id="platform" title="Inside the Platform" icon="Layers">
-                            {/* Order: plain description, workshop diagram (Fig 2), component diagram (Fig 3), main page + figure, other pages, output formats table,
-                                how the delivery technique works, packs table, README shown in full + English translation block, template table, payload families.
-                                Plain words; no archive, module or log file names in prose (they go in the Appendix C table). */}
-                            <p className="ir-p">{{PLATFORM_IS_A_TOOL_BUILT_WITH_X_IT_LETS_THE_OPERATOR_Y}}</p>
-                            {/* Diagrams from the lab diagram editor (see SKILL.md):
-                            <figure className="ir-figure"><div style={{overflowX:'auto'}}>
-                                <img src={IMG + '/workshop-diagram.svg'} alt="..." style={{minWidth:'860px',width:'100%'}} loading="lazy" />
-                            </div><figcaption>Figure 2: ...</figcaption></figure>
-                            (same block for component-diagram.svg as Figure 3) */}
-                            <p className="ir-p"><B>Table 1.</B> {{OUTPUT_FORMATS_TARGETS_AND_WHAT_EACH_PRODUCES}}</p>
-                            <ReportTable compact headers={['Output format', 'Target', 'Delivered as', 'Templates']} rows={[['{{FORMAT}}', '{{TARGET}}', '{{DELIVERED_AS_ESCAPE_LT_ID_GT}}', '<code class="ir-c" style="white-space:nowrap;overflow-wrap:normal">{{TEMPLATE}}</code>']]} />
-                            {/* README or help text: whole file first, then the translation, then one short paragraph of comment.
-                            <CodeBlock language="README_X.txt (dashes changed to hyphens)">{String.raw`...`}</CodeBlock>
-                            <CodeBlock language="English translation">{String.raw`...`}</CodeBlock> */}
-                        </ReportSection>
-
-                        <ReportSection id="infrastructure" title="Infrastructure and Activity" icon="Server">
-                            {/* Start with the C2 payload and its decoded configuration (figure shows every value the text cites), then the ports table, logs, scanners and test machines. No dates timeline. */}
-                            <p className="ir-p">{{C2_PAYLOAD_STORED_HOW_AND_WHAT_IT_DECODES_TO}}</p>
-                            <Img src="fig-NAME.png" alt="{{ALT}}" caption="Figure N: {{CAPTION}}" />
-                            <p className="ir-p"><B>Table N.</B> Ports on the host and what each one does.</p>
-                            <ReportTable compact headers={['Port', 'Role', 'Notes']} rows={[['<code class="ir-c">{{PORT}}</code>', '{{ROLE}}', '{{NOTES_OR_INFERRED}}']]} />
-                            <p className="ir-p">{{STAGED_NOT_EXPLOITED_WHAT_RESULT_FILES_EXIST_OR_DO_NOT}}</p>
-                        </ReportSection>
-
-                        <ReportSection id="defence" title="Defending Against It" icon="Shield">
-                            <p className="ir-p"><B>Table N.</B> Detections, what to look for, and where.</p>
-                            {/* Order: network first, then host. Point to the packs table instead of repeating host and DLL lists; keep each cell to one or two sentences. */}
-                            <ReportTable headers={['Detection', 'What to look for', 'Data source']} rows={[['{{DETECTION}}', '{{CONCRETE_LOGIC}}', '{{LOG_SOURCE}}']]} />
-                        </ReportSection>
-
-                        <ReportSection id="conclusion" title="Attribution and Conclusion" icon="Fingerprint">
-                            <p className="ir-p">{{ONE_OPERATOR_BASIS_AND_CALIBRATED_CONFIDENCE_NO_APT_WITHOUT_CONFIRMATION}}</p>
-                        </ReportSection>
-
-                        <ReportSection id="appendix-indicators" title="Appendix A: Indicators" icon="AlertTriangle">
-                            <div className="ir-ioc-panel">
-                                <div className="ir-ioc-title"><Icon name="Globe" className="w-3.5 h-3.5" style={{color:'var(--soc-rd)'}} />Network (defanged)</div>
-                                <div className="ir-ioc-row"><C>{{IP_OR_DOMAIN_DEFANGED}}</C>, {{PORTS}}</div>
-                            </div>
-                        </ReportSection>
-
-                        <ReportSection id="appendix-attack" title="Appendix B: MITRE ATT&amp;CK" icon="Crosshair">
-                            <ReportTable headers={['Tactic', 'ID', 'Technique', 'Evidence (found on the host)']} rows={[['{{TACTIC}}', '{{T1234.001}}', '{{TECHNIQUE}}', '<code class="ir-c">{{PATH}}</code>']]} />
-                        </ReportSection>
-
-                        <ReportSection id="appendix-limitations" title="Appendix C: Limitations" icon="AlertOctagon">
-                            <ul style={{paddingLeft:'20px',margin:'0'}}>
-                                <li className="ir-li"><B>Scope.</B> Read-only, nothing executed or uploaded to a public scanner. {{SAVED_OF_TOTAL_ROOT_FILES_AND_WHAT_IS_MISSING}}</li>
-                                <li className="ir-li">Secrets in the files are present but not reproduced. {{VICTIM_DATA_FOUND_OR_NOT}}</li>
-                                <li className="ir-li">{{WHAT_WAS_NOT_VERIFIED}}</li>
-                            </ul>
-                            <p className="ir-p"><B>Table N.</B> Source files behind claims in the body.</p>
-                            <ReportTable compact headers={['File', 'What it supports']} rows={[['<code class="ir-c">{{FILE}}</code>', '{{CLAIM_IT_SUPPORTS}}']]} />
-                        </ReportSection>
-
-                        <div className="soc-ft">
-                            <a href="#" style={{color:'var(--soc-ink3)',textDecoration:'none',marginRight:'16px'}}>↑ Back to top</a>
-                            <a href="/reports/" style={{color:'var(--soc-ink3)',textDecoration:'none'}}>← All Reports</a>
-                            <span style={{margin:'0 16px',color:'var(--soc-line2)'}}>|</span>
-                            Structure adapted from the <a href="https://zeltser.com/cyber-threat-intel-report-template" target="_blank" rel="noopener noreferrer" style={{color:'var(--soc-ink3)'}}>CTI report template</a> by Lenny Zeltser (CC BY 4.0) · SOC · REPORTS · CHICKEN0248
-                        </div>
-
-                    </main>
-                </div>
-            );
-        };
-
-        ReactDOM.createRoot(document.getElementById('root')).render(<App />);
-    </script>
+<div class="art-foot"><a class="link-ink" href="/reports/index.html">← All reports</a><a class="link-ink" href="#main">↑ Back to top</a></div>
+<!-- OPTIONAL pager: previous / next item in the same list -->
+<nav class="pager" aria-label="More reports"><a class="prev" href="{{PREV_URL}}"><small>← Older</small><b>{{PREV_TITLE}}</b></a><a class="next" href="{{NEXT_URL}}"><small>Newer →</small><b>{{NEXT_TITLE}}</b></a></nav>
+<div class="author"><img src="/assets/img/face.jpg" alt="" width="56" height="56"><div><b>Warawut Manosong (Chicken0248)</b><p>DFIR analyst, blue team operator and threat hunter.</p></div></div>
+    </article>
+    <!-- Sidebar TOC: shown from 1024px up. site.js highlights the section in view. -->
+    <aside><nav class="toc" aria-label="On this page"><p class="toc-label">ON THIS PAGE</p><ol>
+  <li><a href="#summary"><span>01</span>Case Summary</a></li>
+  <li><a href="#initial-access"><span>02</span>Initial Access</a></li>
+  <li><a href="#execution"><span>03</span>Execution</a></li>
+  <li><a href="#persistence"><span>04</span>Persistence</a></li>
+  <li><a href="#timeline"><span>05</span>Timeline</a></li>
+  <li><a href="#indicators"><span>06</span>Indicators</a></li>
+  <li><a href="#detections"><span>07</span>Detections</a></li>
+  <li><a href="#appendix-attack"><span>08</span>MITRE ATT&amp;CK</a></li>
+  <li><a href="#scope"><span>09</span>Scope</a></li>
+    </ol></nav></aside>
+  </div>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <span>Built by Warawut Manosong</span>
+    <a href="mailto:mr.warawut@chicken0248.fyi">mr.warawut@chicken0248.fyi</a>
+  </div>
+</footer>
 </body>
 </html>

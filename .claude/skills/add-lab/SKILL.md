@@ -25,7 +25,7 @@ Ask for any missing fields not provided in the user's message:
 | `player_difficulty` | Optional perceived difficulty from players — omit if unknown at launch |
 
 ### Valid platforms (core)
-- `"Blue Team Labs Online"` — grouped as BTLO in Labs page
+- `"Blue Team Labs Online"` — grouped as BTLO in the home Labs tab
 - `"HackTheBox"` — grouped as HTB
 - `"CyberDefenders"` — grouped as CD
 - Any other string → grouped as CTF/Other
@@ -40,13 +40,11 @@ on every entry from it.
 Challenges authored for a CTF often go public before the writeup exists. When there is no URL yet,
 **omit `link` entirely** — do not invent a placeholder or point at the event homepage.
 
-Two consequences, both mandatory:
+Two consequences:
 
-- The Labs card renders `<a href={undefined}>`. It still looks clickable but navigates nowhere. This
-  is accepted; the alternative is a broken link.
-- **Never set `"latest": true` on a linkless lab.** The home page ticker builds its "Play ↗" button
-  from `lab.link` (`index.html`, the `type:'LAB'` ticker entry), so a linkless latest lab renders a
-  dead button in the hero. Leave `latest` on the previous lab until the URL exists.
+- The home lab card renders with an empty `href`, so it cannot usefully navigate until a link exists.
+- Leave `"latest": true` on the previous lab until the URL exists. The generator also uses `latest`
+  to show the **New** label on a lab that has no rating yet.
 
 Add `link` in a later edit once the writeup is published, and only then consider moving `latest`.
 
@@ -130,12 +128,12 @@ render-time merge and would override the frozen value. See "Lab Ratings" in `arc
    `link`**. A linkless lab does not take `latest`, so leave the old one alone.
 4. Write the updated file. Preserve all existing entries exactly.
 5. Validate: `node -e "require('./data/labs.json')"` — a trailing-comma slip silently blanks the whole
-   Labs page at runtime.
-6. **Capability Matrix evidence:** the Home page counts labs per skill track by matching the lab's
-   `tags`, `skills` and `tools_used` (case-insensitive, exact) against `data/skills.json` → `evidence.labs`
-   (`evidence.projects` for type `project`, tags only). If the new lab introduces a tag that no track lists
-   (e.g. a new technique), add it to the right track's list so the lab is counted. Include
-   `data/skills.json` in the commit when changed.
+   generator at build time.
+6. **Home presentation (optional):** the home Labs tab is rebuilt from `data/labs.json`. It lists
+   CyberDefenders, HackTheBox and Blue Team Labs Online labs; CTF-event labs feed the CTF count. If
+   this lab needs a custom topic line, add its title to `data/display.json` → `home.labs.topics`; to
+   control its position add it to `home.labs.order`; to force the **New** marker add it to
+   `home.labs.new`. Otherwise the generator falls back to the first three tags and the data order.
 
 ## Step 4 — Register in metadata script (CyberDefenders only)
 
@@ -157,20 +155,31 @@ Add a new entry to `labs_to_update` dict inside `update_lab_metadata()`:
 
 Insert it before the closing `}` of the dict. Preserve all existing entries exactly.
 
-## Step 5 — Commit
+## Step 5 — Regenerate the data-driven pages
+
+Run the generator so the home stats, platform counts and lab cards pick up the new entry:
 
 ```bash
-git add data/labs.json scripts/update_lab_data.py
+node scripts/generate_pages.mjs
+```
+
+Stage the generated pages with the data change. Do not edit `index.html` by hand.
+
+## Step 6 — Commit
+
+```bash
+git add data/labs.json scripts/update_lab_data.py data/display.json index.html
 git commit -m "add lab: <title> (<platform>)"
 git push origin main
 ```
 
-If platform is not CyberDefenders, only stage `data/labs.json`.
+If platform is not CyberDefenders, only stage `data/labs.json`, any `data/display.json` change, and
+the generated `index.html`.
 
-## Step 6 — Confirm
+## Step 7 — Confirm
 
 Tell the user:
-- Which platform group it appears under on the Labs page
+- Which platform group it appears under in the home Labs tab (or the CTF count)
 - Whether the cover image needs to be added to `assets/labs/`
 - If `link` was omitted: that the card is not clickable until the URL is filled in, and that `latest`
   was deliberately left on the previous lab

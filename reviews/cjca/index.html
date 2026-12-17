@@ -1,32 +1,24 @@
-﻿<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>HTB CJCA Review: Your First Definitive Guide on HackTheBox CJCA | Chicken0248</title>
-    <meta name="description" content="A detailed review and guide on the HackTheBox Certified Junior Cybersecurity Associate (CJCA) certification: covering the Junior Cybersecurity Analyst path, cube strategy, exam preparation, and exam experience." />
-    <meta property="og:type" content="article" />
-    <meta property="og:site_name" content="Chicken0248" />
-    <meta property="og:url" content="https://chicken0248.fyi/reviews/cjca/" />
-    <meta property="og:title" content="Your First Definitive Guide and Review on HackTheBox CJCA Certification Exam" />
-    <meta property="og:description" content="A detailed review and guide on the HackTheBox Certified Junior Cybersecurity Associate (CJCA) certification: covering the Junior Cybersecurity Analyst path, cube strategy, exam preparation, and exam experience." />
-    <meta property="og:image" content="https://chicken0248.fyi/reviews/cjca/cover.jpg" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:site" content="@Chicken_0248" />
-    <meta name="twitter:title" content="Your First Definitive Guide and Review on HackTheBox CJCA Certification Exam" />
-    <meta name="twitter:description" content="A detailed review and guide on the HackTheBox Certified Junior Cybersecurity Associate (CJCA) certification: covering the Junior Cybersecurity Analyst path, cube strategy, exam preparation, and exam experience." />
-    <meta name="twitter:image" content="https://chicken0248.fyi/reviews/cjca/cover.jpg" />
-    <link rel="canonical" href="https://chicken0248.fyi/reviews/cjca/" />
-    <link rel="icon" href="/chicken0248.png" type="image/png">
-    <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
-    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
-    <script src="https://unpkg.com/@babel/standalone@7.29.2/babel.min.js"></script>
-    <script src="https://unpkg.com/lucide@1.14.0/dist/umd/lucide.min.js"></script>
-    <link rel="stylesheet" href="/themes/soc.css">
-    <script src="/themes/soc-theme.js"></script>
-    <script src="/themes/soc-nav.js"></script>
-    <script src="/themes/soc-components.js"></script>
-    <script type="application/ld+json">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your First Definitive Guide and Review on HackTheBox CJCA Certification Exam · Chicken0248</title>
+<meta name="description" content="A detailed review and guide on the HackTheBox Certified Junior Cybersecurity Associate certification, good way to start for aspiring SOC analysts / Pentester.">
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="Chicken0248" />
+<meta property="og:url" content="https://chicken0248.fyi/reviews/cjca/" />
+<meta property="og:title" content="Your First Definitive Guide and Review on HackTheBox CJCA Certification Exam" />
+<meta property="og:description" content="A detailed review and guide on the HackTheBox Certified Junior Cybersecurity Associate (CJCA) certification: covering the Junior Cybersecurity Analyst path, cube strategy, exam preparation, and exam experience." />
+<meta property="og:image" content="https://chicken0248.fyi/reviews/cjca/cover.jpg" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:site" content="@Chicken_0248" />
+<meta name="twitter:title" content="Your First Definitive Guide and Review on HackTheBox CJCA Certification Exam" />
+<meta name="twitter:description" content="A detailed review and guide on the HackTheBox Certified Junior Cybersecurity Associate (CJCA) certification: covering the Junior Cybersecurity Analyst path, cube strategy, exam preparation, and exam experience." />
+<meta name="twitter:image" content="https://chicken0248.fyi/reviews/cjca/cover.jpg" />
+<link rel="canonical" href="https://chicken0248.fyi/reviews/cjca/" />
+<link rel="icon" href="/chicken0248.png" type="image/png">
+<script type="application/ld+json">
     {
       "@context": "https://schema.org",
       "@type": "BlogPosting",
@@ -52,419 +44,88 @@
       "dateModified": "2025-08-01"
     }
     </script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500;700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/site.css">
+<script src="/assets/js/site.js" defer></script>
 </head>
 <body>
-        <a href="#main-content"
-       class="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-[100] focus:bg-white focus:px-4 focus:py-2 focus:rounded-lg focus:shadow-lg focus:text-blue-600 focus:font-semibold">
-      Skip to content
-    </a>    <noscript>
-      <style>body{font-family:system-ui,sans-serif;display:flex;align-items:center;justify-content:center;min-height:100vh;margin:0}</style>
-      <div style="text-align:center;padding:2rem">
-        <h1>JavaScript required</h1>
-        <p>This site requires JavaScript to display content. Please enable it in your browser settings.</p>
-        <a href="https://chicken0248.fyi">chicken0248.fyi</a>
+<a class="skip" href="#main">Skip to content</a>
+<div class="progress" aria-hidden="true"></div>
+<header class="dark hero-band">
+  <div class="glow glow-article" aria-hidden="true"></div>
+  <div class="wrap">
+    <header class="site-header">
+      <a class="brand" href="/">Chicken0248<span>.</span></a>
+      <div class="header-right">
+        <nav class="navlinks" aria-label="Main"><a href="/reports/index.html">Reports</a><a href="/research/index.html">Research</a><a href="/reviews/index.html" aria-current="page">Reviews</a><a href="/#labs">Labs</a><a href="/#certifications">Certifications</a></nav>
+        <a class="btn btn-ink" href="mailto:mr.warawut@chicken0248.fyi">Contact</a>
+        <details class="menu">
+          <summary class="icon-btn" aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg></summary>
+          <nav class="menu-panel" aria-label="Main (mobile)"><a href="/reports/index.html">Reports</a><a href="/research/index.html">Research</a><a href="/reviews/index.html" aria-current="page">Reviews</a><a href="/#labs">Labs</a><a href="/#certifications">Certifications</a></nav>
+        </details>
       </div>
-    </noscript><div id="root"></div>
-
-    <script type="text/babel">
-        const { useState, useEffect, useRef } = React;
-
-        const { SocClock, Icon, Section, Fig, resetFigCount, TipList, B, A, Code , ThemeToggle, KeyTakeaways } = window.SocComponents;
-
-        const Callout = ({ children }) => (
-            <blockquote className="bg-amber-50 border-l-4 border-amber-400 rounded-r-xl px-5 py-4 my-4 text-gray-700 italic text-sm leading-relaxed">
-                {children}
-            </blockquote>
-        );
-
-        const renderStars = (rating) => {
-            const full = Math.floor(rating);
-            const half = rating - full >= 0.5;
-            return '★'.repeat(full) + (half ? '½' : '') + '☆'.repeat(5 - full - (half ? 1 : 0));
-        };
-
-        const App = () => {
-            const [meta, setMeta] = useState(null);
-
-            useEffect(() => {
-                fetch('/data/reviews.json')
-                    .then(r => r.json())
-                    .then(data => {
-                        const entry = data.find(r => r.url.includes('/' + window.location.pathname.split('/').filter(p => p && p !== 'index.html').pop() + '/'));
-                        if (entry) setMeta(entry);
-                    })
-                    .catch(() => {});
-            }, []);
-
-            resetFigCount();
-
-            const tocItems = [
-                { id: 'introduction',          label: 'Introduction',                              icon: 'BookOpen'      },
-                { id: 'prerequisite-strategy', label: 'Exam Prerequisite & Path Unlocking Strategy', icon: 'ListChecks'  },
-                { id: 'exam-preparation',      label: 'Exam Preparation',                          icon: 'GraduationCap' },
-                { id: 'exam-experience',       label: 'Exam Experience',                           icon: 'ClipboardList' },
-                { id: 'exam-tips',             label: 'Exam Tips & Key Takeaways',                 icon: 'Lightbulb'     },
-            ];
-
-            return (
-                <div style={{background:'var(--soc-bg)',minHeight:'100vh'}}>
-
-                                        {/* SOC Topbar */}
-                    <nav className="soc-tb" aria-label="Site navigation">
-                        <div className="soc-tb-row">
-                            <a href="/" className="soc-live" style={{textDecoration:"none",color:"inherit"}}>UPLINK</a>
-                            <div className="soc-crumb hidden md:flex">
-                                <a href="/" style={{color:'var(--soc-ink3)',textDecoration:'none'}}>SOC</a>
-                                <span>/</span>
-                                <a href="/" style={{color:'var(--soc-ink3)',textDecoration:'none'}}>OPERATOR.PROFILE</a>
-                                <span>/</span>
-                                <a href="/reviews/index.html" style={{color:'var(--soc-ink3)',textDecoration:'none'}}>REVIEWS</a>
-                                <span>/</span>
-                                <b>HTB CJCA</b>
-                            </div>
-                            <div style={{flex:1}} />
-                            <span className="sev cyan hidden md:inline-flex"><span className="dot"></span>TLP:CLEAR</span>
-                            <span className="sev amber hidden md:inline-flex"><span className="dot"></span>CERT.REVIEW</span>
-                            <span className="hidden md:block"><SocClock /></span><ThemeToggle />
-                        </div>
-                    </nav>
-
-                    <main id="main-content" className="soc-article animate-fadeIn">
-
-                                                {/* Cover */}
-                        <div className="res-cover">
-                            <img src="cover.jpg" alt="Your First Definitive Guide and Review on HackTheBox CJCA Certification Exam" />
-                            <div className="res-cover-overlay" />
-                            <div className="res-cover-content">
-                                <h1 className="res-cover-title">Your First Definitive Guide and Review on HackTheBox CJCA Certification Exam</h1>
-                                <div className="res-cover-badges">
-                                    <span className="sev cyan"><span className="dot"></span>August 2025</span>
-                                    <span className="sev amber"><span className="dot"></span>HackTheBox</span>
-                                    <span className="sev green"><span className="dot"></span>Passed</span>
-                                </div>
-                            </div>
-                        </div>
-
-                                                {/* Metadata */}
-                        <div className="res-meta-grid">
-                            <div><div className="res-meta-lbl">Certification</div><div className="res-meta-val">CJCA</div></div>
-                            <div><div className="res-meta-lbl">Provider</div><div className="res-meta-val">HackTheBox</div></div>
-                            <div><div className="res-meta-lbl">Difficulty</div><div className="res-meta-val" style={{color:'var(--soc-am)'}}>{meta?.difficulty ?? '—'}</div></div>
-                            <div><div className="res-meta-lbl">Rating</div>
-                                <div className="res-meta-val">
-                                    {meta?.rating ? (
-                                        <span style={{display:'flex',alignItems:'center',gap:'4px'}}>
-                                            <span style={{color:'var(--soc-am)'}}>{renderStars(meta.rating)}</span>
-                                            <span style={{color:'var(--soc-ink3)',fontSize:'11px'}}>{meta.rating.toFixed(1)}/5.0</span>
-                                        </span>
-                                    ) : <span style={{color:'var(--soc-ink4)'}}>—</span>}
-                                </div>
-                            </div>
-                        </div>
-
-                        {/* Key takeaways (TL;DR fallback from listing JSON; pass items={[...]} for real takeaways) */}
-                        <KeyTakeaways items={[
-                            'The CJCA needs the 20-module Junior Cybersecurity Analyst path, with no new content. The cheapest route I found without student pricing is about $175 including the exam voucher.',
-                            'I am not convinced it is the best standalone buy and would aim for CPTS, CBBH or CDSA instead. Five of its modules also count toward the CDSA path.',
-                            'The exam mixes a pentest with SIEM alert triage in Elastic, plus a report. I captured all pentest flags in about 13 hours, then spent roughly a day on triage and a day on the report.',
-                            'The SIEM half is the hard part, even after passing CDSA. Pentesters should practice Elastic with varied log sources, since the path alone may not be enough.',
-                            'SysReptor has a CJCA template, so I pre-filled the project before starting. Explain why each alert is a true or false positive, and keep the SIEM URL for each alert.',
-                        ]} />
-
-                                                {/* Table of Contents */}
-                        <div className="res-toc">
-                            <div className="res-toc-title">// TABLE OF CONTENTS</div>
-                            <div className="res-toc-grid">
-                                {tocItems.map((item, i) => (
-                                    <a key={item.id} href={`#${item.id}`} className="res-toc-item">
-                                        <span className="res-toc-num">{String(i+1).padStart(2,'0')}.</span>
-                                        <Icon name={item.icon} className="w-3.5 h-3.5" style={{color:'var(--soc-ink4)',flexShrink:0}} />
-                                        <span>{item.label}</span>
-                                    </a>
-                                ))}
-                            </div>
-                        </div>
-
-                        {/* ═══════════ INTRODUCTION ═══════════ */}
-                        <Section id="introduction" title="Introduction" icon="BookOpen">
-                            <p className="text-gray-700 leading-relaxed">
-                                Hello everyone! Chicken0248 here again, and this time, I've successfully passed a newly released certification: the{' '}
-                                <A href="https://academy.hackthebox.com/preview/certifications/htb-certified-junior-cybersecurity-associate">HTB Certified Junior Cybersecurity Associate (HTB CJCA)</A>,
-                                {' '}released on 23rd July 2025. It's now the entry-level certification for people interested in both Pentesting and SOC. Yes, that means you'll need to conduct penetration testing <em>and</em> triage alerts with a SIEM. So without further ado, let's talk about this certification, the job-role path you need to complete before taking the exam, exam preparation, and my experience!
-                            </p>
-
-                            <Fig src="image-1.png" alt="HackTheBox certification ladder — current state" />
-
-                            <p className="text-gray-700 leading-relaxed">
-                                The current state of HackTheBox certifications: I'm still waiting for a Specialized Role certification on the blue team side!
-                            </p>
-                        </Section>
-
-                        {/* ═══════════ EXAM PREREQUISITE & PATH UNLOCKING STRATEGY ═══════════ */}
-                        <Section id="prerequisite-strategy" title="Exam Prerequisite &amp; Path Unlocking Strategy" icon="ListChecks">
-
-                            <Fig src="image-2.png" alt="Junior Cybersecurity Analyst job-role path overview" />
-
-                            <p className="text-gray-700 leading-relaxed">
-                                For those already familiar with HackTheBox Academy and its certifications, you'll know that every certificate has a "job-role" path associated with it: you must complete all modules in the path before you can use your exam voucher. HTB CJCA follows that same pattern, aligning with the{' '}
-                                <A href="https://academy.hackthebox.com/path/preview/junior-cybersecurity-analyst">Junior Cybersecurity Analyst job-role path</A>.
-                                {' '}No new modules were released specifically for this path or certification: it's made up of 20 already-existing modules, which we'll cover in this section.
-                            </p>
-
-                            <Fig src="image-3.png" alt="CJCA exam knowledge domains" />
-
-                            <p className="text-gray-700 leading-relaxed">
-                                Now let's talk about the knowledge domains that are claimed to be evaluated. Looking at these might make some of you nervous, but don't worry. This is a "Junior" / "Associate" certification, which means they expect you to know <em>some</em> of these topics, not master them in depth. I can confirm that all of these areas were thoughtfully represented on the exam after passing it.
-                            </p>
-
-                            <Fig src="image-4.png" alt="Junior Cybersecurity Analyst path — 20 modules breakdown" />
-
-                            <p className="text-gray-700 leading-relaxed">
-                                The job-role path consists of 20 modules, as shown in the image above (made by HackTheBox themselves), requiring a total of 810 Cubes to unlock, less when you factor in the completion rewards:
-                            </p>
-                            <ul className="list-disc list-outside ml-5 space-y-1 text-gray-700">
-                                <li>11 Tier 0 modules (110 Cubes)</li>
-                                <li>4 Tier I modules (200 Cubes)</li>
-                                <li>5 Tier II modules (500 Cubes)</li>
-                            </ul>
-                            <p className="text-gray-700 leading-relaxed">
-                                The path combines a bit of Offensive (Red) and Defensive (Blue) content, along with 9 fundamental modules. Don't underestimate those fundamentals: some of them offer a genuinely different perspective on things you may already know. That said, I did use the word "some," because there are other modules that can be tedious, so I hope you have enough patience to clear them all. 😄
-                            </p>
-                            <p className="text-gray-700 leading-relaxed">
-                                I've calculated the <em>actual</em> cube cost to unlock the full path: <B>560 Cubes</B> net, after deducting the completion rewards.
-                            </p>
-
-                            <Fig src="image-5.png" alt="Cube reward breakdown per tier" />
-
-                            <p className="text-gray-700 leading-relaxed">
-                                That's right: Tier 0 modules give you all your Cubes back, Tier I modules give back 10 Cubes, and Tier II modules give back 20 Cubes, bringing the net total cube cost to 560.
-                            </p>
-
-                            <Fig src="image-6.png" alt="Student subscription pricing details" />
-                            <Fig src="image-7.png" alt="Student monthly subscription — best value option" />
-
-                            <p className="text-gray-700 leading-relaxed">
-                                If you have an educational email, you don't need to worry about any of this: just subscribe to the "Student" monthly tier for $8 and you can access all these modules. Add $125 (VAT included) for the exam voucher, and your total cost is just $132. But for those without a student email, here's what I recommend.
-                            </p>
-
-                            <Fig src="image-8.png" alt="HTB Silver Annual subscription — includes CJCA voucher" />
-
-                            <p className="text-gray-700 leading-relaxed">
-                                If you're going to invest in this certification, invest wisely. In my honest opinion, the CJCA isn't the most cost-efficient standalone purchase: I'd recommend aiming for intermediate-level certifications like CPTS, CBBH, or CDSA instead. HackTheBox seems to understand this too, which is why the CJCA exam voucher is included in the Silver Annual subscription. It's essentially the same deal as before, but with the CJCA voucher bundled in. So if your employer is covering the cost, go for it. If you're spending your own money, the annual subscription is a far smarter investment for the value you get.
-                            </p>
-
-                            <Fig src="image-9.png" alt="Cube spending strategy overview" />
-
-                            <p className="text-gray-700 leading-relaxed">
-                                Now let's talk cube spending for those who want to see exactly how it plays out. Assuming you're starting with a fresh account (30 Cubes by default) and have at least 10 Cubes to spare, here's the strategy:
-                            </p>
-                            <ul className="list-disc list-outside ml-5 space-y-1 text-gray-700">
-                                <li>Complete the Tier 0 modules one at a time. Since each costs 10 Cubes and gives 10 back on completion, you only ever need 10 Cubes available at once. After finishing all Tier 0 modules, you'll need 550 more Cubes to unlock everything else.</li>
-                                <li>Charge $38 to get 500 Cubes and unlock all Tier II modules. Clear them, and you'll unlock 2 Tier I modules, with 2 remaining Tier I modules still locked.</li>
-                            </ul>
-
-                            <Fig src="image-10.png" alt="Gold subscription — 500 cube purchase" />
-
-                            <ul className="list-disc list-outside ml-5 space-y-1 text-gray-700">
-                                <li>At this point, you can either wait for your next monthly Cube allocation from your subscription, or purchase an additional 100 Cubes ($12 including VAT).</li>
-                            </ul>
-
-                            <Fig src="image-11.png" alt="100 Cubes additional purchase — $12 including VAT" />
-
-                            <p className="text-gray-700 leading-relaxed">
-                                Total cost including the exam voucher (assuming no Silver Annual subscription and no student pricing) would be: $125 (exam voucher) + $38 (one month of Gold to unlock content) + $12 (100 Cubes) = <B>$175 USD</B>. Surprisingly affordable for a well-known cybersecurity platform. The decision is yours.
-                            </p>
-                            <p className="text-gray-700 leading-relaxed">
-                                One more thing worth mentioning: once you've completed this path, you'll have already finished 2 modules of the CPTS job-role path (out of 28) and 5 modules of the CDSA job-role path (out of 15). So if blue teaming is your goal, just 10 more modules stand between you and the CDSA exam.
-                            </p>
-                            <p className="text-gray-700 leading-relaxed">
-                                Key takeaways from this section:
-                            </p>
-                            <ul className="list-disc list-outside ml-5 space-y-1 text-gray-700">
-                                <li>You need to complete the <A href="https://academy.hackthebox.com/path/preview/junior-cybersecurity-analyst">Junior Cybersecurity Analyst job-role path</A> before taking the CJCA exam.</li>
-                                <li>The path consists of 20 modules covering Tier 0, Tier I, and Tier II levels.</li>
-                                <li>The most budget-friendly way to unlock the full path and purchase the exam voucher is <B>$175 USD</B> (including VAT).</li>
-                                <li>The Silver Annual subscription includes the CJCA exam voucher and unlocks all modules: no extra Cube purchases needed.</li>
-                                <li>5 out of the 20 modules in this path overlap with the CDSA job-role path, giving you a head start if you plan to continue down the blue team route.</li>
-                            </ul>
-                        </Section>
-
-                        {/* ═══════════ EXAM PREPARATION ═══════════ */}
-                        <Section id="exam-preparation" title="Exam Preparation" icon="GraduationCap">
-                            <p className="text-gray-700 leading-relaxed">
-                                As mentioned earlier, some modules in the path are just tedious, so here are the ones I recommend spending focused time on. These will equip you with enough knowledge to pass the exam:
-                            </p>
-                            <ul className="list-disc list-outside ml-5 space-y-1 text-gray-700">
-                                <li><B>Pentest in a Nutshell</B>: strongly recommended; spend time here and take detailed notes</li>
-                                <li><B>Footprinting</B>: great module that teaches you to enumerate and find vulnerabilities across various network protocols</li>
-                                <li><B>Windows Event Logs &amp; Finding Evil</B>: your introduction to the world of Windows Event Logs</li>
-                                <li><B>Security Monitoring &amp; SIEM Fundamentals</B>: learn about SIEM and build dashboards in Elastic</li>
-                                <li><B>Introduction to Threat Hunting &amp; Hunting With Elastic</B>: simulated threat hunting with Elastic SIEM</li>
-                            </ul>
-                            <p className="text-gray-700 leading-relaxed">
-                                For those with a penetration testing or red teaming background: the path doesn't fully prepare you for the SIEM portion of the exam. You'll likely get stuck at some point. Even having already passed CDSA, I'll admit the SIEM section in this exam is tough: probably more advanced than what's expected of a typical SOC L1 analyst in some countries. But if you're motivated, you can pick up the key concepts during the exam itself and apply them on the fly. If you already have the voucher: take the shot. It's completely okay to fail on the first try. You'll walk away knowing exactly what to improve, and that knowledge will carry you through on your second attempt.
-                            </p>
-                            <p className="text-gray-700 leading-relaxed">
-                                People will ask: "Are there any extra resources that'll help prepare for the exam?", and the answer is yes, specifically for the SIEM side. The offensive modules are more than enough to build the right mindset for the pentest section. But for the SIEM part? Even completing all the CDSA job-role path modules may not be sufficient.
-                            </p>
-                            <p className="text-gray-700 leading-relaxed">
-                                My advice: get comfortable with Elastic SIEM. The modules will teach you to build dashboards, but practicing with varied scenarios across different log sources will deepen your understanding significantly. To that end, here's a GitHub repository I created that collects SIEM practice labs for both Splunk and Elastic:
-                            </p>
-                            <ul className="list-disc list-outside ml-5 space-y-1 text-gray-700">
-                                <li><A href="https://github.com/ChickenLoner/Awesome-Splunk-and-Elastic-SIEM-Practice-Labs">Awesome Splunk and Elastic SIEM Practice Labs</A></li>
-                            </ul>
-                            <p className="text-gray-700 leading-relaxed">
-                                That's all I can share on preparation due to the ToS, and remember, this is still a "Junior" certification.
-                            </p>
-                        </Section>
-
-                        {/* ═══════════ EXAM EXPERIENCE ═══════════ */}
-                        <Section id="exam-experience" title="Exam Experience" icon="ClipboardList">
-                            <p className="text-gray-700 leading-relaxed">
-                                I was eager to be the first Thai to take and pass this exam, but a tight schedule and overwhelming workload pushed the earliest possible date to August 1st, 2025. Unfortunately, someone I know (who had already passed HTB CBBH and HTB CPTS) bought the voucher and took the exam before me. So I gave up on that particular goal.
-                            </p>
-                            <p className="text-gray-700 leading-relaxed">
-                                Then I realized something: HackTheBox grades and announces certification results in batches. So if he and I took the exam in the same batch window, we'd technically both be the first Thais to pass it simultaneously.
-                            </p>
-                            <p className="text-gray-700 leading-relaxed">
-                                The exam was released on July 23rd, 2025, and it typically takes around 20 business days to be graded (though usually much sooner). Even starting on August 1st, there was still plenty of time before the first batch would be graded and announced.
-                            </p>
-
-                            <Fig src="image-12.png" alt="CJCA exam start — August 2025" />
-
-                            <p className="text-gray-700 leading-relaxed">
-                                Since August 1st was a Friday and I was managing two projects simultaneously, I was completely exhausted by the end of the day. I ended up hitting "Enter Exam" around 2 AM on August 2nd, 2025 (local time). Later than planned, but the show must go on.
-                            </p>
-
-                            <Fig src="image-13.png" alt="CJCA exam terms and conditions screen" />
-
-                            <p className="text-gray-700 leading-relaxed">
-                                The exam opens with its terms and conditions, which you must accept to begin. Once you do, the clock starts. All the relevant information is laid out immediately: engagement details, requirements, objectives, scope, and a report template, so you won't need to source a template separately.
-                            </p>
-
-                            <Fig src="image-14.png" alt="SysReptor — CJCA exam report project" />
-
-                            <p className="text-gray-700 leading-relaxed">
-                                I had a different plan for reporting, though. I knew <A href="https://labs.sysre.pt/projects/new/">SysReptor</A> already had a template for the CJCA exam, so I created the project beforehand and pre-filled basic info (like my name) before the exam even started. Using SysReptor means zero formatting headaches when you're putting the final touches on your report. I really liked it. Highly recommended.
-                            </p>
-                            <p className="text-gray-700 leading-relaxed">
-                                The exam also provides an OpenVPN configuration file to connect from your own machine, or you can use HTB's "AttackBox" directly in the browser. That means you could technically connect to the exam environment from anywhere, even your workplace. (Assuming, of course, you don't tell anyone about it: that would violate the ToS.)
-                            </p>
-
-                            <Fig src="image-15.png" alt="CJCA exam environment — connected via OpenVPN" />
-
-                            <p className="text-gray-700 leading-relaxed">
-                                I went with OpenVPN since I already have all the tools I need on my Kali VM. I started with the penetration testing portion, which took me around 13 hours (including sleep) to capture all the flags, leaving me with 4 days and 11 hours to triage SIEM alerts and complete the exam report.
-                            </p>
-                            <p className="text-gray-700 leading-relaxed">
-                                You might be wondering: is the exam that easy? Well, yes: this is a Junior certification, so it's not as intense as CBBH or CPTS, and I'd expect it's even lighter than the Pro Labs. Proper enumeration is all you need. The phrase keeps repeating itself for a reason: <em>"Enumeration is the key."</em>
-                            </p>
-                            <p className="text-gray-700 leading-relaxed">
-                                Rather than jumping straight into SIEM triage, I spent time organizing my notes first, because those notes would directly feed my exam report. While conducting any engagement, take proper notes that will serve your <em>future</em> self, not just your current self.
-                            </p>
-                            <p className="text-gray-700 leading-relaxed">
-                                After getting my notes in order, I started triaging the SIEM alerts, and I was genuinely surprised. Some of the log sources that appeared weren't ones I'd investigated in a SIEM before. That said, they weren't too different from what I was familiar with, so I knew how to approach them. Still, it took me a full day to triage everything. It wasn't impossibly hard, but Elastic isn't my preferred SIEM: I'd always pick Splunk if I had the choice.
-                            </p>
-                            <p className="text-gray-700 leading-relaxed">
-                                The sheer volume of events aggregated in the SIEM was also significant. Unlike SAL1, which brands itself as a Junior/SOC L1-level exam and keeps data volumes manageable, this one doesn't hold back. You'll need to stay organized and know exactly what you're looking for, just as you would in a real threat hunting scenario.
-                            </p>
-                            <p className="text-gray-700 leading-relaxed">
-                                I finished triaging everything around midnight, then called it a night to let my body decompress. I wanted a fresh mind the next morning for the report.
-                            </p>
-
-                            <Fig src="image-16.png" alt="Report writing — organized notes in progress" />
-                            <Fig src="image-17.png" alt="Report writing — polishing the final document" />
-
-                            <p className="text-gray-700 leading-relaxed">
-                                I spent all of Sunday writing and polishing the report, then submitted it: I had work on Monday and needed to be done. My organized notes made the whole process faster than expected. After that, it was just a matter of waiting for the first batch announcement.
-                            </p>
-
-                            <Fig src="image-18.png" alt="Email from HackTheBox — CJCA result notification" />
-
-                            <p className="text-gray-700 leading-relaxed">
-                                Morning of August 21st. While getting ready for the TB-CERT Annual Security Conference 2025, I checked my inbox and found an email from HackTheBox. I'm now officially a Certified Junior Cybersecurity Associate (CJCA). The news gave me an instant boost and set the perfect tone for the day. I headed straight to HackTheBox Academy to claim my certificate.
-                            </p>
-
-                            <Fig src="image-19.png" alt="HTB Academy — claim certificate page" />
-
-                            <p className="text-gray-700 leading-relaxed">
-                                The certificate has to be manually claimed from the Academy.
-                            </p>
-
-                            <Fig src="image-20.png" alt="HTB Academy — specify name for certificate" />
-
-                            <p className="text-gray-700 leading-relaxed">
-                                You'll need to specify the name to display on the certificate: it can be anything. I've seen many people use a made-up or "signature" name. If you want to look professional, I'd recommend using your real name.
-                            </p>
-
-                            <Fig src="image-21.png" alt="Certificate preview with name" />
-
-                            <p className="text-gray-700 leading-relaxed">
-                                After clicking "NEXT," your name will appear on a certificate preview. You can still go back and modify it. Once you're happy with how it looks, click "CLAIM CERTIFICATE" to make it official.
-                            </p>
-
-                            <Fig src="image-22.png" alt="CJCA certificate — ready to download" />
-
-                            <p className="text-gray-700 leading-relaxed">
-                                You can now download your certificate in PDF format: the only format currently supported. You can convert it to PNG or JPG later if you want to post it on LinkedIn or other platforms.
-                            </p>
-
-                            <Fig src="image-23.png" alt="CJCA certification page — examiner feedback section, no print certificate option yet" />
-
-                            <p className="text-gray-700 leading-relaxed">
-                                One thing worth noting: don't skip the <B>examiner's feedback</B> section on the certification page. I won't share mine here, but it was great and constructive, and it'll help me write a better report when I attempt CPTS later. As you can also see, there's no "Print Certificate" option yet, no pins, stickers, or T-shirts for CJCA either. They may add them alongside CAPE, or all at once, but for now, it's digital only.
-                            </p>
-
-                            <Fig src="image-24.png" alt="CJCA badge on Credly — ready to accept" />
-                            <Fig src="image-25.png" alt="Badge email from HackTheBox" />
-
-                            <p className="text-gray-700 leading-relaxed">
-                                After claiming your certificate, a separate email will arrive with your badge.
-                            </p>
-
-                            <Fig src="image-26.png" alt="HackTheBox Discord — /verifycertification command" />
-
-                            <p className="text-gray-700 leading-relaxed">
-                                You can find your Certificate ID in the top-right corner of your certificate. Head to the HackTheBox Discord and use the <code className="bg-gray-100 px-1.5 py-0.5 rounded text-sm font-mono">/verifycertification</code> command to claim your role. At the time of writing, CJCA certificate verification hadn't been deployed yet: I'll update this section once it goes live.
-                            </p>
-                        </Section>
-
-                        {/* ═══════════ EXAM TIPS ═══════════ */}
-                        <Section id="exam-tips" title="Exam Tips &amp; Key Takeaways" icon="Lightbulb">
-                            <div className="bg-amber-50 rounded-2xl border border-amber-200 p-6">
-                                <TipList items={[
-                                    'Stay organized: disorganization only complicates everything downstream.',
-                                    'Stay hydrated. Dehydration will affect your performance and focus in any high-pressure environment.',
-                                    "Remember, this is a 'Junior' cert: what might seem basic to an experienced penetration tester is still valid and worth doing properly.",
-                                    'Save all scan results to files so you never have to re-run them.',
-                                    'Always run network scans more than once on the same host: you may miss something on the first pass.',
-                                    'Think outside the box and chain multiple vulnerabilities. If one isn\'t enough, look for a second or even a third.',
-                                    'This is a real-world enterprise network: keep that in mind and it will serve you well. 😉',
-                                    'Practice threat hunting with Elastic until you\'re comfortable correlating multiple log sources and confirming findings with confidence.',
-                                    'A timeline is crucial for every investigation: build it as you go.',
-                                    'Keep the SIEM URL for each alert. When you apply filters in Elastic, the URL updates to reflect your current view: bookmark it so you can return to the same perspective later if you need to verify something.',
-                                    'Don\'t just close alerts robotically with "This is TP." Explain <em>why</em> a specific alert is a True Positive (TP) or a False Positive (FP).',
-                                    'Research your FP alerts: you need to understand what\'s normal in the environment and what isn\'t.',
-                                ]} />
-                            </div>
-                            <p className="text-gray-700 leading-relaxed">
-                                That's all for this blog. Thank you for your time, and good luck to anyone preparing for the exam!
-                            </p>
-                        </Section>
-
-                                                {/* Footer */}
-                        <div className="soc-ft">
-                            <a href="/reviews/index.html" style={{color:'var(--soc-ink4)',textDecoration:'none'}}>← ALL REVIEWS</a>
-                            <span style={{margin:'0 12px'}}>|</span>
-                            <a href="#" style={{color:'var(--soc-ink4)',textDecoration:'none'}}>↑ BACK TO TOP</a>
-                        </div>
-
-                    </main>
-                </div>
-            );
-        };
-
-        ReactDOM.createRoot(document.getElementById('root')).render(<App />);
-    </script>
+    </header>
+    <div class="art-hero">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/reviews/index.html">Reviews</a> / <span aria-current="page">HTB CJCA</span></nav>
+      <div class="art-hero-review"><div class="cert-logo lg has-img"><img class="plate" src="/assets/badges/cjca.png" alt="CJCA badge"></div><div><div class="kind"><span class="pill pill-ink">EXAM REVIEW</span><span class="pill pill-dark">HackTheBox</span><span class="pill pill-dark">Passed</span></div></div></div>
+      <h1>Your First Definitive Guide and Review on HackTheBox CJCA Certification Exam</h1>
+      <p class="dek">A detailed review and guide on the HackTheBox Certified Junior Cybersecurity Associate certification, good way to start for aspiring SOC analysts / Pentester. Covers course material, path unlocking guide, exam preparation, exam experience and tips.</p>
+      <div class="art-meta"><span><b>August 2025</b></span><span>15 min read</span><span>Warawut Manosong</span></div>
+    </div>
+  </div>
+</header>
+<main id="main">
+<div class="cover-band"><div class="wrap"><figure class="cover"><img src="cover.jpg" alt="Your First Definitive Guide and Review on HackTheBox CJCA Certification Exam" width="1200" height="630"></figure></div></div>
+<div class="wrap">
+  <div class="art-body">
+    <article class="prose">
+<details class="toc-mobile"><summary>On this page</summary><ol><li><a href="#introduction">Introduction</a></li><li><a href="#prerequisite-strategy">Exam Prerequisite &amp; Path Unlocking Strategy</a></li><li><a href="#exam-preparation">Exam Preparation</a></li><li><a href="#exam-experience">Exam Experience</a></li><li><a href="#exam-tips">Exam Tips &amp; Key Takeaways</a></li></ol></details>
+<dl class="facts">
+  <div><dt>Certification</dt><dd>CJCA</dd></div>
+  <div><dt>Provider</dt><dd>HackTheBox</dd></div>
+  <div><dt>Difficulty</dt><dd data-review-field="difficulty">Beginner</dd></div>
+  <div><dt>Rating</dt><dd><span class="stars" data-review-field="stars" aria-label="4.5 out of 5">★★★★½</span> <span data-review-field="rating">4.5</span>/5</dd></div>
+</dl>
+<aside class="takeaways" aria-labelledby="kt"><p class="lbl" id="kt">Key takeaways</p><ul><li>The CJCA needs the 20-module Junior Cybersecurity Analyst path, with no new content. The cheapest route I found without student pricing is about $175 including the exam voucher.</li><li>I am not convinced it is the best standalone buy and would aim for CPTS, CBBH or CDSA instead. Five of its modules also count toward the CDSA path.</li><li>The exam mixes a pentest with SIEM alert triage in Elastic, plus a report. I captured all pentest flags in about 13 hours, then spent roughly a day on triage and a day on the report.</li><li>The SIEM half is the hard part, even after passing CDSA. Pentesters should practice Elastic with varied log sources, since the path alone may not be enough.</li><li>SysReptor has a CJCA template, so I pre-filled the project before starting. Explain why each alert is a true or false positive, and keep the SIEM URL for each alert.</li></ul></aside>
+<section id="introduction" aria-labelledby="introduction-h">
+<h2 id="introduction-h"><span class="num">01</span>Introduction</h2>
+<p>Hello everyone! Chicken0248 here again, and this time, I&#x27;ve successfully passed a newly released certification: the <a href="https://academy.hackthebox.com/preview/certifications/htb-certified-junior-cybersecurity-associate" target="_blank" rel="noopener noreferrer">HTB Certified Junior Cybersecurity Associate (HTB CJCA)</a>, released on 23rd July 2025. It&#x27;s now the entry-level certification for people interested in both Pentesting and SOC. Yes, that means you&#x27;ll need to conduct penetration testing <em>and</em> triage alerts with a SIEM. So without further ado, let&#x27;s talk about this certification, the job-role path you need to complete before taking the exam, exam preparation, and my experience!</p><figure><img src="image-1.png" alt="HackTheBox certification ladder — current state" loading="lazy"><figcaption><b>Figure 1</b>HackTheBox certification ladder — current state</figcaption></figure><p>The current state of HackTheBox certifications: I&#x27;m still waiting for a Specialized Role certification on the blue team side!</p>
+</section>
+
+<section id="prerequisite-strategy" aria-labelledby="prerequisite-strategy-h">
+<h2 id="prerequisite-strategy-h"><span class="num">02</span>Exam Prerequisite &amp; Path Unlocking Strategy</h2>
+<figure><img src="image-2.png" alt="Junior Cybersecurity Analyst job-role path overview" loading="lazy"><figcaption><b>Figure 2</b>Junior Cybersecurity Analyst job-role path overview</figcaption></figure><p>For those already familiar with HackTheBox Academy and its certifications, you&#x27;ll know that every certificate has a &quot;job-role&quot; path associated with it: you must complete all modules in the path before you can use your exam voucher. HTB CJCA follows that same pattern, aligning with the <a href="https://academy.hackthebox.com/path/preview/junior-cybersecurity-analyst" target="_blank" rel="noopener noreferrer">Junior Cybersecurity Analyst job-role path</a>. No new modules were released specifically for this path or certification: it&#x27;s made up of 20 already-existing modules, which we&#x27;ll cover in this section.</p><figure><img src="image-3.png" alt="CJCA exam knowledge domains" loading="lazy"><figcaption><b>Figure 3</b>CJCA exam knowledge domains</figcaption></figure><p>Now let&#x27;s talk about the knowledge domains that are claimed to be evaluated. Looking at these might make some of you nervous, but don&#x27;t worry. This is a &quot;Junior&quot; / &quot;Associate&quot; certification, which means they expect you to know <em>some</em> of these topics, not master them in depth. I can confirm that all of these areas were thoughtfully represented on the exam after passing it.</p><figure><img src="image-4.png" alt="Junior Cybersecurity Analyst path — 20 modules breakdown" loading="lazy"><figcaption><b>Figure 4</b>Junior Cybersecurity Analyst path — 20 modules breakdown</figcaption></figure><p>The job-role path consists of 20 modules, as shown in the image above (made by HackTheBox themselves), requiring a total of 810 Cubes to unlock, less when you factor in the completion rewards:</p><ul><li>11 Tier 0 modules (110 Cubes)</li><li>4 Tier I modules (200 Cubes)</li><li>5 Tier II modules (500 Cubes)</li></ul><p>The path combines a bit of Offensive (Red) and Defensive (Blue) content, along with 9 fundamental modules. Don&#x27;t underestimate those fundamentals: some of them offer a genuinely different perspective on things you may already know. That said, I did use the word &quot;some,&quot; because there are other modules that can be tedious, so I hope you have enough patience to clear them all. 😄</p><p>I&#x27;ve calculated the <em>actual</em> cube cost to unlock the full path: <strong>560 Cubes</strong> net, after deducting the completion rewards.</p><figure><img src="image-5.png" alt="Cube reward breakdown per tier" loading="lazy"><figcaption><b>Figure 5</b>Cube reward breakdown per tier</figcaption></figure><p>That&#x27;s right: Tier 0 modules give you all your Cubes back, Tier I modules give back 10 Cubes, and Tier II modules give back 20 Cubes, bringing the net total cube cost to 560.</p><figure><img src="image-6.png" alt="Student subscription pricing details" loading="lazy"><figcaption><b>Figure 6</b>Student subscription pricing details</figcaption></figure><figure><img src="image-7.png" alt="Student monthly subscription — best value option" loading="lazy"><figcaption><b>Figure 7</b>Student monthly subscription — best value option</figcaption></figure><p>If you have an educational email, you don&#x27;t need to worry about any of this: just subscribe to the &quot;Student&quot; monthly tier for $8 and you can access all these modules. Add $125 (VAT included) for the exam voucher, and your total cost is just $132. But for those without a student email, here&#x27;s what I recommend.</p><figure><img src="image-8.png" alt="HTB Silver Annual subscription — includes CJCA voucher" loading="lazy"><figcaption><b>Figure 8</b>HTB Silver Annual subscription — includes CJCA voucher</figcaption></figure><p>If you&#x27;re going to invest in this certification, invest wisely. In my honest opinion, the CJCA isn&#x27;t the most cost-efficient standalone purchase: I&#x27;d recommend aiming for intermediate-level certifications like CPTS, CBBH, or CDSA instead. HackTheBox seems to understand this too, which is why the CJCA exam voucher is included in the Silver Annual subscription. It&#x27;s essentially the same deal as before, but with the CJCA voucher bundled in. So if your employer is covering the cost, go for it. If you&#x27;re spending your own money, the annual subscription is a far smarter investment for the value you get.</p><figure><img src="image-9.png" alt="Cube spending strategy overview" loading="lazy"><figcaption><b>Figure 9</b>Cube spending strategy overview</figcaption></figure><p>Now let&#x27;s talk cube spending for those who want to see exactly how it plays out. Assuming you&#x27;re starting with a fresh account (30 Cubes by default) and have at least 10 Cubes to spare, here&#x27;s the strategy:</p><ul><li>Complete the Tier 0 modules one at a time. Since each costs 10 Cubes and gives 10 back on completion, you only ever need 10 Cubes available at once. After finishing all Tier 0 modules, you&#x27;ll need 550 more Cubes to unlock everything else.</li><li>Charge $38 to get 500 Cubes and unlock all Tier II modules. Clear them, and you&#x27;ll unlock 2 Tier I modules, with 2 remaining Tier I modules still locked.</li></ul><figure><img src="image-10.png" alt="Gold subscription — 500 cube purchase" loading="lazy"><figcaption><b>Figure 10</b>Gold subscription — 500 cube purchase</figcaption></figure><ul><li>At this point, you can either wait for your next monthly Cube allocation from your subscription, or purchase an additional 100 Cubes ($12 including VAT).</li></ul><figure><img src="image-11.png" alt="100 Cubes additional purchase — $12 including VAT" loading="lazy"><figcaption><b>Figure 11</b>100 Cubes additional purchase — $12 including VAT</figcaption></figure><p>Total cost including the exam voucher (assuming no Silver Annual subscription and no student pricing) would be: $125 (exam voucher) + $38 (one month of Gold to unlock content) + $12 (100 Cubes) = <strong>$175 USD</strong>. Surprisingly affordable for a well-known cybersecurity platform. The decision is yours.</p><p>One more thing worth mentioning: once you&#x27;ve completed this path, you&#x27;ll have already finished 2 modules of the CPTS job-role path (out of 28) and 5 modules of the CDSA job-role path (out of 15). So if blue teaming is your goal, just 10 more modules stand between you and the CDSA exam.</p><p>Key takeaways from this section:</p><ul><li>You need to complete the <a href="https://academy.hackthebox.com/path/preview/junior-cybersecurity-analyst" target="_blank" rel="noopener noreferrer">Junior Cybersecurity Analyst job-role path</a> before taking the CJCA exam.</li><li>The path consists of 20 modules covering Tier 0, Tier I, and Tier II levels.</li><li>The most budget-friendly way to unlock the full path and purchase the exam voucher is <strong>$175 USD</strong> (including VAT).</li><li>The Silver Annual subscription includes the CJCA exam voucher and unlocks all modules: no extra Cube purchases needed.</li><li>5 out of the 20 modules in this path overlap with the CDSA job-role path, giving you a head start if you plan to continue down the blue team route.</li></ul>
+</section>
+
+<section id="exam-preparation" aria-labelledby="exam-preparation-h">
+<h2 id="exam-preparation-h"><span class="num">03</span>Exam Preparation</h2>
+<p>As mentioned earlier, some modules in the path are just tedious, so here are the ones I recommend spending focused time on. These will equip you with enough knowledge to pass the exam:</p><ul><li><strong>Pentest in a Nutshell</strong>: strongly recommended; spend time here and take detailed notes</li><li><strong>Footprinting</strong>: great module that teaches you to enumerate and find vulnerabilities across various network protocols</li><li><strong>Windows Event Logs &amp; Finding Evil</strong>: your introduction to the world of Windows Event Logs</li><li><strong>Security Monitoring &amp; SIEM Fundamentals</strong>: learn about SIEM and build dashboards in Elastic</li><li><strong>Introduction to Threat Hunting &amp; Hunting With Elastic</strong>: simulated threat hunting with Elastic SIEM</li></ul><p>For those with a penetration testing or red teaming background: the path doesn&#x27;t fully prepare you for the SIEM portion of the exam. You&#x27;ll likely get stuck at some point. Even having already passed CDSA, I&#x27;ll admit the SIEM section in this exam is tough: probably more advanced than what&#x27;s expected of a typical SOC L1 analyst in some countries. But if you&#x27;re motivated, you can pick up the key concepts during the exam itself and apply them on the fly. If you already have the voucher: take the shot. It&#x27;s completely okay to fail on the first try. You&#x27;ll walk away knowing exactly what to improve, and that knowledge will carry you through on your second attempt.</p><p>People will ask: &quot;Are there any extra resources that&#x27;ll help prepare for the exam?&quot;, and the answer is yes, specifically for the SIEM side. The offensive modules are more than enough to build the right mindset for the pentest section. But for the SIEM part? Even completing all the CDSA job-role path modules may not be sufficient.</p><p>My advice: get comfortable with Elastic SIEM. The modules will teach you to build dashboards, but practicing with varied scenarios across different log sources will deepen your understanding significantly. To that end, here&#x27;s a GitHub repository I created that collects SIEM practice labs for both Splunk and Elastic:</p><ul><li><a href="https://github.com/ChickenLoner/Awesome-Splunk-and-Elastic-SIEM-Practice-Labs" target="_blank" rel="noopener noreferrer">Awesome Splunk and Elastic SIEM Practice Labs</a></li></ul><p>That&#x27;s all I can share on preparation due to the ToS, and remember, this is still a &quot;Junior&quot; certification.</p>
+</section>
+
+<section id="exam-experience" aria-labelledby="exam-experience-h">
+<h2 id="exam-experience-h"><span class="num">04</span>Exam Experience</h2>
+<p>I was eager to be the first Thai to take and pass this exam, but a tight schedule and overwhelming workload pushed the earliest possible date to August 1st, 2025. Unfortunately, someone I know (who had already passed HTB CBBH and HTB CPTS) bought the voucher and took the exam before me. So I gave up on that particular goal.</p><p>Then I realized something: HackTheBox grades and announces certification results in batches. So if he and I took the exam in the same batch window, we&#x27;d technically both be the first Thais to pass it simultaneously.</p><p>The exam was released on July 23rd, 2025, and it typically takes around 20 business days to be graded (though usually much sooner). Even starting on August 1st, there was still plenty of time before the first batch would be graded and announced.</p><figure><img src="image-12.png" alt="CJCA exam start — August 2025" loading="lazy"><figcaption><b>Figure 12</b>CJCA exam start — August 2025</figcaption></figure><p>Since August 1st was a Friday and I was managing two projects simultaneously, I was completely exhausted by the end of the day. I ended up hitting &quot;Enter Exam&quot; around 2 AM on August 2nd, 2025 (local time). Later than planned, but the show must go on.</p><figure><img src="image-13.png" alt="CJCA exam terms and conditions screen" loading="lazy"><figcaption><b>Figure 13</b>CJCA exam terms and conditions screen</figcaption></figure><p>The exam opens with its terms and conditions, which you must accept to begin. Once you do, the clock starts. All the relevant information is laid out immediately: engagement details, requirements, objectives, scope, and a report template, so you won&#x27;t need to source a template separately.</p><figure><img src="image-14.png" alt="SysReptor — CJCA exam report project" loading="lazy"><figcaption><b>Figure 14</b>SysReptor — CJCA exam report project</figcaption></figure><p>I had a different plan for reporting, though. I knew <a href="https://labs.sysre.pt/projects/new/" target="_blank" rel="noopener noreferrer">SysReptor</a> already had a template for the CJCA exam, so I created the project beforehand and pre-filled basic info (like my name) before the exam even started. Using SysReptor means zero formatting headaches when you&#x27;re putting the final touches on your report. I really liked it. Highly recommended.</p><p>The exam also provides an OpenVPN configuration file to connect from your own machine, or you can use HTB&#x27;s &quot;AttackBox&quot; directly in the browser. That means you could technically connect to the exam environment from anywhere, even your workplace. (Assuming, of course, you don&#x27;t tell anyone about it: that would violate the ToS.)</p><figure><img src="image-15.png" alt="CJCA exam environment — connected via OpenVPN" loading="lazy"><figcaption><b>Figure 15</b>CJCA exam environment — connected via OpenVPN</figcaption></figure><p>I went with OpenVPN since I already have all the tools I need on my Kali VM. I started with the penetration testing portion, which took me around 13 hours (including sleep) to capture all the flags, leaving me with 4 days and 11 hours to triage SIEM alerts and complete the exam report.</p><p>You might be wondering: is the exam that easy? Well, yes: this is a Junior certification, so it&#x27;s not as intense as CBBH or CPTS, and I&#x27;d expect it&#x27;s even lighter than the Pro Labs. Proper enumeration is all you need. The phrase keeps repeating itself for a reason: <em>&quot;Enumeration is the key.&quot;</em></p><p>Rather than jumping straight into SIEM triage, I spent time organizing my notes first, because those notes would directly feed my exam report. While conducting any engagement, take proper notes that will serve your <em>future</em> self, not just your current self.</p><p>After getting my notes in order, I started triaging the SIEM alerts, and I was genuinely surprised. Some of the log sources that appeared weren&#x27;t ones I&#x27;d investigated in a SIEM before. That said, they weren&#x27;t too different from what I was familiar with, so I knew how to approach them. Still, it took me a full day to triage everything. It wasn&#x27;t impossibly hard, but Elastic isn&#x27;t my preferred SIEM: I&#x27;d always pick Splunk if I had the choice.</p><p>The sheer volume of events aggregated in the SIEM was also significant. Unlike SAL1, which brands itself as a Junior/SOC L1-level exam and keeps data volumes manageable, this one doesn&#x27;t hold back. You&#x27;ll need to stay organized and know exactly what you&#x27;re looking for, just as you would in a real threat hunting scenario.</p><p>I finished triaging everything around midnight, then called it a night to let my body decompress. I wanted a fresh mind the next morning for the report.</p><figure><img src="image-16.png" alt="Report writing — organized notes in progress" loading="lazy"><figcaption><b>Figure 16</b>Report writing — organized notes in progress</figcaption></figure><figure><img src="image-17.png" alt="Report writing — polishing the final document" loading="lazy"><figcaption><b>Figure 17</b>Report writing — polishing the final document</figcaption></figure><p>I spent all of Sunday writing and polishing the report, then submitted it: I had work on Monday and needed to be done. My organized notes made the whole process faster than expected. After that, it was just a matter of waiting for the first batch announcement.</p><figure><img src="image-18.png" alt="Email from HackTheBox — CJCA result notification" loading="lazy"><figcaption><b>Figure 18</b>Email from HackTheBox — CJCA result notification</figcaption></figure><p>Morning of August 21st. While getting ready for the TB-CERT Annual Security Conference 2025, I checked my inbox and found an email from HackTheBox. I&#x27;m now officially a Certified Junior Cybersecurity Associate (CJCA). The news gave me an instant boost and set the perfect tone for the day. I headed straight to HackTheBox Academy to claim my certificate.</p><figure><img src="image-19.png" alt="HTB Academy — claim certificate page" loading="lazy"><figcaption><b>Figure 19</b>HTB Academy — claim certificate page</figcaption></figure><p>The certificate has to be manually claimed from the Academy.</p><figure><img src="image-20.png" alt="HTB Academy — specify name for certificate" loading="lazy"><figcaption><b>Figure 20</b>HTB Academy — specify name for certificate</figcaption></figure><p>You&#x27;ll need to specify the name to display on the certificate: it can be anything. I&#x27;ve seen many people use a made-up or &quot;signature&quot; name. If you want to look professional, I&#x27;d recommend using your real name.</p><figure><img src="image-21.png" alt="Certificate preview with name" loading="lazy"><figcaption><b>Figure 21</b>Certificate preview with name</figcaption></figure><p>After clicking &quot;NEXT,&quot; your name will appear on a certificate preview. You can still go back and modify it. Once you&#x27;re happy with how it looks, click &quot;CLAIM CERTIFICATE&quot; to make it official.</p><figure><img src="image-22.png" alt="CJCA certificate — ready to download" loading="lazy"><figcaption><b>Figure 22</b>CJCA certificate — ready to download</figcaption></figure><p>You can now download your certificate in PDF format: the only format currently supported. You can convert it to PNG or JPG later if you want to post it on LinkedIn or other platforms.</p><figure><img src="image-23.png" alt="CJCA certification page — examiner feedback section, no print certificate option yet" loading="lazy"><figcaption><b>Figure 23</b>CJCA certification page — examiner feedback section, no print certificate option yet</figcaption></figure><p>One thing worth noting: don&#x27;t skip the <strong>examiner&#x27;s feedback</strong> section on the certification page. I won&#x27;t share mine here, but it was great and constructive, and it&#x27;ll help me write a better report when I attempt CPTS later. As you can also see, there&#x27;s no &quot;Print Certificate&quot; option yet, no pins, stickers, or T-shirts for CJCA either. They may add them alongside CAPE, or all at once, but for now, it&#x27;s digital only.</p><figure><img src="image-24.png" alt="CJCA badge on Credly — ready to accept" loading="lazy"><figcaption><b>Figure 24</b>CJCA badge on Credly — ready to accept</figcaption></figure><figure><img src="image-25.png" alt="Badge email from HackTheBox" loading="lazy"><figcaption><b>Figure 25</b>Badge email from HackTheBox</figcaption></figure><p>After claiming your certificate, a separate email will arrive with your badge.</p><figure><img src="image-26.png" alt="HackTheBox Discord — /verifycertification command" loading="lazy"><figcaption><b>Figure 26</b>HackTheBox Discord — /verifycertification command</figcaption></figure><p>You can find your Certificate ID in the top-right corner of your certificate. Head to the HackTheBox Discord and use the <code>/verifycertification</code> command to claim your role. At the time of writing, CJCA certificate verification hadn&#x27;t been deployed yet: I&#x27;ll update this section once it goes live.</p>
+</section>
+
+<section id="exam-tips" aria-labelledby="exam-tips-h">
+<h2 id="exam-tips-h"><span class="num">05</span>Exam Tips &amp; Key Takeaways</h2>
+<div class="callout callout-warn"><ul><li>Stay organized: disorganization only complicates everything downstream.</li><li>Stay hydrated. Dehydration will affect your performance and focus in any high-pressure environment.</li><li>Remember, this is a &#x27;Junior&#x27; cert: what might seem basic to an experienced penetration tester is still valid and worth doing properly.</li><li>Save all scan results to files so you never have to re-run them.</li><li>Always run network scans more than once on the same host: you may miss something on the first pass.</li><li>Think outside the box and chain multiple vulnerabilities. If one isn&#x27;t enough, look for a second or even a third.</li><li>This is a real-world enterprise network: keep that in mind and it will serve you well. 😉</li><li>Practice threat hunting with Elastic until you&#x27;re comfortable correlating multiple log sources and confirming findings with confidence.</li><li>A timeline is crucial for every investigation: build it as you go.</li><li>Keep the SIEM URL for each alert. When you apply filters in Elastic, the URL updates to reflect your current view: bookmark it so you can return to the same perspective later if you need to verify something.</li><li>Don&#x27;t just close alerts robotically with &quot;This is TP.&quot; Explain &lt;em&gt;why&lt;/em&gt; a specific alert is a True Positive (TP) or a False Positive (FP).</li><li>Research your FP alerts: you need to understand what&#x27;s normal in the environment and what isn&#x27;t.</li></ul></div><p>That&#x27;s all for this blog. Thank you for your time, and good luck to anyone preparing for the exam!</p>
+</section>
+<div class="art-foot"><a class="link-ink" href="/reviews/index.html">← All reviews</a><a class="link-ink" href="#main">↑ Back to top</a></div>
+<nav class="pager" aria-label="More reviews"><a class="prev" href="/reviews/pt1/index.html"><small>← Older review</small><b>Full Guide to help you pass your TryHackMe PT1 Exam</b></a><a class="next" href="/reviews/celms/index.html"><small>Newer review →</small><b>Review — CyberWarFare Labs : Certified Enterprise Lateral Movement Specialist [CELMS], When lateral movement also have a course and exam!</b></a></nav>
+<div class="author"><img src="/assets/img/face.jpg" alt="" width="56" height="56"><div><b>Warawut Manosong (Chicken0248)</b><p>DFIR analyst, blue team operator and threat hunter.</p></div></div>
+    </article>
+    <aside><nav class="toc" aria-label="On this page"><p class="toc-label">ON THIS PAGE</p><ol><li><a href="#introduction"><span>01</span>Introduction</a></li><li><a href="#prerequisite-strategy"><span>02</span>Exam Prerequisite &amp; Path Unlocking Strategy</a></li><li><a href="#exam-preparation"><span>03</span>Exam Preparation</a></li><li><a href="#exam-experience"><span>04</span>Exam Experience</a></li><li><a href="#exam-tips"><span>05</span>Exam Tips &amp; Key Takeaways</a></li></ol></nav></aside>
+  </div>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <span>Built by Warawut Manosong</span>
+    <a href="mailto:mr.warawut@chicken0248.fyi">mr.warawut@chicken0248.fyi</a>
+  </div>
+</footer>
 </body>
 </html>

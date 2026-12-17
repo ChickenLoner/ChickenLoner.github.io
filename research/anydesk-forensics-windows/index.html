@@ -1,35 +1,24 @@
-﻿<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Deep dive into AnyDesk Investigation &amp; Forensics on Windows | Chicken0248</title>
-    <meta name="description" content="Comprehensive investigation guide for AnyDesk forensics on Windows, covering normal behavior, CLI usage, connection logging, file transfer artifacts, and unattended access investigation techniques." />
-    <meta property="og:type" content="article" />
-    <meta property="og:site_name" content="Chicken0248" />
-    <meta property="og:url" content="https://chicken0248.fyi/research/anydesk-forensics-windows/" />
-    <meta property="og:title" content="Deep dive into AnyDesk Investigation &amp; Forensics on Windows" />
-    <meta property="og:description" content="Comprehensive investigation guide for AnyDesk forensics on Windows, covering normal behavior, CLI usage, connection logging, file transfer artifacts, and unattended access investigation techniques." />
-    <meta property="og:image" content="https://chicken0248.fyi/assets/research/anydesk-forensics-windows/social.png" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:site" content="@Chicken_0248" />
-    <meta name="twitter:title" content="Deep dive into AnyDesk Investigation &amp; Forensics on Windows" />
-    <meta name="twitter:description" content="Comprehensive investigation guide for AnyDesk forensics on Windows, covering normal behavior, CLI usage, connection logging, file transfer artifacts, and unattended access investigation techniques." />
-    <meta name="twitter:image" content="https://chicken0248.fyi/assets/research/anydesk-forensics-windows/social.png" />
-    <link rel="canonical" href="https://chicken0248.fyi/research/anydesk-forensics-windows/" />
-    <link rel="icon" href="/chicken0248.png" type="image/png">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
-    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
-    <script src="https://unpkg.com/@babel/standalone@7.29.2/babel.min.js"></script>
-    <script src="https://unpkg.com/lucide@1.14.0/dist/umd/lucide.min.js"></script>
-    <link rel="stylesheet" href="/themes/soc.css">
-    <script src="/themes/soc-theme.js"></script>
-    <script src="/themes/soc-nav.js"></script>
-    <script src="/themes/soc-components.js"></script>
-    <script type="application/ld+json">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deep dive into AnyDesk Investigation &amp; Forensics on Windows · Chicken0248</title>
+<meta name="description" content="Covering AnyDesk behavior, CLI usage, connection artifacts, file transfer forensics, and unattended access investigation.">
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="Chicken0248" />
+<meta property="og:url" content="https://chicken0248.fyi/research/anydesk-forensics-windows/" />
+<meta property="og:title" content="Deep dive into AnyDesk Investigation &amp; Forensics on Windows" />
+<meta property="og:description" content="Comprehensive investigation guide for AnyDesk forensics on Windows, covering normal behavior, CLI usage, connection logging, file transfer artifacts, and unattended access investigation techniques." />
+<meta property="og:image" content="https://chicken0248.fyi/assets/research/anydesk-forensics-windows/social.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:site" content="@Chicken_0248" />
+<meta name="twitter:title" content="Deep dive into AnyDesk Investigation &amp; Forensics on Windows" />
+<meta name="twitter:description" content="Comprehensive investigation guide for AnyDesk forensics on Windows, covering normal behavior, CLI usage, connection logging, file transfer artifacts, and unattended access investigation techniques." />
+<meta name="twitter:image" content="https://chicken0248.fyi/assets/research/anydesk-forensics-windows/social.png" />
+<link rel="canonical" href="https://chicken0248.fyi/research/anydesk-forensics-windows/" />
+<link rel="icon" href="/chicken0248.png" type="image/png">
+<script type="application/ld+json">
     {
       "@context": "https://schema.org",
       "@type": "BlogPosting",
@@ -55,491 +44,109 @@
       "dateModified": "2026-01-10"
     }
     </script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500;700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/site.css">
+<script src="/assets/js/site.js" defer></script>
 </head>
 <body>
-    <a href="#main-content" class="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-[100] focus:bg-white focus:px-4 focus:py-2 focus:rounded-lg focus:shadow-lg focus:text-blue-600 focus:font-semibold">Skip to content</a>
-    <noscript>
-        <style>body{font-family:system-ui,sans-serif;display:flex;align-items:center;justify-content:center;min-height:100vh;margin:0}</style>
-        <div style="text-align:center;padding:2rem"><h1>JavaScript required</h1><p>This site requires JavaScript to display content.</p><a href="https://chicken0248.fyi">chicken0248.fyi</a></div>
-    </noscript>
-    <div id="root"></div>
-    <script type="text/babel">
-        const { useState, useEffect, useRef } = React;
+<a class="skip" href="#main">Skip to content</a>
+<div class="progress" aria-hidden="true"></div>
+<header class="dark hero-band">
+  <div class="glow glow-article" aria-hidden="true"></div>
+  <div class="wrap">
+    <header class="site-header">
+      <a class="brand" href="/">Chicken0248<span>.</span></a>
+      <div class="header-right">
+        <nav class="navlinks" aria-label="Main"><a href="/reports/index.html">Reports</a><a href="/research/index.html" aria-current="page">Research</a><a href="/reviews/index.html">Reviews</a><a href="/#labs">Labs</a><a href="/#certifications">Certifications</a></nav>
+        <a class="btn btn-ink" href="mailto:mr.warawut@chicken0248.fyi">Contact</a>
+        <details class="menu">
+          <summary class="icon-btn" aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg></summary>
+          <nav class="menu-panel" aria-label="Main (mobile)"><a href="/reports/index.html">Reports</a><a href="/research/index.html" aria-current="page">Research</a><a href="/reviews/index.html">Reviews</a><a href="/#labs">Labs</a><a href="/#certifications">Certifications</a></nav>
+        </details>
+      </div>
+    </header>
+    <div class="art-hero">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/research/index.html">Research</a> / <span aria-current="page">AnyDesk</span></nav>
+      <div class="kind"><span class="pill pill-ink">RESEARCH</span><span class="pill pill-dark">Digital Forensics</span><span class="pill pill-tlp">TLP:CLEAR</span></div>
+      <h1>Deep dive into AnyDesk Investigation &amp; Forensics on Windows</h1>
+      <p class="dek">Covering AnyDesk behavior, CLI usage, connection artifacts, file transfer forensics, and unattended access investigation</p>
+      <div class="art-meta"><span><b>January 10, 2026</b></span><span>12 min read</span><span>Chicken0248</span></div>
+    </div>
+  </div>
+</header>
+<main id="main">
+<div class="cover-band"><div class="wrap"><figure class="cover"><img src="/assets/research/anydesk-forensics-windows/cover.png" alt="Deep dive into AnyDesk Investigation &amp; Forensics on Windows" width="1200" height="630"></figure></div></div>
+<div class="wrap">
+  <div class="art-body">
+    <article class="prose">
+<details class="toc-mobile"><summary>On this page</summary><ol><li><a href="#introduction">Introduction</a></li><li><a href="#behavior">AnyDesk Usage and Behavior (Without Remote Connection)</a></li><li><a href="#cli">Managing AnyDesk via CLI</a></li><li><a href="#connections">Investigate AnyDesk Connection</a></li><li><a href="#file-transfer">Investigate File Transfer Activity over AnyDesk</a></li><li><a href="#unattended">Investigate AnyDesk Connection via Unattended Access</a></li></ol></details>
 
-        const { SocClock, Icon, Section, CodeBlock, Img: ImgBase , ThemeToggle, KeyTakeaways } = window.SocComponents;
-        const Img = (props) => <ImgBase base={IMG} {...props} />;
+<aside class="takeaways" aria-labelledby="kt"><p class="lbl" id="kt">Key takeaways</p><ul><li>Check where the artifacts live. A service-based install writes to C:\ProgramData\AnyDesk, while a portable run stays in %AppData%\Roaming\AnyDesk. That split hints at initial access versus persistence.</li><li>connection_trace.txt logs incoming connections in UTC with an auth type: User (manually accepted), Passwd (unattended access) or Token (stored credentials), plus the requesting AnyDesk ID.</li><li>ad.trace holds the detail, including profile name, OS and public and private IPs. When the service handles the session, the same events go to ad_svc.trace instead.</li><li>file_transfer_trace.txt records transfers but not deletions, and the log direction is flipped: a file sent to the victim is a Download, a file taken from it is an Upload.</li><li>Setting the unattended password via CLI is logged in ad.trace, and the service install gives Event ID 7045. Deleting file_transfer_trace.txt removes direct transfer evidence.</li></ul></aside>
+<section id="introduction" aria-labelledby="introduction-h">
+<h2 id="introduction-h"><span class="num">01</span>Introduction</h2>
+<p>Hello everyone! Chicken0248 here again. In this blog, I&#x27;ll share my research on investigating <strong>AnyDesk</strong>, covering its normal behavior, basic CLI usage, how it can be abused to set up quick persistence, and how to investigate AnyDesk connection and file transfer activity.</p><p>The goal of this research is to understand what &quot;normal&quot; AnyDesk activity looks like, and how we can investigate it when it is misused. But before diving into the technical details, let&#x27;s start with a simple question: <strong>What is AnyDesk?</strong></p><p>AnyDesk is a cross-platform remote desktop software (often considered an RMM or remote access tool) that allows users to remotely control another device over a network by specifying the target device&#x27;s <strong>AnyDesk ID</strong> (displayed as &quot;Address&quot; in the AnyDesk interface). Because it is cross-platform, the remote device does not need to run the same operating system as the controlling device. As long as AnyDesk is installed and the correct ID is provided, a remote session can be established regardless of the OS.</p><p>Since AnyDesk is easy to use and reliable, threat actors including scammers often use it to gain full control over the victim device. It&#x27;s free and only takes one EXE file with a couple of clicks to allow remote access on the victim device. With the <strong>Unattended Access</strong> feature, it allows the threat actor to come back to that device anytime as long as it connects to the internet and is turned on.</p><figure><img src="/assets/research/anydesk-forensics-windows/img-01.png" alt="AnyDesk website download page" loading="lazy"><figcaption>Download AnyDesk from its website</figcaption></figure><p>AnyDesk can be downloaded via the web browser at <code>https://anydesk.com/en/downloads/</code>, depending on your user-agent, it will redirect you to the compatible installer, or you can manually specify which installer you want for each OS.</p><figure><img src="/assets/research/anydesk-forensics-windows/img-02.png" alt="Download AnyDesk via CLI" loading="lazy"><figcaption>Download AnyDesk via CLI</figcaption></figure><p>AnyDesk can also be downloaded using CLI by requesting a file at <code>http://download.anydesk.com/AnyDesk.exe</code>. In the next section, we will talk about normal AnyDesk usage and its behavior to understand the baseline before we jump into the forensics part.</p>
+</section>
 
-        const SubSection = ({ title, children }) => (
-            <div style={{display:'flex',flexDirection:'column',gap:'10px'}}>
-                <h3 className="res-subsection">{title}</h3>
-                {children}
-            </div>
-        );
+<section id="behavior" aria-labelledby="behavior-h">
+<h2 id="behavior-h"><span class="num">02</span>AnyDesk Usage and Behavior (Without Remote Connection)</h2>
+<p>To demonstrate AnyDesk usages, I will use my Kali Linux as the &quot;local device&quot; (initiating connections) while my Windows VM acts as the &quot;remote device&quot; (receiving connections).</p><h3 id="binary-and-file-metadata">Binary and File Metadata</h3><figure><img src="/assets/research/anydesk-forensics-windows/img-04.png" alt="AnyDesk binary signed by AnyDesk Software GmbH" loading="lazy"><figcaption>AnyDesk binary metadata, signed by AnyDesk Software GmbH</figcaption></figure><p>The Windows executable is signed by <strong>&quot;AnyDesk Software GmbH&quot;</strong> and the version of AnyDesk is also displayed in the file metadata.</p><figure><img src="/assets/research/anydesk-forensics-windows/img-05.png" alt="AnyDesk GUI showing unique device ID" loading="lazy"><figcaption>AnyDesk GUI displaying the unique device ID</figcaption></figure><p>Once the software is started, you are presented with the unique ID of the device. Giving this unique ID to anyone with AnyDesk allows them to request a remote connection to this device.</p><figure><img src="/assets/research/anydesk-forensics-windows/img-06.png" alt="gcapi.dll downloaded alongside AnyDesk executable" loading="lazy"><figcaption>gcapi.dll is downloaded once AnyDesk starts</figcaption></figure><p>Upon executing the AnyDesk executable on Windows, a DLL file named <code>gcapi.dll</code> (Google Cloud API DLL) is also downloaded and created in the same folder as the executable. This Dynamic Link Library allows AnyDesk to communicate with Google Cloud API.</p><h3 id="appdata-artifacts">AppData Artifacts</h3><figure><img src="/assets/research/anydesk-forensics-windows/img-07.png" alt="AppData Roaming AnyDesk folder structure" loading="lazy"><figcaption>C:\\Users\\%username%\\AppData\\Roaming\\AnyDesk folder structure</figcaption></figure><p>By just launching AnyDesk software, a new folder named <code>AnyDesk</code> along with its contents is created under <code>C:\Users\%username%\AppData\Roaming\</code>. These are very important artifacts for investigating AnyDesk usage and activity.</p><figure><img src="/assets/research/anydesk-forensics-windows/img-08.png" alt="ad.trace main log file" loading="lazy"><figcaption>ad.trace, the primary AnyDesk log file</figcaption></figure><p><code>ad.trace</code> is the main log file for AnyDesk, we can expect most events to come from this file.</p><figure><img src="/assets/research/anydesk-forensics-windows/img-09.png" alt="system.conf showing AnyDesk ID and relay address" loading="lazy"><figcaption>system.conf containing the unique AnyDesk ID and last relay address</figcaption></figure><p>The unique ID is stored in <code>system.conf</code> under the variable name <code>ad.anynet.id</code>. In order for AnyDesk to connect to a target and look up this unique ID, both devices must connect to AnyDesk servers to find the matching ID, then proceed to create a session via the AnyDesk Relay infrastructure. The last relay address is also present in <code>system.conf</code>.</p><div class="callout callout-key"><b>Key point</b><p>If your ID is leaked, you can remove the entire <code>C:\Users\%username%\AppData\Roaming\AnyDesk</code> folder and restart AnyDesk, it will retrieve a new unique ID from AnyDesk servers.</p></div><h3 id="screenshots-and-recordings-folders">Screenshots and Recordings Folders</h3><figure><img src="/assets/research/anydesk-forensics-windows/img-10.png" alt="Screenshot and screen recording folders created in Pictures and Videos" loading="lazy"><figcaption>Folders for screenshots and screen recordings created in user&#x27;s Pictures and Videos directories</figcaption></figure><figure><img src="/assets/research/anydesk-forensics-windows/img-11.png" alt="Screenshot and screen recording folders created in Pictures and Videos" loading="lazy"><figcaption>Folders for screenshots and screen recordings created in user&#x27;s Pictures and Videos directories</figcaption></figure><p>Two folders for screenshots and screen recordings are also created in the user&#x27;s <code>Pictures</code> and <code>Videos</code> folders respectively.</p><h3 id="installation-behavior">Installation Behavior</h3><figure><img src="/assets/research/anydesk-forensics-windows/img-12.png" alt="AnyDesk prompts for installation requiring admin privileges" loading="lazy"><figcaption>AnyDesk installation prompt, requires local administrator privileges</figcaption></figure><p>When closing the portable AnyDesk, it will prompt you to install it. Installation is only possible with at least local administrator permissions on the device.</p><figure><img src="/assets/research/anydesk-forensics-windows/img-13.png" alt="AnyDesk executable copied to Program Files x86" loading="lazy"><figcaption>AnyDesk installed to C:\\Program Files (x86)\\AnyDesk</figcaption></figure><p>Once installed, AnyDesk copies its executable to <code>C:\Program Files (x86)\AnyDesk</code>.</p><figure><img src="/assets/research/anydesk-forensics-windows/img-14.png" alt="AnyDesk Remote Printer installation" loading="lazy"><figcaption>AnyDesk installs a Remote Printer by default</figcaption></figure><figure><img src="/assets/research/anydesk-forensics-windows/img-15.png" alt="AnyDesk service in services.msc" loading="lazy"><figcaption>AnyDesk service in services.msc</figcaption></figure><p>In the default configuration, AnyDesk also installs <strong>AnyDesk Printers</strong>, used with the &quot;Remote Printing&quot; feature to print documents remotely.</p><h3 id="service-and-multi-instance-behavior">Service and Multi-Instance Behavior</h3><figure><img src="/assets/research/anydesk-forensics-windows/img-16.png" alt="AnyDesk service created with --service flag" loading="lazy"><figcaption>AnyDesk service creation, starts with --service flag</figcaption></figure><p>A new service named <strong>&quot;AnyDesk Service&quot;</strong> is created to start AnyDesk with the <code>--service</code> flag on system startup. This is essential for the Unattended Access feature, allowing any remote device to connect without requiring manual acceptance. This service creation triggers <strong>Event ID 7045</strong> in the Windows System event log.</p><figure><img src="/assets/research/anydesk-forensics-windows/img-17.png" alt="ProgramData AnyDesk folder created for SYSTEM context" loading="lazy"><figcaption>C:\\ProgramData\\AnyDesk folder, created when AnyDesk runs as SYSTEM</figcaption></figure><p>When AnyDesk runs in the context of <strong>SYSTEM</strong>, the <code>AnyDesk</code> folder is created under <code>C:\ProgramData</code>.</p><figure><img src="/assets/research/anydesk-forensics-windows/img-18.png" alt="AnyDesk shortcut in global startup folder" loading="lazy"><figcaption>AnyDesk shortcut in global startup folder, launches AnyDesk for every user logon</figcaption></figure><p>A shortcut to start AnyDesk is also created inside the global startup folder, ensuring AnyDesk runs in each user&#x27;s context on every logon.</p><figure><img src="/assets/research/anydesk-forensics-windows/img-19.png" alt="AnyDesk instances" loading="lazy"><figcaption>AnyDesk instances</figcaption></figure><p>At any point in time on a device with AnyDesk installed, there will be at least <strong>two AnyDesk instances</strong> running: one in <strong>SYSTEM context</strong> (from the service) and one in <strong>user context</strong> (from the startup folder). Even if the user context instance is not running, the SYSTEM context instance can still connect to AnyDesk servers using the same unique ID and will display the remote request when someone specifies that ID.</p>
+</section>
 
-        const Callout = ({ type = "info", children }) => {
-            const icons = { info: "Info", warning: "AlertTriangle", tip: "Lightbulb" };
-            const cols  = { info: 'var(--soc-cy)', warning: 'var(--soc-am)', tip: 'var(--soc-gn)' };
-            return (
-                <div className={`res-callout ${type}`}>
-                    <span className="res-callout-icon"><Icon name={icons[type]} className="w-4 h-4" style={{color:cols[type]}} /></span>
-                    <div>{children}</div>
-                </div>
-            );
-        };
+<section id="cli" aria-labelledby="cli-h">
+<h2 id="cli-h"><span class="num">03</span>Managing AnyDesk via CLI</h2>
+<p>What makes AnyDesk special is that it can be installed and managed via CLI, enabling automation of the installation process with Unattended Access setup.</p><pre class="has-copy"><span class="code-label">cmd</span><code># Retrieve the device&#x27;s unique AnyDesk ID
+anydesk.exe --get-id
 
-        const Table = ({ headers, rows }) => (
-            <div className="res-table-wrap">
-                <table className="res-table">
-                    <thead><tr>{headers.map((h, i) => <th key={i}>{h}</th>)}</tr></thead>
-                    <tbody>{rows.map((row, i) => (
-                        <tr key={i}>{row.map((cell, j) => <td key={j} dangerouslySetInnerHTML={{ __html: cell }}></td>)}</tr>
-                    ))}</tbody>
-                </table>
-            </div>
-        );
+# Configure unattended access with a password
+echo &lt;my_password&gt; | anydesk.exe --set-password
 
-        const B = ({ children }) => <strong>{children}</strong>;
-        const C = ({ children }) => <code className="res-c">{children}</code>;
+# Install AnyDesk as a service
+anydesk.exe --install</code></pre><figure><img src="/assets/research/anydesk-forensics-windows/img-20.png" alt="Conti&#x27;s leak" loading="lazy"><figcaption>Conti&#x27;s leak</figcaption></figure><p>To give a real-world example, the <a href="https://github.com/ForbiddenProgrammer/conti-pentester-guide-leak/blob/main/MANUALS/%D0%97%D0%B0%D0%BA%D1%80%D0%B5%D0%BF%20AnyDesk.txt" target="_blank" rel="noopener noreferrer">Conti ransomware gang leak</a> revealed their playbook included creating a new backdoor user and installing AnyDesk with Unattended Access as a persistence mechanism, demonstrating actual malicious use of AnyDesk CLI for automation.</p>
+</section>
 
-        const IMG = '/assets/research/' + window.location.pathname.split('/').filter(p => p && p !== 'index.html').pop();
+<section id="connections" aria-labelledby="connections-h">
+<h2 id="connections-h"><span class="num">04</span>Investigate AnyDesk Connection</h2>
+<figure><img src="/assets/research/anydesk-forensics-windows/img-21.png" alt="AnyDesk quick start guide documentation" loading="lazy"><figcaption>AnyDesk quick start guide, support.anydesk.com</figcaption></figure><figure><img src="/assets/research/anydesk-forensics-windows/img-22.png" alt="AnyDesk GUI interface on Linux" loading="lazy"><figcaption>AnyDesk GUI interface on Linux (used as the connecting/remote device)</figcaption></figure><p>To start a remote connection, the device that will take control over another device must specify the AnyDesk ID of the remote device (and password if Unattended Access is set up). The remote device must have at least one AnyDesk instance running when a request is made.</p><h3 id="connection-request-and-permissions">Connection Request and Permissions</h3><figure><img src="/assets/research/anydesk-forensics-windows/img-23.png" alt="AnyDesk request when service was installed and SYSTEM instance handles connection" loading="lazy"><figcaption>AnyDesk connection request, service installed, SYSTEM instance handles it</figcaption></figure><figure><img src="/assets/research/anydesk-forensics-windows/img-24.png" alt="AnyDesk request without service installed" loading="lazy"><figcaption>AnyDesk connection request, portable version, no service</figcaption></figure><p>In normal circumstances, when a request is made, a popup appears on the end device showing the ID and potentially the profile name of the requesting device. Users can <strong>Accept</strong> or <strong>Dismiss</strong> the request.</p><figure><img src="/assets/research/anydesk-forensics-windows/img-25.png" alt="AnyDesk permissions window" loading="lazy"><figcaption>AnyDesk permission settings for an incoming connection</figcaption></figure><p>The remote device can manage which permissions are allowed: <em>Allow to take control, Allow to use file manager, Allow to use clipboard, Allow to hear sound, Record session, Allow to draw on screen</em>. These can be changed at any time before and during the session. Without session establishment, users on both devices can also communicate via the built-in Chat feature.</p><h3 id="session-logging-in-ad-trace">Session Logging in ad.trace</h3><figure><img src="/assets/research/anydesk-forensics-windows/img-26.png" alt="Session started log when AnyDesk runs as SYSTEM" loading="lazy"><figcaption>&#x27;Session started&#x27; logged, AnyDesk running as SYSTEM handles the connection</figcaption></figure><figure><img src="/assets/research/anydesk-forensics-windows/img-27.png" alt="Session started log for user context AnyDesk" loading="lazy"><figcaption>&#x27;Session started&#x27; logged, AnyDesk running as normal user</figcaption></figure><p>When a remote connection is established, a &quot;Session started&quot; message is logged. We can see the duration of the session and investigators can calculate it by comparing the accept and termination timestamps.</p><h3 id="connection-trace-txt">connection_trace.txt</h3><figure><img src="/assets/research/anydesk-forensics-windows/img-28.png" alt="connection_trace.txt from ProgramData AnyDesk" loading="lazy"><figcaption>connection_trace.txt, C:\\ProgramData\\AnyDesk (service-based installation)</figcaption></figure><figure><img src="/assets/research/anydesk-forensics-windows/img-29.png" alt="connection_trace.txt from User AppData AnyDesk" loading="lazy"><figcaption>connection_trace.txt, C:\\Users\\%username%\\AppData\\Roaming\\AnyDesk (portable)</figcaption></figure><p><code>connection_trace.txt</code> logs all incoming connections:</p><ul><li>If AnyDesk is installed (service-based): <code>C:\ProgramData\AnyDesk\connection_trace.txt</code></li><li>If using portable AnyDesk (user context): <code>C:\Users\%username%\AppData\Roaming\AnyDesk\connection_trace.txt</code></li></ul><p>Timestamps are in <strong>UTC format</strong> (YYYY-MM-DD, HH:MM). The authentication type field can have three values:</p><div class="table-wrap"><table><thead><tr><th scope="col">Auth Type</th><th scope="col">Description</th></tr></thead><tbody><tr><td><code>User</code></td><td>Remote user manually accepted the connection request (clicked Accept)</td></tr><tr><td><code>Passwd</code></td><td>Password configured for unattended access, requesting device supplied correct password</td></tr><tr><td><code>Token</code></td><td>Connection authenticated using stored credentials from a previous session between these devices</td></tr></tbody></table></div><p>The final field in each log entry contains the <strong>AnyDesk ID</strong> of the device that initiated the connection request. As a general rule: if AnyDesk is installed, artifacts are in <code>C:\ProgramData\AnyDesk</code>; if only the portable version is used, they are in <code>C:\Users\%username%\AppData\Roaming\AnyDesk</code>. The presence of artifacts in either location helps determine whether AnyDesk was used for initial access or as a persistence mechanism.</p><h3 id="detailed-connection-logs-in-ad-trace">Detailed Connection Logs in ad.trace</h3><figure><img src="/assets/research/anydesk-forensics-windows/img-30.png" alt="ad.trace showing profile name and AnyDesk ID of connecting device" loading="lazy"><figcaption>ad.trace, profile name and AnyDesk ID of the requesting device</figcaption></figure><figure><img src="/assets/research/anydesk-forensics-windows/img-31.png" alt="ad.trace additional connection details" loading="lazy"><figcaption>ad.trace, further connection detail entries</figcaption></figure><p>In the <code>ad.trace</code> log file, when a request is made, we can find the <strong>profile name, AnyDesk ID, OS and version</strong> of the requesting device.</p><figure><img src="/assets/research/anydesk-forensics-windows/img-32.png" alt="ad.trace Accept request with public and private IP" loading="lazy"><figcaption>ad.trace, &#x27;Accept request&#x27; logged with both public and private IP addresses</figcaption></figure><figure><img src="/assets/research/anydesk-forensics-windows/img-33.png" alt="ad_svc.trace for service-based connection" loading="lazy"><figcaption>ad_svc.trace, connection handled by AnyDesk service instance</figcaption></figure><figure><img src="/assets/research/anydesk-forensics-windows/img-34.png" alt="ad_svc.trace additional service connection logs" loading="lazy"><figcaption>ad_svc.trace, additional service connection entries</figcaption></figure><p>After the user accepts the request, &quot;Accept request&quot; is logged along with the AnyDesk ID, and both <strong>public and private IP addresses</strong> of the connecting device. If AnyDesk is installed as a service, the connection is handled by the SYSTEM instance and all connection logs are written to <code>ad_svc.trace</code> instead of <code>ad.trace</code>.</p><figure><img src="/assets/research/anydesk-forensics-windows/img-35.png" alt="Session termination logs in ad.trace" loading="lazy"><figcaption>Session termination logged, use timestamps to calculate session duration</figcaption></figure><p>When a session is terminated, the termination logs appear in the respective <code>.trace</code> file. Comparing the acceptance and termination timestamps gives us the exact session duration.</p><h3 id="chat-logs">Chat Logs</h3><figure><img src="/assets/research/anydesk-forensics-windows/img-36.png" alt="chat log" loading="lazy"><figcaption>chat log</figcaption></figure><p>If either party uses the chat feature during a session, chat logs are created inside the <code>chat</code> folder within the respective AnyDesk directory. Each chat log file is named after the <strong>AnyDesk ID of the connecting device</strong> and accumulates entries across multiple sessions with the same ID.</p>
+</section>
 
-        const App = () => {
-            const tocItems = [
-                { id: 'introduction', label: 'Introduction', icon: 'BookOpen' },
-                { id: 'behavior', label: 'AnyDesk Usage & Behavior', icon: 'Monitor' },
-                { id: 'cli', label: 'Managing AnyDesk via CLI', icon: 'Terminal' },
-                { id: 'connections', label: 'Investigate AnyDesk Connection', icon: 'Network' },
-                { id: 'file-transfer', label: 'Investigate File Transfer Activity', icon: 'FolderOpen' },
-                { id: 'unattended', label: 'Investigate Unattended Access', icon: 'Lock' },
-            ];
+<section id="file-transfer" aria-labelledby="file-transfer-h">
+<h2 id="file-transfer-h"><span class="num">05</span>Investigate File Transfer Activity over AnyDesk</h2>
+<figure><img src="/assets/research/anydesk-forensics-windows/img-37.png" alt="File transfer is enabled by default in AnyDesk" loading="lazy"><figcaption>File transfer is enabled by default when a remote connection is established</figcaption></figure><p>When a remote connection is established, the user on the remote side can disable file transfer (enabled by default). With the default settings, both devices can transfer files via the built-in File Manager, allowing the requesting device to freely browse the file system of the end device, upload, download, and delete files. If clipboard is enabled, AnyDesk also supports file transfers over clipboard.</p><h3 id="upload-activity">Upload Activity</h3><figure><img src="/assets/research/anydesk-forensics-windows/img-38.png" alt="Uploading a file via AnyDesk File Manager" loading="lazy"><figcaption>Uploading a shellcode loader to the Windows VM via AnyDesk File Manager</figcaption></figure><figure><img src="/assets/research/anydesk-forensics-windows/img-39.png" alt="File transfer displayed as Download on end device" loading="lazy"><figcaption>File upload from remote perspective is displayed as &#x27;Download&#x27; on the end device</figcaption></figure><p>A file uploaded from the remote device to the end device is displayed in the File Transfer pane. From the end device&#x27;s perspective, it is logged as a <strong>Download</strong> (the file was downloaded to this device).</p><figure><img src="/assets/research/anydesk-forensics-windows/img-40.png" alt="Download file from local to remote" loading="lazy"><figcaption>Download file from local to remote</figcaption></figure><figure><img src="/assets/research/anydesk-forensics-windows/img-41.png" alt="File download from end device shown as Upload" loading="lazy"><figcaption>File download from end device is displayed as &#x27;Upload&#x27; (exfiltration from end device)</figcaption></figure><p>Conversely, file download from the end device to the remote device is displayed as an <strong>Upload</strong> from the end device&#x27;s perspective.</p><h3 id="file-transfer-trace-txt">file_transfer_trace.txt</h3><figure><img src="/assets/research/anydesk-forensics-windows/img-42.png" alt="file_transfer_trace.txt showing upload and download events with timestamps" loading="lazy"><figcaption>file_transfer_trace.txt, timestamps for both start and completion of transfers</figcaption></figure><p>A <code>file_transfer_trace.txt</code> file is created and logs all upload/download activities with timestamps for both start and completion:</p><ul><li>Installed AnyDesk: <code>C:\ProgramData\AnyDesk\file_transfer_trace.txt</code></li><li>Portable AnyDesk: <code>C:\Users\%username%\AppData\Roaming\AnyDesk\file_transfer_trace.txt</code></li></ul><figure><img src="/assets/research/anydesk-forensics-windows/img-43.png" alt="ad.trace logs for file transfer activities" loading="lazy"><figcaption>ad.trace, file transfer activities also logged here with file paths (for uploads/exfiltration)</figcaption></figure><p>Both activities are also logged in the respective <code>.trace</code> file. The download log (file arriving at the end device) does not include the file path, only the filename and size from <code>file_transfer_trace.txt</code>. However, the upload log (file leaving the end device) explicitly includes the file path, so combining it with <code>file_transfer_trace.txt</code> gives us exactly which file was exfiltrated.</p><div class="callout callout-warn"><b>Caveat</b><p><strong>Anti-forensics consideration:</strong> Deleting <code>file_transfer_trace.txt</code> removes direct transfer evidence. Correlate with file creation events and network logs to compensate.</p></div><h3 id="file-deletion-via-file-manager">File Deletion via File Manager</h3><figure><img src="/assets/research/anydesk-forensics-windows/img-44.png" alt="Deleting a file via AnyDesk file manager" loading="lazy"><figcaption>File deletion via AnyDesk file manager</figcaption></figure><figure><img src="/assets/research/anydesk-forensics-windows/img-45.png" alt="Deletion activity display on the client" loading="lazy"><figcaption>Deletion activity display on the client</figcaption></figure><figure><img src="/assets/research/anydesk-forensics-windows/img-46.png" alt="Deletion logged in ad.trace" loading="lazy"><figcaption>Deletion logged in ad.trace, path shown, &#x27;Deleting x files&#x27; message</figcaption></figure><p>Files can also be deleted via the file manager. Deletion is <strong>not</strong> logged in <code>file_transfer_trace.txt</code> (since it&#x27;s not a &quot;transfer&quot;), but the <code>.trace</code> file does log the file path with an explicit &quot;Deleting x files&quot; message, including whether the deletion completed successfully.</p><p>You might wonder why a threat actor with full control over the device would bother using the file manager to delete files. However, if full control is disabled but file manager is enabled, the file manager and chat are the only available options, making this a relevant forensic artifact to look for.</p>
+</section>
 
-            return (
-                <div style={{background:'var(--soc-bg)',minHeight:'100vh'}}>
-                    <nav className="soc-tb" aria-label="Site navigation">
-                        <div className="soc-tb-row">
-                            <a href="/" className="soc-live" style={{textDecoration:"none",color:"inherit"}}>UPLINK</a>
-                            <div className="soc-crumb hidden md:flex">
-                                <a href="/" style={{color:'var(--soc-ink3)',textDecoration:'none'}}>SOC</a>
-                                <span>/</span>
-                                <a href="/" style={{color:'var(--soc-ink3)',textDecoration:'none'}}>OPERATOR.PROFILE</a>
-                                <span>/</span>
-                                <a href="/research/index.html" style={{color:'var(--soc-ink3)',textDecoration:'none'}}>RESEARCH</a>
-                                <span>/</span>
-                                <b>ANYDESK.FORENSICS.WINDOWS</b>
-                            </div>
-                            <div style={{flex:1}} />
-                            <span className="sev cyan hidden md:inline-flex"><span className="dot"></span>TLP:CLEAR</span>
-                            <span className="sev cyan hidden md:inline-flex"><span className="dot"></span>DIGITAL FORENSICS</span>
-                            <span className="hidden md:block"><SocClock /></span><ThemeToggle />
-                        </div>
-                    </nav>
+<section id="unattended" aria-labelledby="unattended-h">
+<h2 id="unattended-h"><span class="num">06</span>Investigate AnyDesk Connection via Unattended Access</h2>
+<p>Unattended Access is frequently abused as a persistence mechanism in the wild, which is why it warrants its own dedicated section.</p><h3 id="setting-up-unattended-access">Setting Up Unattended Access</h3><figure><img src="/assets/research/anydesk-forensics-windows/img-47.png" alt="Configuring AnyDesk unattended access via GUI" loading="lazy"><figcaption>Configuring AnyDesk unattended access via GUI</figcaption></figure><figure><img src="/assets/research/anydesk-forensics-windows/img-48.png" alt="Setting AnyDesk unattended access password via CLI" loading="lazy"><figcaption>Setting unattended access password via CLI</figcaption></figure><p>Unattended Access can be configured via <strong>GUI</strong> or <strong>CLI</strong>, both requiring administrator privileges. Once set up, any device with the correct AnyDesk ID and password can connect without manual acceptance.</p><figure><img src="/assets/research/anydesk-forensics-windows/img-49.png" alt="CLI command logged in ad.trace" loading="lazy"><figcaption>ad.trace logs the entire AnyDesk command line, CLI password setup is forensically visible</figcaption></figure><p>When the password is set via CLI, the command line is logged in <code>ad.trace</code> (AnyDesk logs every CLI command invocation), making it a forensic artifact that confirms the persistence mechanism was set up via automation.</p><h3 id="retrieving-the-anydesk-id-attacker-simulation">Retrieving the AnyDesk ID (Attacker Simulation)</h3><figure><img src="/assets/research/anydesk-forensics-windows/img-50.png" alt="PowerShell script to retrieve AnyDesk ID" loading="lazy"><figcaption>PowerShell: retrieving AnyDesk ID from config file or via --get-id flag</figcaption></figure><pre class="has-copy"><span class="code-label">powershell</span><code># From configuration file
+Get-Content &quot;$env:ProgramData\AnyDesk\system.conf&quot; | Select-String &quot;ad.anynet.id&quot;
 
-                    <main id="main-content" className="soc-article animate-fadeIn">
-
-                        <div className="res-cover">
-                            <img src={`${IMG}/cover.png`} alt="Deep dive into AnyDesk Investigation &amp; Forensics on Windows" />
-                            <div className="res-cover-overlay" />
-                            <div className="res-cover-content">
-                                <h1 className="res-cover-title">Deep dive into AnyDesk Investigation &amp; Forensics on Windows</h1>
-                                <div className="res-cover-badges">
-                                    <span className="sev cyan"><span className="dot"></span>January 10, 2026</span>
-                                    <span className="sev cyan"><span className="dot"></span>Digital Forensics</span>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div className="res-meta-grid">
-                            <div><div className="res-meta-lbl">Author</div><div className="res-meta-val">Chicken0248</div></div>
-                            <div><div className="res-meta-lbl">Published</div><div className="res-meta-val">January 10, 2026</div></div>
-                            <div><div className="res-meta-lbl">Originally on</div><a href="https://medium.com/@chaoskist/deep-dive-into-anydesk-investigation-forensics-on-windows-24dc531bcc78" target="_blank" rel="noopener noreferrer" className="res-meta-link">Medium ↗</a></div>
-                            <div><div className="res-meta-lbl">Category</div><div className="res-meta-val" style={{color:'var(--soc-cy)'}}>Digital Forensics</div></div>
-                        </div>
-
-                        {/* Key takeaways (TL;DR fallback from listing JSON; pass items={[...]} for real takeaways) */}
-                        <KeyTakeaways items={[
-                            'Check where the artifacts live. A service-based install writes to C:\\ProgramData\\AnyDesk, while a portable run stays in %AppData%\\Roaming\\AnyDesk. That split hints at initial access versus persistence.',
-                            'connection_trace.txt logs incoming connections in UTC with an auth type: User (manually accepted), Passwd (unattended access) or Token (stored credentials), plus the requesting AnyDesk ID.',
-                            'ad.trace holds the detail, including profile name, OS and public and private IPs. When the service handles the session, the same events go to ad_svc.trace instead.',
-                            'file_transfer_trace.txt records transfers but not deletions, and the log direction is flipped: a file sent to the victim is a Download, a file taken from it is an Upload.',
-                            'Setting the unattended password via CLI is logged in ad.trace, and the service install gives Event ID 7045. Deleting file_transfer_trace.txt removes direct transfer evidence.',
-                        ]} />
-
-                        <div className="res-toc" style={{marginTop:'20px',marginBottom:'24px'}}>
-                            <div className="res-toc-title">// TABLE OF CONTENTS</div>
-                            <div className="res-toc-grid">
-                                {tocItems.map((item, i) => (
-                                    <a key={item.id} href={`#${item.id}`} className="res-toc-item">
-                                        <span className="res-toc-num">{String(i+1).padStart(2,'0')}.</span>
-                                        <Icon name={item.icon} className="w-3.5 h-3.5" style={{color:'var(--soc-ink4)',flexShrink:0}} />
-                                        <span>{item.label}</span>
-                                    </a>
-                                ))}
-                            </div>
-                        </div>
-
-                        {/* ═══ INTRODUCTION ═══ */}
-                                                                        <Section id="introduction" title="Introduction" icon="BookOpen">
-                                                                            <p className="text-gray-700 leading-relaxed">
-                                                                                Hello everyone! Chicken0248 here again. In this blog, I'll share my research on investigating <B>AnyDesk</B>, covering its normal behavior, basic CLI usage, how it can be abused to set up quick persistence, and how to investigate AnyDesk connection and file transfer activity.
-                                                                            </p>
-                                                                            <p className="text-gray-700 leading-relaxed">
-                                                                                The goal of this research is to understand what "normal" AnyDesk activity looks like, and how we can investigate it when it is misused. But before diving into the technical details, let's start with a simple question: <B>What is AnyDesk?</B>
-                                                                            </p>
-                                                                            <p className="text-gray-700 leading-relaxed">
-                                                                                AnyDesk is a cross-platform remote desktop software (often considered an RMM or remote access tool) that allows users to remotely control another device over a network by specifying the target device's <B>AnyDesk ID</B> (displayed as "Address" in the AnyDesk interface). Because it is cross-platform, the remote device does not need to run the same operating system as the controlling device. As long as AnyDesk is installed and the correct ID is provided, a remote session can be established regardless of the OS.
-                                                                            </p>
-                                                                            <p className="text-gray-700 leading-relaxed">
-                                                                                Since AnyDesk is easy to use and reliable, threat actors including scammers often use it to gain full control over the victim device. It's free and only takes one EXE file with a couple of clicks to allow remote access on the victim device. With the <B>Unattended Access</B> feature, it allows the threat actor to come back to that device anytime as long as it connects to the internet and is turned on.
-                                                                            </p>
-                                                                            <Img src="img-01.png" alt="AnyDesk website download page" caption="Download AnyDesk from its website" />
-                                                                            <p className="text-gray-700 leading-relaxed">
-                                                                                AnyDesk can be downloaded via the web browser at <C>https://anydesk.com/en/downloads/</C>, depending on your user-agent, it will redirect you to the compatible installer, or you can manually specify which installer you want for each OS.
-                                                                            </p>
-                                                                            <Img src="img-02.png" alt="Download AnyDesk via CLI" caption="Download AnyDesk via CLI" />
-                                                                            <p className="text-gray-700 leading-relaxed">
-                                                                                AnyDesk can also be downloaded using CLI by requesting a file at <C>http://download.anydesk.com/AnyDesk.exe</C>. In the next section, we will talk about normal AnyDesk usage and its behavior to understand the baseline before we jump into the forensics part.
-                                                                            </p>
-                                                                        </Section>
-                                                
-                                                                        {/* ═══ BEHAVIOR ═══ */}
-                                                                        <Section id="behavior" title="AnyDesk Usage and Behavior (Without Remote Connection)" icon="Monitor">
-                                                                            <p className="text-gray-700 leading-relaxed">
-                                                                                To demonstrate AnyDesk usages, I will use my Kali Linux as the "local device" (initiating connections) while my Windows VM acts as the "remote device" (receiving connections).
-                                                                            </p>
-                                                
-                                                                            <SubSection title="Binary and File Metadata">
-                                                                                <Img src="img-04.png" alt="AnyDesk binary signed by AnyDesk Software GmbH" caption="AnyDesk binary metadata, signed by AnyDesk Software GmbH" />
-                                                                                <p className="text-gray-700 leading-relaxed">
-                                                                                    The Windows executable is signed by <B>"AnyDesk Software GmbH"</B> and the version of AnyDesk is also displayed in the file metadata.
-                                                                                </p>
-                                                                                <Img src="img-05.png" alt="AnyDesk GUI showing unique device ID" caption="AnyDesk GUI displaying the unique device ID" />
-                                                                                <p className="text-gray-700 leading-relaxed">
-                                                                                    Once the software is started, you are presented with the unique ID of the device. Giving this unique ID to anyone with AnyDesk allows them to request a remote connection to this device.
-                                                                                </p>
-                                                                                <Img src="img-06.png" alt="gcapi.dll downloaded alongside AnyDesk executable" caption="gcapi.dll is downloaded once AnyDesk starts" />
-                                                                                <p className="text-gray-700 leading-relaxed">
-                                                                                    Upon executing the AnyDesk executable on Windows, a DLL file named <C>gcapi.dll</C> (Google Cloud API DLL) is also downloaded and created in the same folder as the executable. This Dynamic Link Library allows AnyDesk to communicate with Google Cloud API.
-                                                                                </p>
-                                                                            </SubSection>
-                                                
-                                                                            <SubSection title="AppData Artifacts">
-                                                                                <Img src="img-07.png" alt="AppData Roaming AnyDesk folder structure" caption="C:\\Users\\%username%\\AppData\\Roaming\\AnyDesk folder structure" />
-                                                                                <p className="text-gray-700 leading-relaxed">
-                                                                                    By just launching AnyDesk software, a new folder named <C>AnyDesk</C> along with its contents is created under <C>C:\Users\%username%\AppData\Roaming\</C>. These are very important artifacts for investigating AnyDesk usage and activity.
-                                                                                </p>
-                                                                                <Img src="img-08.png" alt="ad.trace main log file" caption="ad.trace, the primary AnyDesk log file" />
-                                                                                <p className="text-gray-700 leading-relaxed">
-                                                                                    <C>ad.trace</C> is the main log file for AnyDesk, we can expect most events to come from this file.
-                                                                                </p>
-                                                                                <Img src="img-09.png" alt="system.conf showing AnyDesk ID and relay address" caption="system.conf containing the unique AnyDesk ID and last relay address" />
-                                                                                <p className="text-gray-700 leading-relaxed">
-                                                                                    The unique ID is stored in <C>system.conf</C> under the variable name <C>ad.anynet.id</C>. In order for AnyDesk to connect to a target and look up this unique ID, both devices must connect to AnyDesk servers to find the matching ID, then proceed to create a session via the AnyDesk Relay infrastructure. The last relay address is also present in <C>system.conf</C>.
-                                                                                </p>
-                                                                                <Callout type="tip">
-                                                                                    <p>If your ID is leaked, you can remove the entire <C>C:\Users\%username%\AppData\Roaming\AnyDesk</C> folder and restart AnyDesk, it will retrieve a new unique ID from AnyDesk servers.</p>
-                                                                                </Callout>
-                                                                            </SubSection>
-                                                
-                                                                            <SubSection title="Screenshots and Recordings Folders">
-                                                                                <Img src="img-10.png" alt="Screenshot and screen recording folders created in Pictures and Videos" caption="Folders for screenshots and screen recordings created in user's Pictures and Videos directories" />
-                                                                                <Img src="img-11.png" alt="Screenshot and screen recording folders created in Pictures and Videos" caption="Folders for screenshots and screen recordings created in user's Pictures and Videos directories" />
-                                                                                <p className="text-gray-700 leading-relaxed">
-                                                                                    Two folders for screenshots and screen recordings are also created in the user's <C>Pictures</C> and <C>Videos</C> folders respectively.
-                                                                                </p>
-                                                                            </SubSection>
-                                                
-                                                                            <SubSection title="Installation Behavior">
-                                                                                <Img src="img-12.png" alt="AnyDesk prompts for installation requiring admin privileges" caption="AnyDesk installation prompt, requires local administrator privileges" />
-                                                                                <p className="text-gray-700 leading-relaxed">
-                                                                                    When closing the portable AnyDesk, it will prompt you to install it. Installation is only possible with at least local administrator permissions on the device.
-                                                                                </p>
-                                                                                <Img src="img-13.png" alt="AnyDesk executable copied to Program Files x86" caption="AnyDesk installed to C:\\Program Files (x86)\\AnyDesk" />
-                                                                                <p className="text-gray-700 leading-relaxed">
-                                                                                    Once installed, AnyDesk copies its executable to <C>C:\Program Files (x86)\AnyDesk</C>.
-                                                                                </p>
-                                                                                <Img src="img-14.png" alt="AnyDesk Remote Printer installation" caption="AnyDesk installs a Remote Printer by default" />
-                                                                                <Img src="img-15.png" alt="AnyDesk service in services.msc" caption="AnyDesk service in services.msc" />
-                                                                                <p className="text-gray-700 leading-relaxed">
-                                                                                    In the default configuration, AnyDesk also installs <B>AnyDesk Printers</B>, used with the "Remote Printing" feature to print documents remotely.
-                                                                                </p>
-                                                                            </SubSection>
-                                                
-                                                                            <SubSection title="Service and Multi-Instance Behavior">
-                                                                                <Img src="img-16.png" alt="AnyDesk service created with --service flag" caption="AnyDesk service creation, starts with --service flag" />
-                                                                                <p className="text-gray-700 leading-relaxed">
-                                                                                    A new service named <B>"AnyDesk Service"</B> is created to start AnyDesk with the <C>--service</C> flag on system startup. This is essential for the Unattended Access feature, allowing any remote device to connect without requiring manual acceptance. This service creation triggers <B>Event ID 7045</B> in the Windows System event log.
-                                                                                </p>
-                                                                                <Img src="img-17.png" alt="ProgramData AnyDesk folder created for SYSTEM context" caption="C:\\ProgramData\\AnyDesk folder, created when AnyDesk runs as SYSTEM" />
-                                                                                <p className="text-gray-700 leading-relaxed">
-                                                                                    When AnyDesk runs in the context of <B>SYSTEM</B>, the <C>AnyDesk</C> folder is created under <C>C:\ProgramData</C>.
-                                                                                </p>
-                                                                                <Img src="img-18.png" alt="AnyDesk shortcut in global startup folder" caption="AnyDesk shortcut in global startup folder, launches AnyDesk for every user logon" />
-                                                                                <p className="text-gray-700 leading-relaxed">
-                                                                                    A shortcut to start AnyDesk is also created inside the global startup folder, ensuring AnyDesk runs in each user's context on every logon.
-                                                                                </p>
-                                                                                <Img src="img-19.png" alt="AnyDesk instances" caption="AnyDesk instances" />
-                                                                                <p className="text-gray-700 leading-relaxed">
-                                                                                    At any point in time on a device with AnyDesk installed, there will be at least <B>two AnyDesk instances</B> running: one in <B>SYSTEM context</B> (from the service) and one in <B>user context</B> (from the startup folder). Even if the user context instance is not running, the SYSTEM context instance can still connect to AnyDesk servers using the same unique ID and will display the remote request when someone specifies that ID.
-                                                                                </p>
-                                                                            </SubSection>
-                                                                        </Section>
-                                                
-                                                                        {/* ═══ CLI ═══ */}
-                                                                        <Section id="cli" title="Managing AnyDesk via CLI" icon="Terminal">
-                                                                            <p className="text-gray-700 leading-relaxed">
-                                                                                What makes AnyDesk special is that it can be installed and managed via CLI, enabling automation of the installation process with Unattended Access setup.
-                                                                            </p>
-                                                                            <CodeBlock language="cmd">{`# Retrieve the device's unique AnyDesk ID
-                                                anydesk.exe --get-id
-                                                
-                                                # Configure unattended access with a password
-                                                echo <my_password> | anydesk.exe --set-password
-                                                
-                                                # Install AnyDesk as a service
-                                                anydesk.exe --install`}</CodeBlock>
-                                                                            <Img src="img-20.png" alt="Conti's leak" caption="Conti's leak" />
-                                                                            <p className="text-gray-700 leading-relaxed">
-                                                                                To give a real-world example, the <a href="https://github.com/ForbiddenProgrammer/conti-pentester-guide-leak/blob/main/MANUALS/%D0%97%D0%B0%D0%BA%D1%80%D0%B5%D0%BF%20AnyDesk.txt" target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:underline">Conti ransomware gang leak</a> revealed their playbook included creating a new backdoor user and installing AnyDesk with Unattended Access as a persistence mechanism, demonstrating actual malicious use of AnyDesk CLI for automation.
-                                                                            </p>
-                                                                        </Section>
-                                                
-                                                                        {/* ═══ CONNECTIONS ═══ */}
-                                                                        <Section id="connections" title="Investigate AnyDesk Connection" icon="Network">
-                                                                            <Img src="img-21.png" alt="AnyDesk quick start guide documentation" caption="AnyDesk quick start guide, support.anydesk.com" />
-                                                                            <Img src="img-22.png" alt="AnyDesk GUI interface on Linux" caption="AnyDesk GUI interface on Linux (used as the connecting/remote device)" />
-                                                                            <p className="text-gray-700 leading-relaxed">
-                                                                                To start a remote connection, the device that will take control over another device must specify the AnyDesk ID of the remote device (and password if Unattended Access is set up). The remote device must have at least one AnyDesk instance running when a request is made.
-                                                                            </p>
-                                                
-                                                                            <SubSection title="Connection Request and Permissions">
-                                                                                <Img src="img-23.png" alt="AnyDesk request when service was installed and SYSTEM instance handles connection" caption="AnyDesk connection request, service installed, SYSTEM instance handles it" />
-                                                                                <Img src="img-24.png" alt="AnyDesk request without service installed" caption="AnyDesk connection request, portable version, no service" />
-                                                                                <p className="text-gray-700 leading-relaxed">
-                                                                                    In normal circumstances, when a request is made, a popup appears on the end device showing the ID and potentially the profile name of the requesting device. Users can <B>Accept</B> or <B>Dismiss</B> the request.
-                                                                                </p>
-                                                                                <Img src="img-25.png" alt="AnyDesk permissions window" caption="AnyDesk permission settings for an incoming connection" />
-                                                                                <p className="text-gray-700 leading-relaxed">
-                                                                                    The remote device can manage which permissions are allowed: <em>Allow to take control, Allow to use file manager, Allow to use clipboard, Allow to hear sound, Record session, Allow to draw on screen</em>. These can be changed at any time before and during the session. Without session establishment, users on both devices can also communicate via the built-in Chat feature.
-                                                                                </p>
-                                                                            </SubSection>
-                                                
-                                                                            <SubSection title="Session Logging in ad.trace">
-                                                                                <Img src="img-26.png" alt="Session started log when AnyDesk runs as SYSTEM" caption="'Session started' logged, AnyDesk running as SYSTEM handles the connection" />
-                                                                                <Img src="img-27.png" alt="Session started log for user context AnyDesk" caption="'Session started' logged, AnyDesk running as normal user" />
-                                                                                <p className="text-gray-700 leading-relaxed">
-                                                                                    When a remote connection is established, a "Session started" message is logged. We can see the duration of the session and investigators can calculate it by comparing the accept and termination timestamps.
-                                                                                </p>
-                                                                            </SubSection>
-                                                
-                                                                            <SubSection title="connection_trace.txt">
-                                                                                <Img src="img-28.png" alt="connection_trace.txt from ProgramData AnyDesk" caption="connection_trace.txt, C:\\ProgramData\\AnyDesk (service-based installation)" />
-                                                                                <Img src="img-29.png" alt="connection_trace.txt from User AppData AnyDesk" caption="connection_trace.txt, C:\\Users\\%username%\\AppData\\Roaming\\AnyDesk (portable)" />
-                                                                                <p className="text-gray-700 leading-relaxed">
-                                                                                    <C>connection_trace.txt</C> logs all incoming connections:
-                                                                                </p>
-                                                                                <ul className="list-disc list-outside ml-5 space-y-1 text-gray-700">
-                                                                                    <li>If AnyDesk is installed (service-based): <C>C:\ProgramData\AnyDesk\connection_trace.txt</C></li>
-                                                                                    <li>If using portable AnyDesk (user context): <C>C:\Users\%username%\AppData\Roaming\AnyDesk\connection_trace.txt</C></li>
-                                                                                </ul>
-                                                                                <p className="text-gray-700 leading-relaxed">Timestamps are in <B>UTC format</B> (YYYY-MM-DD, HH:MM). The authentication type field can have three values:</p>
-                                                                                <Table
-                                                                                    headers={['Auth Type', 'Description']}
-                                                                                    rows={[
-                                                                                        ['<code>User</code>', 'Remote user manually accepted the connection request (clicked Accept)'],
-                                                                                        ['<code>Passwd</code>', 'Password configured for unattended access, requesting device supplied correct password'],
-                                                                                        ['<code>Token</code>', 'Connection authenticated using stored credentials from a previous session between these devices'],
-                                                                                    ]}
-                                                                                />
-                                                                                <p className="text-gray-700 leading-relaxed">
-                                                                                    The final field in each log entry contains the <B>AnyDesk ID</B> of the device that initiated the connection request. As a general rule: if AnyDesk is installed, artifacts are in <C>C:\ProgramData\AnyDesk</C>; if only the portable version is used, they are in <C>C:\Users\%username%\AppData\Roaming\AnyDesk</C>. The presence of artifacts in either location helps determine whether AnyDesk was used for initial access or as a persistence mechanism.
-                                                                                </p>
-                                                                            </SubSection>
-                                                
-                                                                            <SubSection title="Detailed Connection Logs in ad.trace">
-                                                                                <Img src="img-30.png" alt="ad.trace showing profile name and AnyDesk ID of connecting device" caption="ad.trace, profile name and AnyDesk ID of the requesting device" />
-                                                                                <Img src="img-31.png" alt="ad.trace additional connection details" caption="ad.trace, further connection detail entries" />
-                                                                                <p className="text-gray-700 leading-relaxed">
-                                                                                    In the <C>ad.trace</C> log file, when a request is made, we can find the <B>profile name, AnyDesk ID, OS and version</B> of the requesting device.
-                                                                                </p>
-                                                                                <Img src="img-32.png" alt="ad.trace Accept request with public and private IP" caption="ad.trace, 'Accept request' logged with both public and private IP addresses" />
-                                                                                <Img src="img-33.png" alt="ad_svc.trace for service-based connection" caption="ad_svc.trace, connection handled by AnyDesk service instance" />
-                                                                                <Img src="img-34.png" alt="ad_svc.trace additional service connection logs" caption="ad_svc.trace, additional service connection entries" />
-                                                                                <p className="text-gray-700 leading-relaxed">
-                                                                                    After the user accepts the request, "Accept request" is logged along with the AnyDesk ID, and both <B>public and private IP addresses</B> of the connecting device. If AnyDesk is installed as a service, the connection is handled by the SYSTEM instance and all connection logs are written to <C>ad_svc.trace</C> instead of <C>ad.trace</C>.
-                                                                                </p>
-                                                                                <Img src="img-35.png" alt="Session termination logs in ad.trace" caption="Session termination logged, use timestamps to calculate session duration" />
-                                                                                <p className="text-gray-700 leading-relaxed">
-                                                                                    When a session is terminated, the termination logs appear in the respective <C>.trace</C> file. Comparing the acceptance and termination timestamps gives us the exact session duration.
-                                                                                </p>
-                                                                            </SubSection>
-                                                
-                                                                            <SubSection title="Chat Logs">
-                                                                                <Img src="img-36.png" alt="chat log" caption="chat log" />
-                                                                                <p className="text-gray-700 leading-relaxed">
-                                                                                    If either party uses the chat feature during a session, chat logs are created inside the <C>chat</C> folder within the respective AnyDesk directory. Each chat log file is named after the <B>AnyDesk ID of the connecting device</B> and accumulates entries across multiple sessions with the same ID.
-                                                                                </p>
-                                                                            </SubSection>
-                                                                        </Section>
-                                                
-                                                                        {/* ═══ FILE TRANSFER ═══ */}
-                                                                        <Section id="file-transfer" title="Investigate File Transfer Activity over AnyDesk" icon="FolderOpen">
-                                                                            <Img src="img-37.png" alt="File transfer is enabled by default in AnyDesk" caption="File transfer is enabled by default when a remote connection is established" />
-                                                                            <p className="text-gray-700 leading-relaxed">
-                                                                                When a remote connection is established, the user on the remote side can disable file transfer (enabled by default). With the default settings, both devices can transfer files via the built-in File Manager, allowing the requesting device to freely browse the file system of the end device, upload, download, and delete files. If clipboard is enabled, AnyDesk also supports file transfers over clipboard.
-                                                                            </p>
-                                                
-                                                                            <SubSection title="Upload Activity">
-                                                                                <Img src="img-38.png" alt="Uploading a file via AnyDesk File Manager" caption="Uploading a shellcode loader to the Windows VM via AnyDesk File Manager" />
-                                                                                <Img src="img-39.png" alt="File transfer displayed as Download on end device" caption="File upload from remote perspective is displayed as 'Download' on the end device" />
-                                                                                <p className="text-gray-700 leading-relaxed">
-                                                                                    A file uploaded from the remote device to the end device is displayed in the File Transfer pane. From the end device's perspective, it is logged as a <B>Download</B> (the file was downloaded to this device).
-                                                                                </p>
-                                                                                <Img src="img-40.png" alt="Download file from local to remote" caption="Download file from local to remote" />
-                                                                                <Img src="img-41.png" alt="File download from end device shown as Upload" caption="File download from end device is displayed as 'Upload' (exfiltration from end device)" />
-                                                                                <p className="text-gray-700 leading-relaxed">
-                                                                                    Conversely, file download from the end device to the remote device is displayed as an <B>Upload</B> from the end device's perspective.
-                                                                                </p>
-                                                                            </SubSection>
-                                                
-                                                                            <SubSection title="file_transfer_trace.txt">
-                                                                                <Img src="img-42.png" alt="file_transfer_trace.txt showing upload and download events with timestamps" caption="file_transfer_trace.txt, timestamps for both start and completion of transfers" />
-                                                                                <p className="text-gray-700 leading-relaxed">
-                                                                                    A <C>file_transfer_trace.txt</C> file is created and logs all upload/download activities with timestamps for both start and completion:
-                                                                                </p>
-                                                                                <ul className="list-disc list-outside ml-5 space-y-1 text-gray-700">
-                                                                                    <li>Installed AnyDesk: <C>C:\ProgramData\AnyDesk\file_transfer_trace.txt</C></li>
-                                                                                    <li>Portable AnyDesk: <C>C:\Users\%username%\AppData\Roaming\AnyDesk\file_transfer_trace.txt</C></li>
-                                                                                </ul>
-                                                                                <Img src="img-43.png" alt="ad.trace logs for file transfer activities" caption="ad.trace, file transfer activities also logged here with file paths (for uploads/exfiltration)" />
-                                                                                <p className="text-gray-700 leading-relaxed">
-                                                                                    Both activities are also logged in the respective <C>.trace</C> file. The download log (file arriving at the end device) does not include the file path, only the filename and size from <C>file_transfer_trace.txt</C>. However, the upload log (file leaving the end device) explicitly includes the file path, so combining it with <C>file_transfer_trace.txt</C> gives us exactly which file was exfiltrated.
-                                                                                </p>
-                                                                                <Callout type="warning">
-                                                                                    <p><B>Anti-forensics consideration:</B> Deleting <C>file_transfer_trace.txt</C> removes direct transfer evidence. Correlate with file creation events and network logs to compensate.</p>
-                                                                                </Callout>
-                                                                            </SubSection>
-                                                
-                                                                            <SubSection title="File Deletion via File Manager">
-                                                                                <Img src="img-44.png" alt="Deleting a file via AnyDesk file manager" caption="File deletion via AnyDesk file manager" />
-                                                                                <Img src="img-45.png" alt="Deletion activity display on the client" caption="Deletion activity display on the client" />
-                                                                                <Img src="img-46.png" alt="Deletion logged in ad.trace" caption="Deletion logged in ad.trace, path shown, 'Deleting x files' message" />
-                                                                                <p className="text-gray-700 leading-relaxed">
-                                                                                    Files can also be deleted via the file manager. Deletion is <B>not</B> logged in <C>file_transfer_trace.txt</C> (since it's not a "transfer"), but the <C>.trace</C> file does log the file path with an explicit "Deleting x files" message, including whether the deletion completed successfully.
-                                                                                </p>
-                                                                                <p className="text-gray-700 leading-relaxed">
-                                                                                    You might wonder why a threat actor with full control over the device would bother using the file manager to delete files. However, if full control is disabled but file manager is enabled, the file manager and chat are the only available options, making this a relevant forensic artifact to look for.
-                                                                                </p>
-                                                                            </SubSection>
-                                                                        </Section>
-                                                
-                                                                        {/* ═══ UNATTENDED ═══ */}
-                                                                        <Section id="unattended" title="Investigate AnyDesk Connection via Unattended Access" icon="Lock">
-                                                                            <p className="text-gray-700 leading-relaxed">
-                                                                                Unattended Access is frequently abused as a persistence mechanism in the wild, which is why it warrants its own dedicated section.
-                                                                            </p>
-                                                
-                                                                            <SubSection title="Setting Up Unattended Access">
-                                                                                <Img src="img-47.png" alt="Configuring AnyDesk unattended access via GUI" caption="Configuring AnyDesk unattended access via GUI" />
-                                                                                <Img src="img-48.png" alt="Setting AnyDesk unattended access password via CLI" caption="Setting unattended access password via CLI" />
-                                                                                <p className="text-gray-700 leading-relaxed">
-                                                                                    Unattended Access can be configured via <B>GUI</B> or <B>CLI</B>, both requiring administrator privileges. Once set up, any device with the correct AnyDesk ID and password can connect without manual acceptance.
-                                                                                </p>
-                                                                                <Img src="img-49.png" alt="CLI command logged in ad.trace" caption="ad.trace logs the entire AnyDesk command line, CLI password setup is forensically visible" />
-                                                                                <p className="text-gray-700 leading-relaxed">
-                                                                                    When the password is set via CLI, the command line is logged in <C>ad.trace</C> (AnyDesk logs every CLI command invocation), making it a forensic artifact that confirms the persistence mechanism was set up via automation.
-                                                                                </p>
-                                                                            </SubSection>
-                                                
-                                                                            <SubSection title="Retrieving the AnyDesk ID (Attacker Simulation)">
-                                                                                <Img src="img-50.png" alt="PowerShell script to retrieve AnyDesk ID" caption="PowerShell: retrieving AnyDesk ID from config file or via --get-id flag" />
-                                                                                <CodeBlock language="powershell">{`# From configuration file
-                                                Get-Content "$env:ProgramData\\AnyDesk\\system.conf" | Select-String "ad.anynet.id"
-                                                
-                                                # Using --get-id flag
-                                                $p = New-Object System.Diagnostics.Process
-                                                $p.StartInfo = @{
-                                                    FileName="C:\\Program Files (x86)\\AnyDesk\\AnyDesk.exe"
-                                                    Arguments="--get-id"
-                                                    RedirectStandardOutput=$true
-                                                    UseShellExecute=$false
-                                                    CreateNoWindow=$true
-                                                }
-                                                $p.Start() | Out-Null
-                                                $p.WaitForExit()
-                                                $p.StandardOutput.ReadToEnd().Trim()`}</CodeBlock>
-                                                                                <p className="text-gray-700 leading-relaxed">
-                                                                                    These PowerShell snippets are typically automated in attacker scripts. The <C>--get-id</C> flag was designed specifically for scripting purposes.
-                                                                                </p>
-                                                                            </SubSection>
-                                                
-                                                                            <SubSection title="Connecting via Unattended Access">
-                                                                                <Img src="img-51.png" alt="AnyDesk service runs at boot enabling unattended access" caption="AnyDesk service starts at boot, no user login required for unattended access" />
-                                                                                <p className="text-gray-700 leading-relaxed">
-                                                                                    Since the AnyDesk service runs at boot, no login or user interaction is required on the end device. The threat actor only needs the correct ID and password to connect.
-                                                                                </p>
-                                                                                <Img src="img-52.png" alt="Threat actor still needs valid credentials to fully interact" caption="Valid Windows credentials still required for full system interaction" />
-                                                                                <p className="text-gray-700 leading-relaxed">
-                                                                                    However, the threat actor still needs valid credentials to log in and fully interact with the system. This is why many AnyDesk backdoor scripts also create a new local administrator account, allowing the threat actor to return to the compromised machine with high privileges.
-                                                                                </p>
-                                                                            </SubSection>
-                                                
-                                                                            <SubSection title="Artifacts from Unattended Sessions">
-                                                                                <Img src="img-53.png" alt="connection_trace.txt showing Passwd authentication for unattended access" caption="connection_trace.txt, auth type 'Passwd' indicates unattended access" />
-                                                                                <Img src="img-54.png" alt="ad_svc.trace during unattended access session" caption="ad_svc.trace, unattended sessions handled by service instance" />
-                                                                                <Img src="img-55.png" alt="Additional service trace entries" caption="Additional ad_svc.trace entries during unattended session" />
-                                                                                <p className="text-gray-700 leading-relaxed">
-                                                                                    In Unattended Access, the connection is handled by the AnyDesk service instance. Key artifacts:
-                                                                                </p>
-                                                                                <Table
-                                                                                    headers={['Artifact', 'Path', 'Notes']}
-                                                                                    rows={[
-                                                                                        ['Connection log', '<code>C:\\ProgramData\\AnyDesk\\connection_trace.txt</code>', 'Auth type shows <code>Passwd</code>'],
-                                                                                        ['Service trace', '<code>C:\\ProgramData\\AnyDesk\\ad_svc.trace</code>', 'All session events for service-based connections'],
-                                                                                        ['File transfers', '<code>C:\\ProgramData\\AnyDesk\\file_transfer_trace.txt</code>', 'File manager transfer activity'],
-                                                                                        ['Chat logs', '<code>C:\\Users\\%username%\\AppData\\Roaming\\AnyDesk\\chat\\</code>', 'Still in user context, potential social engineering evidence'],
-                                                                                    ]}
-                                                                                />
-                                                                                <Img src="img-56.png" alt="file_transfer_trace.txt for unattended access file transfers" caption="file_transfer_trace.txt, file transfers during unattended session logged in ProgramData" />
-                                                                                <p className="text-gray-700 leading-relaxed">
-                                                                                    File transfers via the file manager during unattended sessions are logged in <C>C:\ProgramData\AnyDesk\file_transfer_trace.txt</C>. Chat logs remain in the user context path, relevant if the threat actor uses the chat feature for social engineering (e.g., impersonating IT support while the machine is in use).
-                                                                                </p>
-                                                                            </SubSection>
-                                                
-                                                                            <Callout type="info">
-                                                                                <p>There are many more events in the <C>.trace</C> files beyond what is covered here. Explore <C>ad.trace</C> and <C>ad_svc.trace</C> thoroughly during investigations. See the <a href="https://github.com/ChickenLoner/AnyDesk-Forensics-Cheatsheet" target="_blank" rel="noopener noreferrer" className="underline text-blue-600">AnyDesk Forensics Cheatsheet on GitHub</a> for a full artifact reference.</p>
-                                                                            </Callout>
-                                                
-                                                                            <div className="bg-white rounded-2xl border border-gray-200 p-6 shadow-sm">
-                                                                                <h3 className="text-lg font-bold text-gray-800 mb-4">Resources</h3>
-                                                                                <ul className="space-y-1 text-sm text-blue-600">
-                                                                                    {[
-                                                                                        ['https://www.inversecos.com/2021/02/forensic-analysis-of-anydesk-logs.html', 'inversecos.com, Forensic Analysis of AnyDesk Logs'],
-                                                                                        ['https://medium.com/@nandakumarp/anydesk-forensics-63b43200f8ae', 'AnyDesk Forensics, nandakumarp'],
-                                                                                        ['https://medium.com/@tylerbrozek/anydesk-forensics-anydesk-log-analysis-b77ea37b90f1', 'AnyDesk Forensics Log Analysis, tylerbrozek'],
-                                                                                        ['https://support.anydesk.com/docs/command-line-interface-for-windows', 'AnyDesk CLI Documentation'],
-                                                                                        ['https://www.nccgroup.com/research-blog/the-dark-side-how-threat-actors-leverage-anydesk-for-malicious-activities/', 'NCC Group, How Threat Actors Leverage AnyDesk'],
-                                                                                        ['https://www.cybertriage.com/blog/dfir-next-steps-suspicious-anydesk-use/', 'Cyber Triage, DFIR Next Steps for Suspicious AnyDesk Use'],
-                                                                                        ['https://jsac.jpcert.or.jp/archive/2023/pdf/JSAC2023_1_1_yamashige-nakatani-tanaka_en.pdf', 'JPCERT, JSAC 2023 AnyDesk Investigation'],
-                                                                                    ].map(([url, label]) => (
-                                                                                        <li key={url}><a href={url} target="_blank" rel="noopener noreferrer" className="hover:underline">{label}</a></li>
-                                                                                    ))}
-                                                                                </ul>
-                                                                            </div>
-                                                                        </Section>
-                                                
-                                                                        {/* Footer */}
-                        
-                                                <div className="soc-ft">
-                                                    <a href="/research/index.html" style={{color:'var(--soc-ink4)',textDecoration:'none'}}>← ALL RESEARCH</a>
-                                                    <span style={{margin:'0 12px'}}>|</span>
-                                                    <a href="#" style={{color:'var(--soc-ink4)',textDecoration:'none'}}>↑ BACK TO TOP</a>
-                                                </div>
-                                            </main>
-                                        </div>
-                                    );
-                                };
-                        
-                                ReactDOM.createRoot(document.getElementById('root')).render(<App />);
-                            </script>
-                        </body>
-                        </html>
+# Using --get-id flag
+$p = New-Object System.Diagnostics.Process
+$p.StartInfo = @{
+    FileName=&quot;C:\Program Files (x86)\AnyDesk\AnyDesk.exe&quot;
+    Arguments=&quot;--get-id&quot;
+    RedirectStandardOutput=$true
+    UseShellExecute=$false
+    CreateNoWindow=$true
+}
+$p.Start() | Out-Null
+$p.WaitForExit()
+$p.StandardOutput.ReadToEnd().Trim()</code></pre><p>These PowerShell snippets are typically automated in attacker scripts. The <code>--get-id</code> flag was designed specifically for scripting purposes.</p><h3 id="connecting-via-unattended-access">Connecting via Unattended Access</h3><figure><img src="/assets/research/anydesk-forensics-windows/img-51.png" alt="AnyDesk service runs at boot enabling unattended access" loading="lazy"><figcaption>AnyDesk service starts at boot, no user login required for unattended access</figcaption></figure><p>Since the AnyDesk service runs at boot, no login or user interaction is required on the end device. The threat actor only needs the correct ID and password to connect.</p><figure><img src="/assets/research/anydesk-forensics-windows/img-52.png" alt="Threat actor still needs valid credentials to fully interact" loading="lazy"><figcaption>Valid Windows credentials still required for full system interaction</figcaption></figure><p>However, the threat actor still needs valid credentials to log in and fully interact with the system. This is why many AnyDesk backdoor scripts also create a new local administrator account, allowing the threat actor to return to the compromised machine with high privileges.</p><h3 id="artifacts-from-unattended-sessions">Artifacts from Unattended Sessions</h3><figure><img src="/assets/research/anydesk-forensics-windows/img-53.png" alt="connection_trace.txt showing Passwd authentication for unattended access" loading="lazy"><figcaption>connection_trace.txt, auth type &#x27;Passwd&#x27; indicates unattended access</figcaption></figure><figure><img src="/assets/research/anydesk-forensics-windows/img-54.png" alt="ad_svc.trace during unattended access session" loading="lazy"><figcaption>ad_svc.trace, unattended sessions handled by service instance</figcaption></figure><figure><img src="/assets/research/anydesk-forensics-windows/img-55.png" alt="Additional service trace entries" loading="lazy"><figcaption>Additional ad_svc.trace entries during unattended session</figcaption></figure><p>In Unattended Access, the connection is handled by the AnyDesk service instance. Key artifacts:</p><div class="table-wrap"><table><thead><tr><th scope="col">Artifact</th><th scope="col">Path</th><th scope="col">Notes</th></tr></thead><tbody><tr><td>Connection log</td><td><code>C:\ProgramData\AnyDesk\connection_trace.txt</code></td><td>Auth type shows <code>Passwd</code></td></tr><tr><td>Service trace</td><td><code>C:\ProgramData\AnyDesk\ad_svc.trace</code></td><td>All session events for service-based connections</td></tr><tr><td>File transfers</td><td><code>C:\ProgramData\AnyDesk\file_transfer_trace.txt</code></td><td>File manager transfer activity</td></tr><tr><td>Chat logs</td><td><code>C:\Users\%username%\AppData\Roaming\AnyDesk\chat\</code></td><td>Still in user context, potential social engineering evidence</td></tr></tbody></table></div><figure><img src="/assets/research/anydesk-forensics-windows/img-56.png" alt="file_transfer_trace.txt for unattended access file transfers" loading="lazy"><figcaption>file_transfer_trace.txt, file transfers during unattended session logged in ProgramData</figcaption></figure><p>File transfers via the file manager during unattended sessions are logged in <code>C:\ProgramData\AnyDesk\file_transfer_trace.txt</code>. Chat logs remain in the user context path, relevant if the threat actor uses the chat feature for social engineering (e.g., impersonating IT support while the machine is in use).</p><div class="callout callout-note"><b>Note</b><p>There are many more events in the <code>.trace</code> files beyond what is covered here. Explore <code>ad.trace</code> and <code>ad_svc.trace</code> thoroughly during investigations. See the <a href="https://github.com/ChickenLoner/AnyDesk-Forensics-Cheatsheet" target="_blank" rel="noopener noreferrer">AnyDesk Forensics Cheatsheet on GitHub</a> for a full artifact reference.</p></div><h3 id="resources">Resources</h3><ul><li><a href="https://www.inversecos.com/2021/02/forensic-analysis-of-anydesk-logs.html" target="_blank" rel="noopener noreferrer">inversecos.com, Forensic Analysis of AnyDesk Logs</a></li><li><a href="https://medium.com/@nandakumarp/anydesk-forensics-63b43200f8ae" target="_blank" rel="noopener noreferrer">AnyDesk Forensics, nandakumarp</a></li><li><a href="https://medium.com/@tylerbrozek/anydesk-forensics-anydesk-log-analysis-b77ea37b90f1" target="_blank" rel="noopener noreferrer">AnyDesk Forensics Log Analysis, tylerbrozek</a></li><li><a href="https://support.anydesk.com/docs/command-line-interface-for-windows" target="_blank" rel="noopener noreferrer">AnyDesk CLI Documentation</a></li><li><a href="https://www.nccgroup.com/research-blog/the-dark-side-how-threat-actors-leverage-anydesk-for-malicious-activities/" target="_blank" rel="noopener noreferrer">NCC Group, How Threat Actors Leverage AnyDesk</a></li><li><a href="https://www.cybertriage.com/blog/dfir-next-steps-suspicious-anydesk-use/" target="_blank" rel="noopener noreferrer">Cyber Triage, DFIR Next Steps for Suspicious AnyDesk Use</a></li><li><a href="https://jsac.jpcert.or.jp/archive/2023/pdf/JSAC2023_1_1_yamashige-nakatani-tanaka_en.pdf" target="_blank" rel="noopener noreferrer">JPCERT, JSAC 2023 AnyDesk Investigation</a></li></ul>
+</section>
+<div class="art-foot"><a class="link-ink" href="/research/index.html">← All research</a><a class="link-ink" href="#main">↑ Back to top</a></div>
+<nav class="pager" aria-label="More research"><a class="prev" href="/research/git-commits-persistence/index.html"><small>← Older</small><b>Using Git Commits as a Persistence Mechanism</b></a><a class="next" href="/research/rustdesk-forensics-windows/index.html"><small>Newer →</small><b>Deep dive into RustDesk RMM Investigation &amp; Forensics on Windows</b></a></nav>
+<div class="author"><img src="/assets/img/face.jpg" alt="" width="56" height="56"><div><b>Warawut Manosong (Chicken0248)</b><p>DFIR analyst, blue team operator and threat hunter.</p></div></div>
+    </article>
+    <aside><nav class="toc" aria-label="On this page"><p class="toc-label">ON THIS PAGE</p><ol><li><a href="#introduction"><span>01</span>Introduction</a></li><li><a href="#behavior"><span>02</span>AnyDesk Usage and Behavior (Without Remote Connection)</a></li><li><a href="#cli"><span>03</span>Managing AnyDesk via CLI</a></li><li><a href="#connections"><span>04</span>Investigate AnyDesk Connection</a></li><li><a href="#file-transfer"><span>05</span>Investigate File Transfer Activity over AnyDesk</a></li><li><a href="#unattended"><span>06</span>Investigate AnyDesk Connection via Unattended Access</a></li></ol></nav></aside>
+  </div>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <span>Built by Warawut Manosong</span>
+    <a href="mailto:mr.warawut@chicken0248.fyi">mr.warawut@chicken0248.fyi</a>
+  </div>
+</footer>
+</body>
+</html>

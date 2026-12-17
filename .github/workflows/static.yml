@@ -30,6 +30,8 @@ jobs:
       - name: Install prerender deps
         continue-on-error: true
         run: npm i puppeteer glob
+      - name: Generate data-driven pages
+        run: node scripts/generate_pages.mjs
       - name: Generate sitemap
         run: node scripts/generate_sitemap.mjs
       - name: Serve site locally

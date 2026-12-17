@@ -1,32 +1,24 @@
-﻿<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CCDL1 Review: Certified CyberDefender Level 1 | Chicken0248</title>
-    <meta name="description" content="A detailed review of the Certified CyberDefender Level 1 certification: covering the dense course content, exam preparation, the MCQ-based practical exam experience, and honest takeaways on whether it lives up to its SOC L1 label." />
-    <meta property="og:type" content="article" />
-    <meta property="og:site_name" content="Chicken0248" />
-    <meta property="og:url" content="https://chicken0248.fyi/reviews/ccdl1/" />
-    <meta property="og:title" content="CCDL1 (Certified CyberDefender Level 1 Certification) Review" />
-    <meta property="og:description" content="A detailed review of the Certified CyberDefender Level 1 certification: covering the dense course content, exam preparation, the MCQ-based practical exam experience, and honest takeaways on whether it lives up to its SOC L1 label." />
-    <meta property="og:image" content="https://chicken0248.fyi/reviews/ccdl1/cover.png" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:site" content="@Chicken_0248" />
-    <meta name="twitter:title" content="CCDL1 (Certified CyberDefender Level 1 Certification) Review" />
-    <meta name="twitter:description" content="A detailed review of the Certified CyberDefender Level 1 certification: covering the dense course content, exam preparation, the MCQ-based practical exam experience, and honest takeaways on whether it lives up to its SOC L1 label." />
-    <meta name="twitter:image" content="https://chicken0248.fyi/reviews/ccdl1/cover.png" />
-    <link rel="canonical" href="https://chicken0248.fyi/reviews/ccdl1/" />
-    <link rel="icon" href="/chicken0248.png" type="image/png">
-    <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
-    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
-    <script src="https://unpkg.com/@babel/standalone@7.29.2/babel.min.js"></script>
-    <script src="https://unpkg.com/lucide@1.14.0/dist/umd/lucide.min.js"></script>
-    <link rel="stylesheet" href="/themes/soc.css">
-    <script src="/themes/soc-theme.js"></script>
-    <script src="/themes/soc-nav.js"></script>
-    <script src="/themes/soc-components.js"></script>
-    <script type="application/ld+json">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CCDL1 (Certified CyberDefender Level 1 Certification) Review · Chicken0248</title>
+<meta name="description" content="A detailed review and guide on the Certified CyberDefender Level 1 certification, perfect way to start for aspiring SOC analysts.">
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="Chicken0248" />
+<meta property="og:url" content="https://chicken0248.fyi/reviews/ccdl1/" />
+<meta property="og:title" content="CCDL1 (Certified CyberDefender Level 1 Certification) Review" />
+<meta property="og:description" content="A detailed review of the Certified CyberDefender Level 1 certification: covering the dense course content, exam preparation, the MCQ-based practical exam experience, and honest takeaways on whether it lives up to its SOC L1 label." />
+<meta property="og:image" content="https://chicken0248.fyi/reviews/ccdl1/cover.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:site" content="@Chicken_0248" />
+<meta name="twitter:title" content="CCDL1 (Certified CyberDefender Level 1 Certification) Review" />
+<meta name="twitter:description" content="A detailed review of the Certified CyberDefender Level 1 certification: covering the dense course content, exam preparation, the MCQ-based practical exam experience, and honest takeaways on whether it lives up to its SOC L1 label." />
+<meta name="twitter:image" content="https://chicken0248.fyi/reviews/ccdl1/cover.png" />
+<link rel="canonical" href="https://chicken0248.fyi/reviews/ccdl1/" />
+<link rel="icon" href="/chicken0248.png" type="image/png">
+<script type="application/ld+json">
     {
       "@context": "https://schema.org",
       "@type": "BlogPosting",
@@ -52,352 +44,93 @@
       "dateModified": "2026-01-01"
     }
     </script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500;700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/site.css">
+<script src="/assets/js/site.js" defer></script>
 </head>
 <body>
-        <a href="#main-content"
-       class="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-[100] focus:bg-white focus:px-4 focus:py-2 focus:rounded-lg focus:shadow-lg focus:text-blue-600 focus:font-semibold">
-      Skip to content
-    </a>    <noscript>
-      <style>body{font-family:system-ui,sans-serif;display:flex;align-items:center;justify-content:center;min-height:100vh;margin:0}</style>
-      <div style="text-align:center;padding:2rem">
-        <h1>JavaScript required</h1>
-        <p>This site requires JavaScript to display content. Please enable it in your browser settings.</p>
-        <a href="https://chicken0248.fyi">chicken0248.fyi</a>
+<a class="skip" href="#main">Skip to content</a>
+<div class="progress" aria-hidden="true"></div>
+<header class="dark hero-band">
+  <div class="glow glow-article" aria-hidden="true"></div>
+  <div class="wrap">
+    <header class="site-header">
+      <a class="brand" href="/">Chicken0248<span>.</span></a>
+      <div class="header-right">
+        <nav class="navlinks" aria-label="Main"><a href="/reports/index.html">Reports</a><a href="/research/index.html">Research</a><a href="/reviews/index.html" aria-current="page">Reviews</a><a href="/#labs">Labs</a><a href="/#certifications">Certifications</a></nav>
+        <a class="btn btn-ink" href="mailto:mr.warawut@chicken0248.fyi">Contact</a>
+        <details class="menu">
+          <summary class="icon-btn" aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg></summary>
+          <nav class="menu-panel" aria-label="Main (mobile)"><a href="/reports/index.html">Reports</a><a href="/research/index.html">Research</a><a href="/reviews/index.html" aria-current="page">Reviews</a><a href="/#labs">Labs</a><a href="/#certifications">Certifications</a></nav>
+        </details>
       </div>
-    </noscript><div id="root"></div>
+    </header>
+    <div class="art-hero">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/reviews/index.html">Reviews</a> / <span aria-current="page">CCDL1</span></nav>
+      <div class="art-hero-review"><div class="cert-logo lg has-img"><img src="/assets/badges/ccdl1.png" alt="CCDL1 badge"></div><div><div class="kind"><span class="pill pill-ink">EXAM REVIEW</span><span class="pill pill-dark">CyberDefenders</span><span class="pill pill-dark">Passed</span></div></div></div>
+      <h1>CCDL1 (Certified CyberDefender Level 1 Certification) Review</h1>
+      <p class="dek">A detailed review and guide on the Certified CyberDefender Level 1 certification, perfect way to start for aspiring SOC analysts. Covers course material, exam preparation, exam experience and tips.</p>
+      <div class="art-meta"><span><b>January 2026</b></span><span>10 min read</span><span>Warawut Manosong</span></div>
+    </div>
+  </div>
+</header>
+<main id="main">
+<div class="cover-band"><div class="wrap"><figure class="cover"><img src="cover.png" alt="Certified CyberDefender Level 1 (CCDL1)" width="1200" height="630"></figure></div></div>
+<div class="wrap">
+  <div class="art-body">
+    <article class="prose">
+<details class="toc-mobile"><summary>On this page</summary><ol><li><a href="#introduction">Introduction</a></li><li><a href="#course-experience">Course Experience</a></li><li><a href="#exam-preparation">Exam Preparation</a></li><li><a href="#exam-experience">My Exam Experience</a></li><li><a href="#final-review">My Final Review</a></li><li><a href="#exam-tips">Exam Tips &amp; Key Takeaways</a></li></ol></details>
+<dl class="facts">
+  <div><dt>Certification</dt><dd>CCDL1</dd></div>
+  <div><dt>Provider</dt><dd>CyberDefenders</dd></div>
+  <div><dt>Difficulty</dt><dd data-review-field="difficulty">Beginner</dd></div>
+  <div><dt>Rating</dt><dd><span class="stars" data-review-field="stars" aria-label="4.9 out of 5">★★★★½</span> <span data-review-field="rating">4.9</span>/5</dd></div>
+</dl>
+<aside class="takeaways" aria-labelledby="kt"><p class="lbl" id="kt">Key takeaways</p><ul><li>I passed with 90% or more in about 3 hours of a 5 hour window, as one of ten beta testers.</li><li>The exam is MCQ but every question needs real investigation in a lab environment, so guessing does not work. Pick the closest region, since provisioning takes 6 to 8 minutes and affects performance.</li><li>The course costs 500 USD, on par with BTL1, and has six modules to finish within four months. Its labs and investigations were sufficient prep, with no external labs needed.</li><li>The content goes well beyond typical SOC L1 work, including Microsoft Sentinel, AWS logs and Cobalt Strike C2 decryption, so beginners should expect to struggle.</li><li>Build a course index with hyperlinks to labs and keep an incident timeline during the exam. Read every walkthrough even for labs you solved yourself.</li></ul></aside>
+<section id="introduction" aria-labelledby="introduction-h">
+<h2 id="introduction-h"><span class="num">01</span>Introduction</h2>
+<p>Hello everyone! It&#x27;s me, <strong>Chicken0248</strong>, again, and in this blog we&#x27;ll talk about the <strong>Certified CyberDefender Level 1 (CCD L1)</strong> certification: the newest certification from the <strong>CyberDefenders</strong> platform, which is well-known for its cyber range and blue team labs. I&#x27;ve even made some labs for them myself!</p><p>CyberDefenders already has one well-established certification, <strong>CCD (Certified CyberDefender)</strong>, but with the growing trend of SOC L1 and Junior SOC Analyst certifications, many platforms (including big players like TryHackMe) have been launching their own entry-level SOC certs to compete in this space.</p><figure><img src="image-1.png" alt="CCDL1 certification page on CyberDefenders" loading="lazy"><figcaption><b>Figure 1</b>CCDL1 certification page on CyberDefenders</figcaption></figure><p><a href="https://cyberdefenders.org/certifications/certified-cyberdefender-level1/" target="_blank" rel="noopener noreferrer">SOC Analyst Training &amp; Certification — CCDL1</a></p><p>Since <strong>CCD</strong> (which we can now think of as CCD L2) is regarded as an intermediate-to-advanced certification for blue teamers and SOC analysts, CyberDefenders finally introduced <strong>CCD L1</strong> for the SOC L1 audience. I was fortunate enough to join the beta access for both the course and the exam, so keep in mind that this review reflects the beta state, and some content or exam details may have changed since.</p>
+</section>
 
-    <script type="text/babel">
-        const { useState, useEffect, useRef } = React;
+<section id="course-experience" aria-labelledby="course-experience-h">
+<h2 id="course-experience-h"><span class="num">02</span>Course Experience</h2>
+<p>Let&#x27;s talk about pricing first, because it sets expectations. <strong>CCD L1 is priced at USD 500</strong>, putting it directly on par with <strong>BTL1</strong> (GBP 399 ≈ USD 500), its most direct competitor and one of the most established SOC L1 certifications on the market. CyberDefenders is clearly positioning this as a serious contender, and that ambition shows clearly in the course content.</p><p>The CCD L1 course is divided into <strong>six modules</strong> that you&#x27;ll need to complete within <strong>four months</strong>:</p><ul><li>SOC &amp; Threat Intelligence Foundations</li><li>Network &amp; Endpoint Essentials</li><li>SIEM Basics (Splunk &amp; Sentinel)</li><li>Phishing &amp; Email Security</li><li>Digital Forensics and Incident Response</li><li>Cloud Security &amp; AI</li></ul><figure><img src="image-2.png" alt="CCDL1 course syllabus overview" loading="lazy"><figcaption><b>Figure 2</b>CCDL1 course syllabus overview</figcaption></figure><p>Check out the <a href="https://docs.google.com/spreadsheets/d/1eWyMhBmAaTRT4oHQzovF6xvnm1mBr5AVlIYh3xjBlGk/edit?gid=730246548#gid=730246548" target="_blank" rel="noopener noreferrer">full syllabus</a> here.</p><p>Each module covers a different area: some focusing on mandatory SOC fundamentals, others going well beyond what most SOC L1 analysts would encounter day-to-day. In many cases, the course teaches <strong>advanced concepts and real execution</strong> that you&#x27;d only get to apply in a startup or a very lean SOC environment.</p><p>Even for me (having already gone through <strong>BTL1, SAL1, PSAA, and HTB CDSA</strong>), there were sections I genuinely struggled with. Topics like <strong>Microsoft Sentinel, rkhunter, OpenCTI, and AWS log analysis</strong> were either new to me or covered at a much deeper level than I expected.</p><p>Notably, the course covers <strong>Cloud (AWS)</strong> and <strong>Microsoft Sentinel</strong>, which is still surprisingly rare in most SOC-focused courses available today.</p><p>As a beta access member, I watched the content evolve significantly over time. Early on I didn&#x27;t engage heavily: the material still had room to improve. Later, CyberDefenders announced they would revoke beta access and refund users with little to no activity, since the main goal of the beta phase was to collect <strong>feedback</strong>. They also launched a beta leaderboard event where the top three participants (measured by lab completions, lessons, investigations, and feedback) would receive a CyberDefenders subscription. That&#x27;s when I decided to speedrun the course, and I was genuinely impressed. The labs are well-designed and include <strong>detailed walkthroughs</strong>, which are extremely useful for building the right investigation mindset when you get stuck.</p><p>In addition to labs, each module has its own <strong>Investigation</strong>: essentially a post-knowledge test without walkthroughs. Students can discuss findings and ask for hints in dedicated Discord channels for each investigation.</p><p>Here&#x27;s a non-exhaustive list of tools used across the course:</p><ul><li>OpenCTI</li><li>TOR Browser</li><li>AlienVault OTX</li><li>VirusTotal, Any.Run, and Hybrid Analysis</li><li>Wireshark</li><li>Splunk</li><li>Microsoft Sentinel</li><li>AWS Log Analyzer</li><li>n8n</li><li>oletools</li><li>GoPhish</li><li>log2timeline</li><li>Eric Zimmerman&#x27;s Tools (selected) and KAPE</li><li>DB Browser for SQLite</li><li>Autopsy</li><li>FTK Imager</li><li>Volatility</li><li>rkhunter</li><li>AIDE</li></ul><p>And the list goes on.</p><p>Although the certification name suggests it is designed for <strong>SOC L1</strong>, the course content clearly exceeds what an average SOC L1 analyst would normally handle. Examples include:</p><ul><li>Decrypting Cobalt Strike C2 traffic</li><li>Shellcode extraction and debugging from email attachments</li><li>n8n workflow integration with Splunk and threat intelligence automation</li></ul><p>Without a solid foundation, you will get stuck, but that&#x27;s not necessarily a bad thing. The detailed walkthroughs give you the tools to learn new techniques and gradually build a stronger foundation.</p><p>If I had to score the course alone, I&#x27;d give it <strong>4.8/5</strong>. It&#x27;s long and dense, but the content is information-rich, the walkthroughs are thorough, and the topic coverage spans both essential and advanced areas.</p>
+</section>
 
-        const { SocClock, Icon, Section, Fig, resetFigCount, TipList, B, A, Code , ThemeToggle, KeyTakeaways } = window.SocComponents;
+<section id="exam-preparation" aria-labelledby="exam-preparation-h">
+<h2 id="exam-preparation-h"><span class="num">03</span>Exam Preparation</h2>
+<figure><img src="image-3.png" alt="CyberDefenders exam readiness tracker" loading="lazy"><figcaption><b>Figure 3</b>CyberDefenders exam readiness tracker</figcaption></figure><p>CyberDefenders has an <strong>Exam Readiness</strong> feature that tracks your progress through the course. In practice it&#x27;s more of a completion tracker than a true readiness indicator, but hitting 90%, where the majority of the score comes from labs and investigations, does a good job of building confidence before you sit the exam.</p><p>For my own preparation, I reviewed all the modules again and built an <strong>index</strong>: a structured list of topics and labs with hyperlinks, so I could jump directly to a relevant section if I encountered something familiar during the exam.</p><p>If you&#x27;re wondering whether any external labs are worth doing beforehand: honestly, I think the course labs and investigations are sufficient. Any cyber range labs I could point you to would likely feel &quot;out of scope&quot; in some sense and might leave you feeling underprepared rather than more confident.</p><p>Beyond that, I didn&#x27;t do much additional preparation: this is a SOC L1 exam and I had completed 99% of the course (the remaining 1% was pure laziness). I then waited for the exam to be released. One thing we knew in advance: the exam would be <strong>MCQ-format</strong>, but not theory-based. Every question would require you to perform an actual investigation before selecting the right answer: no guessing your way through. I appreciate this approach. It gives students instant results without the need for manual grading (as the original CCD requires), and I&#x27;m glad they didn&#x27;t go down the AI-graded path like SAL1 or the OffSec Gauntlet.</p>
+</section>
 
-        /* ── Reusable Components ── */
+<section id="exam-experience" aria-labelledby="exam-experience-h">
+<h2 id="exam-experience-h"><span class="num">04</span>My Exam Experience</h2>
+<p>A couple of months passed, and on <strong>18 January 2026</strong> I received an email inviting me to try the exam. I was one of ten beta testers selected for this. Since 19 January was a Monday and I knew I&#x27;d be busy from Tuesday onward, I attempted the exam that same evening after getting enough rest from work.</p><p>When I clicked Start, I had to select a region for the exam instance: this directly affects lab performance, so choose the closest one to you. After waiting 6–8 minutes for provisioning to complete, I was in.</p><p>All the information I needed was presented upfront. As mentioned, the exam is <strong>MCQ-format</strong>, but nothing like the theory-based MCQs from CompTIA CySA+ or SAL1. Every question required real technical analysis to find the correct answer. I also only then realised I had just <strong>5 hours</strong> to complete everything. After exploring the lab environment to get my bearings, I made my first move, and from there, it was smooth sailing. The exam calibration feels right for a SOC L1 certification.</p><figure><img src="image-4.png" alt="CCDL1 exam result — 90%+ score" loading="lazy"><figcaption><b>Figure 4</b>CCDL1 exam result — 90%+ score</figcaption></figure><p>Within 3 hours (it could&#x27;ve been faster, but I was ordering dinner mid-exam), I submitted and scored <strong>90%+</strong>. I thought a perfect score was within reach, but 90%+ is more than enough, and if CyberDefenders ever introduces a gold distinction for CCD L1, I&#x27;d still qualify. Pass is pass regardless of the score.</p><figure><img src="image-5.png" alt="CCDL1 exam feedback — domain breakdown" loading="lazy"><figcaption><b>Figure 5</b>CCDL1 exam feedback — domain breakdown</figcaption></figure><p>The <strong>View Feedback</strong> button reveals a domain-by-domain breakdown of what you did well and where to improve. There were two areas where I scored lower: both times because I was too lazy to dig deeper for the answer.</p><figure><img src="image-6.png" alt="Discord — Certified CyberDefender role granted" loading="lazy"><figcaption><b>Figure 6</b>Discord — Certified CyberDefender role granted</figcaption></figure><p>After passing, my Discord account was automatically granted the <strong>Certified CyberDefender</strong> role. Since there&#x27;s no dedicated CCD L1 role yet (the existing role was originally created for CCD), I gladly accepted it.</p><figure><img src="image-7.png" alt="CCDL1 certificate from CyberDefenders" loading="lazy"><figcaption><b>Figure 7</b>CCDL1 certificate from CyberDefenders</figcaption></figure><p>That&#x27;s it for my exam experience, fairly short, all things considered. Let&#x27;s move on to my final review.</p>
+</section>
 
-        const Callout = ({ children }) => (
-            <blockquote className="bg-amber-50 border-l-4 border-amber-400 rounded-r-xl px-5 py-4 my-4 text-gray-700 italic text-sm leading-relaxed">
-                {children}
-            </blockquote>
-        );
+<section id="final-review" aria-labelledby="final-review-h">
+<h2 id="final-review-h"><span class="num">05</span>My Final Review</h2>
+<p>In my opinion, <strong>CCD L1 is one of the best SOC courses currently available on the market</strong>. The content goes well beyond what is typically expected from a SOC L1 role: covering Microsoft Sentinel, AWS, Cobalt Strike C2 traffic analysis, shellcode extraction, and a touch of malware analysis. These are topics more commonly associated with advanced SOC or DFIR positions.</p><p>That said, <strong>CCD L1 is still suitable for SOC L1 analysts</strong>, it just isn&#x27;t easy. Anyone new to cybersecurity or early in their SOC journey should expect to struggle at times. The learning curve is steep; the course doesn&#x27;t linger at fundamentals and frequently dives into advanced concepts and real-world execution. Without a solid foundation, the material can feel overwhelming, but it&#x27;s also extremely rewarding if you push through it.</p><p>If you digest the content, truly understand it, and later land a SOC role, you may find that many SOC L1 positions focus primarily on alert triage (deciding what to escalate and what to close) with limited exposure to DFIR work or automation. In that sense, CCD L1 can leave you feeling somewhat overqualified for certain entry-level roles.</p><p>There are, of course, exceptions. In certain countries or organisations (especially those building or operating a SOC from the ground up), this depth of knowledge is extremely valuable and helps bridge significant technical gaps.</p><p>To be clear: <strong>the labs, the course content, and the exam are all excellent</strong>. The concern is not quality. It&#x27;s expectation management. CCD L1 is ideal for anyone who wants to go beyond basic alert handling and gain hands-on experience with <strong>Microsoft Sentinel, AWS, and real-world attack analysis</strong>. SOC L1 analysts can absolutely benefit from this course, as long as you&#x27;re prepared to struggle, learn, and grow through material that regularly exceeds your current level.</p>
+</section>
 
-        const renderStars = (rating) => {
-            const full = Math.floor(rating);
-            const half = rating - full >= 0.5;
-            return '★'.repeat(full) + (half ? '½' : '') + '☆'.repeat(5 - full - (half ? 1 : 0));
-        };
-
-        /* ── App ── */
-
-        const App = () => {
-            const [meta, setMeta] = useState(null);
-
-            useEffect(() => {
-                fetch('/data/reviews.json')
-                    .then(r => r.json())
-                    .then(data => {
-                        const entry = data.find(r => r.url.includes('/' + window.location.pathname.split('/').filter(p => p && p !== 'index.html').pop() + '/'));
-                        if (entry) setMeta(entry);
-                    })
-                    .catch(() => {});
-            }, []);
-
-            resetFigCount();
-
-            const tocItems = [
-                { id: 'introduction',     label: 'Introduction',                  icon: 'BookOpen'      },
-                { id: 'course-experience',label: 'Course Experience',              icon: 'GraduationCap' },
-                { id: 'exam-preparation', label: 'Exam Preparation',               icon: 'ListChecks'    },
-                { id: 'exam-experience',  label: 'My Exam Experience',             icon: 'ClipboardList' },
-                { id: 'final-review',     label: 'My Final Review',                icon: 'Star'          },
-                { id: 'exam-tips',        label: 'Exam Tips & Key Takeaways',      icon: 'Lightbulb'     },
-            ];
-
-            return (
-                <div style={{background:'var(--soc-bg)',minHeight:'100vh'}}>
-
-                                        {/* SOC Topbar */}
-                    <nav className="soc-tb" aria-label="Site navigation">
-                        <div className="soc-tb-row">
-                            <a href="/" className="soc-live" style={{textDecoration:"none",color:"inherit"}}>UPLINK</a>
-                            <div className="soc-crumb hidden md:flex">
-                                <a href="/" style={{color:'var(--soc-ink3)',textDecoration:'none'}}>SOC</a>
-                                <span>/</span>
-                                <a href="/" style={{color:'var(--soc-ink3)',textDecoration:'none'}}>OPERATOR.PROFILE</a>
-                                <span>/</span>
-                                <a href="/reviews/index.html" style={{color:'var(--soc-ink3)',textDecoration:'none'}}>REVIEWS</a>
-                                <span>/</span>
-                                <b>CCDL1</b>
-                            </div>
-                            <div style={{flex:1}} />
-                            <span className="sev cyan hidden md:inline-flex"><span className="dot"></span>TLP:CLEAR</span>
-                            <span className="sev amber hidden md:inline-flex"><span className="dot"></span>CERT.REVIEW</span>
-                            <span className="hidden md:block"><SocClock /></span><ThemeToggle />
-                        </div>
-                    </nav>
-
-                    <main id="main-content" className="soc-article animate-fadeIn">
-
-                                                {/* Cover */}
-                        <div className="res-cover">
-                            <img src="cover.png" alt="Certified CyberDefender Level 1 (CCDL1)" />
-                            <div className="res-cover-overlay" />
-                            <div className="res-cover-content">
-                                <h1 className="res-cover-title">CCDL1 (Certified CyberDefender Level 1 Certification) Review</h1>
-                                <div className="res-cover-badges">
-                                    <span className="sev cyan"><span className="dot"></span>January 2026</span>
-                                    <span className="sev amber"><span className="dot"></span>CyberDefenders</span>
-                                    <span className="sev green"><span className="dot"></span>Passed</span>
-                                </div>
-                            </div>
-                        </div>
-
-                                                {/* Metadata */}
-                        <div className="res-meta-grid">
-                            <div><div className="res-meta-lbl">Certification</div><div className="res-meta-val">CCDL1</div></div>
-                            <div><div className="res-meta-lbl">Provider</div><div className="res-meta-val">CyberDefenders</div></div>
-                            <div><div className="res-meta-lbl">Difficulty</div><div className="res-meta-val" style={{color:'var(--soc-am)'}}>{meta?.difficulty ?? '—'}</div></div>
-                            <div><div className="res-meta-lbl">Rating</div>
-                                <div className="res-meta-val">
-                                    {meta?.rating ? (
-                                        <span style={{display:'flex',alignItems:'center',gap:'4px'}}>
-                                            <span style={{color:'var(--soc-am)'}}>{renderStars(meta.rating)}</span>
-                                            <span style={{color:'var(--soc-ink3)',fontSize:'11px'}}>{meta.rating.toFixed(1)}/5.0</span>
-                                        </span>
-                                    ) : <span style={{color:'var(--soc-ink4)'}}>—</span>}
-                                </div>
-                            </div>
-                        </div>
-
-                        {/* Key takeaways (TL;DR fallback from listing JSON; pass items={[...]} for real takeaways) */}
-                        <KeyTakeaways items={[
-                            'I passed with 90% or more in about 3 hours of a 5 hour window, as one of ten beta testers.',
-                            'The exam is MCQ but every question needs real investigation in a lab environment, so guessing does not work. Pick the closest region, since provisioning takes 6 to 8 minutes and affects performance.',
-                            'The course costs 500 USD, on par with BTL1, and has six modules to finish within four months. Its labs and investigations were sufficient prep, with no external labs needed.',
-                            'The content goes well beyond typical SOC L1 work, including Microsoft Sentinel, AWS logs and Cobalt Strike C2 decryption, so beginners should expect to struggle.',
-                            'Build a course index with hyperlinks to labs and keep an incident timeline during the exam. Read every walkthrough even for labs you solved yourself.',
-                        ]} />
-
-                                                {/* Table of Contents */}
-                        <div className="res-toc">
-                            <div className="res-toc-title">// TABLE OF CONTENTS</div>
-                            <div className="res-toc-grid">
-                                {tocItems.map((item, i) => (
-                                    <a key={item.id} href={`#${item.id}`} className="res-toc-item">
-                                        <span className="res-toc-num">{String(i+1).padStart(2,'0')}.</span>
-                                        <Icon name={item.icon} className="w-3.5 h-3.5" style={{color:'var(--soc-ink4)',flexShrink:0}} />
-                                        <span>{item.label}</span>
-                                    </a>
-                                ))}
-                            </div>
-                        </div>
-
-                        {/* ═══════════ INTRODUCTION ═══════════ */}
-                        <Section id="introduction" title="Introduction" icon="BookOpen">
-                            <p className="text-gray-700 leading-relaxed">
-                                Hello everyone! It's me, <B>Chicken0248</B>, again, and in this blog we'll talk about the{' '}
-                                <B>Certified CyberDefender Level 1 (CCD L1)</B> certification: the newest certification from the{' '}
-                                <B>CyberDefenders</B> platform, which is well-known for its cyber range and blue team labs. I've even made some labs for them myself!
-                            </p>
-                            <p className="text-gray-700 leading-relaxed">
-                                CyberDefenders already has one well-established certification, <B>CCD (Certified CyberDefender)</B>, but with the growing trend of SOC L1 and Junior SOC Analyst certifications, many platforms (including big players like TryHackMe) have been launching their own entry-level SOC certs to compete in this space.
-                            </p>
-
-                            <Fig src="image-1.png" alt="CCDL1 certification page on CyberDefenders" />
-
-                            <p className="text-gray-700 leading-relaxed">
-                                <A href="https://cyberdefenders.org/certifications/certified-cyberdefender-level1/">SOC Analyst Training &amp; Certification — CCDL1</A>
-                            </p>
-                            <p className="text-gray-700 leading-relaxed">
-                                Since <B>CCD</B> (which we can now think of as CCD L2) is regarded as an intermediate-to-advanced certification for blue teamers and SOC analysts, CyberDefenders finally introduced <B>CCD L1</B> for the SOC L1 audience. I was fortunate enough to join the beta access for both the course and the exam, so keep in mind that this review reflects the beta state, and some content or exam details may have changed since.
-                            </p>
-                        </Section>
-
-                        {/* ═══════════ COURSE EXPERIENCE ═══════════ */}
-                        <Section id="course-experience" title="Course Experience" icon="GraduationCap">
-                            <p className="text-gray-700 leading-relaxed">
-                                Let's talk about pricing first, because it sets expectations. <B>CCD L1 is priced at USD 500</B>, putting it directly on par with <B>BTL1</B> (GBP 399 ≈ USD 500), its most direct competitor and one of the most established SOC L1 certifications on the market. CyberDefenders is clearly positioning this as a serious contender, and that ambition shows clearly in the course content.
-                            </p>
-                            <p className="text-gray-700 leading-relaxed">
-                                The CCD L1 course is divided into <B>six modules</B> that you'll need to complete within <B>four months</B>:
-                            </p>
-                            <ul className="list-disc list-outside ml-5 space-y-1 text-gray-700">
-                                <li>SOC &amp; Threat Intelligence Foundations</li>
-                                <li>Network &amp; Endpoint Essentials</li>
-                                <li>SIEM Basics (Splunk &amp; Sentinel)</li>
-                                <li>Phishing &amp; Email Security</li>
-                                <li>Digital Forensics and Incident Response</li>
-                                <li>Cloud Security &amp; AI</li>
-                            </ul>
-
-                            <Fig src="image-2.png" alt="CCDL1 course syllabus overview" />
-
-                            <p className="text-xs text-gray-500 -mt-3 mb-2 text-center">
-                                Check out the{' '}
-                                <A href="https://docs.google.com/spreadsheets/d/1eWyMhBmAaTRT4oHQzovF6xvnm1mBr5AVlIYh3xjBlGk/edit?gid=730246548#gid=730246548">full syllabus</A>
-                                {' '}here.
-                            </p>
-
-                            <p className="text-gray-700 leading-relaxed">
-                                Each module covers a different area: some focusing on mandatory SOC fundamentals, others going well beyond what most SOC L1 analysts would encounter day-to-day. In many cases, the course teaches <B>advanced concepts and real execution</B> that you'd only get to apply in a startup or a very lean SOC environment.
-                            </p>
-                            <p className="text-gray-700 leading-relaxed">
-                                Even for me (having already gone through <B>BTL1, SAL1, PSAA, and HTB CDSA</B>), there were sections I genuinely struggled with. Topics like <B>Microsoft Sentinel, rkhunter, OpenCTI, and AWS log analysis</B> were either new to me or covered at a much deeper level than I expected.
-                            </p>
-                            <p className="text-gray-700 leading-relaxed">
-                                Notably, the course covers <B>Cloud (AWS)</B> and <B>Microsoft Sentinel</B>, which is still surprisingly rare in most SOC-focused courses available today.
-                            </p>
-                            <p className="text-gray-700 leading-relaxed">
-                                As a beta access member, I watched the content evolve significantly over time. Early on I didn't engage heavily: the material still had room to improve. Later, CyberDefenders announced they would revoke beta access and refund users with little to no activity, since the main goal of the beta phase was to collect <B>feedback</B>. They also launched a beta leaderboard event where the top three participants (measured by lab completions, lessons, investigations, and feedback) would receive a CyberDefenders subscription. That's when I decided to speedrun the course, and I was genuinely impressed. The labs are well-designed and include <B>detailed walkthroughs</B>, which are extremely useful for building the right investigation mindset when you get stuck.
-                            </p>
-                            <p className="text-gray-700 leading-relaxed">
-                                In addition to labs, each module has its own <B>Investigation</B>: essentially a post-knowledge test without walkthroughs. Students can discuss findings and ask for hints in dedicated Discord channels for each investigation.
-                            </p>
-                            <p className="text-gray-700 leading-relaxed">
-                                Here's a non-exhaustive list of tools used across the course:
-                            </p>
-                            <ul className="list-disc list-outside ml-5 space-y-1 text-gray-700">
-                                <li>OpenCTI</li>
-                                <li>TOR Browser</li>
-                                <li>AlienVault OTX</li>
-                                <li>VirusTotal, Any.Run, and Hybrid Analysis</li>
-                                <li>Wireshark</li>
-                                <li>Splunk</li>
-                                <li>Microsoft Sentinel</li>
-                                <li>AWS Log Analyzer</li>
-                                <li>n8n</li>
-                                <li>oletools</li>
-                                <li>GoPhish</li>
-                                <li>log2timeline</li>
-                                <li>Eric Zimmerman's Tools (selected) and KAPE</li>
-                                <li>DB Browser for SQLite</li>
-                                <li>Autopsy</li>
-                                <li>FTK Imager</li>
-                                <li>Volatility</li>
-                                <li>rkhunter</li>
-                                <li>AIDE</li>
-                            </ul>
-                            <p className="text-gray-700 leading-relaxed">
-                                And the list goes on.
-                            </p>
-                            <p className="text-gray-700 leading-relaxed">
-                                Although the certification name suggests it is designed for <B>SOC L1</B>, the course content clearly exceeds what an average SOC L1 analyst would normally handle. Examples include:
-                            </p>
-                            <ul className="list-disc list-outside ml-5 space-y-1 text-gray-700">
-                                <li>Decrypting Cobalt Strike C2 traffic</li>
-                                <li>Shellcode extraction and debugging from email attachments</li>
-                                <li>n8n workflow integration with Splunk and threat intelligence automation</li>
-                            </ul>
-                            <p className="text-gray-700 leading-relaxed">
-                                Without a solid foundation, you will get stuck, but that's not necessarily a bad thing. The detailed walkthroughs give you the tools to learn new techniques and gradually build a stronger foundation.
-                            </p>
-                            <p className="text-gray-700 leading-relaxed">
-                                If I had to score the course alone, I'd give it <B>4.8/5</B>. It's long and dense, but the content is information-rich, the walkthroughs are thorough, and the topic coverage spans both essential and advanced areas.
-                            </p>
-                        </Section>
-
-                        {/* ═══════════ EXAM PREPARATION ═══════════ */}
-                        <Section id="exam-preparation" title="Exam Preparation" icon="ListChecks">
-                            <Fig src="image-3.png" alt="CyberDefenders exam readiness tracker" />
-
-                            <p className="text-gray-700 leading-relaxed">
-                                CyberDefenders has an <B>Exam Readiness</B> feature that tracks your progress through the course. In practice it's more of a completion tracker than a true readiness indicator, but hitting 90%, where the majority of the score comes from labs and investigations, does a good job of building confidence before you sit the exam.
-                            </p>
-                            <p className="text-gray-700 leading-relaxed">
-                                For my own preparation, I reviewed all the modules again and built an <B>index</B>: a structured list of topics and labs with hyperlinks, so I could jump directly to a relevant section if I encountered something familiar during the exam.
-                            </p>
-                            <p className="text-gray-700 leading-relaxed">
-                                If you're wondering whether any external labs are worth doing beforehand: honestly, I think the course labs and investigations are sufficient. Any cyber range labs I could point you to would likely feel "out of scope" in some sense and might leave you feeling underprepared rather than more confident.
-                            </p>
-                            <p className="text-gray-700 leading-relaxed">
-                                Beyond that, I didn't do much additional preparation: this is a SOC L1 exam and I had completed 99% of the course (the remaining 1% was pure laziness). I then waited for the exam to be released. One thing we knew in advance: the exam would be <B>MCQ-format</B>, but not theory-based. Every question would require you to perform an actual investigation before selecting the right answer: no guessing your way through. I appreciate this approach. It gives students instant results without the need for manual grading (as the original CCD requires), and I'm glad they didn't go down the AI-graded path like SAL1 or the OffSec Gauntlet.
-                            </p>
-                        </Section>
-
-                        {/* ═══════════ MY EXAM EXPERIENCE ═══════════ */}
-                        <Section id="exam-experience" title="My Exam Experience" icon="ClipboardList">
-                            <p className="text-gray-700 leading-relaxed">
-                                A couple of months passed, and on <B>18 January 2026</B> I received an email inviting me to try the exam. I was one of ten beta testers selected for this. Since 19 January was a Monday and I knew I'd be busy from Tuesday onward, I attempted the exam that same evening after getting enough rest from work.
-                            </p>
-                            <p className="text-gray-700 leading-relaxed">
-                                When I clicked Start, I had to select a region for the exam instance: this directly affects lab performance, so choose the closest one to you. After waiting 6–8 minutes for provisioning to complete, I was in.
-                            </p>
-                            <p className="text-gray-700 leading-relaxed">
-                                All the information I needed was presented upfront. As mentioned, the exam is <B>MCQ-format</B>, but nothing like the theory-based MCQs from CompTIA CySA+ or SAL1. Every question required real technical analysis to find the correct answer. I also only then realised I had just <B>5 hours</B> to complete everything. After exploring the lab environment to get my bearings, I made my first move, and from there, it was smooth sailing. The exam calibration feels right for a SOC L1 certification.
-                            </p>
-
-                            <Fig src="image-4.png" alt="CCDL1 exam result — 90%+ score" />
-
-                            <p className="text-gray-700 leading-relaxed">
-                                Within 3 hours (it could've been faster, but I was ordering dinner mid-exam), I submitted and scored <B>90%+</B>. I thought a perfect score was within reach, but 90%+ is more than enough, and if CyberDefenders ever introduces a gold distinction for CCD L1, I'd still qualify. Pass is pass regardless of the score.
-                            </p>
-
-                            <Fig src="image-5.png" alt="CCDL1 exam feedback — domain breakdown" />
-
-                            <p className="text-gray-700 leading-relaxed">
-                                The <B>View Feedback</B> button reveals a domain-by-domain breakdown of what you did well and where to improve. There were two areas where I scored lower: both times because I was too lazy to dig deeper for the answer.
-                            </p>
-
-                            <Fig src="image-6.png" alt="Discord — Certified CyberDefender role granted" />
-
-                            <p className="text-gray-700 leading-relaxed">
-                                After passing, my Discord account was automatically granted the <B>Certified CyberDefender</B> role. Since there's no dedicated CCD L1 role yet (the existing role was originally created for CCD), I gladly accepted it.
-                            </p>
-
-                            <Fig src="image-7.png" alt="CCDL1 certificate from CyberDefenders" />
-
-                            <p className="text-gray-700 leading-relaxed">
-                                That's it for my exam experience, fairly short, all things considered. Let's move on to my final review.
-                            </p>
-                        </Section>
-
-                        {/* ═══════════ FINAL REVIEW ═══════════ */}
-                        <Section id="final-review" title="My Final Review" icon="Star">
-                            <p className="text-gray-700 leading-relaxed">
-                                In my opinion, <B>CCD L1 is one of the best SOC courses currently available on the market</B>. The content goes well beyond what is typically expected from a SOC L1 role: covering Microsoft Sentinel, AWS, Cobalt Strike C2 traffic analysis, shellcode extraction, and a touch of malware analysis. These are topics more commonly associated with advanced SOC or DFIR positions.
-                            </p>
-                            <p className="text-gray-700 leading-relaxed">
-                                That said, <B>CCD L1 is still suitable for SOC L1 analysts</B>, it just isn't easy. Anyone new to cybersecurity or early in their SOC journey should expect to struggle at times. The learning curve is steep; the course doesn't linger at fundamentals and frequently dives into advanced concepts and real-world execution. Without a solid foundation, the material can feel overwhelming, but it's also extremely rewarding if you push through it.
-                            </p>
-                            <p className="text-gray-700 leading-relaxed">
-                                If you digest the content, truly understand it, and later land a SOC role, you may find that many SOC L1 positions focus primarily on alert triage (deciding what to escalate and what to close) with limited exposure to DFIR work or automation. In that sense, CCD L1 can leave you feeling somewhat overqualified for certain entry-level roles.
-                            </p>
-                            <p className="text-gray-700 leading-relaxed">
-                                There are, of course, exceptions. In certain countries or organisations (especially those building or operating a SOC from the ground up), this depth of knowledge is extremely valuable and helps bridge significant technical gaps.
-                            </p>
-                            <p className="text-gray-700 leading-relaxed">
-                                To be clear: <B>the labs, the course content, and the exam are all excellent</B>. The concern is not quality. It's expectation management. CCD L1 is ideal for anyone who wants to go beyond basic alert handling and gain hands-on experience with <B>Microsoft Sentinel, AWS, and real-world attack analysis</B>. SOC L1 analysts can absolutely benefit from this course, as long as you're prepared to struggle, learn, and grow through material that regularly exceeds your current level.
-                            </p>
-                        </Section>
-
-                        {/* ═══════════ EXAM TIPS ═══════════ */}
-                        <Section id="exam-tips" title="Exam Tips &amp; Key Takeaways" icon="Lightbulb">
-                            <div className="bg-amber-50 rounded-2xl border border-amber-200 p-6">
-                                <TipList items={[
-                                    'Build a course index: a structured list of topics covered in each lab with hyperlinks, so you can jump directly back to relevant material when you encounter something similar in the exam.',
-                                    'Always maintain an incident timeline as you work through the exam.',
-                                    'Build your own cheat sheet of commands and queries: whether for Volatility, Eric Zimmerman\'s tools, Splunk, AWS, or anything else. (I built mine while playing through threat hunting labs on the cyber range, and it meant I didn\'t need to craft new queries from scratch during the exam.)',
-                                    'If a tool prints output to stdout, pipe it to a text file so you can read it again later without re-running the command.',
-                                    'When working through labs, always read the walkthroughs, even if you solved the lab yourself. They reveal the mindset of the course authors, which directly maps to what the exam expects.',
-                                ]} />
-                            </div>
-                            <p className="text-gray-700 leading-relaxed">
-                                That's it for today, good luck to everyone going for this exam!
-                            </p>
-                            <p className="text-gray-700 leading-relaxed">Peace ✌️</p>
-                        </Section>
-
-                                                {/* Footer */}
-                        <div className="soc-ft">
-                            <a href="/reviews/index.html" style={{color:'var(--soc-ink4)',textDecoration:'none'}}>← ALL REVIEWS</a>
-                            <span style={{margin:'0 12px'}}>|</span>
-                            <a href="#" style={{color:'var(--soc-ink4)',textDecoration:'none'}}>↑ BACK TO TOP</a>
-                        </div>
-
-                    </main>
-                </div>
-            );
-        };
-
-        ReactDOM.createRoot(document.getElementById('root')).render(<App />);
-    </script>
+<section id="exam-tips" aria-labelledby="exam-tips-h">
+<h2 id="exam-tips-h"><span class="num">06</span>Exam Tips &amp; Key Takeaways</h2>
+<div class="callout callout-warn"><ul><li>Build a course index: a structured list of topics covered in each lab with hyperlinks, so you can jump directly back to relevant material when you encounter something similar in the exam.</li><li>Always maintain an incident timeline as you work through the exam.</li><li>Build your own cheat sheet of commands and queries: whether for Volatility, Eric Zimmerman&#x27;s tools, Splunk, AWS, or anything else. (I built mine while playing through threat hunting labs on the cyber range, and it meant I didn&#x27;t need to craft new queries from scratch during the exam.)</li><li>If a tool prints output to stdout, pipe it to a text file so you can read it again later without re-running the command.</li><li>When working through labs, always read the walkthroughs, even if you solved the lab yourself. They reveal the mindset of the course authors, which directly maps to what the exam expects.</li></ul></div><p>That&#x27;s it for today, good luck to everyone going for this exam!</p><p>Peace ✌️</p>
+</section>
+<div class="art-foot"><a class="link-ink" href="/reviews/index.html">← All reviews</a><a class="link-ink" href="#main">↑ Back to top</a></div>
+<nav class="pager" aria-label="More reviews"><a class="prev" href="/reviews/cjde/index.html"><small>← Older review</small><b>CDEA (Certified Detection Engineering Associate) Review and How to prepare for it!</b></a><a class="next" href="/reviews/ccdfa/index.html"><small>Newer review →</small><b>Cyber5W Certified Digital Forensic Analyst (CCDFA) — a good start for your digital forensics journey</b></a></nav>
+<div class="author"><img src="/assets/img/face.jpg" alt="" width="56" height="56"><div><b>Warawut Manosong (Chicken0248)</b><p>DFIR analyst, blue team operator and threat hunter.</p></div></div>
+    </article>
+    <aside><nav class="toc" aria-label="On this page"><p class="toc-label">ON THIS PAGE</p><ol><li><a href="#introduction"><span>01</span>Introduction</a></li><li><a href="#course-experience"><span>02</span>Course Experience</a></li><li><a href="#exam-preparation"><span>03</span>Exam Preparation</a></li><li><a href="#exam-experience"><span>04</span>My Exam Experience</a></li><li><a href="#final-review"><span>05</span>My Final Review</a></li><li><a href="#exam-tips"><span>06</span>Exam Tips &amp; Key Takeaways</a></li></ol></nav></aside>
+  </div>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <span>Built by Warawut Manosong</span>
+    <a href="mailto:mr.warawut@chicken0248.fyi">mr.warawut@chicken0248.fyi</a>
+  </div>
+</footer>
 </body>
 </html>

@@ -57,7 +57,14 @@ If a cover image exists at `assets/labs/<slug>.*`, note its path — it will be 
 
 Read `.claude/skills/new-ir-report/template.html` as your starting point. Replace every `{{PLACEHOLDER}}` with the real value, then fill in the content sections. Do not diverge from the template structure without a reason.
 
-Before filling placeholders or building page content, read [page reference](PAGE-REFERENCE.md) for placeholder values, components, rendering rules, and icon suggestions.
+The template is plain HTML. Do not add React, Babel, Tailwind or JSX, and do not add inline
+`style=""`. Every page loads the shared `/assets/css/site.css` and `/assets/js/site.js` only.
+
+Before filling placeholders or building page content, read [page reference](PAGE-REFERENCE.md) for placeholder values, components and rendering rules.
+
+For the reports list card, the generator uses `data/reports.json` and the optional
+`data/display.json` → `reports.<slug>` overrides (`summary`, `tags`, `title`, `crumb`). Add overrides
+when the list card needs shorter copy.
 
 ## Writing style rules
 
@@ -73,19 +80,23 @@ After all prose is drafted and every `{{PLACEHOLDER}}` is filled, run a dedicate
 2. It applies RULES.md §2 → §1 → §3 in order (structure, phrases, concreteness), then the §5 self-check.
 3. If it flags a section as too thin to make concrete, surface that to the user. Never invent an artifact path, timestamp, or IOC to fill the gap.
 
-The humanizer rewrites prose nodes only. It must not touch code blocks, component markup, class names, JSX, or the evidence and findings.
+The humanizer rewrites prose nodes only. It must not touch code blocks, HTML markup, class names or the evidence and findings.
 
 ## Step 5 — Verify
 
 - [ ] Humanizer audit pass run (Step 4b), §5 checklist clean
 - [ ] No `{{PLACEHOLDER}}` markers left in the output file
-- [ ] Meta tags present with correct slug URLs
+- [ ] Head has the title, one-line description and the new fonts/CSS/JS links
 - [ ] `data/reports.json` has the new entry prepended with `"kind": "ir"`
 - [ ] `ir-reports/<slug>/index.html` created
-- [ ] SOC top bar breadcrumb shows correct slug
-- [ ] TOC links match actual section IDs
-- [ ] `<main id="main-content" className="soc-article …">` kept from the template (no inline `maxWidth`), and the TOC block stays a **direct child** of `<main>` — at ≥1280px `themes/soc.css` turns it into a sticky left sidebar
-- [ ] JetBrains Mono font link in `<head>`
+- [ ] Hero has breadcrumbs, kind/platform/classification pills, title, dek, meta line and
+      `dl.facts.facts-dark`
+- [ ] Mobile and sidebar TOC links match the actual section ids; every h2 is numbered and uses
+      `aria-labelledby`
+- [ ] `aside.takeaways` has 3-5 real bullets before the sections (if used)
+- [ ] Every code block is `<pre class="has-copy"><span class="code-label">…</span><code>…</code></pre>` and every table is in `div.table-wrap`
+- [ ] No inline `style=""`, no old `soc-*` classes, no React/Babel/Tailwind references
+- [ ] `node scripts/generate_pages.mjs` run and generated pages staged
 - [ ] `sitemap.xml` regenerated (Step 5b)
 
 ## Step 5b — Regenerate the sitemap
@@ -98,12 +109,22 @@ node scripts/generate_sitemap.mjs
 
 It rebuilds the file from the page directories on disk and prints the page count. The Pages workflow runs the same script before deploying, so a missed run does not break the live sitemap — but the committed file should still match.
 
+### Regenerate the data-driven pages
+
+```bash
+node scripts/generate_pages.mjs
+```
+
+This rebuilds `/index.html`, `/reviews/index.html`, `/research/index.html` and
+`/reports/index.html` from `data/*.json`. Never hand-edit the listing pages. Stage the generated
+output with the report.
+
 ## Step 6 — Commit
 
 Follow the repository `AGENTS.md` publishing gate: commit only after the user confirms satisfaction; push only when explicitly requested. The commands below are examples, not authorization.
 
 ```bash
-git add ir-reports/<slug>/ data/reports.json assets/reports/<slug>/ sitemap.xml
+git add ir-reports/<slug>/ data/reports.json data/display.json assets/reports/<slug>/ index.html reports/index.html sitemap.xml
 git commit -m "add IR report: <title>"
 git push origin main
 ```
@@ -112,4 +133,5 @@ git push origin main
 
 - `.claude/skills/new-ir-report/template.html` — page template with `{{PLACEHOLDER}}` markers (start here)
 - `data/reports.json` — report listing metadata (shared with threat reports; IR entries carry `"kind": "ir"`)
-- `reports/index.html` — listing page (for card rendering context). `ir-reports/index.html` is only a redirect stub; IR pages keep their `/ir-reports/<slug>/` URLs.
+- `data/display.json` — optional card `summary`, `tags`, `title` and `crumb` overrides
+- `reports/index.html` — generated listing (do not edit by hand). `ir-reports/index.html` is only a redirect stub; IR pages keep their `/ir-reports/<slug>/` URLs.

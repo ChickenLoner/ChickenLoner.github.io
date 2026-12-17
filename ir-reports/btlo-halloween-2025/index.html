@@ -1,35 +1,24 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Zeta-9 Security Incident Report | Chicken0248</title>
-    <meta name="description" content="A comprehensive incident response report investigating the Zeta-9 security breach: FortiGate exploitation, lateral movement across on-premises and cloud infrastructure, and critical data exfiltration." />
-    <meta property="og:type" content="article" />
-    <meta property="og:site_name" content="Chicken0248" />
-    <meta property="og:url" content="https://chicken0248.fyi/ir-reports/btlo-halloween-2025/" />
-    <meta property="og:title" content="Zeta-9 Security Incident Report | Chicken0248" />
-    <meta property="og:description" content="A comprehensive incident response report investigating the Zeta-9 security breach: FortiGate exploitation, lateral movement across on-premises and cloud infrastructure, and critical data exfiltration." />
-    <meta property="og:image" content="https://chicken0248.fyi/assets/labs/btlo_halloween2025_ir_report.png" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:site" content="@Chicken_0248" />
-    <meta name="twitter:title" content="Zeta-9 Security Incident Report | Chicken0248" />
-    <meta name="twitter:description" content="A comprehensive incident response report investigating the Zeta-9 security breach: FortiGate exploitation, lateral movement across on-premises and cloud infrastructure, and critical data exfiltration." />
-    <meta name="twitter:image" content="https://chicken0248.fyi/assets/labs/btlo_halloween2025_ir_report.png" />
-    <link rel="canonical" href="https://chicken0248.fyi/ir-reports/btlo-halloween-2025/" />
-    <link rel="icon" href="/chicken0248.png" type="image/png">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
-    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
-    <script src="https://unpkg.com/@babel/standalone@7.29.2/babel.min.js"></script>
-    <script src="https://unpkg.com/lucide@1.14.0/dist/umd/lucide.min.js"></script>
-    <link rel="stylesheet" href="/themes/soc.css">
-    <script src="/themes/soc-theme.js"></script>
-    <script src="/themes/soc-nav.js"></script>
-    <script src="/themes/soc-components.js"></script>
-    <script type="application/ld+json">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zeta-9 Security Incident Report · Chicken0248</title>
+<meta name="description" content="BTLO Halloween 2025 Challenge.">
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="Chicken0248" />
+<meta property="og:url" content="https://chicken0248.fyi/ir-reports/btlo-halloween-2025/" />
+<meta property="og:title" content="Zeta-9 Security Incident Report | Chicken0248" />
+<meta property="og:description" content="A comprehensive incident response report investigating the Zeta-9 security breach: FortiGate exploitation, lateral movement across on-premises and cloud infrastructure, and critical data exfiltration." />
+<meta property="og:image" content="https://chicken0248.fyi/assets/labs/btlo_halloween2025_ir_report.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:site" content="@Chicken_0248" />
+<meta name="twitter:title" content="Zeta-9 Security Incident Report | Chicken0248" />
+<meta name="twitter:description" content="A comprehensive incident response report investigating the Zeta-9 security breach: FortiGate exploitation, lateral movement across on-premises and cloud infrastructure, and critical data exfiltration." />
+<meta name="twitter:image" content="https://chicken0248.fyi/assets/labs/btlo_halloween2025_ir_report.png" />
+<link rel="canonical" href="https://chicken0248.fyi/ir-reports/btlo-halloween-2025/" />
+<link rel="icon" href="/chicken0248.png" type="image/png">
+<script type="application/ld+json">
     {
       "@context": "https://schema.org",
       "@type": "BlogPosting",
@@ -55,577 +44,88 @@
       "dateModified": "2025-11-14"
     }
     </script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500;700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/site.css">
+<script src="/assets/js/site.js" defer></script>
 </head>
 <body>
-    <a href="#main-content" class="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-[100] focus:bg-white focus:px-4 focus:py-2 focus:rounded-lg focus:shadow-lg focus:text-blue-600 focus:font-semibold">
-        Skip to content
-    </a>
-    <noscript>
-        <style>body{font-family:system-ui,sans-serif;display:flex;align-items:center;justify-content:center;min-height:100vh;margin:0}</style>
-        <div style="text-align:center;padding:2rem">
-            <h1>JavaScript required</h1>
-            <p>This site requires JavaScript to display content. Please enable it in your browser settings.</p>
-            <a href="https://chicken0248.fyi">chicken0248.fyi</a>
-        </div>
-    </noscript>
-    <div id="root"></div>
+<a class="skip" href="#main">Skip to content</a>
+<div class="progress" aria-hidden="true"></div>
+<header class="dark hero-band">
+  <div class="glow glow-article" aria-hidden="true"></div>
+  <div class="wrap">
+    <header class="site-header">
+      <a class="brand" href="/">Chicken0248<span>.</span></a>
+      <div class="header-right">
+        <nav class="navlinks" aria-label="Main"><a href="/reports/index.html" aria-current="page">Reports</a><a href="/research/index.html">Research</a><a href="/reviews/index.html">Reviews</a><a href="/#labs">Labs</a><a href="/#certifications">Certifications</a></nav>
+        <a class="btn btn-ink" href="mailto:mr.warawut@chicken0248.fyi">Contact</a>
+        <details class="menu">
+          <summary class="icon-btn" aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg></summary>
+          <nav class="menu-panel" aria-label="Main (mobile)"><a href="/reports/index.html" aria-current="page">Reports</a><a href="/research/index.html">Research</a><a href="/reviews/index.html">Reviews</a><a href="/#labs">Labs</a><a href="/#certifications">Certifications</a></nav>
+        </details>
+      </div>
+    </header>
+    <div class="art-hero">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/reports/index.html">Reports</a> / <span aria-current="page">Zeta-9</span></nav>
+      <div class="kind"><span class="pill pill-ink">INCIDENT REPORT</span><span class="pill pill-dark">Blue Team Labs Online</span><span class="pill pill-tlp">Confidential</span></div>
+      <h1>Zeta-9 Security Incident Report</h1>
+      <p class="dek">BTLO Halloween 2025 Challenge</p>
+      <div class="art-meta"><span><b>November 14, 2025</b></span><span>12 min read</span><span>Warawut Manosong (Chicken0248)</span></div>
+      <dl class="facts facts-dark">
+        <div><dt>Incident ID</dt><dd>BTLO-Project-Z-2025</dd></div><div><dt>Date of report</dt><dd>November 14, 2025</dd></div><div><dt>Prepared by</dt><dd>Warawut Manosong (Chicken0248)</dd></div><div><dt>Classification</dt><dd>Confidential</dd></div>
+      </dl>
+    </div>
+  </div>
+</header>
+<main id="main">
+<div class="cover-band"><div class="wrap"><figure class="cover"><img src="/assets/labs/btlo_halloween2025_ir_report.png" alt="Zeta-9 Security Incident Report" width="1200" height="630"></figure></div></div>
+<div class="wrap">
+  <div class="art-body">
+    <article class="prose">
+<details class="toc-mobile"><summary>On this page</summary><ol><li><a href="#executive-summary">Executive Summary</a></li><li><a href="#timeline">Timeline</a></li><li><a href="#scope-evidence">Scope &amp; Evidence</a></li><li><a href="#findings">Findings</a></li><li><a href="#iocs">Indicators of Compromise (IOCs)</a></li><li><a href="#recommendations">Recommendations</a></li><li><a href="#appendix">Appendix</a></li></ol></details>
 
-    <script type="text/babel">
-        const { useState, useEffect, useRef } = React;
 
-        const { SocClock, Icon, ThemeToggle, CodeBlock: CB, Img: ImgBase } = window.SocComponents;
+<section id="executive-summary" aria-labelledby="executive-summary-h">
+<h2 id="executive-summary-h"><span class="num">01</span>Executive Summary</h2>
+<p>During a CRISIS engagement, <strong>Warawut Manosong (as Chicken0248 agent)</strong> was deployed to investigate multiple security incidents across <strong>Zeta-9&#x27;s infrastructure</strong>. The investigation revealed a <strong>full compromise of four critical assets</strong>, including:</p><ul><li>The <strong>FortiGate network firewall</strong></li><li>Hybrid <strong>cloud infrastructure</strong> (AWS and Azure)</li><li>The <strong>JUMPHOST</strong> workstation</li><li>The <strong>workstation of a key researcher</strong></li></ul><p>The first malicious activity was observed on <strong>September 16, 2025</strong>, targeting the FortiGate firewall to gain unauthorized access to the internal network. Subsequent actions by the adversary included:</p><ol><li><strong>Exploitation of the Surveillance Storage Console</strong> to obtain JUMPHOST administrator credentials.</li><li><strong>Lateral movement</strong> to the JUMPHOST and exfiltration of AWS credentials.</li><li><strong>Unauthorized access and exfiltration of objects</strong> from hybrid cloud storage.</li><li><strong>Defacement of public-facing web assets</strong> hosted in Azure.</li><li><strong>Compromise of the researcher&#x27;s workstation via a FileFix attack</strong>, leading to exfiltration of sensitive data, including <strong>the CURE</strong>: the final antidote against the ongoing zombie outbreak scenario.</li></ol><p>This engagement demonstrates the <strong>high impact of coordinated attacks across on-premises and cloud environments</strong>, highlighting risks to both critical research and corporate operations.</p><h3 id="business-stakeholder-impact">Business &amp; Stakeholder Impact</h3><h4>1. Strategic Impact: Confidentiality Breach</h4><ul><li><strong>Corporate secrets and credentials were exposed.</strong> The adversary extracted local administrator credentials from surveillance video footage, AWS secret values from parameter store, and sensitive datasets from both <strong>AWS S3</strong> and <strong>Azure Blob</strong> storage.</li><li><strong>High-value intellectual property and internal R&amp;D data</strong> stored in cloud repositories were accessed. This includes files belonging to ZETA-9&#x27;s &quot;Secret Division,&quot; implying possible loss of proprietary research materials.</li><li><strong>Brand trust compromised.</strong> The defacement of the public <strong>Azure Web App</strong> resulted in reputational damage, as stakeholders and clients may have observed tampered content displaying adversary-controlled messaging.</li></ul><h4>2. Operational Impact: Service Disruption &amp; Persistence</h4><ul><li>The adversary established <strong>persistent remote control</strong> via a <strong>Sliver C2</strong> implant embedded into Dr. Frankenstein Code&#x27;s PowerShell profile. This persistence mechanism could have allowed long-term access, unauthorized script execution, and continuous monitoring of internal operations.</li><li><strong>Automation and backup workflows</strong> on compromised cloud accounts may have been disrupted due to deleted or modified configurations during the exfiltration phase.</li><li><strong>Forensic indicators show data tampering and secure deletion (SDelete)</strong>, suggesting permanent loss of original evidence and potential data corruption in the affected division.</li></ul><h4>3. Financial &amp; Compliance Impact</h4><ul><li><strong>Potential Regulatory Exposure:</strong> The unauthorized access to personal and research data likely violates <strong>data protection obligations (GDPR/PDPA equivalents)</strong>, exposing Zeta-9 to regulatory fines and reporting requirements.</li><li><strong>Incident Response and Recovery Costs:</strong> Containment, forensic imaging, cloud credential rotation, and rebuilding of affected environments will incur significant cost and downtime.</li><li><strong>Reputational and Market Impact:</strong> Investor confidence and partner relations may be affected due to public disclosure of the defacement and data leaks.</li></ul>
+</section>
 
-        const IMG = '/assets/reports/' + window.location.pathname.split('/').filter(p => p && p !== 'index.html').pop();
+<section id="timeline" aria-labelledby="timeline-h">
+<h2 id="timeline-h"><span class="num">02</span>Timeline</h2>
+<div class="table-wrap"><table><thead><tr><th scope="col">Date/Time (UTC)</th><th scope="col">Event</th><th scope="col">Source</th></tr></thead><tbody><tr><td>2025-09-16 00:10:08</td><td>First event observed of the adversary connecting to the firewall</td><td>FortiGate Syslog</td></tr><tr><td>2025-09-16 00:17:36</td><td>The adversary exploited <strong>CVE-2024-55591</strong></td><td>FortiGate Syslog</td></tr><tr><td>2025-09-16 00:18:12</td><td>The adversary connected to the VPN as <code>zeta_adm</code> user</td><td>FortiGate Syslog</td></tr><tr><td>2025-09-16 00:19:37</td><td>The adversary enumerated hosts within the network range <code>192.168.86.0/24</code></td><td>FortiGate Syslog</td></tr><tr><td>2025-09-24 01:08:58</td><td>The adversary discovered the Surveillance Storage Console</td><td>Arkime</td></tr><tr><td>2025-09-24 01:16:50</td><td>The adversary exploited a SQL injection vulnerability on the Surveillance Storage Console webpage</td><td>Arkime</td></tr><tr><td>2025-09-24 01:17:33</td><td>The adversary downloaded a video containing the local administrator credential of JUMPHOST</td><td>Arkime</td></tr><tr><td>2025-09-24 10:38:31</td><td>The adversary performed lateral movement to JUMPHOST with a WMI-based technique using custom malware for AWS credential exfiltration</td><td>Memory dump</td></tr><tr><td>2025-09-25 16:06:00</td><td>First event on AWS by the adversary</td><td>AWS CloudTrail</td></tr><tr><td>2025-09-25 16:15:00</td><td>The adversary retrieved the secret value from <code>zeta9/windows/admin-password</code></td><td>AWS CloudTrail</td></tr><tr><td>2025-09-25 16:27:00</td><td>The adversary retrieved AWS objects from S3 storage</td><td>AWS CloudTrail</td></tr><tr><td>2025-09-25 16:38:07</td><td>First event on Azure Storage Blob by the adversary</td><td>StorageBlobLogs</td></tr><tr><td>2025-09-25 16:41:12</td><td>The adversary retrieved objects from Azure Blob storage</td><td>StorageBlobLogs</td></tr><tr><td>2025-09-25 16:50:00</td><td>Azure Web App defacement</td><td>AppServiceHTTPLogs</td></tr><tr><td>2025-09-27 11:17:33</td><td>Dr. Frankenstein Code visited the defaced website, resulting in a FileFix attack and initial access to ZETA9-SECRETDIV</td><td>Microsoft Edge History</td></tr><tr><td>2025-09-27 11:23:09</td><td>The adversary created a PowerShell profile for Dr. Frankenstein Code</td><td>USN Journal</td></tr><tr><td>2025-09-27 11:30:52</td><td>The adversary cloned the Sliver C2 implant from MEGA</td><td>USN Journal, MEGA</td></tr><tr><td>2025-09-27 11:34:18</td><td>The adversary moved the Sliver C2 implant to <code>C:\Users\Public\RunTimeBroker.exe</code></td><td>USN Journal</td></tr><tr><td>2025-09-27 11:35:08</td><td>The adversary added the Sliver C2 implant as persistence in the PowerShell profile of Dr. Frankenstein Code</td><td>USN Journal</td></tr><tr><td>2025-09-27 15:49:58</td><td>The adversary embedded the exfiltration zip file into an image file and deleted the original files from ZETA9-SECRETDIV with SDelete</td><td>USN Journal, Prefetch</td></tr><tr><td>2025-09-28 02:20:47</td><td>The adversary removed all entries from the TypedPaths registry key of Dr. Frankenstein Code&#x27;s user profile to clear tracks</td><td>NTUSER.DAT</td></tr></tbody></table></div>
+</section>
 
-        /* ── Reusable Components ── */
+<section id="scope-evidence" aria-labelledby="scope-evidence-h">
+<h2 id="scope-evidence-h"><span class="num">03</span>Scope &amp; Evidence</h2>
+<h3 id="affected-systems-devices">Affected Systems &amp; Devices</h3><div class="table-wrap"><table><thead><tr><th scope="col">Hostname/Device Name</th><th scope="col">IP Addresses</th><th scope="col">OS</th><th scope="col">Role</th></tr></thead><tbody><tr><td>ProjectZ-fw</td><td>38.68.134.215</td><td>FortiOS</td><td>Firewall</td></tr><tr><td>—</td><td>10.0.14.53 / 18.133.31.160</td><td>Linux</td><td>Surveillance Storage Console</td></tr><tr><td>JUMPBOX</td><td>192.168.1.148 / 192.168.86.2</td><td>Windows</td><td>Jumphost</td></tr><tr><td>zeta9-research-portal.azurewebsites.net</td><td>N/A</td><td>Linux</td><td>Azure Web App</td></tr><tr><td>ZETA9-SECRETDIV</td><td>192.168.45.128</td><td>Windows 10 Pro</td><td>Dr. Frankenstein Code&#x27;s workstation</td></tr></tbody></table></div><h3 id="affected-users">Affected Users</h3><div class="table-wrap"><table><thead><tr><th scope="col">Username</th><th scope="col">Compromised From</th><th scope="col">Details</th></tr></thead><tbody><tr><td>zeta-adm</td><td>FortiGate (ProjectZ-fw)</td><td>CVE-2024-55591 and added user to VPN group</td></tr><tr><td>ghost</td><td>FortiGate (ProjectZ-fw)</td><td>CVE-2024-55591</td></tr><tr><td>operator39</td><td>Surveillance Storage Console</td><td>Local Administrator on JUMPBOX, credentials exfiltrated from storage console</td></tr><tr><td>VictorVenom</td><td>Jumpbox</td><td>IAMUser, credentials exfiltrated from Jumpbox</td></tr><tr><td>Dr.FrankensteinCode</td><td>ZETA9-SECRETDIV</td><td>Victim of FileFix attack</td></tr><tr><td>Dr.Helena</td><td>ZETA9-SECRETDIV</td><td>User on the same host as Dr.FrankensteinCode</td></tr></tbody></table></div><h3 id="files-exfiltrated">Files Exfiltrated</h3><div class="table-wrap"><table><thead><tr><th scope="col">File Name / File Path</th><th scope="col">Source</th></tr></thead><tbody><tr><td><code>cam06_ai_monitor_securityincident.mp4</code></td><td>Arkime</td></tr><tr><td><code>reports/threat-analysis-September-2025.json</code></td><td>AWS S3 Bucket (zombie-killer-antivirus)</td></tr><tr><td><code>infrastructure/cloudformation/database-stack.txt</code></td><td>AWS S3 Bucket (zeta9-cloudaws-ops)</td></tr><tr><td><code>secrets/api-keys/third-party-integrations.dat</code></td><td>AWS S3 Bucket (zeta9-cloudaws-ops)</td></tr><tr><td><code>backups/database-backup-sept-24.tar.gz</code></td><td>AWS S3 Bucket (zeta9-cloudaws-ops)</td></tr><tr><td><code>Subject-Zombie15-Experiment.pdf</code></td><td>AWS S3 Bucket (zombietesting)</td></tr><tr><td><code>/zeta9researchdata/quantum-research-secrets/contracts/military-qc-2025.txt</code></td><td>Azure Storage Blob</td></tr><tr><td><code>/zeta9researchdata/quantum-research-secrets/research/quantum-nexus-status.txt</code></td><td>Azure Storage Blob</td></tr><tr><td><code>/zeta9researchdata/quantum-research-secrets/secretLAB/SecretLANConnection.txt</code></td><td>Azure Storage Blob</td></tr><tr><td><code>/zeta9researchdata/quantum-research-secrets/secretLAB/SecretLabInfo.txt</code></td><td>Azure Storage Blob</td></tr><tr><td><code>/zeta9researchdata/quantum-research-secrets/secretLAB/SecretNetworkVPN.txt</code></td><td>Azure Storage Blob</td></tr><tr><td><code>/zeta9researchdata/quantum-research-secrets/secretLAB/AntiZombieSolution.txt</code></td><td>Azure Storage Blob</td></tr><tr><td><code>C:\Users\Dr.FrankensteinCode\Desktop\confidential.png</code></td><td>Exfiltrated image file</td></tr><tr><td><code>C:\Users\Dr.FrankensteinCode\Desktop\CURE.txt</code></td><td>Exfiltrated image file</td></tr><tr><td><code>C:\Users\Dr.FrankensteinCode\Desktop\gunman.png</code></td><td>Exfiltrated image file</td></tr><tr><td><code>C:\Users\Dr.FrankensteinCode\Desktop\Helena.txt</code></td><td>Exfiltrated image file</td></tr><tr><td><code>C:\Users\Dr.FrankensteinCode\Desktop\test.txt</code></td><td>Exfiltrated image file</td></tr><tr><td><code>C:\Users\Dr.FrankensteinCode\Desktop\outbreak.png</code></td><td>Exfiltrated image file</td></tr></tbody></table></div><h3 id="important-file-deletion">Important File Deletion</h3><div class="table-wrap"><table><thead><tr><th scope="col">File Name / File Path</th><th scope="col">Source</th></tr></thead><tbody><tr><td><code>C:\Users\Dr.FrankensteinCode\Desktop\confidential.png</code></td><td>USN Journal</td></tr><tr><td><code>C:\Users\Dr.FrankensteinCode\Desktop\CURE.txt</code></td><td>USN Journal</td></tr><tr><td><code>C:\Users\Dr.FrankensteinCode\Desktop\gunman.png</code></td><td>USN Journal</td></tr><tr><td><code>C:\Users\Dr.FrankensteinCode\Desktop\Helena.txt</code></td><td>USN Journal</td></tr><tr><td><code>C:\Users\Dr.FrankensteinCode\Desktop\test.txt</code></td><td>USN Journal</td></tr><tr><td><code>C:\Users\Dr.FrankensteinCode\Desktop\outbreak.png</code></td><td>USN Journal</td></tr></tbody></table></div><h3 id="evidence">Evidence</h3><div class="table-wrap"><table><thead><tr><th scope="col">Evidence</th><th scope="col">Type</th><th scope="col">Details</th></tr></thead><tbody><tr><td>FortiGate Syslog</td><td>Syslog / Log</td><td>Ingested in Graylog</td></tr><tr><td>Arkime network logs</td><td>Network Traffic</td><td>Ingested in Arkime</td></tr><tr><td>JUMPBOX-20250925-103855.raw</td><td>Memory dump</td><td>Jumpbox host</td></tr><tr><td>AWSCloudTrail.json</td><td>CloudTrail (AWS)</td><td>Ingested in Splunk</td></tr><tr><td>AppServiceHTTPLogs.json</td><td>AppServiceHTTPLogs (Azure)</td><td>Ingested in Splunk</td></tr><tr><td>StorageBlobLogs.json</td><td>StorageBlobLogs (Azure)</td><td>Ingested in Splunk</td></tr><tr><td>KAPE Triage</td><td>Triage Image</td><td>Triage image from ZETA9-SECRETDIV</td></tr></tbody></table></div>
+</section>
 
-        const ReportSection = ({ id, title, icon, children }) => (
-            <section id={id} className="ir-section" style={{marginBottom:'32px'}}>
-                <div className="ir-section-title">
-                    <div className="ir-section-icon">
-                        <Icon name={icon} className="w-4 h-4" style={{color:'var(--soc-rd)'}} />
-                    </div>
-                    {title}
-                </div>
-                <div style={{display:'flex',flexDirection:'column',gap:'14px'}}>
-                    {children}
-                </div>
-            </section>
-        );
+<section id="findings" aria-labelledby="findings-h">
+<h2 id="findings-h"><span class="num">04</span>Findings</h2>
+<h3 id="finding-1-fortigate-firewall-compromised-leads-to-internal-network-access-from-vpn">FINDING #1 — FortiGate Firewall Compromised Leads to Internal Network Access from VPN</h3><figure><img src="/assets/reports/btlo-halloween-2025/img-01.png" alt="FortiGate compromise overview" loading="lazy"><figcaption>FortiGate compromise overview</figcaption></figure><p>On <strong>September 16, 2025</strong>, the adversary identified Zeta-9&#x27;s <strong>FortiGate Firewall</strong> exposed to the internet via its public IP address. The attacker&#x27;s originating IP was recorded as <code>38[.]68[.]134[.]103</code>.</p><p>Shortly afterward, the firewall logs captured evidence of an <strong>unauthorized administrator login</strong> performed through the <strong>FortiGate JSON console interface (jsconsole)</strong>, which corresponds to the <strong>authentication bypass vulnerability CVE-2024-55591</strong>.</p><figure><img src="/assets/reports/btlo-halloween-2025/img-02.png" alt="Log entries showing the exploit" loading="lazy"><figcaption>Log entries showing the exploit</figcaption></figure><p>These events indicate that the attacker exploited the vulnerability to execute API calls locally via <code>127.0.0.1</code>, bypassing normal authentication controls and logging in as the <strong>administrator account &quot;ghost.&quot;</strong> Immediately after gaining administrative access, the attacker <strong>modified a user group (ZetaGroup)</strong> to include several new VPN accounts, establishing a <strong>persistent entry point</strong> into the internal network.</p><figure><img src="/assets/reports/btlo-halloween-2025/img-03.png" alt="User group modification evidence" loading="lazy"><figcaption>User group modification evidence</figcaption></figure><p>The adversary then leveraged these newly added credentials to initiate a <strong>VPN connection</strong> and access Zeta-9&#x27;s internal environment without triggering perimeter authentication alerts. The adversary now had access to the internal network with an IP address of <code>10[.]1[.]1[.]10</code>.</p><figure><img src="/assets/reports/btlo-halloween-2025/img-04.png" alt="VPN connection evidence" loading="lazy"><figcaption>VPN connection evidence</figcaption></figure><p>Once inside, the adversary conducted <strong>network reconnaissance</strong> within the <code>192.168.86.0/24</code> subnet, scanning for <strong>SMB (445/TCP)</strong>, <strong>RPC/DCOM (135/TCP)</strong>, and <strong>LDAP (389/TCP)</strong> services: typical indicators of host and domain enumeration activity.</p><figure><img src="/assets/reports/btlo-halloween-2025/img-05.png" alt="Network scan evidence" loading="lazy"><figcaption>Network scan evidence</figcaption></figure><p>This reconnaissance revealed the presence of a <strong>JUMPHOST system</strong>, which subsequently became the next stage of the attacker&#x27;s lateral movement.</p><h3 id="finding-2-user-credential-retrieval-from-storage-console-via-sql-injection-attack">FINDING #2 — User Credential Retrieval from Storage Console via SQL Injection Attack</h3><figure><img src="/assets/reports/btlo-halloween-2025/img-06.png" alt="Surveillance Storage Console overview" loading="lazy"><figcaption>Surveillance Storage Console overview</figcaption></figure><p>Another activity was observed on September 24, 2025. The adversary with an IP address of <code>91[.]90[.]124[.]21</code> had interacted with the Surveillance Storage Console.</p><figure><img src="/assets/reports/btlo-halloween-2025/img-07.png" alt="Adversary interaction evidence" loading="lazy"><figcaption>Adversary interaction evidence</figcaption></figure><p>The adversary attempted to conduct a SQL injection attack on the Surveillance Storage Console.</p><figure><img src="/assets/reports/btlo-halloween-2025/img-08.png" alt="SQL injection attempt evidence" loading="lazy"><figcaption>SQL injection attempt evidence</figcaption></figure><p>The adversary successfully exploited the SQL injection vulnerability on the Surveillance Storage Console and was able to download the storage object with an ID of 6.</p><figure><img src="/assets/reports/btlo-halloween-2025/img-09.png" alt="Storage object download evidence" loading="lazy"><figcaption>Storage object download evidence</figcaption></figure><p>The user-agent showed that the threat actor used PowerShell to manually exploit the SQL injection vulnerability and download storage object ID 6, which is the <code>cam06_ai_monitor_securityincident.mp4</code> video file.</p><figure><img src="/assets/reports/btlo-halloween-2025/img-10.png" alt="Video file details" loading="lazy"><figcaption>Video file details</figcaption></figure><p>The credential of <code>operator39</code> could be obtained within the video, which would be used for lateral movement to JUMPBOX.</p><h3 id="finding-3-aws-credential-stolen-from-jumpbox">FINDING #3 — AWS Credential Stolen from JumpBox</h3><figure><img src="/assets/reports/btlo-halloween-2025/img-11.png" alt="JumpBox compromise overview" loading="lazy"><figcaption>JumpBox compromise overview</figcaption></figure><p>With the credential obtained from the Surveillance Storage Console, the adversary conducted a WMI-based lateral movement technique to inject a malicious DLL into the legitimate <code>more.com</code> process.</p><figure><img src="/assets/reports/btlo-halloween-2025/img-12.png" alt="DLL injection evidence" loading="lazy"><figcaption>DLL injection evidence</figcaption></figure><p>The adversary deployed the custom malware (<code>Deaddrop.dll</code>) on this jumphost, which retrieved its configuration like the ChaCha20 key and nonce from the repository hosted on <code>codeberg.org</code>.</p><figure><img src="/assets/reports/btlo-halloween-2025/img-13.png" alt="Malware configuration evidence" loading="lazy"><figcaption>Malware configuration evidence</figcaption></figure><p>The custom malware exfiltrated data via <code>dnshook[.]site</code> by appending a subdomain with the BASE32-encoded ChaCha20-Poly1305 ciphertext.</p><figure><img src="/assets/reports/btlo-halloween-2025/img-14.png" alt="DNS exfiltration evidence" loading="lazy"><figcaption>DNS exfiltration evidence</figcaption></figure><p>The AWS credential was stolen and would be used to access the hybrid cloud environment.</p><h3 id="finding-4-cloud-storage-exfiltration-and-website-defacement">FINDING #4 — Cloud Storage Exfiltration and Website Defacement</h3><figure><img src="/assets/reports/btlo-halloween-2025/img-15.png" alt="AWS environment accessed by the threat actor" loading="lazy"><figcaption>AWS environment accessed by the threat actor</figcaption></figure><p>Credentials exfiltrated from the jump box were used by the adversary to sign in to AWS as <strong>&quot;VictorVenom.&quot;</strong> The activity was observed from <code>172[.]235[.]129[.]221</code> on September 25, 2025, in the AWS CloudTrail log.</p><figure><img src="/assets/reports/btlo-halloween-2025/img-16.png" alt="Adversary obtained AWS Secret" loading="lazy"><figcaption>Adversary obtained AWS Secret</figcaption></figure><p>After gaining access, the adversary invoked the <strong>GetSecretValue</strong> API to retrieve the secret <code>zeta9/windows/admin-password</code>, which likely contains Windows administrative credentials.</p><figure><img src="/assets/reports/btlo-halloween-2025/img-17.png" alt="S3 bucket listing evidence" loading="lazy"><figcaption>S3 bucket listing evidence</figcaption></figure><p>Subsequently, the adversary downloaded 5 objects from 3 different Amazon S3 buckets including a database backup, secret API key, threat analysis report, and the Zombie 15 experiment.</p><figure><img src="/assets/reports/btlo-halloween-2025/img-18.png" alt="Azure Web App exploitation evidence" loading="lazy"><figcaption>Azure Web App exploitation evidence</figcaption></figure><p>After that, the adversary activity was observed from the website hosted on Azure, which was restricted to administrator-level access only. The adversary used the <code>cmd</code> parameter to run system commands to request an OAuth access token from Azure Managed Identity using a secret that was possibly obtained from an AWS S3 object.</p><figure><img src="/assets/reports/btlo-halloween-2025/img-19.png" alt="OAuth token request evidence" loading="lazy"><figcaption>OAuth token request evidence</figcaption></figure><p>Using the acquired OAuth token, the adversary accessed the <code>quantum-research-secrets</code> Azure Blob Storage container and exfiltrated sensitive files including contracts, research, and confidential laboratory information.</p><figure><img src="/assets/reports/btlo-halloween-2025/img-20.png" alt="Blob storage exfiltration evidence" loading="lazy"><figcaption>Blob storage exfiltration evidence</figcaption></figure><p>The adversary was observed retrieving malicious content from <code>hxxps[://]pastebin[.]com/raw/sBEs83q3</code>, which was then used to overwrite <code>/home/site/wwwroot/public/index.html</code>. This action resulted in the defacement of the main index page of <code>zeta9-research-portal.azurewebsites.net</code>.</p><figure><img src="/assets/reports/btlo-halloween-2025/img-21.png" alt="Defaced website hosting FileFix payload observed from Wayback Machine" loading="lazy"><figcaption>Defaced website hosting FileFix payload observed from Wayback Machine</figcaption></figure><p>From the initial access to the AWS environment to website defacement, the adversary only took 44 minutes from 16:06:00 UTC to 16:50:00 UTC. This rapid attack sequence demonstrated sophisticated knowledge of both AWS and Azure environments, indicating a well-planned and executed intrusion.</p><h3 id="finding-5-filefix-leads-to-researcher-s-workstation-compromised-and-critical-data-exfiltration">FINDING #5 — FileFix Leads to Researcher&#x27;s Workstation Compromised and Critical Data Exfiltration</h3><figure><img src="/assets/reports/btlo-halloween-2025/img-22.png" alt="FileFix attack overview" loading="lazy"><figcaption>FileFix attack overview</figcaption></figure><p>On September 27, 2025, Dr. Frankenstein Code visited a compromised website that had been defaced by the adversary, which led to a FileFix attack being successfully deployed on this workstation.</p><figure><img src="/assets/reports/btlo-halloween-2025/img-23.png" alt="FileFix payload delivery evidence" loading="lazy"><figcaption>FileFix payload delivery evidence</figcaption></figure><p>Upon executing the malicious PowerShell command from the defaced website, the command fetched another PowerShell script payload from <code>hxxps[://]gist[.]githubusercontent[.]com/a1l4m/.../Microsoft[.]PowerShell[.]DataV4Adapter[.]ps1</code> and this script fetched the hex-encoded shellcode from <code>hxxps[://]gist[.]githubusercontent[.]com/a1l4m/.../IamTheDanger[.]txt</code> and executed it, which established a reverse shell connection to the adversary on <code>35[.]158[.]153[.]237</code> on port 34651.</p><figure><img src="/assets/reports/btlo-halloween-2025/img-24.png" alt="Reverse shell connection evidence" loading="lazy"><figcaption>Reverse shell connection evidence</figcaption></figure><p>The first command after establishing the reverse shell connection was observed from the adversary at 11:18:33 with the <code>whoami</code> command to determine the level of access on this workstation. Subsequently, we observed more activity from the adversary, which utilized <code>rclone</code> to transfer the Sliver C2 implant from MEGA drive.</p><figure><img src="/assets/reports/btlo-halloween-2025/img-25.png" alt="Rclone transfer evidence" loading="lazy"><figcaption>Rclone transfer evidence</figcaption></figure><p>The Sliver C2 implant was originally named <code>sapi.cpl</code> as downloaded from MEGA drive.</p><figure><img src="/assets/reports/btlo-halloween-2025/img-26.png" alt="Original filename evidence" loading="lazy"><figcaption>Original filename evidence</figcaption></figure><p>The adversary then renamed it to <code>RunTimeBroker.exe</code> and moved it to <code>C:\Users\Public</code>.</p><figure><img src="/assets/reports/btlo-halloween-2025/img-27.png" alt="File rename/move evidence" loading="lazy"><figcaption>File rename/move evidence</figcaption></figure><p>The adversary achieved persistence on this workstation by creating a PowerShell profile, as observed in the USN Journal.</p><figure><img src="/assets/reports/btlo-halloween-2025/img-28.png" alt="PowerShell profile creation evidence" loading="lazy"><figcaption>PowerShell profile creation evidence</figcaption></figure><p>The Sliver C2 implant execution was observed several times after PowerShell execution. Afterward, <code>KillTheCURE.exe</code> and <code>sdelete.exe</code> were executed from the same folder at <code>C:\Users\Dr.FrankensteinCode\AppData\Local\CureKiller\CureKiller</code> around 15:49:58 ~ 15:49:59.</p><figure><img src="/assets/reports/btlo-halloween-2025/img-29.png" alt="Prefetch/execution evidence" loading="lazy"><figcaption>Prefetch/execution evidence</figcaption></figure><p><code>KillTheCURE.exe</code> and <code>sdelete.exe</code> along with several DLLs were observed being extracted from the <code>CUREKiller.zip</code> file that was downloaded with the living-off-the-land binary <code>certutil.exe</code>, and the <code>Exfiltration_data.zip</code> was created after the execution of <code>KillTheCURE.exe</code>.</p><figure><img src="/assets/reports/btlo-halloween-2025/img-30.png" alt="USN Journal extraction evidence" loading="lazy"><figcaption>USN Journal extraction evidence</figcaption></figure><p><code>CUREKiller.zip</code> was downloaded from GitHub. This attachment was likely uploaded within an <strong>issue</strong>, a <strong>pull request</strong>, or a <strong>comment</strong> on GitHub.</p><figure><img src="/assets/reports/btlo-halloween-2025/img-31.png" alt="GitHub download evidence" loading="lazy"><figcaption>GitHub download evidence</figcaption></figure><p>The adversary used <code>sdelete</code> to permanently delete all original files that had already been copied to the user&#x27;s temporary folder.</p><figure><img src="/assets/reports/btlo-halloween-2025/img-32.png" alt="SDelete execution evidence" loading="lazy"><figcaption>SDelete execution evidence</figcaption></figure><p><code>SDelete.exe</code> execution was observed immediately after the execution of <code>KillTheCURE.exe</code>, which deleted 6 files on the desktop:</p><ul><li><code>C:\Users\Dr.FrankensteinCode\Desktop\confidential.png</code></li><li><code>C:\Users\Dr.FrankensteinCode\Desktop\CURE.txt</code></li><li><code>C:\Users\Dr.FrankensteinCode\Desktop\gunman.png</code></li><li><code>C:\Users\Dr.FrankensteinCode\Desktop\Helena.txt</code></li><li><code>C:\Users\Dr.FrankensteinCode\Desktop\test.txt</code></li><li><code>C:\Users\Dr.FrankensteinCode\Desktop\outbreak.png</code></li></ul><figure><img src="/assets/reports/btlo-halloween-2025/img-33.png" alt="File deletion USN evidence" loading="lazy"><figcaption>File deletion USN evidence</figcaption></figure><p>After finishing the deletion, an image file was created with the <code>Exfiltration_data.zip</code> embedded, which contained the 6 files stolen from this workstation.</p><figure><img src="/assets/reports/btlo-halloween-2025/img-34.png" alt="Image embedding evidence" loading="lazy"><figcaption>Image embedding evidence</figcaption></figure><figure><img src="/assets/reports/btlo-halloween-2025/img-35.png" alt="Zip contents evidence" loading="lazy"><figcaption>Zip contents evidence</figcaption></figure><p><code>KillTheCURE.exe</code> was designed to search for <code>.png</code> and <code>.txt</code> files located in the Downloads and Desktop folders of the current user and copy them to the Temp folder, zip them to <code>Exfiltrated_data.zip</code>, embed the archive in <code>BetterCallSaul.png</code>, send the image to <code>36[.]157[.]123[.]216</code> with an HTTP POST request, and finally use <code>sdelete.exe</code> to completely remove the original files from the workstation.</p><p>The adversary also utilized rclone as a fallback, and we successfully obtained the image file from the MEGA drive of the adversary.</p><figure><img src="/assets/reports/btlo-halloween-2025/img-36.png" alt="MEGA rclone evidence" loading="lazy"><figcaption>MEGA rclone evidence</figcaption></figure><figure><img src="/assets/reports/btlo-halloween-2025/img-37.png" alt="Additional exfiltration evidence" loading="lazy"><figcaption>Additional exfiltration evidence</figcaption></figure><p>After the exfiltration phase, the adversary cleared all tracks that could be traced back to them.</p><figure><img src="/assets/reports/btlo-halloween-2025/img-38.png" alt="Track clearing evidence" loading="lazy"><figcaption>Track clearing evidence</figcaption></figure><p>Additionally, a Wing FTP Server exploitation script (<strong>CVE-2025-47812</strong>) was also found on the MEGA drive and on this workstation, which indicates that the adversary also attempted to exploit the Wing FTP Server running on this workstation.</p><figure><img src="/assets/reports/btlo-halloween-2025/img-39.png" alt="Wing FTP exploit evidence" loading="lazy"><figcaption>Wing FTP exploit evidence</figcaption></figure><p>On September 28, 2025, the adversary cleared 5 different logs, and a <code>netcat</code> executable was also observed before the log clearing event.</p><figure><img src="/assets/reports/btlo-halloween-2025/img-40.png" alt="Log clearing evidence" loading="lazy"><figcaption>Log clearing evidence</figcaption></figure><p>The registry key that contains the information indicating the FileFix attack was deleted at <code>2025-09-28 02:20:47</code>.</p><figure><img src="/assets/reports/btlo-halloween-2025/img-41.png" alt="Registry key deletion evidence" loading="lazy"><figcaption>Registry key deletion evidence</figcaption></figure><p>All of them were eventually deleted by the adversary at the end.</p>
+</section>
 
-        const SubSection = ({ title, children }) => (
-            <div style={{display:'flex',flexDirection:'column',gap:'10px'}}>
-                <h3 className="ir-subsection">{title}</h3>
-                {children}
-            </div>
-        );
+<section id="iocs" aria-labelledby="iocs-h">
+<h2 id="iocs-h"><span class="num">05</span>Indicators of Compromise (IOCs)</h2>
+<div class="table-wrap"><table><caption>IP Addresses</caption><thead><tr><th scope="col">Indicator</th><th scope="col">Context</th></tr></thead><tbody><tr><td><code>38[.]68[.]134[.]103</code></td><td>IP used by the adversary to access FortiGate firewall</td></tr><tr><td><code>91[.]90[.]124[.]21</code></td><td>IP used by the adversary to attack the Storage Console</td></tr><tr><td><code>172[.]235[.]129[.]221</code></td><td>IP used by the adversary to attack hybrid cloud infrastructure (AWS + Azure)</td></tr><tr><td><code>35[.]158[.]153[.]237:34651</code></td><td>IP used by the adversary for the ClickFix attack</td></tr><tr><td><code>63[.]178[.]44[.]21:8838</code></td><td>IP used by the Sliver implant as persistence</td></tr><tr><td><code>36[.]157[.]123[.]216</code></td><td>IP used by KillTheCURE.exe payload to exfiltrate files</td></tr></tbody></table></div><div class="table-wrap"><table><caption>URLs &amp; Domains</caption><thead><tr><th scope="col">Indicator</th><th scope="col">Context</th></tr></thead><tbody><tr><td><code>hxxps[://]pastebin[.]com/raw/sBEs83q3</code></td><td>Pastebin used to retrieve source code of the FileFix webpage</td></tr><tr><td><code>zeta9-research-portal.azurewebsites.net</code></td><td>Compromised Azure Web App</td></tr><tr><td><code>zeta9/windows/admin-password</code></td><td>Compromised AWS Secret</td></tr><tr><td><code>hxxps[://]gist[.]githubusercontent[.]com/a1l4m/.../Microsoft[.]PowerShell[.]DataV4Adapter[.]ps1</code></td><td>ClickFix payload stage 0</td></tr><tr><td><code>hxxps[://]gist[.]githubusercontent[.]com/a1l4m/.../IamTheDanger[.]txt</code></td><td>URL that hosted the shellcode</td></tr><tr><td><code>hxxps[://]github[.]com/user-attachments/files/22441452/CUREKiller[.]zip</code></td><td>GitHub link hosting the exfiltration binary</td></tr></tbody></table></div><div class="table-wrap"><table><caption>Accounts</caption><thead><tr><th scope="col">Indicator</th><th scope="col">Context</th></tr></thead><tbody><tr><td><code>aboallam480+2@gmail.com</code></td><td>MEGA account</td></tr><tr><td><code>00darksideofme00+2@gmail.com</code></td><td>MEGA account</td></tr></tbody></table></div><div class="table-wrap"><table><caption>File Hashes (SHA256)</caption><thead><tr><th scope="col">Indicator</th><th scope="col">Context</th></tr></thead><tbody><tr><td><code>2c327fdbaf65f8626f76858206a18a81790c5233917396e96f12d4cdea06fc7b</code></td><td>Sliver implant</td></tr><tr><td><code>e8fbec25db4f9d95b5e8f41cca51a4b32be8674a4dea7a45b6f7aeb22dbc38db</code></td><td>Netcat binary</td></tr><tr><td><code>cc84a7c2e28dddcab7143ef57429dbd9f45cb61cec86ac1d0134658d5d47170c</code></td><td>WingFTP CVE exploitation script</td></tr><tr><td><code>93997160b7091a043bc7cd8241f4e7d73ba0c6903337d2379e8b3d3cbb855885</code></td><td>CUREKiller.zip</td></tr><tr><td><code>367555ad82dbca5d7607b46720b569e5ee04aa01c3d31e32451238a9c580268a</code></td><td>KillTheCURE.exe</td></tr><tr><td><code>e1f7f9741f16c55c7d90e020812680673dfe3dcf87f43f722be8349aada213f2</code></td><td>sdelete.exe</td></tr></tbody></table></div>
+</section>
 
-        const ReportTable = ({ headers, rows, compact }) => (
-            <div className="ir-table-wrap">
-                <table className="ir-table" style={compact ? {fontSize:'11px'} : {}}>
-                    <thead>
-                        <tr>
-                            {headers.map((h, i) => <th key={i}>{h}</th>)}
-                        </tr>
-                    </thead>
-                    <tbody>
-                        {rows.map((row, i) => (
-                            <tr key={i}>
-                                {row.map((cell, j) => (
-                                    <td key={j} dangerouslySetInnerHTML={{ __html: cell }}></td>
-                                ))}
-                            </tr>
-                        ))}
-                    </tbody>
-                </table>
-            </div>
-        );
+<section id="recommendations" aria-labelledby="recommendations-h">
+<h2 id="recommendations-h"><span class="num">06</span>Recommendations</h2>
+<h3 id="immediate-tactical-fixes">Immediate Tactical Fixes</h3><ul><li><strong>Contain all compromised devices</strong><ul><li>Isolate the researcher&#x27;s workstation, JUMPHOST, and any affected servers from the network.</li><li>Disable persistence mechanisms (e.g., Sliver C2 implants, malicious PowerShell profiles).</li></ul></li><li><strong>Remove unauthorized accounts and VPN sessions</strong><ul><li>Delete or disable the &quot;ghost&quot; VPN user from the FortiGate firewall.</li><li>Rotate all exposed credentials, including local admin, cloud, and service accounts.</li></ul></li><li><strong>Patch and update critical infrastructure</strong><ul><li>Upgrade FortiOS to the latest secure version.</li><li>Ensure all servers, endpoints, and appliances have current security patches applied.</li></ul></li><li><strong>Verify and restore data integrity</strong><ul><li>Check cloud storage (AWS S3, Azure Blob) for unauthorized changes.</li><li>Restore deleted or tampered files from backups where possible.</li></ul></li></ul><h3 id="strategic-improvements">Strategic Improvements</h3><ul><li><strong>Adopt a Zero Trust security model</strong><ul><li>Implement <strong>least privilege access</strong>, micro-segmentation, and continuous authentication.</li><li>Ensure multi-factor authentication (MFA) is enforced for all privileged accounts.</li></ul></li><li><strong>Enhance monitoring and detection</strong><ul><li>Deploy or improve SIEM/XDR to monitor lateral movement, anomalous cloud access, and endpoint compromise.</li><li>Integrate <strong>real-time alerting</strong> for critical events across both on-premises and cloud environments.</li></ul></li><li><strong>Strengthen cloud security posture</strong><ul><li>Enforce IAM best practices: rotate keys, implement role-based access, and audit cloud accounts regularly.</li><li>Enable logging and versioning for all cloud storage objects to detect unauthorized access or deletions.</li></ul></li><li><strong>Incident response readiness</strong><ul><li>Maintain an updated <strong>playbook for advanced persistent threats</strong> targeting multi-cloud environments.</li><li>Conduct <strong>tabletop exercises</strong> simulating full compromise scenarios to improve team readiness.</li></ul></li></ul>
+</section>
 
-        const CodeBlock = (props) => <CB prefix="ir" {...props} />;
-        const Img = (props) => <ImgBase base={IMG} prefix="ir" {...props} />;
+<section id="appendix" aria-labelledby="appendix-h">
+<h2 id="appendix-h"><span class="num">07</span>Appendix</h2>
+<h3 id="splunk-queries">Splunk Queries</h3><pre class="has-copy"><span class="code-label">SPL (Splunk)</span><code>index=* &quot;userIdentity.accessKeyId&quot;=AKIA3EBEV4OQF3XCXJ5S | sort _time
 
-        const Finding = ({ number, title, children }) => (
-            <div className="ir-finding" style={{display:'flex',flexDirection:'column',gap:'12px'}}>
-                <div className="ir-finding-header">
-                    <span className="ir-finding-num">FINDING #{number}</span>
-                    <div className="ir-finding-title">{title}</div>
-                </div>
-                <div style={{display:'flex',flexDirection:'column',gap:'10px'}}>
-                    {children}
-                </div>
-            </div>
-        );
+index=* &quot;userIdentity.accessKeyId&quot;=AKIA3EBEV4OQF3XCXJ5S eventName=GetObject | sort _time | table requestParameters.bucketName, requestParameters.key
 
-        const B = ({ children }) => <strong>{children}</strong>;
-        const C = ({ children }) => <code className="ir-c">{children}</code>;
+index=* &quot;172.235.129.221&quot; sourcetype=StorageBlobLogs | sort _time
 
-        /* ── Main App ── */
-
-        const App = () => {
-            const tocItems = [
-                { id: 'executive-summary', label: 'Executive Summary',          icon: 'FileText' },
-                { id: 'timeline',          label: 'Timeline',                   icon: 'Clock' },
-                { id: 'scope-evidence',    label: 'Scope & Evidence',           icon: 'Database' },
-                { id: 'findings',          label: 'Findings',                   icon: 'Search' },
-                { id: 'iocs',              label: 'Indicators of Compromise',   icon: 'AlertTriangle' },
-                { id: 'recommendations',   label: 'Recommendations',            icon: 'Shield' },
-                { id: 'appendix',          label: 'Appendix',                   icon: 'Paperclip' },
-            ];
-
-            return (
-                <div style={{minHeight:'100vh',background:'var(--soc-bg)'}}>
-                    {/* Top bar */}
-                    <div className="soc-tb">
-                        <div className="soc-tb-row">
-                            <a href="/" className="soc-live" style={{textDecoration:"none",color:"inherit"}}>UPLINK</a>
-                            <span className="soc-crumb hidden md:flex">
-                                SOC <span style={{color:'var(--soc-ink4)',margin:'0 4px'}}>/</span>
-                                <a href="/" style={{color:'var(--soc-ink3)',textDecoration:'none'}}>OPERATOR.PROFILE</a>
-                                <span style={{color:'var(--soc-ink4)',margin:'0 4px'}}>/</span>
-                                <a href="/reports/" style={{color:'var(--soc-ink3)',textDecoration:'none'}}>REPORTS</a>
-                                <span style={{color:'var(--soc-ink4)',margin:'0 4px'}}>/</span>
-                                <b>ZETA-9</b>
-                            </span>
-                            <span className="hidden md:flex" style={{marginLeft:'auto',gap:'8px',alignItems:'center'}}>
-                                <span className="sev red"><span className="dot"></span>CONFIDENTIAL</span>
-                                <span className="sev green"><span className="dot"></span>CLOSED</span>
-                            </span>
-                            <span className="hidden md:block"><SocClock /></span>
-                            <span style={{flex:1}} className="md:hidden" />
-                            <ThemeToggle />
-                        </div>
-                    </div>
-
-                    <main id="main-content" className="soc-article soc-article-ir animate-fadeIn">
-
-                        {/* Cover image */}
-                        <div className="ir-cover">
-                            <img src="/assets/labs/btlo_halloween2025_ir_report.png" alt="Zeta-9 Security Incident Report" />
-                            <div className="ir-cover-overlay" />
-                            <div className="ir-cover-content">
-                                <h1 className="ir-cover-title">Zeta-9 Security Incident Report</h1>
-                                <div style={{display:'flex',flexWrap:'wrap',gap:'8px'}}>
-                                    <span className="sev cyan"><span className="dot"></span>BTLO-Project-Z-2025</span>
-                                    <span className="sev amber"><span className="dot"></span>November 2025</span>
-                                    <span className="sev red"><span className="dot"></span>Confidential</span>
-                                    <span className="sev green"><span className="dot"></span>Closed</span>
-                                </div>
-                            </div>
-                        </div>
-
-                        {/* Metadata */}
-                        <div className="ir-meta-grid" style={{marginBottom:'20px'}}>
-                            <div><div className="ir-meta-lbl">Incident ID</div><div className="ir-meta-val">BTLO-Project-Z-2025</div></div>
-                            <div><div className="ir-meta-lbl">Date of Report</div><div className="ir-meta-val">November 14, 2025</div></div>
-                            <div><div className="ir-meta-lbl">Prepared By</div><div className="ir-meta-val">Warawut Manosong (Chicken0248)</div></div>
-                            <div><div className="ir-meta-lbl">Classification</div><div className="ir-meta-val" style={{color:'var(--soc-rd)'}}>Confidential</div></div>
-                        </div>
-
-                        {/* Table of Contents */}
-                        <div className="ir-toc" style={{marginBottom:'28px'}}>
-                            <div className="ir-toc-title">Table of Contents</div>
-                            <div style={{display:'grid',gridTemplateColumns:'repeat(auto-fill,minmax(200px,1fr))',gap:'2px'}}>
-                                {tocItems.map((item, i) => (
-                                    <a key={item.id} href={`#${item.id}`} className="ir-toc-item">
-                                        <Icon name={item.icon} className="w-3.5 h-3.5" style={{color:'var(--soc-ink4)'}} />
-                                        <span className="ir-toc-num">{i + 1}.</span>
-                                        <span>{item.label}</span>
-                                    </a>
-                                ))}
-                            </div>
-                        </div>
-
-                        {/* ═══════════ EXECUTIVE SUMMARY ═══════════ */}
-                        <ReportSection id="executive-summary" title="Executive Summary" icon="FileText">
-                            <p className="ir-p">
-                                During a CRISIS engagement, <B>Warawut Manosong (as Chicken0248 agent)</B> was deployed to investigate multiple security incidents across <B>Zeta-9's infrastructure</B>. The investigation revealed a <B>full compromise of four critical assets</B>, including:
-                            </p>
-                            <ul style={{paddingLeft:'20px',margin:'0'}}>
-                                <li className="ir-li">The <B>FortiGate network firewall</B></li>
-                                <li className="ir-li">Hybrid <B>cloud infrastructure</B> (AWS and Azure)</li>
-                                <li className="ir-li">The <B>JUMPHOST</B> workstation</li>
-                                <li className="ir-li">The <B>workstation of a key researcher</B></li>
-                            </ul>
-                            <p className="ir-p">
-                                The first malicious activity was observed on <B>September 16, 2025</B>, targeting the FortiGate firewall to gain unauthorized access to the internal network. Subsequent actions by the adversary included:
-                            </p>
-                            <ol style={{paddingLeft:'20px',margin:'0'}}>
-                                <li className="ir-li"><B>Exploitation of the Surveillance Storage Console</B> to obtain JUMPHOST administrator credentials.</li>
-                                <li className="ir-li"><B>Lateral movement</B> to the JUMPHOST and exfiltration of AWS credentials.</li>
-                                <li className="ir-li"><B>Unauthorized access and exfiltration of objects</B> from hybrid cloud storage.</li>
-                                <li className="ir-li"><B>Defacement of public-facing web assets</B> hosted in Azure.</li>
-                                <li className="ir-li"><B>Compromise of the researcher's workstation via a FileFix attack</B>, leading to exfiltration of sensitive data, including <B>the CURE</B>: the final antidote against the ongoing zombie outbreak scenario.</li>
-                            </ol>
-                            <p className="ir-p">
-                                This engagement demonstrates the <B>high impact of coordinated attacks across on-premises and cloud environments</B>, highlighting risks to both critical research and corporate operations.
-                            </p>
-
-                            <SubSection title="Business & Stakeholder Impact">
-                                <h4 className="ir-h4">1. Strategic Impact: Confidentiality Breach</h4>
-                                <ul style={{paddingLeft:'20px',margin:'0'}}>
-                                    <li className="ir-li"><B>Corporate secrets and credentials were exposed.</B> The adversary extracted local administrator credentials from surveillance video footage, AWS secret values from parameter store, and sensitive datasets from both <B>AWS S3</B> and <B>Azure Blob</B> storage.</li>
-                                    <li className="ir-li"><B>High-value intellectual property and internal R&amp;D data</B> stored in cloud repositories were accessed. This includes files belonging to ZETA-9's "Secret Division," implying possible loss of proprietary research materials.</li>
-                                    <li className="ir-li"><B>Brand trust compromised.</B> The defacement of the public <B>Azure Web App</B> resulted in reputational damage, as stakeholders and clients may have observed tampered content displaying adversary-controlled messaging.</li>
-                                </ul>
-
-                                <h4 className="ir-h4">2. Operational Impact: Service Disruption &amp; Persistence</h4>
-                                <ul style={{paddingLeft:'20px',margin:'0'}}>
-                                    <li className="ir-li">The adversary established <B>persistent remote control</B> via a <B>Sliver C2</B> implant embedded into Dr. Frankenstein Code's PowerShell profile. This persistence mechanism could have allowed long-term access, unauthorized script execution, and continuous monitoring of internal operations.</li>
-                                    <li className="ir-li"><B>Automation and backup workflows</B> on compromised cloud accounts may have been disrupted due to deleted or modified configurations during the exfiltration phase.</li>
-                                    <li className="ir-li"><B>Forensic indicators show data tampering and secure deletion (SDelete)</B>, suggesting permanent loss of original evidence and potential data corruption in the affected division.</li>
-                                </ul>
-
-                                <h4 className="ir-h4">3. Financial &amp; Compliance Impact</h4>
-                                <ul style={{paddingLeft:'20px',margin:'0'}}>
-                                    <li className="ir-li"><B>Potential Regulatory Exposure:</B> The unauthorized access to personal and research data likely violates <B>data protection obligations (GDPR/PDPA equivalents)</B>, exposing Zeta-9 to regulatory fines and reporting requirements.</li>
-                                    <li className="ir-li"><B>Incident Response and Recovery Costs:</B> Containment, forensic imaging, cloud credential rotation, and rebuilding of affected environments will incur significant cost and downtime.</li>
-                                    <li className="ir-li"><B>Reputational and Market Impact:</B> Investor confidence and partner relations may be affected due to public disclosure of the defacement and data leaks.</li>
-                                </ul>
-                            </SubSection>
-                        </ReportSection>
-
-                        {/* ═══════════ TIMELINE ═══════════ */}
-                        <ReportSection id="timeline" title="Timeline" icon="Clock">
-                            <ReportTable
-                                headers={['Date/Time (UTC)', 'Event', 'Source']}
-                                rows={[
-                                    ['2025-09-16 00:10:08', 'First event observed of the adversary connecting to the firewall', 'FortiGate Syslog'],
-                                    ['2025-09-16 00:17:36', 'The adversary exploited <strong>CVE-2024-55591</strong>', 'FortiGate Syslog'],
-                                    ['2025-09-16 00:18:12', 'The adversary connected to the VPN as <code class="ir-c">zeta_adm</code> user', 'FortiGate Syslog'],
-                                    ['2025-09-16 00:19:37', 'The adversary enumerated hosts within the network range <code class="ir-c">192.168.86.0/24</code>', 'FortiGate Syslog'],
-                                    ['2025-09-24 01:08:58', 'The adversary discovered the Surveillance Storage Console', 'Arkime'],
-                                    ['2025-09-24 01:16:50', 'The adversary exploited a SQL injection vulnerability on the Surveillance Storage Console webpage', 'Arkime'],
-                                    ['2025-09-24 01:17:33', 'The adversary downloaded a video containing the local administrator credential of JUMPHOST', 'Arkime'],
-                                    ['2025-09-24 10:38:31', 'The adversary performed lateral movement to JUMPHOST with a WMI-based technique using custom malware for AWS credential exfiltration', 'Memory dump'],
-                                    ['2025-09-25 16:06:00', 'First event on AWS by the adversary', 'AWS CloudTrail'],
-                                    ['2025-09-25 16:15:00', 'The adversary retrieved the secret value from <code class="ir-c">zeta9/windows/admin-password</code>', 'AWS CloudTrail'],
-                                    ['2025-09-25 16:27:00', 'The adversary retrieved AWS objects from S3 storage', 'AWS CloudTrail'],
-                                    ['2025-09-25 16:38:07', 'First event on Azure Storage Blob by the adversary', 'StorageBlobLogs'],
-                                    ['2025-09-25 16:41:12', 'The adversary retrieved objects from Azure Blob storage', 'StorageBlobLogs'],
-                                    ['2025-09-25 16:50:00', 'Azure Web App defacement', 'AppServiceHTTPLogs'],
-                                    ['2025-09-27 11:17:33', 'Dr. Frankenstein Code visited the defaced website, resulting in a FileFix attack and initial access to ZETA9-SECRETDIV', 'Microsoft Edge History'],
-                                    ['2025-09-27 11:23:09', 'The adversary created a PowerShell profile for Dr. Frankenstein Code', 'USN Journal'],
-                                    ['2025-09-27 11:30:52', 'The adversary cloned the Sliver C2 implant from MEGA', 'USN Journal, MEGA'],
-                                    ['2025-09-27 11:34:18', 'The adversary moved the Sliver C2 implant to <code class="ir-c">C:\\Users\\Public\\RunTimeBroker.exe</code>', 'USN Journal'],
-                                    ['2025-09-27 11:35:08', 'The adversary added the Sliver C2 implant as persistence in the PowerShell profile of Dr. Frankenstein Code', 'USN Journal'],
-                                    ['2025-09-27 15:49:58', 'The adversary embedded the exfiltration zip file into an image file and deleted the original files from ZETA9-SECRETDIV with SDelete', 'USN Journal, Prefetch'],
-                                    ['2025-09-28 02:20:47', "The adversary removed all entries from the TypedPaths registry key of Dr. Frankenstein Code's user profile to clear tracks", 'NTUSER.DAT'],
-                                ]}
-                            />
-                        </ReportSection>
-
-                        {/* ═══════════ SCOPE & EVIDENCE ═══════════ */}
-                        <ReportSection id="scope-evidence" title="Scope & Evidence" icon="Database">
-                            <SubSection title="Affected Systems & Devices">
-                                <ReportTable
-                                    headers={['Hostname/Device Name', 'IP Addresses', 'OS', 'Role']}
-                                    rows={[
-                                        ['ProjectZ-fw', '38.68.134.215', 'FortiOS', 'Firewall'],
-                                        ['—', '10.0.14.53 / 18.133.31.160', 'Linux', 'Surveillance Storage Console'],
-                                        ['JUMPBOX', '192.168.1.148 / 192.168.86.2', 'Windows', 'Jumphost'],
-                                        ['zeta9-research-portal.azurewebsites.net', 'N/A', 'Linux', 'Azure Web App'],
-                                        ["ZETA9-SECRETDIV", '192.168.45.128', 'Windows 10 Pro', "Dr. Frankenstein Code's workstation"],
-                                    ]}
-                                />
-                            </SubSection>
-
-                            <SubSection title="Affected Users">
-                                <ReportTable
-                                    headers={['Username', 'Compromised From', 'Details']}
-                                    rows={[
-                                        ['zeta-adm', 'FortiGate (ProjectZ-fw)', 'CVE-2024-55591 and added user to VPN group'],
-                                        ['ghost', 'FortiGate (ProjectZ-fw)', 'CVE-2024-55591'],
-                                        ['operator39', 'Surveillance Storage Console', 'Local Administrator on JUMPBOX, credentials exfiltrated from storage console'],
-                                        ['VictorVenom', 'Jumpbox', 'IAMUser, credentials exfiltrated from Jumpbox'],
-                                        ['Dr.FrankensteinCode', 'ZETA9-SECRETDIV', 'Victim of FileFix attack'],
-                                        ['Dr.Helena', 'ZETA9-SECRETDIV', 'User on the same host as Dr.FrankensteinCode'],
-                                    ]}
-                                />
-                            </SubSection>
-
-                            <SubSection title="Files Exfiltrated">
-                                <ReportTable compact={true}
-                                    headers={['File Name / File Path', 'Source']}
-                                    rows={[
-                                        ['<code class="ir-c">cam06_ai_monitor_securityincident.mp4</code>', 'Arkime'],
-                                        ['<code class="ir-c">reports/threat-analysis-September-2025.json</code>', 'AWS S3 Bucket (zombie-killer-antivirus)'],
-                                        ['<code class="ir-c">infrastructure/cloudformation/database-stack.txt</code>', 'AWS S3 Bucket (zeta9-cloudaws-ops)'],
-                                        ['<code class="ir-c">secrets/api-keys/third-party-integrations.dat</code>', 'AWS S3 Bucket (zeta9-cloudaws-ops)'],
-                                        ['<code class="ir-c">backups/database-backup-sept-24.tar.gz</code>', 'AWS S3 Bucket (zeta9-cloudaws-ops)'],
-                                        ['<code class="ir-c">Subject-Zombie15-Experiment.pdf</code>', 'AWS S3 Bucket (zombietesting)'],
-                                        ['<code class="ir-c">/zeta9researchdata/quantum-research-secrets/contracts/military-qc-2025.txt</code>', 'Azure Storage Blob'],
-                                        ['<code class="ir-c">/zeta9researchdata/quantum-research-secrets/research/quantum-nexus-status.txt</code>', 'Azure Storage Blob'],
-                                        ['<code class="ir-c">/zeta9researchdata/quantum-research-secrets/secretLAB/SecretLANConnection.txt</code>', 'Azure Storage Blob'],
-                                        ['<code class="ir-c">/zeta9researchdata/quantum-research-secrets/secretLAB/SecretLabInfo.txt</code>', 'Azure Storage Blob'],
-                                        ['<code class="ir-c">/zeta9researchdata/quantum-research-secrets/secretLAB/SecretNetworkVPN.txt</code>', 'Azure Storage Blob'],
-                                        ['<code class="ir-c">/zeta9researchdata/quantum-research-secrets/secretLAB/AntiZombieSolution.txt</code>', 'Azure Storage Blob'],
-                                        ['<code class="ir-c">C:\\Users\\Dr.FrankensteinCode\\Desktop\\confidential.png</code>', 'Exfiltrated image file'],
-                                        ['<code class="ir-c">C:\\Users\\Dr.FrankensteinCode\\Desktop\\CURE.txt</code>', 'Exfiltrated image file'],
-                                        ['<code class="ir-c">C:\\Users\\Dr.FrankensteinCode\\Desktop\\gunman.png</code>', 'Exfiltrated image file'],
-                                        ['<code class="ir-c">C:\\Users\\Dr.FrankensteinCode\\Desktop\\Helena.txt</code>', 'Exfiltrated image file'],
-                                        ['<code class="ir-c">C:\\Users\\Dr.FrankensteinCode\\Desktop\\test.txt</code>', 'Exfiltrated image file'],
-                                        ['<code class="ir-c">C:\\Users\\Dr.FrankensteinCode\\Desktop\\outbreak.png</code>', 'Exfiltrated image file'],
-                                    ]}
-                                />
-                            </SubSection>
-
-                            <SubSection title="Important File Deletion">
-                                <ReportTable compact={true}
-                                    headers={['File Name / File Path', 'Source']}
-                                    rows={[
-                                        ['<code class="ir-c">C:\\Users\\Dr.FrankensteinCode\\Desktop\\confidential.png</code>', 'USN Journal'],
-                                        ['<code class="ir-c">C:\\Users\\Dr.FrankensteinCode\\Desktop\\CURE.txt</code>', 'USN Journal'],
-                                        ['<code class="ir-c">C:\\Users\\Dr.FrankensteinCode\\Desktop\\gunman.png</code>', 'USN Journal'],
-                                        ['<code class="ir-c">C:\\Users\\Dr.FrankensteinCode\\Desktop\\Helena.txt</code>', 'USN Journal'],
-                                        ['<code class="ir-c">C:\\Users\\Dr.FrankensteinCode\\Desktop\\test.txt</code>', 'USN Journal'],
-                                        ['<code class="ir-c">C:\\Users\\Dr.FrankensteinCode\\Desktop\\outbreak.png</code>', 'USN Journal'],
-                                    ]}
-                                />
-                            </SubSection>
-
-                            <SubSection title="Evidence">
-                                <ReportTable
-                                    headers={['Evidence', 'Type', 'Details']}
-                                    rows={[
-                                        ['FortiGate Syslog', 'Syslog / Log', 'Ingested in Graylog'],
-                                        ['Arkime network logs', 'Network Traffic', 'Ingested in Arkime'],
-                                        ['JUMPBOX-20250925-103855.raw', 'Memory dump', 'Jumpbox host'],
-                                        ['AWSCloudTrail.json', 'CloudTrail (AWS)', 'Ingested in Splunk'],
-                                        ['AppServiceHTTPLogs.json', 'AppServiceHTTPLogs (Azure)', 'Ingested in Splunk'],
-                                        ['StorageBlobLogs.json', 'StorageBlobLogs (Azure)', 'Ingested in Splunk'],
-                                        ['KAPE Triage', 'Triage Image', 'Triage image from ZETA9-SECRETDIV'],
-                                    ]}
-                                />
-                            </SubSection>
-                        </ReportSection>
-
-                        {/* ═══════════ FINDINGS ═══════════ */}
-                        <ReportSection id="findings" title="Findings" icon="Search">
-
-                            <Finding number={1} title="FortiGate Firewall Compromised Leads to Internal Network Access from VPN">
-                                <Img src="img-01.png" alt="FortiGate compromise overview" />
-                                <p className="ir-p">On <B>September 16, 2025</B>, the adversary identified Zeta-9's <B>FortiGate Firewall</B> exposed to the internet via its public IP address. The attacker's originating IP was recorded as <C>38[.]68[.]134[.]103</C>.</p>
-                                <p className="ir-p">Shortly afterward, the firewall logs captured evidence of an <B>unauthorized administrator login</B> performed through the <B>FortiGate JSON console interface (jsconsole)</B>, which corresponds to the <B>authentication bypass vulnerability CVE-2024-55591</B>.</p>
-                                <Img src="img-02.png" alt="Log entries showing the exploit" />
-                                <p className="ir-p">These events indicate that the attacker exploited the vulnerability to execute API calls locally via <C>127.0.0.1</C>, bypassing normal authentication controls and logging in as the <B>administrator account "ghost."</B> Immediately after gaining administrative access, the attacker <B>modified a user group (ZetaGroup)</B> to include several new VPN accounts, establishing a <B>persistent entry point</B> into the internal network.</p>
-                                <Img src="img-03.png" alt="User group modification evidence" />
-                                <p className="ir-p">The adversary then leveraged these newly added credentials to initiate a <B>VPN connection</B> and access Zeta-9's internal environment without triggering perimeter authentication alerts. The adversary now had access to the internal network with an IP address of <C>10[.]1[.]1[.]10</C>.</p>
-                                <Img src="img-04.png" alt="VPN connection evidence" />
-                                <p className="ir-p">Once inside, the adversary conducted <B>network reconnaissance</B> within the <C>192.168.86.0/24</C> subnet, scanning for <B>SMB (445/TCP)</B>, <B>RPC/DCOM (135/TCP)</B>, and <B>LDAP (389/TCP)</B> services: typical indicators of host and domain enumeration activity.</p>
-                                <Img src="img-05.png" alt="Network scan evidence" />
-                                <p className="ir-p">This reconnaissance revealed the presence of a <B>JUMPHOST system</B>, which subsequently became the next stage of the attacker's lateral movement.</p>
-                            </Finding>
-
-                            <Finding number={2} title="User Credential Retrieval from Storage Console via SQL Injection Attack">
-                                <Img src="img-06.png" alt="Surveillance Storage Console overview" />
-                                <p className="ir-p">Another activity was observed on September 24, 2025. The adversary with an IP address of <C>91[.]90[.]124[.]21</C> had interacted with the Surveillance Storage Console.</p>
-                                <Img src="img-07.png" alt="Adversary interaction evidence" />
-                                <p className="ir-p">The adversary attempted to conduct a SQL injection attack on the Surveillance Storage Console.</p>
-                                <Img src="img-08.png" alt="SQL injection attempt evidence" />
-                                <p className="ir-p">The adversary successfully exploited the SQL injection vulnerability on the Surveillance Storage Console and was able to download the storage object with an ID of 6.</p>
-                                <Img src="img-09.png" alt="Storage object download evidence" />
-                                <p className="ir-p">The user-agent showed that the threat actor used PowerShell to manually exploit the SQL injection vulnerability and download storage object ID 6, which is the <C>cam06_ai_monitor_securityincident.mp4</C> video file.</p>
-                                <Img src="img-10.png" alt="Video file details" />
-                                <p className="ir-p">The credential of <C>operator39</C> could be obtained within the video, which would be used for lateral movement to JUMPBOX.</p>
-                            </Finding>
-
-                            <Finding number={3} title="AWS Credential Stolen from JumpBox">
-                                <Img src="img-11.png" alt="JumpBox compromise overview" />
-                                <p className="ir-p">With the credential obtained from the Surveillance Storage Console, the adversary conducted a WMI-based lateral movement technique to inject a malicious DLL into the legitimate <C>more.com</C> process.</p>
-                                <Img src="img-12.png" alt="DLL injection evidence" />
-                                <p className="ir-p">The adversary deployed the custom malware (<C>Deaddrop.dll</C>) on this jumphost, which retrieved its configuration like the ChaCha20 key and nonce from the repository hosted on <C>codeberg.org</C>.</p>
-                                <Img src="img-13.png" alt="Malware configuration evidence" />
-                                <p className="ir-p">The custom malware exfiltrated data via <C>dnshook[.]site</C> by appending a subdomain with the BASE32-encoded ChaCha20-Poly1305 ciphertext.</p>
-                                <Img src="img-14.png" alt="DNS exfiltration evidence" />
-                                <p className="ir-p">The AWS credential was stolen and would be used to access the hybrid cloud environment.</p>
-                            </Finding>
-
-                            <Finding number={4} title="Cloud Storage Exfiltration and Website Defacement">
-                                <Img src="img-15.png" alt="AWS environment accessed by the threat actor" caption="AWS environment accessed by the threat actor" />
-                                <p className="ir-p">Credentials exfiltrated from the jump box were used by the adversary to sign in to AWS as <B>"VictorVenom."</B> The activity was observed from <C>172[.]235[.]129[.]221</C> on September 25, 2025, in the AWS CloudTrail log.</p>
-                                <Img src="img-16.png" alt="Adversary obtained AWS Secret" caption="Adversary obtained AWS Secret" />
-                                <p className="ir-p">After gaining access, the adversary invoked the <B>GetSecretValue</B> API to retrieve the secret <C>zeta9/windows/admin-password</C>, which likely contains Windows administrative credentials.</p>
-                                <Img src="img-17.png" alt="S3 bucket listing evidence" />
-                                <p className="ir-p">Subsequently, the adversary downloaded 5 objects from 3 different Amazon S3 buckets including a database backup, secret API key, threat analysis report, and the Zombie 15 experiment.</p>
-                                <Img src="img-18.png" alt="Azure Web App exploitation evidence" />
-                                <p className="ir-p">After that, the adversary activity was observed from the website hosted on Azure, which was restricted to administrator-level access only. The adversary used the <C>cmd</C> parameter to run system commands to request an OAuth access token from Azure Managed Identity using a secret that was possibly obtained from an AWS S3 object.</p>
-                                <Img src="img-19.png" alt="OAuth token request evidence" />
-                                <p className="ir-p">Using the acquired OAuth token, the adversary accessed the <C>quantum-research-secrets</C> Azure Blob Storage container and exfiltrated sensitive files including contracts, research, and confidential laboratory information.</p>
-                                <Img src="img-20.png" alt="Blob storage exfiltration evidence" />
-                                <p className="ir-p">The adversary was observed retrieving malicious content from <C>hxxps[://]pastebin[.]com/raw/sBEs83q3</C>, which was then used to overwrite <C>/home/site/wwwroot/public/index.html</C>. This action resulted in the defacement of the main index page of <C>zeta9-research-portal.azurewebsites.net</C>.</p>
-                                <Img src="img-21.png" alt="Defaced website hosting FileFix payload observed from Wayback Machine" caption="Defaced website hosting FileFix payload observed from Wayback Machine" />
-                                <p className="ir-p">From the initial access to the AWS environment to website defacement, the adversary only took 44 minutes from 16:06:00 UTC to 16:50:00 UTC. This rapid attack sequence demonstrated sophisticated knowledge of both AWS and Azure environments, indicating a well-planned and executed intrusion.</p>
-                            </Finding>
-
-                            <Finding number={5} title="FileFix Leads to Researcher's Workstation Compromised and Critical Data Exfiltration">
-                                <Img src="img-22.png" alt="FileFix attack overview" />
-                                <p className="ir-p">On September 27, 2025, Dr. Frankenstein Code visited a compromised website that had been defaced by the adversary, which led to a FileFix attack being successfully deployed on this workstation.</p>
-                                <Img src="img-23.png" alt="FileFix payload delivery evidence" />
-                                <p className="ir-p">Upon executing the malicious PowerShell command from the defaced website, the command fetched another PowerShell script payload from <C>hxxps[://]gist[.]githubusercontent[.]com/a1l4m/.../Microsoft[.]PowerShell[.]DataV4Adapter[.]ps1</C> and this script fetched the hex-encoded shellcode from <C>hxxps[://]gist[.]githubusercontent[.]com/a1l4m/.../IamTheDanger[.]txt</C> and executed it, which established a reverse shell connection to the adversary on <C>35[.]158[.]153[.]237</C> on port 34651.</p>
-                                <Img src="img-24.png" alt="Reverse shell connection evidence" />
-                                <p className="ir-p">The first command after establishing the reverse shell connection was observed from the adversary at 11:18:33 with the <C>whoami</C> command to determine the level of access on this workstation. Subsequently, we observed more activity from the adversary, which utilized <C>rclone</C> to transfer the Sliver C2 implant from MEGA drive.</p>
-                                <Img src="img-25.png" alt="Rclone transfer evidence" />
-                                <p className="ir-p">The Sliver C2 implant was originally named <C>sapi.cpl</C> as downloaded from MEGA drive.</p>
-                                <Img src="img-26.png" alt="Original filename evidence" />
-                                <p className="ir-p">The adversary then renamed it to <C>RunTimeBroker.exe</C> and moved it to <C>C:\Users\Public</C>.</p>
-                                <Img src="img-27.png" alt="File rename/move evidence" />
-                                <p className="ir-p">The adversary achieved persistence on this workstation by creating a PowerShell profile, as observed in the USN Journal.</p>
-                                <Img src="img-28.png" alt="PowerShell profile creation evidence" />
-                                <p className="ir-p">The Sliver C2 implant execution was observed several times after PowerShell execution. Afterward, <C>KillTheCURE.exe</C> and <C>sdelete.exe</C> were executed from the same folder at <C>C:\Users\Dr.FrankensteinCode\AppData\Local\CureKiller\CureKiller</C> around 15:49:58 ~ 15:49:59.</p>
-                                <Img src="img-29.png" alt="Prefetch/execution evidence" />
-                                <p className="ir-p"><C>KillTheCURE.exe</C> and <C>sdelete.exe</C> along with several DLLs were observed being extracted from the <C>CUREKiller.zip</C> file that was downloaded with the living-off-the-land binary <C>certutil.exe</C>, and the <C>Exfiltration_data.zip</C> was created after the execution of <C>KillTheCURE.exe</C>.</p>
-                                <Img src="img-30.png" alt="USN Journal extraction evidence" />
-                                <p className="ir-p"><C>CUREKiller.zip</C> was downloaded from GitHub. This attachment was likely uploaded within an <B>issue</B>, a <B>pull request</B>, or a <B>comment</B> on GitHub.</p>
-                                <Img src="img-31.png" alt="GitHub download evidence" />
-                                <p className="ir-p">The adversary used <C>sdelete</C> to permanently delete all original files that had already been copied to the user's temporary folder.</p>
-                                <Img src="img-32.png" alt="SDelete execution evidence" />
-                                <p className="ir-p"><C>SDelete.exe</C> execution was observed immediately after the execution of <C>KillTheCURE.exe</C>, which deleted 6 files on the desktop:</p>
-                                <ul style={{paddingLeft:'20px',margin:'0'}}>
-                                    <li className="ir-li"><C>C:\Users\Dr.FrankensteinCode\Desktop\confidential.png</C></li>
-                                    <li className="ir-li"><C>C:\Users\Dr.FrankensteinCode\Desktop\CURE.txt</C></li>
-                                    <li className="ir-li"><C>C:\Users\Dr.FrankensteinCode\Desktop\gunman.png</C></li>
-                                    <li className="ir-li"><C>C:\Users\Dr.FrankensteinCode\Desktop\Helena.txt</C></li>
-                                    <li className="ir-li"><C>C:\Users\Dr.FrankensteinCode\Desktop\test.txt</C></li>
-                                    <li className="ir-li"><C>C:\Users\Dr.FrankensteinCode\Desktop\outbreak.png</C></li>
-                                </ul>
-                                <Img src="img-33.png" alt="File deletion USN evidence" />
-                                <p className="ir-p">After finishing the deletion, an image file was created with the <C>Exfiltration_data.zip</C> embedded, which contained the 6 files stolen from this workstation.</p>
-                                <Img src="img-34.png" alt="Image embedding evidence" />
-                                <Img src="img-35.png" alt="Zip contents evidence" />
-                                <p className="ir-p"><C>KillTheCURE.exe</C> was designed to search for <C>.png</C> and <C>.txt</C> files located in the Downloads and Desktop folders of the current user and copy them to the Temp folder, zip them to <C>Exfiltrated_data.zip</C>, embed the archive in <C>BetterCallSaul.png</C>, send the image to <C>36[.]157[.]123[.]216</C> with an HTTP POST request, and finally use <C>sdelete.exe</C> to completely remove the original files from the workstation.</p>
-                                <p className="ir-p">The adversary also utilized rclone as a fallback, and we successfully obtained the image file from the MEGA drive of the adversary.</p>
-                                <Img src="img-36.png" alt="MEGA rclone evidence" />
-                                <Img src="img-37.png" alt="Additional exfiltration evidence" />
-                                <p className="ir-p">After the exfiltration phase, the adversary cleared all tracks that could be traced back to them.</p>
-                                <Img src="img-38.png" alt="Track clearing evidence" />
-                                <p className="ir-p">Additionally, a Wing FTP Server exploitation script (<B>CVE-2025-47812</B>) was also found on the MEGA drive and on this workstation, which indicates that the adversary also attempted to exploit the Wing FTP Server running on this workstation.</p>
-                                <Img src="img-39.png" alt="Wing FTP exploit evidence" />
-                                <p className="ir-p">On September 28, 2025, the adversary cleared 5 different logs, and a <C>netcat</C> executable was also observed before the log clearing event.</p>
-                                <Img src="img-40.png" alt="Log clearing evidence" />
-                                <p className="ir-p">The registry key that contains the information indicating the FileFix attack was deleted at <C>2025-09-28 02:20:47</C>.</p>
-                                <Img src="img-41.png" alt="Registry key deletion evidence" />
-                                <p className="ir-p">All of them were eventually deleted by the adversary at the end.</p>
-                            </Finding>
-                        </ReportSection>
-
-                        {/* ═══════════ IOCs ═══════════ */}
-                        <ReportSection id="iocs" title="Indicators of Compromise (IOCs)" icon="AlertTriangle">
-                            <div className="ir-ioc-panel">
-                                <div className="ir-ioc-title">
-                                    <Icon name="Globe" className="w-3.5 h-3.5" style={{color:'var(--soc-rd)'}} />
-                                    IP Addresses
-                                </div>
-                                <div className="ir-ioc-row"><C>38[.]68[.]134[.]103</C>: IP used by the adversary to access FortiGate firewall</div>
-                                <div className="ir-ioc-row"><C>91[.]90[.]124[.]21</C>: IP used by the adversary to attack the Storage Console</div>
-                                <div className="ir-ioc-row"><C>172[.]235[.]129[.]221</C>: IP used by the adversary to attack hybrid cloud infrastructure (AWS + Azure)</div>
-                                <div className="ir-ioc-row"><C>35[.]158[.]153[.]237:34651</C>: IP used by the adversary for the ClickFix attack</div>
-                                <div className="ir-ioc-row"><C>63[.]178[.]44[.]21:8838</C>: IP used by the Sliver implant as persistence</div>
-                                <div className="ir-ioc-row"><C>36[.]157[.]123[.]216</C>: IP used by KillTheCURE.exe payload to exfiltrate files</div>
-                            </div>
-
-                            <div className="ir-ioc-panel">
-                                <div className="ir-ioc-title">
-                                    <Icon name="Link" className="w-3.5 h-3.5" style={{color:'var(--soc-am)'}} />
-                                    URLs &amp; Domains
-                                </div>
-                                <div className="ir-ioc-row"><C>hxxps[://]pastebin[.]com/raw/sBEs83q3</C>: Pastebin used to retrieve source code of the FileFix webpage</div>
-                                <div className="ir-ioc-row"><C>zeta9-research-portal.azurewebsites.net</C>: Compromised Azure Web App</div>
-                                <div className="ir-ioc-row"><C>zeta9/windows/admin-password</C>: Compromised AWS Secret</div>
-                                <div className="ir-ioc-row" style={{wordBreak:'break-all'}}><C>hxxps[://]gist[.]githubusercontent[.]com/a1l4m/.../Microsoft[.]PowerShell[.]DataV4Adapter[.]ps1</C>: ClickFix payload stage 0</div>
-                                <div className="ir-ioc-row" style={{wordBreak:'break-all'}}><C>hxxps[://]gist[.]githubusercontent[.]com/a1l4m/.../IamTheDanger[.]txt</C>: URL that hosted the shellcode</div>
-                                <div className="ir-ioc-row" style={{wordBreak:'break-all'}}><C>hxxps[://]github[.]com/user-attachments/files/22441452/CUREKiller[.]zip</C>: GitHub link hosting the exfiltration binary</div>
-                            </div>
-
-                            <div className="ir-ioc-panel">
-                                <div className="ir-ioc-title">
-                                    <Icon name="Mail" className="w-3.5 h-3.5" style={{color:'var(--soc-cy)'}} />
-                                    Accounts
-                                </div>
-                                <div className="ir-ioc-row"><C>aboallam480+2@gmail.com</C>: MEGA account</div>
-                                <div className="ir-ioc-row"><C>00darksideofme00+2@gmail.com</C>: MEGA account</div>
-                            </div>
-
-                            <div className="ir-ioc-panel">
-                                <div className="ir-ioc-title">
-                                    <Icon name="Hash" className="w-3.5 h-3.5" style={{color:'var(--soc-vi)'}} />
-                                    File Hashes (SHA256)
-                                </div>
-                                <div className="ir-ioc-row" style={{wordBreak:'break-all'}}><C>2c327fdbaf65f8626f76858206a18a81790c5233917396e96f12d4cdea06fc7b</C>: Sliver implant</div>
-                                <div className="ir-ioc-row" style={{wordBreak:'break-all'}}><C>e8fbec25db4f9d95b5e8f41cca51a4b32be8674a4dea7a45b6f7aeb22dbc38db</C>: Netcat binary</div>
-                                <div className="ir-ioc-row" style={{wordBreak:'break-all'}}><C>cc84a7c2e28dddcab7143ef57429dbd9f45cb61cec86ac1d0134658d5d47170c</C>: WingFTP CVE exploitation script</div>
-                                <div className="ir-ioc-row" style={{wordBreak:'break-all'}}><C>93997160b7091a043bc7cd8241f4e7d73ba0c6903337d2379e8b3d3cbb855885</C>: CUREKiller.zip</div>
-                                <div className="ir-ioc-row" style={{wordBreak:'break-all'}}><C>367555ad82dbca5d7607b46720b569e5ee04aa01c3d31e32451238a9c580268a</C>: KillTheCURE.exe</div>
-                                <div className="ir-ioc-row" style={{wordBreak:'break-all'}}><C>e1f7f9741f16c55c7d90e020812680673dfe3dcf87f43f722be8349aada213f2</C>: sdelete.exe</div>
-                            </div>
-                        </ReportSection>
-
-                        {/* ═══════════ RECOMMENDATIONS ═══════════ */}
-                        <ReportSection id="recommendations" title="Recommendations" icon="Shield">
-                            <SubSection title="Immediate Tactical Fixes">
-                                <ul style={{paddingLeft:'20px',margin:'0'}}>
-                                    <li className="ir-li"><B>Contain all compromised devices</B>
-                                        <ul style={{paddingLeft:'20px',margin:'4px 0 0'}}>
-                                            <li className="ir-li">Isolate the researcher's workstation, JUMPHOST, and any affected servers from the network.</li>
-                                            <li className="ir-li">Disable persistence mechanisms (e.g., Sliver C2 implants, malicious PowerShell profiles).</li>
-                                        </ul>
-                                    </li>
-                                    <li className="ir-li"><B>Remove unauthorized accounts and VPN sessions</B>
-                                        <ul style={{paddingLeft:'20px',margin:'4px 0 0'}}>
-                                            <li className="ir-li">Delete or disable the "ghost" VPN user from the FortiGate firewall.</li>
-                                            <li className="ir-li">Rotate all exposed credentials, including local admin, cloud, and service accounts.</li>
-                                        </ul>
-                                    </li>
-                                    <li className="ir-li"><B>Patch and update critical infrastructure</B>
-                                        <ul style={{paddingLeft:'20px',margin:'4px 0 0'}}>
-                                            <li className="ir-li">Upgrade FortiOS to the latest secure version.</li>
-                                            <li className="ir-li">Ensure all servers, endpoints, and appliances have current security patches applied.</li>
-                                        </ul>
-                                    </li>
-                                    <li className="ir-li"><B>Verify and restore data integrity</B>
-                                        <ul style={{paddingLeft:'20px',margin:'4px 0 0'}}>
-                                            <li className="ir-li">Check cloud storage (AWS S3, Azure Blob) for unauthorized changes.</li>
-                                            <li className="ir-li">Restore deleted or tampered files from backups where possible.</li>
-                                        </ul>
-                                    </li>
-                                </ul>
-                            </SubSection>
-
-                            <SubSection title="Strategic Improvements">
-                                <ul style={{paddingLeft:'20px',margin:'0'}}>
-                                    <li className="ir-li"><B>Adopt a Zero Trust security model</B>
-                                        <ul style={{paddingLeft:'20px',margin:'4px 0 0'}}>
-                                            <li className="ir-li">Implement <B>least privilege access</B>, micro-segmentation, and continuous authentication.</li>
-                                            <li className="ir-li">Ensure multi-factor authentication (MFA) is enforced for all privileged accounts.</li>
-                                        </ul>
-                                    </li>
-                                    <li className="ir-li"><B>Enhance monitoring and detection</B>
-                                        <ul style={{paddingLeft:'20px',margin:'4px 0 0'}}>
-                                            <li className="ir-li">Deploy or improve SIEM/XDR to monitor lateral movement, anomalous cloud access, and endpoint compromise.</li>
-                                            <li className="ir-li">Integrate <B>real-time alerting</B> for critical events across both on-premises and cloud environments.</li>
-                                        </ul>
-                                    </li>
-                                    <li className="ir-li"><B>Strengthen cloud security posture</B>
-                                        <ul style={{paddingLeft:'20px',margin:'4px 0 0'}}>
-                                            <li className="ir-li">Enforce IAM best practices: rotate keys, implement role-based access, and audit cloud accounts regularly.</li>
-                                            <li className="ir-li">Enable logging and versioning for all cloud storage objects to detect unauthorized access or deletions.</li>
-                                        </ul>
-                                    </li>
-                                    <li className="ir-li"><B>Incident response readiness</B>
-                                        <ul style={{paddingLeft:'20px',margin:'4px 0 0'}}>
-                                            <li className="ir-li">Maintain an updated <B>playbook for advanced persistent threats</B> targeting multi-cloud environments.</li>
-                                            <li className="ir-li">Conduct <B>tabletop exercises</B> simulating full compromise scenarios to improve team readiness.</li>
-                                        </ul>
-                                    </li>
-                                </ul>
-                            </SubSection>
-                        </ReportSection>
-
-                        {/* ═══════════ APPENDIX ═══════════ */}
-                        <ReportSection id="appendix" title="Appendix" icon="Paperclip">
-                            <SubSection title="Splunk Queries">
-                                <CodeBlock language="SPL (Splunk)">
-{`index=* "userIdentity.accessKeyId"=AKIA3EBEV4OQF3XCXJ5S | sort _time
-
-index=* "userIdentity.accessKeyId"=AKIA3EBEV4OQF3XCXJ5S eventName=GetObject | sort _time | table requestParameters.bucketName, requestParameters.key
-
-index=* "172.235.129.221" sourcetype=StorageBlobLogs | sort _time
-
-index=* "172.235.129.221" sourcetype=StorageBlobLogs | sort _time | table AuthenticationType, OperationName, ObjectKey`}
-                                </CodeBlock>
-                            </SubSection>
-
-                            <SubSection title="Rclone Configuration File">
-                                <Img src="img-42.png" alt="Rclone configuration file" caption="Rclone configuration file" />
-                            </SubSection>
-
-                            <SubSection title="File Inside Adversary's MEGA Account">
-                                <Img src="img-43.png" alt="File inside the adversary's MEGA account" caption="File inside the adversary's MEGA account" />
-                            </SubSection>
-
-                            <SubSection title="File Recovery">
-                                <p className="ir-p">A Python script was used to recover files from the steganographic image created by the adversary:</p>
-                                <CodeBlock language="Python">
-{`# extractor.py
+index=* &quot;172.235.129.221&quot; sourcetype=StorageBlobLogs | sort _time | table AuthenticationType, OperationName, ObjectKey</code></pre><h3 id="rclone-configuration-file">Rclone Configuration File</h3><figure><img src="/assets/reports/btlo-halloween-2025/img-42.png" alt="Rclone configuration file" loading="lazy"><figcaption>Rclone configuration file</figcaption></figure><h3 id="file-inside-adversary-s-mega-account">File Inside Adversary&#x27;s MEGA Account</h3><figure><img src="/assets/reports/btlo-halloween-2025/img-43.png" alt="File inside the adversary&#x27;s MEGA account" loading="lazy"><figcaption>File inside the adversary&#x27;s MEGA account</figcaption></figure><h3 id="file-recovery">File Recovery</h3><p>A Python script was used to recover files from the steganographic image created by the adversary:</p><pre class="has-copy"><span class="code-label">Python</span><code># extractor.py
 # Requires: Pillow (PIL)
 # Usage: python extractor.py hidden.png recovered.bin
 
@@ -636,58 +136,53 @@ import struct
 
 def read_rgba_bytes(png_path):
     img = Image.open(png_path)
-    img = img.convert("RGBA")
+    img = img.convert(&quot;RGBA&quot;)
     data = img.tobytes()  # row-major RGBA
     return data
 
 def extract(png_path, out_path):
     data = read_rgba_bytes(png_path)
-    if len(data) < 16:
-        raise ValueError("PNG too small or not containing embedded data.")
+    if len(data) &lt; 16:
+        raise ValueError(&quot;PNG too small or not containing embedded data.&quot;)
     header = data[:16]
-    crc32_field, key_field_lo, orig_size = struct.unpack("<I Q I", header)
-    key = struct.pack("<Q", key_field_lo)[:4]
+    crc32_field, key_field_lo, orig_size = struct.unpack(&quot;&lt;I Q I&quot;, header)
+    key = struct.pack(&quot;&lt;Q&quot;, key_field_lo)[:4]
     original_size = orig_size
     encrypted = data[16:16+original_size]
-    if len(encrypted) < original_size:
-        raise ValueError("PNG does not contain full payload (truncated).")
+    if len(encrypted) &lt; original_size:
+        raise ValueError(&quot;PNG does not contain full payload (truncated).&quot;)
     key_u32 = key
-    block12 = key + b'\\x00\\x00\\x00\\x00' + struct.pack("<I", original_size)
-    check_crc = zlib.crc32(block12) & 0xFFFFFFFF
+    block12 = key + b&#x27;\x00\x00\x00\x00&#x27; + struct.pack(&quot;&lt;I&quot;, original_size)
+    check_crc = zlib.crc32(block12) &amp; 0xFFFFFFFF
     if check_crc != crc32_field:
-        print("Warning: CRC mismatch (payload integrity check failed).")
+        print(&quot;Warning: CRC mismatch (payload integrity check failed).&quot;)
     key_bytes = key
     out = bytearray()
     for i, b in enumerate(encrypted):
         out.append(b ^ key_bytes[i % 4])
-    with open(out_path, "wb") as f:
+    with open(out_path, &quot;wb&quot;) as f:
         f.write(out)
-    print(f"Wrote {len(out)} bytes to {out_path}")
+    print(f&quot;Wrote {len(out)} bytes to {out_path}&quot;)
 
-if __name__ == "__main__":
+if __name__ == &quot;__main__&quot;:
     if len(sys.argv) != 3:
-        print("Usage: python extractor.py hidden.png recovered.bin")
+        print(&quot;Usage: python extractor.py hidden.png recovered.bin&quot;)
         sys.exit(1)
-    extract(sys.argv[1], sys.argv[2])`}
-                                </CodeBlock>
-                                <Img src="img-44.png" alt="Extraction result" />
-                                <p className="ir-p">By running the script, we can obtain the zip file that contains the 6 files that were exfiltrated by the adversary.</p>
-                            </SubSection>
-                        </ReportSection>
-
-                        {/* Footer nav */}
-                        <div className="soc-ft">
-                            <a href="#" style={{color:'var(--soc-ink3)',textDecoration:'none',marginRight:'16px'}}>↑ Back to top</a>
-                            <a href="/reports/" style={{color:'var(--soc-ink3)',textDecoration:'none'}}>← All Reports</a>
-                            <span style={{margin:'0 16px',color:'var(--soc-line2)'}}>|</span>
-                            SOC · IR.REPORTS · CHICKEN0248
-                        </div>
-                    </main>
-                </div>
-            );
-        };
-
-        ReactDOM.createRoot(document.getElementById('root')).render(<App />);
-    </script>
+    extract(sys.argv[1], sys.argv[2])</code></pre><figure><img src="/assets/reports/btlo-halloween-2025/img-44.png" alt="Extraction result" loading="lazy"><figcaption>Extraction result</figcaption></figure><p>By running the script, we can obtain the zip file that contains the 6 files that were exfiltrated by the adversary.</p>
+</section>
+<div class="art-foot"><a class="link-ink" href="/reports/index.html">← All reports</a><a class="link-ink" href="#main">↑ Back to top</a></div>
+<nav class="pager" aria-label="More reports"><a class="prev" href="/reports/index.html"><small>All reports</small><b>← All reports</b></a><a class="next" href="/ir-reports/htb-tinsel-trace-1/index.html"><small>Newer →</small><b>Operation Tinsel Trace I — IR Report</b></a></nav>
+<div class="author"><img src="/assets/img/face.jpg" alt="" width="56" height="56"><div><b>Warawut Manosong (Chicken0248)</b><p>DFIR analyst, blue team operator and threat hunter.</p></div></div>
+    </article>
+    <aside><nav class="toc" aria-label="On this page"><p class="toc-label">ON THIS PAGE</p><ol><li><a href="#executive-summary"><span>01</span>Executive Summary</a></li><li><a href="#timeline"><span>02</span>Timeline</a></li><li><a href="#scope-evidence"><span>03</span>Scope &amp; Evidence</a></li><li><a href="#findings"><span>04</span>Findings</a></li><li><a href="#iocs"><span>05</span>Indicators of Compromise (IOCs)</a></li><li><a href="#recommendations"><span>06</span>Recommendations</a></li><li><a href="#appendix"><span>07</span>Appendix</a></li></ol></nav></aside>
+  </div>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <span>Built by Warawut Manosong</span>
+    <a href="mailto:mr.warawut@chicken0248.fyi">mr.warawut@chicken0248.fyi</a>
+  </div>
+</footer>
 </body>
 </html>

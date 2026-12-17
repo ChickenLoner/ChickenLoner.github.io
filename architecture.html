@@ -248,6 +248,14 @@
             .toc { display: none; }
             .layout { padding: 0 14px; }
         }
+        @media (max-width: 520px) {
+            .tb { padding: 0 10px; }
+            .tb-row { height: auto; min-height: 44px; flex-wrap: wrap; padding: 6px 0; gap: 6px; }
+            .tb-crumb { font-size: 10px; line-height: 1.4; }
+            .tb-right { display: none; }
+            .theme-toggle { margin-left: 0; }
+            .theme-toggle .label { display: none; }
+        }
 
         /* Theme toggle pill */
         .theme-toggle {
@@ -317,6 +325,7 @@
     <aside class="toc">
         <div class="toc-head">// CONTENTS</div>
         <a href="#overview"      class="toc-item">Overview</a>
+        <a href="#design-e"      class="toc-item">Design E (current)</a>
         <a href="#directory"     class="toc-item">Directory Structure</a>
         <a href="#pages"         class="toc-item">Page Architecture</a>
         <a href="#design-system" class="toc-item">Design System</a>
@@ -345,7 +354,7 @@
 
         <div class="page-header">
             <div class="page-title">Site Architecture</div>
-            <div class="page-sub">chicken0248.fyi — static portfolio, cybersecurity focus: DFIR, SOC, Blue Team. React SPAs embedded in every HTML page via Babel standalone. SOC Console theme with dark/light toggle.</div>
+            <div class="page-sub">chicken0248.fyi — static portfolio, cybersecurity focus: DFIR, SOC, Blue Team. Design E: plain HTML, shared <code>site.css</code> + <code>site.js</code>, JSON-driven home and listing pages. React remains only on the two lab hubs.</div>
         </div>
 
         <!-- Overview -->
@@ -361,13 +370,60 @@
                     <thead><tr><th>Attribute</th><th>Value</th></tr></thead>
                     <tbody>
                         <tr><td><strong>Hosting</strong></td><td>GitHub Pages — <code>chicken0248.fyi</code></td></tr>
-                        <tr><td><strong>Rendering</strong></td><td>React 18 via Babel Standalone (no build step, JSX transpiled in-browser)</td></tr>
+                        <tr><td><strong>Rendering</strong></td><td>Plain HTML for home, the three content lists, articles and this page. React 18 + Babel remains only on <code>/cloud-labs/</code> and <code>/siem-labs/</code>. No bundler.</td></tr>
                         <tr><td><strong>Routing</strong></td><td>Filesystem — no router library</td></tr>
-                        <tr><td><strong>Styling</strong></td><td>Custom <code>soc.css</code> + inline <code>:root</code> per page. Tailwind CDN on hub pages only.</td></tr>
-                        <tr><td><strong>Data</strong></td><td>JSON files under <code>/data/</code> fetched at runtime</td></tr>
+                        <tr><td><strong>Styling</strong></td><td><code>assets/css/site.css</code> for the Design E pages; legacy <code>themes/soc.css</code> only for the two lab hubs.</td></tr>
+                        <tr><td><strong>Data</strong></td><td>JSON under <code>/data/</code>; <code>data/display.json</code> holds design-only ordering, labels and card copy.</td></tr>
                         <tr><td><strong>Backend</strong></td><td>None — fully static</td></tr>
                     </tbody>
                 </table>
+            </div>
+        </section>
+
+        <!-- Design E -->
+        <section class="sec" id="design-e">
+            <div class="sec-title">
+                <div class="sec-icon">
+                    <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/></svg>
+                </div>
+                Design E (current)
+            </div>
+            <p>Home, <code>/reviews/</code>, <code>/research/</code>, <code>/reports/</code> and every article are plain HTML
+            styled by <code>assets/css/site.css</code> and enhanced by <code>assets/js/site.js</code> (tabs, filters, reading
+            bar, TOC highlight, copy buttons, review facts from <code>data/reviews.json</code>, optional blue accent).
+            There is no dark/light toggle. The shell is a shared header with Reports / Research / Reviews / Labs /
+            Certifications links; the home page has the dark hero, stats strip and five tab panels.</p>
+            <div class="tbl-wrap">
+                <table>
+                    <thead><tr><th>Area</th><th>Current behaviour</th></tr></thead>
+                    <tbody>
+                        <tr><td><strong>Assets</strong></td><td><code>assets/img/face.jpg</code> (hero portrait) and <code>assets/img/logo.png</code> (logo badge). Cert badges stay in their original <code>assets/badges/</code> files.</td></tr>
+                        <tr><td><strong>Data-driven pages</strong></td><td><code>/index.html</code>, <code>/reviews/index.html</code>, <code>/research/index.html</code>, <code>/reports/index.html</code> are generated. Never hand-edit them.</td></tr>
+                        <tr><td><strong>Article pages</strong></td><td>Plain HTML built from the shared review, research and report markup. URLs are unchanged, including <code>/ir-reports/&lt;slug&gt;/</code>.</td></tr>
+                        <tr><td><strong>Display overrides</strong></td><td><code>data/display.json</code> → certifications (order, featured, no-link, issuer labels), reviews (issuer/badge/label/tags), research/reports (card summary, tags, title, breadcrumb), home (report card thumbs, tools, lab order/topics, win/podium/talk copy). Missing entries fall back to the source JSON.</td></tr>
+                        <tr><td><strong>Skills</strong></td><td><code>create-review</code>, <code>new-research</code>, <code>new-threat-report</code> and <code>new-ir-report</code> carry plain-HTML templates copied from the approved preview. All seven data-editing skills run the generator.</td></tr>
+                        <tr><td><strong>Lab hubs</strong></td><td><code>/cloud-labs/</code> and <code>/siem-labs/</code> still use the SOC Console React theme and <code>themes/soc.css</code>; sections below this point describe that legacy system.</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="subsec">
+                <div class="subsec-title">Generated pages — <code>scripts/generate_pages.mjs</code></div>
+                <p>Dependency-free Node script (built-ins only). It reads <code>data/*.json</code> plus
+                <code>data/display.json</code> and rewrites the four public pages above. Commit the generated
+                output so a local checkout works without running anything, and run it in CI before the sitemap
+                step so the daily <code>labs.json</code> update reaches the deployed home page.</p>
+                <div class="code-block"><div class="code-lang">BASH</div><div class="code-body"><pre>node scripts/generate_pages.mjs        # rebuild home + reviews/research/reports lists
+node scripts/generate_sitemap.mjs     # rebuild sitemap.xml from page directories</pre></div></div>
+                <p><code>.github/workflows/static.yml</code> runs the generator before “Generate sitemap”.
+                <code>update_lab_data.yml</code> pushes <code>data/labs.json</code> on its schedule; the deploy
+                rebuild is what makes those changes visible.</p>
+            </div>
+            <div class="subsec">
+                <div class="subsec-title">Prerendering</div>
+                <p><code>scripts/prerender.mjs</code> is still needed for the two React lab hubs. It now reads each
+                file first and skips pages without an empty <code>&lt;div id="root"&gt;&lt;/div&gt;</code>, so the
+                plain-HTML home, lists and articles are not sent through Puppeteer and do not wait for a React
+                render that will never arrive. React still hydrates the two lab hubs on load.</p>
             </div>
         </section>
 
@@ -381,16 +437,16 @@
             </div>
             <div class="tree"><pre>
 <span class="dir">/</span>
-├── index.html                        <span class="note"># Main portfolio (React SPA)</span>
+├── index.html                        <span class="note"># Home (generated from data/*.json)</span>
 ├── architecture.html                 <span class="note"># This file</span>
 ├── <span class="dir">reviews/</span>
-│   ├── index.html                    <span class="note"># Reviews hub</span>
-│   └── <span class="dir">[slug]/</span>index.html             <span class="note"># 19 cert review pages</span>
+│   ├── index.html                    <span class="note"># Reviews list (generated)</span>
+│   └── <span class="dir">[slug]/</span>index.html             <span class="note"># 27 cert review pages (plain HTML)</span>
 ├── <span class="dir">research/</span>
-│   ├── index.html                    <span class="note"># Research hub</span>
+│   ├── index.html                    <span class="note"># Research list (generated)</span>
 │   └── <span class="dir">[slug]/</span>index.html             <span class="note"># 10 research articles</span>
 ├── <span class="dir">reports/</span>
-│   ├── index.html                    <span class="note"># Reports hub (IR + threat research, kind filter, ?kind=ir)</span>
+│   ├── index.html                    <span class="note"># Reports list (generated; threat + incident filters)</span>
 │   └── <span class="dir">[slug]/</span>index.html             <span class="note"># threat-research reports (kind: threat; threat-opendir is still read as threat)</span>
 ├── <span class="dir">ir-reports/</span>
 │   ├── index.html                    <span class="note"># Redirect stub → /reports/?kind=ir (kept so old links work; excluded from sitemap)</span>
@@ -407,8 +463,12 @@
 │   ├── achievements.json
 │   ├── firstbloods.json              <span class="note"># First blood data per platform (btlo/htb_sherlock/cd)</span>
 │   ├── skills.json                   <span class="note"># Home "Capability Matrix" — [{id,group:offense|defense|support,title,chips:[[colorClass,label]],evidence:{certs,labs,projects,research,reports,reviews,talks}}]</span>
-│   └── social.json
+│   ├── social.json
+│   └── display.json                  <span class="note"># Design E ordering, short labels, card copy and thumbnails; overrides only, with fallbacks</span>
 ├── <span class="dir">assets/</span>
+│   ├── <span class="dir">css/site.css</span>                   <span class="note"># Shared Design E stylesheet (home, lists, articles, architecture)</span>
+│   ├── <span class="dir">js/site.js</span>                     <span class="note"># Shared Design E script: tabs, filters, progress, TOC, copy, review facts</span>
+│   ├── <span class="dir">img/</span>                          <span class="note"># face.jpg (hero portrait), logo.png (hero logo badge)</span>
 │   ├── <span class="dir">badges/</span>                       <span class="note"># Cert badge PNGs</span>
 │   ├── <span class="dir">labs/</span>                         <span class="note"># Lab cover images</span>
 │   ├── <span class="dir">reports/[slug]/</span>               <span class="note"># Report figures (IR + threat reports): cover.png (16:9 CTF-style banner for threat reports, same .ir-cover as IR reports), fig-*.png, workshop-diagram.svg, component-diagram.svg (+ .json from the diagram editor)</span>
@@ -418,12 +478,13 @@
 │   ├── <span class="dir">platforms/</span>                    <span class="note"># Platform logos (btlo.svg, cd.svg, htb.svg) — used in firstbloods + lab platform tags via PLAT_LOGOS map</span>
 │   └── <span class="dir">issuers/</span>                      <span class="note"># Cert issuer logos (comptia.png, offsec.png, cybrixen.png, etc.) — used in stats roster + certifications By Issuer tab via ISSUER_LOGOS map</span>
 ├── <span class="dir">themes/</span>
-│   ├── soc.css                       <span class="note"># CSS variables + Tailwind utility overrides</span>
+│   ├── soc.css                       <span class="note"># Legacy SOC Console stylesheet, now only for cloud-labs and siem-labs</span>
 │   ├── soc-nav.js                    <span class="note"># Page transition overlay</span>
 │   └── soc-components.js             <span class="note"># Shared React components (no JSX)</span>
 ├── <span class="dir">scripts/</span>
 │   ├── update_lab_data.py            <span class="note"># Fetches lab metadata from platform APIs</span>
-│   ├── prerender.mjs                 <span class="note"># Puppeteer prerender of the React pages at deploy time</span>
+│   ├── generate_pages.mjs            <span class="note"># Zero-dependency generator for home + the three content lists</span>
+│   ├── prerender.mjs                 <span class="note"># Puppeteer prerender, now only for the two React lab hubs</span>
 │   └── generate_sitemap.mjs          <span class="note"># Rebuilds sitemap.xml from the page dirs on disk (zero deps)</span>
 ├── sitemap.xml                       <span class="note"># Generated — never hand-edit, see Sitemap below</span>
 ├── robots.txt                        <span class="note"># Allow all + sitemap pointer</span>
@@ -482,16 +543,21 @@
                 <table>
                     <thead><tr><th>Type</th><th>Count</th><th>Location</th><th>Data Source</th></tr></thead>
                     <tbody>
-                        <tr><td>Main portfolio</td><td>1</td><td><code>/index.html</code></td><td>All 9 JSON files</td></tr>
+                        <tr><td>Main portfolio</td><td>1</td><td><code>/index.html</code> (generated)</td><td>certifications, labs, achievements, reports, research, reviews, social + <code>display.json</code></td></tr>
                         <tr><td>Section hubs</td><td>5</td><td><code>/reviews/</code>, <code>/research/</code>, <code>/reports/</code>, <code>/cloud-labs/</code>, <code>/siem-labs/</code></td><td>Respective JSON</td></tr>
-                        <tr><td>Cert review detail</td><td>24</td><td><code>/reviews/[slug]/</code></td><td><code>/data/reviews.json</code></td></tr>
+                        <tr><td>Cert review detail</td><td>27</td><td><code>/reviews/[slug]/</code></td><td><code>/data/reviews.json</code></td></tr>
                         <tr><td>Research article</td><td>10</td><td><code>/research/[slug]/</code></td><td><code>/data/research.json</code></td></tr>
                         <tr><td>IR report</td><td>2</td><td><code>/ir-reports/[slug]/</code></td><td><code>/data/reports.json</code> (<code>kind: ir</code>)</td></tr>
-                        <tr><td>Threat report</td><td>0</td><td><code>/reports/[slug]/</code></td><td><code>/data/reports.json</code> (<code>kind: threat</code>)</td></tr>
+                        <tr><td>Threat report</td><td>4</td><td><code>/reports/[slug]/</code></td><td><code>/data/reports.json</code> (<code>kind: threat</code> / <code>threat-opendir</code>)</td></tr>
                         <tr><td>Architecture doc</td><td>1</td><td><code>/architecture.html</code></td><td>—</td></tr>
                     </tbody>
                 </table>
             </div>
+
+            <div class="callout info"><p><strong>Current template:</strong> the Design E section above and the plain-HTML templates in the content
+            skills are the current page architecture. The detail-page template and
+            component sections below describe the legacy SOC Console/React markup still used only by
+            <code>cloud-labs/</code> and <code>siem-labs/</code>.</p></div>
 
             <div class="subsec">
                 <div class="subsec-title">HTML Page Template (detail pages)</div>
@@ -1191,7 +1257,8 @@ const ratingLabel = l =&gt; ... "&#9733; 4.8"  on a 5-point scale
                         <tr><td><code>_soc_reviews_full.py</code></td><td>Batch-apply SOC theme to all review pages</td><td>Idempotent. Updates topbar, CSS, breadcrumbs, cover, TOC, footer.</td></tr>
                         <tr><td><code>_soc_research_articles.py</code></td><td>Batch-apply SOC theme to all research pages</td><td>Maps category → severity badge color.</td></tr>
                         <tr><td><code>scripts/update_lab_data.py</code></td><td>Fetch lab stats from platform APIs</td><td>Run by GitHub Actions daily. Writes <code>data/labs_metadata.json</code>. Does <strong>not</strong> scrape <code>rating</code> — see Lab Ratings.</td></tr>
-                        <tr><td><code>scripts/prerender.mjs</code></td><td>Prerender React pages for crawlers</td><td>Run by <code>static.yml</code> at deploy time. Needs puppeteer + glob, installed in CI only.</td></tr>
+                        <tr><td><code>scripts/generate_pages.mjs</code></td><td>Rebuild <code>/index.html</code>, <code>/reviews/index.html</code>, <code>/research/index.html</code>, <code>/reports/index.html</code> from <code>data/*.json</code> + <code>data/display.json</code></td><td>Zero dependencies. Run locally and in CI before the sitemap step. Commit the generated pages.</td></tr>
+                        <tr><td><code>scripts/prerender.mjs</code></td><td>Prerender the two remaining React lab hubs for crawlers</td><td>Run by <code>static.yml</code> at deploy time. Reads each file first and skips pages with no empty <code>#root</code>. Needs puppeteer + glob, installed in CI only.</td></tr>
                         <tr><td><code>scripts/generate_sitemap.mjs</code></td><td>Rebuild <code>sitemap.xml</code> from disk</td><td>Zero dependencies. <code>--check</code> exits non-zero when the committed file is stale. See Sitemap below.</td></tr>
                     </tbody>
                 </table>
@@ -1210,7 +1277,7 @@ const ratingLabel = l =&gt; ... "&#9733; 4.8"  on a 5-point scale
                 <table>
                     <thead><tr><th>Workflow</th><th>Trigger</th><th>Action</th></tr></thead>
                     <tbody>
-                        <tr><td><code>static.yml</code></td><td>Push to <code>main</code></td><td>Generate sitemap → prerender → deploy site to GitHub Pages → <code>chicken0248.fyi</code></td></tr>
+                        <tr><td><code>static.yml</code></td><td>Push to <code>main</code></td><td>Generate pages → generate sitemap → prerender (lab hubs only) → deploy site to GitHub Pages → <code>chicken0248.fyi</code></td></tr>
                         <tr><td><code>update_lab_data.yml</code></td><td>Daily cron + manual dispatch</td><td>Run <code>update_lab_data.py</code> → commit <code>labs_metadata.json</code> → push to main</td></tr>
                     </tbody>
                 </table>
