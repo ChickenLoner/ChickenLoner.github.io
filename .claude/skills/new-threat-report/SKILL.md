@@ -14,6 +14,8 @@ Form A structure follows Lenny Zeltser's CTI report template (CC BY 4.0, https:/
 
 Use `new-ir-report` for incident responses, `new-research` for forensic artifact articles.
 
+**Do this first:** generate the cover with `scripts/banner/banner.py --type report` (Step 3). Do not scaffold the page or draft prose until it exists.
+
 ## Hard rules (every report)
 
 1. **No victim data in the post.** Form A may use aggregate counts, regions and sectors. Never name, quote or screenshot victim data. Form B must also omit these aggregates under rule 9.
@@ -39,7 +41,7 @@ Use `new-ir-report` for incident responses, `new-research` for forensic artifact
 | `date_range` | Operator activity span |
 | `report_source` | Path to the pipeline report (e.g. `~/Documents/labs/opendir-analysis/jobs/reports/<ip>_<port>/report.md`) |
 | `samples_dir` | e.g. `~/Documents/labs/opendir-analysis/jobs/samples/<ip>_<port>/` |
-| `tags`, `summary`, `cover` | As for IR reports. `cover` defaults to `/assets/reports/<slug>/cover.png`; never use a screenshot containing victim data. |
+| `tags`, `summary`, `cover` | As for IR reports. The cover is generated before anything else at `/assets/reports/<slug>/cover.png`; never use a screenshot containing victim data. |
 
 ## Step 2 — Verify claims (read-only)
 
@@ -49,19 +51,23 @@ Read `report.md`, then spot-check headline claims against `samples_dir`: timesta
 
 `mkdir -p assets/reports/<slug>` (the page derives its image base from the last URL segment). Everything the page shows must be reproducible from the saved files.
 
-**Cover banner (required, make it first).** Use the CTF-style template, never hand-draw one. For a banner-only task, read this section and `banner.py`; skip report scaffolding, metadata edits and prose work. Read the existing reference page when matching its cover placement.
+**Cover banner (required, make it first).** Create it with the shared Design E banner, `scripts/banner/banner.py`; never hand-draw one. For a banner-only task, read this section and `scripts/banner/README.md`; skip report scaffolding, metadata edits and prose work. Read the existing reference page when matching its cover placement.
 
 Before generating or changing report visuals (including banner-only tasks), read [report visual lessons](LESSONS.md) at `.claude/skills/new-threat-report/LESSONS.md`. Keep recurring visual failures there, not in this workflow.
 
 Generate the cover with:
 
 ```bash
-uv run .claude/skills/new-threat-report/banner.py \
-  --title "<NAME IN CAPITALS>" --subtitle "<full report title>" --left "<CATEGORY>" --right "THREAT REPORT" \
-  --tint red --out assets/reports/<slug>/cover.png
+uv run scripts/banner/banner.py \
+  --type report \
+  --name "<short name, e.g. Zimbra ScanControl>" \
+  --title "<full report title>" \
+  --cat "<category, e.g. Mass Exploitation>" \
+  --date "<D Mon YYYY, e.g. 17 Nov 2026>" \
+  --out assets/reports/<slug>/cover.png
 ```
 
-It writes a 1600x900 (16:9) banner in the CTF cover style: slanted category tag top-left, type tag top-right, corner brackets, a big glowing short name, a dotted divider and AUTHOR Chicken0248 at the bottom. The new report page shows it full-width in `div.cover-band > figure.cover`, with the title and pills in the dark hero above it; do not invent a separate header style. The same image is used automatically as the home Reports card banner, so no extra card artwork is needed. `--subtitle` is optional and normally left empty because the page shows the title. Tints are red, cyan, violet and amber. The generator needs Playwright with Chromium (set `CHROME_PATH` to a Chromium binary if the default browser is not installed). No IP, hash or victim detail on the cover. The older `cover.py` (3:1 wordmark card) is kept for reference but is no longer the default.
+It writes a 1600x900 (16:9) PNG. The default style is `split`; `navy` and `light` are available with `--style` only when the user asks. The report page shows it full-width in `div.cover-band > figure.cover`; home and list cards crop it from the top left with `object-fit: cover`, so keep the name and title inside the left 60% and top 75% of the banner. `--title` is optional; omit it when the full title would crowd the cover. The generator needs Playwright with Chromium (set `CHROME_PATH` to a Chromium binary if the default browser is not installed). No IP, hash or victim detail on the cover. The old per-skill `.claude/skills/new-threat-report/banner.py` and `cover.py` are kept only for the existing covers; do not use them for new work.
 
 For evidence figures and screenshots, read the selected form reference first. Form A uses reconstructed evidence images; Form B uses redacted `pre.has-copy` code-block evidence by default. Before drawing diagrams, read [diagram reference](DIAGRAMS.md). Never execute operator binaries; platform UI rendering must block all non-local requests.
 
@@ -110,7 +116,7 @@ Checklist (also apply the selected form reference; Appendix A/C rules are Form A
 - [ ] No victim data, credentials, cookies, or full live URLs; IPs defanged
 - [ ] Network indicators are defanged and tabulated; host/file indicators are limited to useful confirmed pivots, with no bulk or victim hash lists
 - [ ] Visual lessons read; generated visuals inspected in page context at desktop, phone and tablet widths, with visible captions where applicable
-- [ ] Cover was made with `banner.py` (1600x900, no IP) and the name is visible above the page title overlay and on the index card
+- [ ] Cover generated with `scripts/banner/banner.py --type report` (1600x900, no IP) and the name/title readable in the top-left crops on home and list cards
 - [ ] Every value the text cites is visible in the figure it points at
 - [ ] Form A: no source file, archive or log name in body prose (Appendix C table and detection tables only)
 - [ ] Jargon defined on first use; "staged" means one thing; figure and table numbers are in order

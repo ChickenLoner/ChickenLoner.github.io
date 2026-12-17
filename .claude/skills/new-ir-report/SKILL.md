@@ -5,7 +5,7 @@ description: Scaffolds a complete IR report page for ChickenLoner.github.io from
 
 # New IR Report
 
-Scaffolds a complete, styled IR report page from the user's notes, following the established `htb-tinsel-trace-1` template pattern (SOC Console dark theme).
+Scaffolds a complete IR report page from the user's notes in the Design E layout. Start by generating the cover with the shared banner script.
 
 ## Step 1 — Gather required info
 
@@ -20,18 +20,27 @@ Ask for any missing fields not provided in the user's message:
 | `date` | ISO date `"YYYY-MM-DD"` |
 | `tags` | Array of relevant tags, e.g. `["Incident Response", "Ransomware", "Active Directory"]` |
 | `summary` | 1–2 sentence description of the incident investigated |
-| `cover` | Cover image path — default `"/assets/labs/<slug>.jpg"` if not specified; use 16:9 because the home Reports card may display it |
+| `cover` | Generated cover at `"/assets/reports/<slug>/cover.png"` (1600x900, required) |
 | `writeup` | The user's notes/writeup content — ask them to paste it or point to a file |
 
-## Step 2 — Prepare assets directory
+## Step 2 — Create the cover (required first)
+
+The cover is required before scaffolding the report. Use the shared Design E banner; never hand-draw one.
 
 ```bash
 mkdir -p assets/reports/<slug>
+uv run scripts/banner/banner.py \
+  --type ir \
+  --name "<short name, e.g. Operation Tinsel Trace I>" \
+  --title "<full report title>" \
+  --cat "Incident Response" \
+  --date "<D Mon YYYY, e.g. 13 Dec 2023>" \
+  --out assets/reports/<slug>/cover.png
 ```
 
-If the user has images for the report, copy them to `assets/reports/<slug>/`. Name them `img-01.png`, `img-02.png`, etc. in the order they appear.
+The script writes a 1600x900 (16:9) PNG. Use the item's `date` in the date flag. `--title` is optional; drop it when the full title would crowd the cover. The default style is `split`; `navy` and `light` are available with `--style` only when the user asks. Keep the important text inside the left 60% and top 75%: home and list cards crop the cover from the top left with `object-fit: cover`. No IP address, hash or victim detail on a cover.
 
-If a cover image exists at `assets/labs/<slug>.*`, note its path — it will be used in the listing card and, when the report is the newest, as the home Reports card banner. Keep it 16:9 so that banner is not cropped.
+Then copy any report images the user provided to `assets/reports/<slug>/`. Name them `img-01.png`, `img-02.png`, etc. in the order they appear. Do not use an arbitrary screenshot as the cover.
 
 ## Step 3 — Add entry to reports.json
 
@@ -46,7 +55,7 @@ If a cover image exists at `assets/labs/<slug>.*`, note its path — it will be 
   "subtitle": "<subtitle>",
   "date": "<date>",
   "platform": "<platform>",
-  "cover": "/assets/labs/<slug>.jpg",
+  "cover": "/assets/reports/<slug>/cover.png",
   "tags": [...],
   "summary": "<summary>",
   "url": "/ir-reports/<slug>/index.html"
@@ -88,6 +97,7 @@ The humanizer rewrites prose nodes only. It must not touch code blocks, HTML mar
 - [ ] No `{{PLACEHOLDER}}` markers left in the output file
 - [ ] Head has the title, one-line description and the new fonts/CSS/JS links
 - [ ] `data/reports.json` has the new entry prepended with `"kind": "ir"`
+- [ ] Cover generated with `scripts/banner/banner.py --type ir` at `assets/reports/<slug>/cover.png` (1600x900, no IP/hash/victim detail)
 - [ ] `ir-reports/<slug>/index.html` created
 - [ ] Hero has breadcrumbs, kind/platform/classification pills, title, dek, meta line and
       `dl.facts.facts-dark`

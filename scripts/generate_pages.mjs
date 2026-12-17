@@ -297,6 +297,11 @@ function heroCert(cert, index) {
   return `<a class="btn btn-ghost${index === 0 ? ' is-main' : ''}" href="${esc(href)}">${esc(label)}</a>`;
 }
 
+function listCover(item) {
+  if (!item.cover) return '';
+  return `<div class="item-cover"><img src="${esc(assetUrl(item.cover))}" alt="" loading="lazy"></div>`;
+}
+
 function homeReportCard(item, isReport) {
   const slug = item.slug || slugFromUrl(item.url);
   const cfg = display.home?.reportCards?.[slug] ?? {};
@@ -646,11 +651,13 @@ function researchPage() {
     const feature = index === 0;
     const tags = view.tags || (item.tags || []).filter((t) => t !== 'Digital Forensics' && t !== 'Red Teaming').slice(-4);
     const meta = `${formatMDY(item.date)} · ${String(item.category || '').toUpperCase()}`;
-    return `<a class="item${feature ? ' feature' : ''}" href="${esc(item.url)}" data-cat="${esc(item.category || '')}">
-      <div class="meta">${feature ? '<span class="pill pill-ink">LATEST</span> ' : ''}${esc(meta)}</div>
+    const body = `<div class="meta">${feature ? '<span class="pill pill-ink">LATEST</span> ' : ''}${esc(meta)}</div>
       <h3 class="ttl">${esc(item.title)}</h3>
       <p class="desc">${esc(view.summary || item.summary || '')}</p>
-      <div class="tags">${tags.map((tag) => `<span class="tag">${esc(tag)}</span>`).join('')}</div>
+      <div class="tags">${tags.map((tag) => `<span class="tag">${esc(tag)}</span>`).join('')}</div>`;
+    return `<a class="item${feature ? ' feature' : ''}" href="${esc(item.url)}" data-cat="${esc(item.category || '')}">
+      ${listCover(item)}
+      ${feature ? `<div class="feature-body">${body}</div>` : body}
     </a>`;
   }).join('');
 
@@ -696,11 +703,13 @@ function reportsPage() {
     const tags = view.tags || (item.tags || []).slice(1, 5);
     const meta = `${formatMDY(item.report_date || item.date)}${ir && item.platform ? ` · ${String(item.platform).toUpperCase()}` : ''}`;
     const pillClass = feature ? 'pill-ink' : ir ? 'pill-dark' : 'pill-line';
-    return `<a class="item${feature ? ' feature' : ''}" href="${esc(item.url)}" data-cat="${category}">
-      <div class="item-row start"><span class="pill ${pillClass}">${category.toUpperCase()}</span><span class="meta">${esc(meta)}</span></div>
+    const body = `<div class="item-row start"><span class="pill ${pillClass}">${category.toUpperCase()}</span><span class="meta">${esc(meta)}</span></div>
       <h3 class="ttl">${esc(title)}</h3>
       <p class="desc">${esc(view.summary || item.summary || '')}</p>
-      <div class="tags">${tags.map((tag) => `<span class="tag">${esc(tag)}</span>`).join('')}</div>
+      <div class="tags">${tags.map((tag) => `<span class="tag">${esc(tag)}</span>`).join('')}</div>`;
+    return `<a class="item${feature ? ' feature' : ''}" href="${esc(item.url)}" data-cat="${category}">
+      ${listCover(item)}
+      ${feature ? `<div class="feature-body">${body}</div>` : body}
     </a>`;
   }).join('');
 

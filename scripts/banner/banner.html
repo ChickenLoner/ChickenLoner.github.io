@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<!--
+  chicken0248.fyi cover banner, design E. Renders at 1600x900 (16:9).
+  Fill it with URL query parameters, then screenshot the 1600x900 viewport:
+    style  split (default) | navy | light
+    type   report | research | ir        (sets the type label and the picture)
+    name   short name, big text           e.g. Zimbra ScanControl
+    title  full article title (optional)  shown under the name
+    cat    category, small mono tag       e.g. Mass Exploitation
+    date   e.g. 17 Nov 2026 (optional)
+  banner.py copies the site logo to logo.png beside this file in a temp directory.
+  Rules: no IP address, hash or victim detail anywhere on a cover.
+  The left 60% and the top 75% hold everything that matters, so a card that
+  crops from the bottom or the right still shows the name.
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--accent:#ff2d6f;--ink:#db1458;--navy:#0b1630;--navy-2:#1a2b57;--text:#0f172a;--muted:#475569;--line-2:#cbd5e1;
+ --font:'Poppins',system-ui,sans-serif;--mono:'JetBrains Mono',ui-monospace,Menlo,monospace}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1600px;height:900px;overflow:hidden}
+body{font-family:var(--font);position:relative}
+.frame{position:absolute;inset:0;overflow:hidden}
+.copy{position:absolute;left:96px;top:92px;width:900px;display:flex;flex-direction:column;gap:28px}
+.tags{display:flex;gap:14px;align-items:center}
+.type{font:700 24px/1 var(--mono);letter-spacing:.14em;padding:14px 20px;border-radius:999px;background:var(--accent);color:#fff}
+.cat{font:500 24px/1 var(--mono);letter-spacing:.08em;padding:13px 18px;border-radius:999px;border:2px solid currentColor;opacity:.85;text-transform:uppercase}
+.name{font:800 118px/1.02 var(--font);letter-spacing:-.025em;text-wrap:balance}
+.name .dot{color:var(--accent)}
+.title{font:500 36px/1.35 var(--font);text-wrap:balance;max-width:860px}
+.title:empty{display:none}
+.foot{position:absolute;left:96px;bottom:70px;display:flex;align-items:center;gap:22px;font:500 24px/1 var(--mono);letter-spacing:.06em}
+.foot .mark{width:64px;height:64px;border-radius:16px;background:#1f3346 url(logo.png) no-repeat center/contain;flex:none}
+.foot b{font:700 28px/1 var(--font);letter-spacing:0}
+.foot .sep{width:6px;height:6px;border-radius:50%;background:var(--accent)}
+.art{position:absolute;right:0;top:0;bottom:0;width:560px}
+.art svg{position:absolute;inset:0;width:100%;height:100%}
+
+/* --- style: navy (matches the home hero and the dark cards) --- */
+.s-navy .frame{background:radial-gradient(760px 560px at 92% 8%,rgba(255,45,111,.38),transparent 70%),radial-gradient(700px 520px at 0% 100%,rgba(37,99,235,.22),transparent 70%),linear-gradient(160deg,var(--navy) 0%,var(--navy-2) 100%);color:#fff}
+.s-navy .frame::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.07) 1.5px,transparent 2px);background-size:36px 36px;mask-image:linear-gradient(90deg,transparent 0,#000 55%)}
+.s-navy .title{color:#cbd5e1}.s-navy .foot{color:#94a3b8}.s-navy .foot b{color:#fff}
+.s-navy .art{--stroke:rgba(255,255,255,.35);--fill:rgba(255,255,255,.10);--solid:#fff}
+
+/* --- style: light (matches the illustrated home cards) --- */
+.s-light .frame{background:radial-gradient(800px 600px at 100% 0%,rgba(255,45,111,.16),transparent 70%),linear-gradient(135deg,#eef2ff 0%,#fdf2f8 100%);color:var(--navy)}
+.s-light .frame::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(11,22,48,.08) 1.5px,transparent 2px);background-size:36px 36px;mask-image:linear-gradient(90deg,transparent 0,#000 55%)}
+.s-light .name{color:var(--navy)}.s-light .title{color:var(--muted)}.s-light .foot{color:var(--muted)}.s-light .foot b{color:var(--navy)}
+.s-light .cat{color:var(--navy)}
+.s-light .art{--stroke:#94a3b8;--fill:#fff;--solid:var(--navy)}
+
+/* --- style: split (navy text panel, light picture panel) --- */
+.s-split .frame{background:linear-gradient(135deg,#eef2ff 0%,#fdf2f8 100%)}
+.s-split .panel{position:absolute;left:0;top:0;bottom:0;width:1080px;background:radial-gradient(600px 500px at 100% 0%,rgba(255,45,111,.30),transparent 70%),linear-gradient(160deg,var(--navy),var(--navy-2));clip-path:polygon(0 0,100% 0,88% 100%,0 100%)}
+.s-split .copy,.s-split .foot{color:#fff}.s-split .copy{width:860px}.s-split .name{font-size:108px}
+.s-split .title{color:#cbd5e1;max-width:800px}.s-split .foot{color:#94a3b8}.s-split .foot b{color:#fff}
+.s-split .art{width:520px;--stroke:#94a3b8;--fill:#fff;--solid:var(--navy)}
+.panel{display:none}.s-split .panel{display:block}
+
+/* pictures: abstract, no text, so they never state a fact */
+.pic{display:none}
+.t-report .pic.chain,.t-research .pic.time,.t-ir .pic.log{display:block}
+</style></head>
+<body>
+<div class="frame">
+  <div class="panel"></div>
+  <div class="art">
+    <!-- report: an attack chain, four steps ending in pink -->
+    <svg class="pic chain" viewBox="0 0 560 900" aria-hidden="true">
+      <g fill="var(--fill)" stroke="var(--stroke)" stroke-width="2">
+        <rect x="40" y="230" width="300" height="70" rx="16"/><rect x="90" y="340" width="300" height="70" rx="16"/><rect x="140" y="450" width="300" height="70" rx="16"/>
+      </g>
+      <rect x="190" y="560" width="300" height="70" rx="16" fill="var(--accent)"/>
+      <g fill="var(--stroke)"><rect x="70" y="257" width="150" height="14" rx="7"/><rect x="120" y="367" width="190" height="14" rx="7"/><rect x="170" y="477" width="120" height="14" rx="7"/></g>
+      <rect x="220" y="587" width="170" height="14" rx="7" fill="#fff" opacity=".85"/>
+      <g fill="none" stroke="var(--accent)" stroke-width="3" stroke-linecap="round"><path d="M60 300v40h28M110 410v40h28M160 520v40h28"/></g>
+    </svg>
+    <!-- research: a timeline rail with a start and an end point -->
+    <svg class="pic time" viewBox="0 0 560 900" aria-hidden="true">
+      <g fill="var(--fill)" stroke="var(--stroke)" stroke-width="2"><rect x="40" y="250" width="460" height="400" rx="26"/></g>
+      <rect x="90" y="440" width="360" height="8" rx="4" fill="var(--stroke)"/>
+      <rect x="140" y="440" width="220" height="8" rx="4" fill="var(--accent)"/>
+      <circle cx="140" cy="444" r="22" fill="var(--solid)" stroke="#fff" stroke-width="6"/>
+      <circle cx="360" cy="444" r="22" fill="var(--accent)" stroke="#fff" stroke-width="6"/>
+      <g fill="var(--stroke)"><rect x="90" y="310" width="200" height="14" rx="7"/><rect x="90" y="510" width="110" height="12" rx="6"/><rect x="320" y="510" width="110" height="12" rx="6"/><rect x="90" y="580" width="260" height="12" rx="6" opacity=".6"/></g>
+    </svg>
+    <!-- ir: an incident timeline, stacked log rows with one flagged -->
+    <svg class="pic log" viewBox="0 0 560 900" aria-hidden="true">
+      <g fill="var(--fill)" stroke="var(--stroke)" stroke-width="2"><rect x="40" y="220" width="460" height="460" rx="26"/></g>
+      <line x1="110" y1="280" x2="110" y2="620" stroke="var(--stroke)" stroke-width="4"/>
+      <g fill="var(--solid)"><circle cx="110" cy="290" r="12"/><circle cx="110" cy="370" r="12"/><circle cx="110" cy="530" r="12"/><circle cx="110" cy="610" r="12"/></g>
+      <circle cx="110" cy="450" r="18" fill="var(--accent)" stroke="#fff" stroke-width="5"/>
+      <g fill="var(--stroke)"><rect x="150" y="283" width="220" height="14" rx="7"/><rect x="150" y="363" width="270" height="14" rx="7"/><rect x="150" y="523" width="180" height="14" rx="7"/><rect x="150" y="603" width="240" height="14" rx="7"/></g>
+      <rect x="150" y="438" width="300" height="24" rx="12" fill="var(--accent)" opacity=".9"/>
+    </svg>
+  </div>
+  <div class="copy">
+    <div class="tags"><span class="type" id="type"></span><span class="cat" id="cat"></span></div>
+    <h1 class="name" id="name"></h1>
+    <p class="title" id="title"></p>
+  </div>
+  <div class="foot"><span class="mark" aria-hidden="true"></span><b>Chicken0248</b><span class="sep"></span><span>chicken0248.fyi</span><span class="sep" id="dsep"></span><span id="date"></span></div>
+</div>
+<script>
+const q=new URLSearchParams(location.search);
+const style=q.get('style')||'split', type=q.get('type')||'report';
+document.body.className='s-'+style+' t-'+type;
+const labels={report:'THREAT REPORT',research:'RESEARCH',ir:'IR REPORT'};
+document.getElementById('type').textContent=labels[type]||type.toUpperCase();
+const cat=q.get('cat')||''; const c=document.getElementById('cat'); c.textContent=cat; if(!cat) c.remove();
+document.getElementById('name').textContent=q.get('name')||'Untitled';
+document.getElementById('title').textContent=q.get('title')||'';
+const d=q.get('date')||''; document.getElementById('date').textContent=d; if(!d) document.getElementById('dsep').remove();
+// shrink the name once the fonts are in, until it fits in three lines inside the safe area
+const n=document.getElementById('name'), copy=document.querySelector('.copy');
+document.fonts.ready.then(()=>{
+  let s=parseFloat(getComputedStyle(n).fontSize);
+  const maxH=q.get('title')? 560:620;
+  while((n.scrollHeight>s*1.02*3+4 || copy.scrollHeight>maxH) && s>64){s-=4;n.style.fontSize=s+'px'}
+  document.documentElement.dataset.ready='1';
+});
+</script>
+</body></html>

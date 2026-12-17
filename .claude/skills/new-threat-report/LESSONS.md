@@ -5,8 +5,8 @@ Read before generating or changing report covers, evidence figures, or diagrams,
 ## Cover and template drift
 
 - **Problem:** Newly invented covers drift from the site's established report style.
-- **Prevention:** Reuse `banner.py` and the existing report chrome: title placement, badges, and corner brackets. Use the existing Qilin and LuminLoader reports as references rather than designing another variant. Pass the full report title as `--subtitle` so the banner carries it under the divider; a banner with only the short name and no title reads as incomplete.
-- **Verification:** Inspect the generated image, then screenshot it in both the report header and the listing card.
+- **Prevention:** Use the shared Design E banner, `scripts/banner/banner.py --type report`, and keep the `split` template. Do not hand-draw a cover or reuse the old per-skill CTF `banner.py` for new work. Pass the full report title as `--title` with a short `--name`; a report banner with only the short name and no title reads as incomplete. Keep the safe area in mind: home and list cards crop from the top left.
+- **Verification:** Inspect the generated image, then screenshot it in the report header and the home/list card crops at desktop and phone widths.
 
 ## Rendering and cropping
 

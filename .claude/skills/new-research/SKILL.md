@@ -5,7 +5,7 @@ description: Scaffolds a complete research article page for ChickenLoner.github.
 
 # New Research Page
 
-Scaffolds a complete, styled research article from the user's notes, following the SOC Console dark theme established in the existing research articles.
+Scaffolds a complete research article from the user's notes in the Design E layout. Start by generating the cover with the shared banner script.
 
 ## Step 1 — Gather required info
 
@@ -22,7 +22,7 @@ Ask for any missing fields not provided in the user's message:
 | `category` | Broad topic — see accent color table below |
 | `tags` | Array of tags, e.g. `["Digital Forensics", "RMM", "Windows"]` |
 | `summary` | 1–2 sentence description for the listing card |
-| `cover` | Cover image — default `"/assets/research/<slug>/cover.png"` or `cover.jpg`; use a 16:9 image because the home Reports card displays it |
+| `cover` | Generated cover at `"/assets/research/<slug>/cover.png"` (1600x900, required) |
 | `content` | User's notes/writeup — ask them to paste or point to a file |
 
 ### Category → accent color mapping
@@ -35,17 +35,25 @@ Ask for any missing fields not provided in the user's message:
 
 If the category doesn't fit these three, choose the closest one and note it.
 
-## Step 2 — Prepare assets
+## Step 2 — Create the cover (required first)
 
-1. Create directories:
+The cover is required before scaffolding the article. Use the shared Design E banner; never hand-draw one.
+
 ```bash
 mkdir -p research/<slug>
 mkdir -p assets/research/<slug>
+uv run scripts/banner/banner.py \
+  --type research \
+  --name "<short name, e.g. BAM records process termination>" \
+  --title "<full article title>" \
+  --cat "<category, e.g. Digital Forensics>" \
+  --date "<D Mon YYYY, e.g. 24 Aug 2026>" \
+  --out assets/research/<slug>/cover.png
 ```
 
-2. If the user provides images, copy them to `assets/research/<slug>/`:
-   - Cover/hero → `cover.png` or `cover.jpg` (16:9; the home Reports card uses this image)
-   - Article images → `img-01.png`, `img-02.png`, etc. in order of appearance
+The script writes a 1600x900 (16:9) PNG. Use the item's `date` in the date flag. `--title` is optional; drop it when the full title would crowd the cover. The default style is `split`; `navy` and `light` are available with `--style` only when the user asks. Keep the important text inside the left 60% and top 75%: home and list cards crop the cover from the top left with `object-fit: cover`. No IP address, hash or victim detail on a cover.
+
+Then copy any article images the user provided to `assets/research/<slug>/` as `img-01.png`, `img-02.png`, etc. in order of appearance. Do not use an arbitrary screenshot as the cover.
 
 ## Step 3 — Add entry to research.json
 
@@ -118,7 +126,7 @@ The humanizer rewrites prose nodes only. It must not touch code blocks, HTML mar
 - [ ] `data/research.json` has the new entry prepended
 - [ ] `research/<slug>/index.html` created from the plain-HTML template
 - [ ] Hero shows the RESEARCH / category / TLP:CLEAR pills, title, dek, date, Artifact (if any) and reading time
-- [ ] Cover image path is the `/assets/research/<slug>/cover.*` file in 16:9 (the home Reports card uses it)
+- [ ] Cover generated with `scripts/banner/banner.py --type research` at `/assets/research/<slug>/cover.png` (1600x900, no IP/hash/victim detail)
 - [ ] Mobile and sidebar TOC links match the actual section ids
 - [ ] `aside.takeaways` has 3-5 real bullets (no `{{TAKEAWAY_N}}` left), before the sections
 - [ ] Every section h2 is numbered, has `aria-labelledby`, and every code block uses
