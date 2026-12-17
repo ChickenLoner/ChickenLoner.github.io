@@ -323,7 +323,7 @@ a.bt:hover{transform:translateY(-3px)}
 .copy-btn{position:absolute;right:8px;top:8px;min-height:32px;padding:0 10px;border-radius:8px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.06);color:#e2e8f0;font:12px var(--mono);cursor:pointer}
 .has-copy .code-label{right:84px}
 .prose figure{margin:0 0 26px}
-.prose figure img{display:block;width:100%;height:auto;border-radius:12px;border:1px solid var(--line);background:var(--soft)}
+.prose figure img{display:block;width:auto;max-width:100%;height:auto;margin:0 auto;border-radius:12px;border:1px solid var(--line);background:var(--soft)}
 .prose figcaption{margin-top:8px;font-size:14px;color:var(--muted-2);text-align:center}
 .prose figcaption b{font:600 12px var(--mono);color:var(--ink);margin-right:6px}
 
