@@ -1282,7 +1282,7 @@ const ratingLabel = l =&gt; ... "&#9733; 4.8"  on a 5-point scale
                 <table>
                     <thead><tr><th>Workflow</th><th>Trigger</th><th>Action</th></tr></thead>
                     <tbody>
-                        <tr><td><code>static.yml</code></td><td>Push to <code>main</code></td><td>Generate pages → generate sitemap → prerender (lab hubs only) → deploy site to GitHub Pages → <code>chicken0248.fyi</code></td></tr>
+                        <tr><td><code>static.yml</code></td><td>Push to <code>main</code></td><td>Generate pages → generate sitemap → prerender (lab hubs only) → stage the public files, excluding dotted paths such as <code>.dev/</code> → deploy to GitHub Pages → <code>chicken0248.fyi</code></td></tr>
                         <tr><td><code>update_lab_data.yml</code></td><td>Daily cron + manual dispatch</td><td>Run <code>update_lab_data.py</code> → commit <code>labs_metadata.json</code> → push to main</td></tr>
                     </tbody>
                 </table>
