@@ -1368,7 +1368,7 @@ node scripts/generate_sitemap.mjs --check   # exit 1 if the committed file is st
                     <li>Run <code>/new-threat-report</code>; check the pipeline <code>report.md</code> against the samples read-only</li>
                     <li>Add entry to <code>data/reports.json</code> with <code>"kind": "threat"</code></li>
                     <li>Create <code>reports/&lt;slug&gt;/index.html</code> from <code>.claude/skills/new-threat-report/template.html</code> (platform write-up) or <code>template-dfir.html</code> (DFIR-layout case report: Key Takeaways, Case Summary, one section per ATT&amp;CK tactic, Timeline, Indicators, Detections; TLP:CLEAR, defanged indicators, no victim data, source concealed)</li>
-                    <li>Optional: flow diagram built with the lab diagram editor (<code>~/Documents/labs/agentic-DFIR-labs/lab-ops/diagrams/</code>), saved as <code>assets/reports/&lt;slug&gt;/workshop-diagram.svg</code> plus its <code>.json</code></li>
+                    <li>Optional: flow diagram in the GitHub C2 Fleet card style. Edit the JSON in the lab diagram editor and export with the site renderer. Use <code>assets/reports/&lt;slug&gt;/workshop-diagram.svg</code> with its <code>.json</code>; see <code>.claude/skills/new-threat-report/DIAGRAMS.md</code> for the visual standard and export command.</li>
                 </ol>
             </div>
         </section>

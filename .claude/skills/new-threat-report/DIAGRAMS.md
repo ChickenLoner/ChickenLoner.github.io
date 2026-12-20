@@ -4,7 +4,26 @@ Read before creating or changing a report diagram. Also read `LESSONS.md` for vi
 
 ## Diagrams (lab diagram editor)
 
-Built with `~/Documents/labs/agentic-DFIR-labs/lab-ops/diagrams/lab-diagram-editor.html`. Its state is JSON (`nodes`, `edges`); to generate headlessly, write the JSON and run the editor's own `buildSvg()` against it (a Node `vm` run with a stub DOM works; do not modify the editor file). Rules from that repo's CLAUDE.md apply: no em dashes or double hyphens in diagram text, no "then" verb prefixes, step numbers go in the edge `step` field, not in labels.
+Built with `~/Documents/labs/agentic-DFIR-labs/lab-ops/diagrams/lab-diagram-editor.html`. Its state is JSON (`nodes`, `edges`); do not modify the editor file for site-specific styling. No em dashes or double hyphens in diagram text, and no "then" verb prefixes. Keep numbering separate from label text.
+
+## Default for new or revised threat-report flows: GitHub C2 Fleet cards
+
+Use [GitHub C2 Fleet, Figure 1](../../../assets/reports/github-c2-fleet-uncover/c2-flow.png) as the visual reference. The preferred format is a light grey canvas with white rounded cards, one centered icon per card, a short title and subtitle, and colored number badges on the main stages. This is **not** the standalone-pictogram style; keep existing figures in that style unless asked to migrate them. Evidence screenshots, terminal excerpts and cover images use their own conventions.
+
+- Read left to right in short rows, usually three or four cards. Allow about 90–110 SVG units between cards, and use a vertical arrow or a clean elbow for row changes. Add short phase headings only when they help the reader. Don't connect independent modules just to fill space.
+- Use solid arrows for relationships supported by the evidence; use dashed arrows for staged, failed, inferred or capability-only paths. State what the dashed path means in the subtitle or caption. If arrows only indicate chronology, say so; don't imply causation.
+- Keep long explanations, raw addresses, and implementation details out of the cards. Check that text and arrowheads are legible when embedded; provide a full-size link for zooming on mobile.
+- Save editable JSON with `"theme":"light"`, `"style":"card"` and `"exportStyle":"fleet"`. Put numbers in each node's `badge` field and use `"dash":true` on uncertain edges. Leave edge `step` empty when a card already carries the number. The editor retains these fields in JSON, but its own SVG button does not render the Fleet overlay.
+- Back up existing sources and exports outside the public site before replacing them. Export the final SVG with the repository renderer, which uses the editor's routing and icons:
+
+  ```sh
+  slug=your-report-slug
+  node .claude/skills/new-threat-report/render_diagram.mjs \
+    "$HOME/Documents/labs/agentic-DFIR-labs/lab-ops/diagrams/lab-diagram-editor.html" \
+    "assets/reports/$slug/workshop-diagram.json" "assets/reports/$slug/workshop-diagram.svg"
+  ```
+
+## Legacy editor exports
 
 Practical limits:
 - The editor truncates long labels with an ellipsis. At node width 220 keep labels near 20 characters and subs near 26; at width 250, 22 and 28.
