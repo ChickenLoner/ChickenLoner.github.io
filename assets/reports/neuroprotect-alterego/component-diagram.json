@@ -1,0 +1,27 @@
+{
+  "nodes": [
+    {"id":"n1","kind":"title","label":"AlterEgo separates tasking from interactive control","sub":"three paths inside the agent: commands, live access and background modules","icon":"title","role":"infra","w":1180,"h":80,"tag":"TLP:CLEAR","x":40,"y":30},
+    {"id":"z1","kind":"zone","label":"Command tasking","sub":"poll commands and return results","icon":"zone","role":"infra","w":1220,"h":220,"tag":"","x":20,"y":140},
+    {"id":"z2","kind":"zone","label":"Interactive session","sub":"stream the desktop and carry input","icon":"zone","role":"infra","w":1220,"h":220,"tag":"","x":20,"y":430},
+    {"id":"z3","kind":"zone","label":"Background modules","sub":"the coordinator manages separate browser, update and tunnel features","icon":"zone","role":"infra","w":1220,"h":220,"tag":"","x":20,"y":720},
+    {"id":"n4","kind":"node","label":"Protected identity","sub":"agent ID and bearer token","icon":"key","role":"external","w":250,"h":124,"tag":"","x":80,"y":190},
+    {"id":"n2","kind":"node","label":"REST API","sub":"register, heartbeat and results","icon":"cloud","role":"external","w":250,"h":124,"tag":"","x":500,"y":190},
+    {"id":"n5","kind":"node","label":"Command worker","sub":"cmd.exe /c and output","icon":"terminal","role":"attack","w":250,"h":124,"tag":"","key":true,"x":920,"y":190},
+    {"id":"n3","kind":"node","label":"Secure WebSocket","sub":"session messages, SDP and ICE","icon":"broadcast","role":"external","w":250,"h":124,"tag":"","x":80,"y":480},
+    {"id":"n6","kind":"node","label":"WebRTC session","sub":"H.264 video and data channel","icon":"broadcast","role":"attack","w":250,"h":124,"tag":"","x":500,"y":480},
+    {"id":"n8","kind":"node","label":"Desktop and input","sub":"screen, mouse, keys and clipboard","icon":"host","role":"victim","w":250,"h":124,"tag":"","x":920,"y":480},
+    {"id":"n7","kind":"node","label":"Module coordinator","sub":"starts background features","icon":"gear","role":"attack","w":210,"h":124,"tag":"","key":true,"x":40,"y":770},
+    {"id":"n9","kind":"node","label":"Hidden browser","sub":"copied profile and CDP","icon":"brand:googlechrome","role":"victim","w":210,"h":124,"tag":"","x":360,"y":770},
+    {"id":"n10","kind":"node","label":"Update and persistence","sub":"Run key and rollback","icon":"gear","role":"victim","w":210,"h":124,"tag":"","x":680,"y":770},
+    {"id":"n11","kind":"node","label":"Tunnel supervisor","sub":"external client and keepalive","icon":"network","role":"victim","w":210,"h":124,"tag":"","x":1000,"y":770}
+  ],
+  "edges": [
+    {"id":"e1","from":"n4","to":"n2","step":"1","label":"authorizes","role":"normal","shape":"straight"},
+    {"id":"e2","from":"n2","to":"n5","step":"2","label":"delivers commands","role":"c2","shape":"straight"},
+    {"id":"e3","from":"n3","to":"n6","step":"3","label":"signals","role":"c2","shape":"straight"},
+    {"id":"e4","from":"n6","to":"n8","step":"4","label":"video and input","role":"attack","shape":"straight"}
+  ],
+  "seq":30,
+  "theme":"light",
+  "style":"pic"
+}

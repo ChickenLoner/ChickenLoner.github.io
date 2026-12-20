@@ -1,0 +1,26 @@
+{
+  "nodes": [
+    {"id":"n1","kind":"title","label":"Two-stage browser session theft and remote access","sub":"how the extension collects sessions and delivers the AlterEgo agent","icon":"title","role":"infra","w":1180,"h":80,"tag":"TLP:CLEAR","x":40,"y":30},
+    {"id":"z1","kind":"zone","label":"Session collection","sub":"the extension reads browser state and sends it to the collection service","icon":"zone","role":"infra","w":1220,"h":230,"tag":"","x":20,"y":140},
+    {"id":"z2","kind":"zone","label":"Native agent delivery","sub":"the extension invokes the HTA path that starts AlterEgo","icon":"zone","role":"infra","w":1220,"h":230,"tag":"","x":20,"y":450},
+    {"id":"n2","kind":"node","label":"Security extension","sub":"NeuroProtect, Sidebee or ScamBell","icon":"window+ghost","role":"attack","w":220,"h":124,"tag":"","key":true,"x":40,"y":190},
+    {"id":"n5","kind":"node","label":"Browser profile","sub":"cookies and page storage","icon":"brand:googlechrome","role":"victim","w":220,"h":124,"tag":"","x":360,"y":190},
+    {"id":"n3","kind":"node","label":"Collection batch","sub":"URL, cookies and localStorage","icon":"db","role":"attack","w":220,"h":124,"tag":"","x":680,"y":190},
+    {"id":"n8","kind":"node","label":"Collection service","sub":"gzip POST and WebSocket","icon":"cloud","role":"external","w":220,"h":124,"tag":"","x":1000,"y":190},
+    {"id":"n4","kind":"node","label":"Extension helper","sub":"downloads and opens boot.hta","icon":"file:HTA+down","role":"attack","w":220,"h":124,"tag":"","x":40,"y":500},
+    {"id":"n6","kind":"node","label":"HTA bootstrap","sub":"writes NeuroProtect_setup.exe","icon":"file:HTA","role":"attack","w":220,"h":124,"tag":"","x":360,"y":500},
+    {"id":"n7","kind":"node","label":"AlterEgo Agent","sub":"shell, desktop and hidden browser","icon":"chip+bug","role":"attack","w":220,"h":124,"tag":"","key":true,"x":680,"y":500},
+    {"id":"n9","kind":"node","label":"Agent control service","sub":"REST, WSS and WebRTC","icon":"server","role":"external","w":220,"h":124,"tag":"","x":1000,"y":500}
+  ],
+  "edges": [
+    {"id":"e1","from":"n2","to":"n5","step":"1","label":"reads profile","role":"attack","shape":"straight"},
+    {"id":"e2","from":"n5","to":"n3","step":"2","label":"builds batch","role":"attack","shape":"straight"},
+    {"id":"e3","from":"n3","to":"n8","step":"3","label":"sends data","role":"exfil","shape":"straight"},
+    {"id":"e4","from":"n4","to":"n6","step":"4","label":"opens HTA","role":"attack","shape":"straight"},
+    {"id":"e5","from":"n6","to":"n7","step":"5","label":"starts agent","role":"attack","shape":"straight"},
+    {"id":"e6","from":"n7","to":"n9","step":"6","label":"connects","role":"c2","shape":"straight"}
+  ],
+  "seq":30,
+  "theme":"light",
+  "style":"pic"
+}

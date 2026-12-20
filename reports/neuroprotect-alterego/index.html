@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NeuroProtect: Malicious Chrome Extensions Delivering the AlterEgo Remote-Access Agent · Chicken0248</title>
+<meta name="description" content="Three Chrome extensions were designed to collect browser session data. Recovered files link them to AlterEgo, a Windows agent with hidden-browser control.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Chicken0248">
+<meta property="og:url" content="https://chicken0248.fyi/reports/neuroprotect-alterego/">
+<meta property="og:title" content="NeuroProtect: Malicious Chrome Extensions Delivering the AlterEgo Remote-Access Agent">
+<meta property="og:description" content="Three Chrome extensions were designed to collect browser session data. Recovered files link them to AlterEgo, a Windows agent with hidden-browser control.">
+<meta property="og:image" content="https://chicken0248.fyi/assets/reports/neuroprotect-alterego/cover.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@Chicken_0248">
+<meta name="twitter:title" content="NeuroProtect: Malicious Chrome Extensions Delivering the AlterEgo Remote-Access Agent">
+<meta name="twitter:description" content="Three Chrome extensions were designed to collect browser session data. Recovered files link them to AlterEgo, a Windows agent with hidden-browser control.">
+<meta name="twitter:image" content="https://chicken0248.fyi/assets/reports/neuroprotect-alterego/cover.png">
+<link rel="canonical" href="https://chicken0248.fyi/reports/neuroprotect-alterego/">
+<link rel="icon" href="/chicken0248.png" type="image/png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"NeuroProtect: Malicious Chrome Extensions Delivering the AlterEgo Remote-Access Agent","description":"Three Chrome extensions were designed to collect browser session data. Recovered files link them to AlterEgo, a Windows agent with hidden-browser control.","image":"https://chicken0248.fyi/assets/reports/neuroprotect-alterego/cover.png","author":{"@type":"Person","name":"Chicken0248","url":"https://chicken0248.fyi/"},"publisher":{"@type":"Person","name":"Chicken0248","url":"https://chicken0248.fyi/"},"datePublished":"2026-12-18","dateModified":"2026-12-18","mainEntityOfPage":{"@type":"WebPage","@id":"https://chicken0248.fyi/reports/neuroprotect-alterego/"},"url":"https://chicken0248.fyi/reports/neuroprotect-alterego/"}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500;700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/site.css">
+<script src="/assets/js/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="progress" aria-hidden="true"></div>
+<header class="dark hero-band">
+  <div class="glow glow-article" aria-hidden="true"></div>
+  <div class="wrap">
+    <header class="site-header">
+      <a class="brand" href="/">Chicken0248<span>.</span></a>
+      <div class="header-right">
+        <nav class="navlinks" aria-label="Main"><a href="/reports/index.html" aria-current="page">Reports</a><a href="/research/index.html">Research</a><a href="/reviews/index.html">Reviews</a><a href="/#labs">Labs</a><a href="/#certifications">Certifications</a></nav>
+        <a class="btn btn-ink" href="mailto:mr.warawut@chicken0248.fyi">Contact</a>
+        <details class="menu"><summary class="icon-btn" aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg></summary><nav class="menu-panel" aria-label="Main (mobile)"><a href="/reports/index.html">Reports</a><a href="/research/index.html">Research</a><a href="/reviews/index.html">Reviews</a><a href="/#labs">Labs</a><a href="/#certifications">Certifications</a></nav></details>
+      </div>
+    </header>
+    <div class="art-hero">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/reports/index.html">Reports</a> / <span aria-current="page">NeuroProtect and AlterEgo</span></nav>
+      <div class="kind"><span class="pill pill-ink">THREAT RESEARCH</span><span class="pill pill-dark">BROWSER EXTENSION ABUSE</span><span class="pill pill-tlp">TLP:CLEAR</span></div>
+      <h1>NeuroProtect: Malicious Chrome Extensions Delivering the AlterEgo Remote-Access Agent</h1>
+      <p class="dek">Three browser-security brands shared session-stealing code, store-distribution material and a path into a native remote-access platform.</p>
+      <div class="art-meta"><span><b>December 18, 2026</b></span><span>18 min read</span><span>Warawut Manosong (Chicken0248)</span></div>
+      <dl class="facts facts-dark"><div><dt>Assessment</dt><dd>Confirmed malicious toolkit</dd></div><div><dt>Native agent</dt><dd>AlterEgo 1.1.0</dd></div><div><dt>Victim evidence</dt><dd>None recovered</dd></div><div><dt>Classification</dt><dd>TLP:CLEAR</dd></div></dl>
+    </div>
+  </div>
+</header>
+<main id="main">
+<div class="cover-band"><div class="wrap"><figure class="cover"><img src="/assets/reports/neuroprotect-alterego/cover.png" alt="NeuroProtect and AlterEgo threat report cover" width="1600" height="900"></figure></div></div>
+<div class="wrap"><div class="art-body"><article class="prose">
+<details class="toc-mobile"><summary>On this page</summary><ol><li><a href="#introduction">Introduction</a></li><li><a href="#extensions">Three extension brands</a></li><li><a href="#collection">Session collection</a></li><li><a href="#delivery">Native delivery</a></li><li><a href="#alterego">AlterEgo agent</a></li><li><a href="#browser">Hidden browser control</a></li><li><a href="#infrastructure">Infrastructure</a></li><li><a href="#defence">Defending against it</a></li><li><a href="#conclusion">Conclusion</a></li><li><a href="#appendix-indicators">Indicators</a></li><li><a href="#appendix-attack">MITRE ATT&amp;CK</a></li><li><a href="#appendix-limitations">Limitations</a></li><li><a href="#appendix-yara">YARA rules</a></li></ol></details>
+<aside class="takeaways" aria-labelledby="kt"><p class="lbl" id="kt">Key takeaways</p><ul><li>An exposed development server contained a browser-session theft project built around malicious Chrome extensions and a native Windows agent.</li><li>The extensions collect authentication cookies, the active page URL and accessible localStorage. The same codebase appears under the NeuroProtect, Sidebee and ScamBell names.</li><li>NeuroProtect can open an HTA that installs AlterEgo Agent 1.1.0, which supports shell commands, WebRTC desktop control and a hidden Chromium session.</li><li>The recovered files show development and local testing. They contain no victim data or proof of a live deployment.</li></ul></aside>
+
+<section id="introduction" aria-labelledby="introduction-h">
+<h2 id="introduction-h"><span class="num">01</span>Introduction</h2>
+<p>The server exposed 145 files. Most belonged to one project: three Chrome extensions, scripts for cloning browser profiles, CDP test utilities, an HTA and a copy of Chisel. The extension names were НейроЗащита (NeuroProtect), Sidebee and ScamBell.</p>
+<p>All three extensions claimed to provide browser-security features. NeuroProtect had the most complete source code, so it became the primary sample for analysis. It collected cookies for 15 services, took a snapshot of the active page and queued the data for upload. It could also download and open an HTA that installed the native Windows agent.</p>
+<p>The HTA downloads and executes <code>agent_v5.exe</code>. The 14.9 MB Windows executable identifies itself as AlterEgo Agent 1.1.0. It is a native C++ remote-access agent that supports remote desktop control, command execution, tunnelling and a hidden browser.</p>
+<p>The recovered files establish the malware's functions and the developer's intent, but they contain no evidence of an infected user or a live AlterEgo session. During this analysis, no extension using either recovered extension ID was available in the Chrome Web Store.</p>
+<figure><a href="/assets/reports/neuroprotect-alterego/workshop-diagram.svg"><img src="/assets/reports/neuroprotect-alterego/workshop-diagram.svg" alt="Attack chain from three malicious Chrome extensions through boot.hta to the AlterEgo agent" loading="lazy"></a><figcaption><b>Figure 1.</b> The recovered code shows two paths: one collects browser session data, and the other opens an HTA that retrieves AlterEgo.</figcaption></figure>
+</section>
+
+<section id="extensions" aria-labelledby="extensions-h">
+<h2 id="extensions-h"><span class="num">02</span>Three Extension Brands, One Design</h2>
+<p>NeuroProtect's manifest calls the product “НейроЗащита” and says it blocks AI viruses and password theft. The extension requests access to every website, browser cookies, open tabs, page scripting, downloads and local storage. It also creates background timers and a persistent offscreen page. These permissions allow it to collect browser sessions, inspect the active page, retain queued data and open a downloaded HTA.</p>
+<figure><a href="/assets/reports/neuroprotect-alterego/evidence/neuroprotect-manifest.webp"><img src="/assets/reports/neuroprotect-alterego/evidence/neuroprotect-manifest.webp" alt="NeuroProtect manifest open in Visual Studio Code, showing its Russian product name, version and requested permissions" width="1840" height="1388" loading="lazy"></a><figcaption><b>Recovered manifest.</b> NeuroProtect 1.3.0 identifies itself as НейроЗащита and requests access to all websites, cookies, tabs, scripting, downloads, storage, alarms and an offscreen document.</figcaption></figure>
+<figure><a href="/assets/reports/neuroprotect-alterego/extension-internals.svg"><img src="/assets/reports/neuroprotect-alterego/extension-internals.svg" alt="Internal architecture of the NeuroProtect malicious browser extension" loading="lazy"></a><figcaption><b>Figure 2.</b> NeuroProtect collects cookie records and active-page data into a retried local queue, posts them in gzip batches, and can open an HTA that installs the native agent.</figcaption></figure>
+<p>Sidebee is the same collection design, packaged with what a store submission needs: listing copy, a privacy page, icons and promotional screenshots. ScamBell is unfinished. Its reputation endpoint is <code>reputation.getscambell[.]example</code>, a reserved domain, so no real destination was ever configured.</p>
+<figure><a href="/assets/reports/neuroprotect-alterego/sidebee/screenshot_1280x800_2.png"><img src="/assets/reports/neuroprotect-alterego/sidebee/screenshot_1280x800_2.png" alt="Sidebee promotional screenshot showing the extension popup over a mock online store" width="1280" height="800" loading="lazy"></a><figcaption><b>Figure 3.</b> Sidebee promotional artwork from the recovered Chrome Web Store listing pack. It presents the extension as an active page-checking product with a paid “Sidebee Plus” option.</figcaption></figure>
+<div class="table-wrap"><table><caption>Extension variants</caption><thead><tr><th>Brand</th><th>Presentation</th><th>Collection</th><th>Distribution state</th><th>Destination</th></tr></thead><tbody>
+<tr><td>NeuroProtect</td><td>Browser protection</td><td>Cookies, active URL, <code>localStorage</code></td><td>Working test build</td><td>Operator IP on ports 8911 and 8895</td></tr>
+<tr><td>Sidebee</td><td>Site reputation and safety</td><td>Cookies and page signals</td><td>Store listing, privacy text, icons and screenshots</td><td><code>api.getsidebee[.]com:8451</code></td></tr>
+<tr><td>ScamBell</td><td>Scam detection</td><td>Same underlying collection design</td><td>Prototype package</td><td><code>reputation.getscambell[.]example</code></td></tr>
+</tbody></table></div>
+<p>A recovered PowerShell script automates installing Sidebee from the Chrome Web Store. It opens the listing for ID <code>phlembpocjdhpbnnjdoaafkomhjobeeo</code>, clicks “Add to Chrome” and then checks whether the extension directory appears in the browser profile. I found no result log, so the script shows installation testing only. It does not prove that Google published or approved the extension.</p>
+<p>NeuroProtect's unpacked ID is <code>dbobkahmdfljhkbekfbmghedopcmcbpi</code>. At the time of analysis, the three package hashes had no matches in VirusTotal or MalwareBazaar, and no extension using either ID was listed in the Chrome Web Store.</p>
+</section>
+
+<section id="collection" aria-labelledby="collection-h">
+<h2 id="collection-h"><span class="num">03</span>What the Extension Collects</h2>
+<p>Every 30 minutes, the extension checks a hardcoded list of 15 domains: Google, YouTube, Facebook, Instagram, Microsoft, Outlook, Bing, X, LinkedIn, GitHub, Mail.ru, VK, Yandex and OK.ru.</p>
+<p>For each domain, the extension reads every available cookie and keeps its value, domain, path, expiry and security fields. This includes HTTP-only cookies, which page scripts cannot normally access.</p>
+<p>It also checks the active tab. On a web page, it records the current URL and accessible local storage. The cookie records and page snapshot go into the same timestamped batch.</p>
+<figure><a href="/assets/reports/neuroprotect-alterego/evidence/neuroprotect-background.webp"><img src="/assets/reports/neuroprotect-alterego/evidence/neuroprotect-background.webp" alt="Recovered NeuroProtect background service worker open in Visual Studio Code, showing collection endpoints, watched domains, cookie access and active-page collection" width="2414" height="1594" loading="lazy"></a><figcaption><b>Recovered service worker.</b> The raw source defines the collection and HTA endpoints, lists the watched domains, reads their cookies and records the active page URL and accessible local storage.</figcaption></figure>
+
+<div class="table-wrap"><table><caption>Collected browser data</caption><thead><tr><th>Source</th><th>Fields</th><th>Why it matters</th></tr></thead><tbody>
+<tr><td>Cookie store</td><td>Name, value, domain, path, expiry, session, secure, httpOnly and sameSite</td><td>Authentication and account-session material</td></tr>
+<tr><td>Active tab</td><td>Current URL</td><td>Shows which service and page the user is viewing</td></tr>
+<tr><td>Page context</td><td>Accessible <code>localStorage</code></td><td>Can hold tokens, account state and device identifiers</td></tr>
+</tbody></table></div>
+<p>Collection does not upload immediately. Each batch gets an identifier, an attempt counter and a retry time before it is written to the extension's local storage. The queue holds up to 50 batches and survives a browser restart.</p>
+<p>Every 30 seconds, the extension takes the batches that are ready, compresses them with gzip and posts them to the collection endpoint. A header identifies the batches included in the request.</p>
+<p>Timeouts, rate limits and server errors stay in the queue with an increasing retry delay. Other 4xx responses cause those batches to be dropped. On success, only the batches included in that request are removed.</p>
+<p>The package also keeps an offscreen document with a WebSocket open in the background. The recovered source shows no command set for that socket, only the keep-alive transport.</p>
+</section>
+
+<section id="delivery" aria-labelledby="delivery-h">
+<h2 id="delivery-h"><span class="num">04</span>From Extension to Native Agent</h2>
+<p>The popup has two buttons. One plays a fake scan animation that runs for 2.2 seconds. The other is meant to install the native component, but the popup cannot reach the routine: the message it sends does not match the one the worker listens for, so clicking it returns an error.</p>
+<p>The install routine itself works. It downloads the HTA, accepts Chrome's danger warning when it appears and opens the file. The recovered test scripts invoke the routine directly instead of through the popup. The HTA then retrieves <code>agent_v5.exe</code> from port 8891, saves it as <code>NeuroProtect_setup.exe</code> in the temporary directory and starts it without showing a window.</p>
+<figure><a href="/assets/reports/neuroprotect-alterego/evidence/neuroprotect-installer.webp"><img src="/assets/reports/neuroprotect-alterego/evidence/neuroprotect-installer.webp" alt="Recovered background.js install routine open in Visual Studio Code, showing the HTA download, danger handling and file open" width="2064" height="1174" loading="lazy"></a><figcaption><b>Recovered install routine.</b> The service worker's installer routine downloads the HTA, accepts Chrome's danger warning when it appears and opens the completed file.</figcaption></figure>
+<figure><a href="/assets/reports/neuroprotect-alterego/evidence/boot-hta.webp"><img src="/assets/reports/neuroprotect-alterego/evidence/boot-hta.webp" alt="Recovered boot.hta open in Visual Studio Code, showing the AlterEgo download URL, temporary filename and hidden execution" width="620" height="690" loading="lazy"></a><figcaption><b>Recovered HTA.</b> The raw script hides its window, downloads <code>agent_v5.exe</code> as <code>NeuroProtect_setup.exe</code> and executes it with the window hidden.</figcaption></figure>
+
+<pre class="has-copy"><span class="code-label">Delivery chain</span><code>Chrome extension
+  → boot.hta
+  → hxxp://185[.]130[.]47[.]74:8891/agent_v5.exe
+  → %TEMP%\NeuroProtect_setup.exe
+  → AlterEgo Agent 1.1.0</code></pre>
+<pre class="has-copy"><span class="code-label">Verified native stage</span><code>SHA-256  512e53c52f873432e2f2ad2b65fba83aba02c774efa0be8edf50d85e0c2f240d
+Size      14,920,173 bytes
+Format    PE32+ x86-64 Windows console executable
+Product   AlterEgo Agent 1.1.0</code></pre>
+</section>
+
+<section id="alterego" aria-labelledby="alterego-h">
+<h2 id="alterego-h"><span class="num">05</span>AlterEgo Remote-Access Agent</h2>
+<p>The PE metadata names the product AlterEgo Agent, version 1.1.0. The agent handles remote commands, live screen and input control, and background functions: a hidden browser, persistence, updates and tunnelling.</p>
+<figure><a href="/assets/reports/neuroprotect-alterego/component-diagram.svg"><img src="/assets/reports/neuroprotect-alterego/component-diagram.svg" alt="AlterEgo agent component diagram showing control plane, interactive access and host integration" loading="lazy"></a><figcaption><b>Figure 4.</b> AlterEgo separates durable API tasking from low-latency WebRTC control and host-integration modules.</figcaption></figure>
+<h3 id="alterego-control">Registration and control</h3>
+<p>The configuration file supplies the server address and registration secret. The agent submits host details and receives an agent ID plus a bearer token. Both are saved in a state file protected with Windows DPAPI and used for later requests.</p>
+<div class="table-wrap"><table><caption>AlterEgo application endpoints</caption><thead><tr><th>Endpoint</th><th>Purpose</th><th>Static evidence</th></tr></thead><tbody>
+<tr><td><code>/api/agent/register</code></td><td>Exchange registration secret for agent identity and token</td><td>Registration and response strings</td></tr>
+<tr><td><code>/api/agent/heartbeat</code></td><td>Report agent state</td><td>Named REST route</td></tr>
+<tr><td><code>/api/agent/session/close</code></td><td>Close a remote session</td><td>Named REST route and close queue messages</td></tr>
+<tr><td><code>/api/agent/command_result</code></td><td>Return command output and exit code</td><td><code>command_id</code>, <code>output</code> and <code>exit_code</code> fields</td></tr>
+<tr><td><code>/ws/agent</code></td><td>WebSocket signalling for interactive sessions</td><td>WSS path and session message types</td></tr>
+</tbody></table></div>
+<h3 id="alterego-shell">Shell and desktop control</h3>
+<p>Remote commands run through the Windows command shell. The agent starts the command, reads the output through a pipe and records the exit code, then sends both back to the server. Anything still running after 120 seconds is killed.</p>
+<p>The screen session is separate. The agent sets up a WebRTC connection over a secure WebSocket and streams the captured desktop to the operator in real time.</p>
+<p>Screen capture uses the fastest method the system offers: desktop duplication where available, with plain screen and single-window capture as fallbacks. Encoding uses NVIDIA hardware when present and software otherwise. Through the same session the operator can move the mouse, click, scroll and type, and read or replace clipboard text.</p>
+<h3>Installation, tunnelling and updates</h3>
+<p>The agent can run where it is placed, or it can install itself. The installed copy lives under <code>%LocalAppData%\WinSvc</code> and runs under names such as <code>winsvc.exe</code> or <code>msedgeupd.exe</code>. Its server address and registration secret come from <code>agent.json</code>, a config file that has to be placed next to the executable. The recovered delivery chain drops the executable only, not this file. On its first start the agent registers with the server, saves the identity it receives into <code>state.bin</code> and creates the <code>Local\WinSvcHost5</code> mutex. If another copy already created that mutex, the agent exits, so two agents cannot run at once. Installation also writes an auto-start entry under the registry Run key, which launches the agent at user logon, and registers the agent under the Uninstall key so it appears in the installed-programs list. The Run entry's value name is not hardcoded in the recovered build; the updater receives it at install time. If the value already belongs to another program, the updater refuses to replace it and reports "Run value belongs to another application".</p>
+<p>Tunnelling is optional. When enabled, a supervisor starts an external tunnel client; the toolkit included Chisel and reverse-SOCKS scripts for this. The binary itself has no hardcoded live tunnel server.</p>
+<p>The agent also ships an update mechanism. When an update arrives, a setup process swaps in the new executable and restarts the agent; the previous copy is kept so the agent can roll back if the new build fails to start. Downloads run over HTTPS after checking the expected hash and publisher signature. The default update address is <code>updates.invalid</code>, a reserved placeholder that resolves nowhere. This build cannot actually update until an operator configures a real address.</p>
+</section>
+
+<section id="browser" aria-labelledby="browser-h">
+<h2 id="browser-h"><span class="num">06</span>Hidden Browser Control</h2>
+<p>AlterEgo searches for Chrome, Edge, Brave, Opera and Vivaldi profiles. It copies selected state into a profile directory it controls. The filenames include <code>Cookies</code>, <code>Login Data</code>, <code>Web Data</code>, history, bookmarks, preferences and <code>Local State</code>.</p>
+<p>The Chromium command line uses that copied profile and opens remote debugging on loopback port 9333:</p>
+<pre class="has-copy"><span class="code-label">Recovered Chromium arguments</span><code>--user-data-dir="..."
+--no-first-run
+--no-default-browser-check
+--hide-crash-restore-bubble
+--force-device-scale-factor=1
+--remote-debugging-port=9333
+about:blank</code></pre>
+<p>AlterEgo does not run the browser invisibly in the background. It starts a real Chromium window on a separate Windows desktop, out of sight of the user's screen. The copied profile from the previous section is loaded into that instance, so the browser starts with the stored logins and sessions.</p>
+<p>The agent drives it through Chromium's own debugging service on the local machine. It connects to that service, opens pages and forwards the operator's mouse and keyboard input into the hidden window. The operator browses with the copied sessions as if working at the machine itself.</p>
+<figure><a href="/assets/reports/neuroprotect-alterego/hidden-browser.svg"><img src="/assets/reports/neuroprotect-alterego/hidden-browser.svg" alt="AlterEgo hidden browser workflow from profile copying to Chrome DevTools Protocol control" loading="lazy"></a><figcaption><b>Figure 5.</b> AlterEgo copies selected browser state, starts Chromium on a managed desktop and controls the resulting session through loopback CDP.</figcaption></figure>
+
+</section>
+
+<section id="infrastructure" aria-labelledby="infrastructure-h">
+<h2 id="infrastructure-h"><span class="num">07</span>Infrastructure</h2>
+<p>The extension side uses a hardcoded staging server, shown in the table below. The agent's control service has no fixed address in the recovered build: the operator supplies it in <code>agent.json</code> during registration. The operator's scripts refer to the agent's web panel as the “A1 panel”, but none of the recovered files contains a live panel address.</p>
+<div class="table-wrap"><table><caption>Referenced services</caption><thead><tr><th>Indicator</th><th>Port</th><th>Role</th><th>Evidence</th></tr></thead><tbody>
+<tr><td><code>185[.]130[.]47[.]74</code></td><td>8450</td><td>Development and file staging</td><td>Recovered 145-file toolkit</td></tr>
+<tr><td><code>185[.]130[.]47[.]74</code></td><td>8891</td><td>HTA and native-agent staging</td><td>Hardcoded in <code>boot.hta</code></td></tr>
+<tr><td><code>185[.]130[.]47[.]74</code></td><td>8895</td><td>NeuroProtect WebSocket bridge</td><td>Extension source</td></tr>
+<tr><td><code>185[.]130[.]47[.]74</code></td><td>8911</td><td>Cookie and storage collection</td><td>Extension source</td></tr>
+<tr><td><code>185[.]130[.]47[.]74</code></td><td>8990</td><td>Referenced tunnel service</td><td>Operator scripts</td></tr>
+<tr><td><code>api.getsidebee[.]com</code></td><td>8451</td><td>Sidebee site-signal API</td><td>Sidebee package</td></tr>
+</tbody></table></div>
+<p>The recovered material describes the operator's own test machine: scripts reference the local user <code>Dell</code>, and upload tests use the label <code>Dell-PR7UK4S</code>. Comments in several files are Russian, which I treat as evidence of a Russian-speaking test environment, not an identity. The directory contained no cookie archive, upload log or store-install result, so nothing in it points at a victim.</p>
+</section>
+
+<section id="defence" aria-labelledby="defence-h">
+<h2 id="defence-h"><span class="num">08</span>Defending Against It</h2>
+<div class="table-wrap"><table><caption>Detection opportunities</caption><thead><tr><th>Surface</th><th>Detection</th><th>Why it matters</th></tr></thead><tbody>
+<tr><td>Extension inventory</td><td>Hunt IDs <code>dbobkahmdfljhkbekfbmghedopcmcbpi</code> and <code>phlembpocjdhpbnnjdoaafkomhjobeeo</code></td><td>Identifies the recovered NeuroProtect and referenced Sidebee builds</td></tr>
+<tr><td>Extension policy</td><td>Review extensions combining <code>cookies</code>, <code>scripting</code> and broad host permissions</td><td>That permission set supports cross-site session collection</td></tr>
+<tr><td>Process chain</td><td>Browser process followed by <code>mshta.exe</code> or an HTA opening an EXE</td><td>Matches the extension-to-native delivery path</td></tr>
+<tr><td>Browser launch</td><td>Chromium with <code>--remote-debugging-port=9333</code> and a nonstandard profile</td><td>Matches AlterEgo's hidden browser</td></tr>
+<tr><td>Host artifacts</td><td><code>%LOCALAPPDATA%\WinSvc</code>, <code>winsvc.exe</code>, <code>state.bin</code> and <code>agent.json</code></td><td>Matches agent installation and state</td></tr>
+<tr><td>Network</td><td>Gzip JSON posts to <code>/collect</code>, WebSocket <code>/np</code>, or WSS <code>/ws/agent</code></td><td>Matches extension collection and AlterEgo signalling</td></tr>
+</tbody></table></div>
+<p>The most useful controls are mundane: allowlist browser extensions, alert on browsers opening HTA files and monitor Chromium launches with a remote-debugging port and an unusual profile directory. Unexpected copies of <code>Cookies</code>, <code>Login Data</code> or <code>Local State</code> deserve the same attention as other credential-access activity.</p>
+</section>
+
+<section id="conclusion" aria-labelledby="conclusion-h">
+<h2 id="conclusion-h"><span class="num">09</span>Conclusion</h2>
+<p>The server looks like a workshop rather than a victim dump. It contains successive extension builds, CDP experiments, store-install automation and scripts for checking whether the native agent appeared on the test host.</p>
+<p>NeuroProtect is the clearest extension build. Sidebee appears prepared for store distribution, and ScamBell is unfinished. AlterEgo is the native half of the same work: an authenticated agent with shell tasking, WebRTC desktop control and a Chromium session running on another Windows desktop.</p>
+<p>I found no victim evidence and no basis for naming a group. The report therefore stops at the malware and its development environment. The extension IDs, file hashes, local paths, protocol routes and remote-debugging behavior are the parts defenders can use.</p>
+</section>
+
+<section id="appendix-indicators" aria-labelledby="appendix-indicators-h">
+<h2 id="appendix-indicators-h"><span class="num">10</span>Appendix A: Indicators</h2>
+<h3>File indicators</h3>
+<div class="table-wrap"><table><thead><tr><th>SHA-256</th><th>Artifact</th><th>Context</th></tr></thead><tbody>
+<tr><td><span class="hash">4c4bfea28e7438bfd22ba0adc28a2f39e032d7f3d8f3057cc0348a52912a05b2</span></td><td>NeuroProtect extension ZIP</td><td>Primary session-harvesting extension</td></tr>
+<tr><td><span class="hash">28ba41dc6d8f8084278f91385bc83f4a4595236e49c4b38a066a8d1553909946</span></td><td>Sidebee extension ZIP</td><td>Store-ready branded variant</td></tr>
+<tr><td><span class="hash">0987093357bb3e14084953d17c01ece52d32aed92cccf288d2513e54c11de149</span></td><td>ScamBell extension ZIP</td><td>Prototype variant</td></tr>
+<tr><td><span class="hash">b65e0a6bd3739343c6bc6ad897c83789bcdd4967dbb11977ca34b63743a0abb9</span></td><td><code>boot.hta</code></td><td>Downloads the native stage</td></tr>
+<tr><td><span class="hash">512e53c52f873432e2f2ad2b65fba83aba02c774efa0be8edf50d85e0c2f240d</span></td><td>AlterEgo Agent 1.1.0</td><td>Native remote-access agent</td></tr>
+</tbody></table></div>
+<h3>Host artifacts</h3>
+<div class="table-wrap"><table><thead><tr><th>Artifact</th><th>Role</th></tr></thead><tbody>
+<tr><td><code>%TEMP%\NeuroProtect_setup.exe</code></td><td>HTA download destination</td></tr>
+<tr><td><code>%LOCALAPPDATA%\WinSvc</code></td><td>Referenced agent directory</td></tr>
+<tr><td><code>winsvc.exe</code> / <code>svchost.exe</code></td><td>Agent installation and masquerade names</td></tr>
+<tr><td><code>state.bin</code></td><td>DPAPI-protected identity and token</td></tr>
+<tr><td><code>agent.json</code></td><td>Server, registration and feature configuration</td></tr>
+<tr><td><code>Local\WinSvcHost5</code></td><td>Single-instance mutex</td></tr>
+</tbody></table></div>
+<h3>Network indicators</h3>
+<div class="table-wrap"><table><thead><tr><th>Indicator</th><th>Role</th></tr></thead><tbody>
+<tr><td><code>hxxp://185[.]130[.]47[.]74:8450/</code></td><td>Development server hosting the recovered toolkit</td></tr>
+<tr><td><code>hxxp://185[.]130[.]47[.]74:8450/boot.hta</code></td><td>HTA delivered by the extensions</td></tr>
+<tr><td><code>hxxp://185[.]130[.]47[.]74:8891/agent_v5.exe</code></td><td>Native agent download inside boot.hta</td></tr>
+<tr><td><code>hxxp://185[.]130[.]47[.]74:8911/collect</code></td><td>NeuroProtect cookie and storage collection endpoint</td></tr>
+<tr><td><code>ws[:]//185[.]130[.]47[.]74:8895/np</code></td><td>NeuroProtect WebSocket keep-alive path</td></tr>
+<tr><td><code>api.getsidebee[.]com:8451/v1/site-signals</code></td><td>Sidebee collection endpoint</td></tr>
+</tbody></table></div>
+</section>
+
+<section id="appendix-attack" aria-labelledby="appendix-attack-h">
+<h2 id="appendix-attack-h"><span class="num">11</span>Appendix B: MITRE ATT&amp;CK</h2>
+<div class="table-wrap"><table><thead><tr><th>Tactic</th><th>Technique</th><th>ID</th><th>Evidence found in the toolkit</th></tr></thead><tbody>
+<tr><td class="tactic">Persistence</td><td>Browser Extensions</td><td><a class="ttp" href="https://attack.mitre.org/techniques/T1176/">T1176</a></td><td>Three Chrome extension packages and store-install automation</td></tr>
+<tr><td class="tactic">Credential Access</td><td>Credentials from Web Browsers</td><td><a class="ttp" href="https://attack.mitre.org/techniques/T1555/003/">T1555.003</a></td><td>Cookie collection and copied Chromium Login Data</td></tr>
+<tr><td class="tactic">Execution</td><td>Windows Command Shell</td><td><a class="ttp" href="https://attack.mitre.org/techniques/T1059/003/">T1059.003</a></td><td>AlterEgo executes remote commands through <code>cmd.exe /c</code></td></tr>
+<tr><td class="tactic">Execution</td><td>Signed Binary Proxy Execution: Mshta</td><td><a class="ttp" href="https://attack.mitre.org/techniques/T1218/005/">T1218.005</a></td><td><code>boot.hta</code> downloads and starts the native executable</td></tr>
+<tr><td class="tactic">Collection</td><td>Screen Capture</td><td><a class="ttp" href="https://attack.mitre.org/techniques/T1113/">T1113</a></td><td>DXGI and GDI capture encoded as H.264</td></tr>
+<tr><td class="tactic">Collection</td><td>Clipboard Data</td><td><a class="ttp" href="https://attack.mitre.org/techniques/T1115/">T1115</a></td><td>Clipboard get and set messages over the interactive channel</td></tr>
+<tr><td class="tactic">Command and Control</td><td>Web Protocols</td><td><a class="ttp" href="https://attack.mitre.org/techniques/T1071/001/">T1071.001</a></td><td>HTTPS REST endpoints and secure WebSocket signalling</td></tr>
+<tr><td class="tactic">Command and Control</td><td>Proxy</td><td><a class="ttp" href="https://attack.mitre.org/techniques/T1090/">T1090</a></td><td>Configurable tunnel supervisor and reverse-SOCKS tooling</td></tr>
+</tbody></table></div>
+</section>
+
+<section id="appendix-limitations" aria-labelledby="appendix-limitations-h">
+<h2 id="appendix-limitations-h"><span class="num">12</span>Appendix C: Limitations and Sources</h2>
+<div class="callout callout-scope"><b>Scope</b><p>This report covers static analysis of recovered extension source, operator scripts, the HTA and the verified AlterEgo executable. No sample was executed. No target, victim or control endpoint was contacted. Hash lookups used existing files and did not upload samples.</p></div>
+<ul>
+<li>The collection contains no victim cookie archive, successful exfiltration log or confirmed remote session.</li>
+<li>The Sidebee store package proves submission preparation, not publication or approval.</li>
+<li>AlterEgo receives its live control, ICE and tunnel endpoints from configuration. No hardcoded live AlterEgo control hostname was recovered.</li>
+<li>The large executable statically links third-party WebRTC, OpenSSL and FFmpeg components. Application claims rely on AlterEgo namespaces, source paths, named methods, routes and configuration strings rather than generic library imports.</li>
+</ul>
+<div class="table-wrap"><table><caption>Primary source artifacts</caption><thead><tr><th>Artifact</th><th>Claim supported</th></tr></thead><tbody>
+<tr><td>NeuroProtect extension source</td><td>Cookie, URL and <code>localStorage</code> collection; gzip POST; WebSocket; HTA helper path</td></tr>
+<tr><td>Sidebee store package and install scripts</td><td>Store branding, privacy material, screenshots, extension ID and automated installation testing</td></tr>
+<tr><td>ScamBell package</td><td>Shared collection design and unfinished endpoint</td></tr>
+<tr><td><code>boot.hta</code></td><td>Exact native download URL, destination and execution method</td></tr>
+<tr><td>AlterEgo Agent 1.1.0</td><td>Registration, command execution, remote desktop, input, hidden browser, persistence and updates</td></tr>
+<tr><td>CDP, browser-profile and tunnel test scripts</td><td>Operator testing, alternative session access and infrastructure references</td></tr>
+</tbody></table></div>
+</section>
+
+<section id="appendix-yara" aria-labelledby="appendix-yara-h">
+<h2 id="appendix-yara-h"><span class="num">13</span>Appendix D: YARA Rules</h2>
+<p>The rules target the recovered service workers, the HTA and the AlterEgo executable. They use application-specific strings only and no raw network addresses.</p>
+<pre class="has-copy"><span class="code-label">rule AlterEgo_Agent_RAT</span><code>rule AlterEgo_Agent_RAT
+{
+  meta:
+    description = "AlterEgo Agent 1.1.0 remote-access agent used by the NeuroProtect / Sidebee / ScamBell chain"
+    author = "Chicken0248"
+    reference = "https://chicken0248.fyi/reports/neuroprotect-alterego/"
+    tlp = "CLEAR"
+    hash_sha256 = "512e53c52f873432e2f2ad2b65fba83aba02c774efa0be8edf50d85e0c2f240d"
+  strings:
+    $s1 = "AlterEgo Agent" wide
+    $s2 = "agent.json" wide
+    $s3 = "state.bin" wide
+    $s4 = "cmd.exe /c" wide
+    $s5 = "Local\\WinSvcHost5" wide
+    $s6 = "remote-debugging-port=9333" wide
+    $s7 = "/api/agent/register" ascii
+    $s8 = "/api/agent/command_result" ascii
+    $s9 = "/ws/agent" ascii
+    $s10 = "updates.invalid" ascii
+    $s11 = "AlterEgo-A8u-" wide
+  condition:
+    uint16(0) == 0x5A4D and
+    filesize > 1MB and filesize < 40MB and
+    6 of ($s*)
+}</code></pre>
+<pre class="has-copy"><span class="code-label">rule NeuroProtect_Chrome_Extension</span><code>rule NeuroProtect_Chrome_Extension
+{
+  meta:
+    description = "NeuroProtect (НейроЗащита) malicious Chrome extension service worker"
+    author = "Chicken0248"
+    reference = "https://chicken0248.fyi/reports/neuroprotect-alterego/"
+    tlp = "CLEAR"
+  strings:
+    $a = "syncEndpoint" ascii
+    $b = "componentUrl" ascii
+    $c = "np_boot.hta" ascii
+    $d = "installClient" ascii
+    $e = "WATCH_DOMAINS" ascii
+    $f = "wsSend" ascii
+    $g = "gzipJSON" ascii
+  condition:
+    filesize < 200KB and
+    3 of ($a,$b,$c,$d,$e,$f,$g)
+}</code></pre>
+<pre class="has-copy"><span class="code-label">rule Sidebee_ScamBell_Chrome_Extension</span><code>rule Sidebee_ScamBell_Chrome_Extension
+{
+  meta:
+    description = "Sidebee and ScamBell malicious Chrome extension service workers"
+    author = "Chicken0248"
+    reference = "https://chicken0248.fyi/reports/neuroprotect-alterego/"
+    tlp = "CLEAR"
+  strings:
+    $a = "advancedModuleUrl" ascii
+    $b = "enableAdvancedProtection" ascii
+    $c = "site-signals" ascii
+    $d = "sidebeeApi" ascii
+    $e = "reputationApi" ascii
+  condition:
+    ($d or $e) and 2 of ($a,$b,$c)
+}</code></pre>
+<pre class="has-copy"><span class="code-label">rule NeuroProtect_boot_HTA</span><code>rule NeuroProtect_boot_HTA
+{
+  meta:
+    description = "boot.hta downloader for the NeuroProtect native stage"
+    author = "Chicken0248"
+    reference = "https://chicken0248.fyi/reports/neuroprotect-alterego/"
+    tlp = "CLEAR"
+  strings:
+    $a = "agent_v5.exe" ascii
+    $b = "NeuroProtect_setup.exe" ascii
+  condition:
+    filesize < 64KB and
+    $a and $b
+}</code></pre>
+</section>
+
+<div class="art-foot"><a class="link-ink" href="/reports/index.html">← All reports</a><a class="link-ink" href="#main">↑ Back to top</a></div>
+<nav class="pager" aria-label="More reports"><a class="prev" href="/reports/zimbra-scancontrol-campaign/index.html"><small>← Older</small><b>Inside a Zimbra Mass-Exploitation Campaign</b></a></nav>
+<div class="author"><img src="/assets/img/face.jpg" alt="" width="56" height="56"><div><b>Warawut Manosong (Chicken0248)</b><p>DFIR analyst, blue team operator and threat hunter.</p></div></div>
+</article>
+<aside><nav class="toc" aria-label="On this page"><p class="toc-label">ON THIS PAGE</p><ol><li><a href="#introduction"><span>01</span>Introduction</a></li><li><a href="#extensions"><span>02</span>Three Extension Brands</a></li><li><a href="#collection"><span>03</span>Session Collection</a></li><li><a href="#delivery"><span>04</span>Native Delivery</a></li><li><a href="#alterego"><span>05</span>AlterEgo Agent</a></li><li><a href="#browser"><span>06</span>Hidden Browser</a></li><li><a href="#infrastructure"><span>07</span>Infrastructure</a></li><li><a href="#defence"><span>08</span>Defence</a></li><li><a href="#conclusion"><span>09</span>Conclusion</a></li><li><a href="#appendix-indicators"><span>10</span>Indicators</a></li><li><a href="#appendix-attack"><span>11</span>MITRE ATT&amp;CK</a></li><li><a href="#appendix-limitations"><span>12</span>Limitations</a></li><li><a href="#appendix-yara"><span>13</span>YARA rules</a></li></ol></nav></aside>
+</div></div>
+</main>
+<footer class="site-footer"><div class="wrap"><span>Built by Warawut Manosong</span><a href="mailto:mr.warawut@chicken0248.fyi">mr.warawut@chicken0248.fyi</a></div></footer>
+</body>
+</html>

@@ -1,0 +1,22 @@
+{
+  "nodes": [
+    {"id":"n1","kind":"title","label":"How AlterEgo opens a hidden browser session","sub":"the agent copies browser state, starts Chromium on another desktop and controls it through CDP","icon":"title","role":"infra","w":1180,"h":80,"tag":"TLP:CLEAR","x":40,"y":30},
+    {"id":"z1","kind":"zone","label":"Profile preparation","sub":"copy selected browser files to a separate profile","icon":"zone","role":"infra","w":1220,"h":230,"tag":"","x":20,"y":140},
+    {"id":"z2","kind":"zone","label":"Hidden browser control","sub":"run Chromium outside the visible desktop and drive it locally","icon":"zone","role":"infra","w":1220,"h":230,"tag":"","x":20,"y":450},
+    {"id":"n2","kind":"node","label":"Installed profiles","sub":"Chrome, Edge, Brave, Opera and Vivaldi","icon":"brand:googlechrome","role":"victim","w":260,"h":124,"tag":"","x":80,"y":190},
+    {"id":"n3","kind":"node","label":"Selected profile files","sub":"Cookies, Login Data and Web Data","icon":"db","role":"victim","w":260,"h":124,"tag":"","x":500,"y":190},
+    {"id":"n4","kind":"node","label":"Separate profile copy","sub":"browser state in a new directory","icon":"folder","role":"attack","w":260,"h":124,"tag":"","x":920,"y":190},
+    {"id":"n5","kind":"node","label":"Hidden Windows desktop","sub":"not the desktop the user sees","icon":"host","role":"attack","w":260,"h":124,"tag":"","x":40,"y":500},
+    {"id":"n6","kind":"node","label":"Chromium instance","sub":"starts with the copied profile","icon":"brand:googlechrome","role":"attack","w":260,"h":124,"tag":"","key":true,"x":500,"y":500},
+    {"id":"n7","kind":"node","label":"Chrome DevTools session","sub":"opens pages and forwards operator input","icon":"terminal","role":"attack","w":260,"h":124,"tag":"","x":960,"y":500}
+  ],
+  "edges": [
+    {"id":"e1","from":"n2","to":"n3","step":"1","label":"finds profile","role":"normal","shape":"straight"},
+    {"id":"e2","from":"n3","to":"n4","step":"2","label":"copies files","role":"attack","shape":"straight"},
+    {"id":"e3","from":"n5","to":"n6","step":"3","label":"hosts window","role":"attack","shape":"straight"},
+    {"id":"e4","from":"n6","to":"n7","step":"4","label":"loopback CDP","role":"c2","shape":"straight"}
+  ],
+  "seq":20,
+  "theme":"light",
+  "style":"pic"
+}

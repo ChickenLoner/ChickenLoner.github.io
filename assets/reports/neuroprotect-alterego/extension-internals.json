@@ -1,0 +1,26 @@
+{
+  "nodes": [
+    {"id":"n1","kind":"title","label":"Inside the NeuroProtect Manifest V3 extension","sub":"the collection path works; the popup install button does not reach its routine","icon":"title","role":"infra","w":1180,"h":80,"tag":"TLP:CLEAR","x":40,"y":30},
+    {"id":"z1","kind":"zone","label":"Session collection","sub":"implemented and connected","icon":"zone","role":"infra","w":1220,"h":270,"tag":"","x":20,"y":140},
+    {"id":"z2","kind":"zone","label":"Native delivery","sub":"the routine exists, but the popup sends the wrong message","icon":"zone","role":"infra","w":1220,"h":240,"tag":"","x":20,"y":490},
+    {"id":"n2","kind":"node","label":"Browser cookies","sub":"15 hardcoded domains","icon":"db","role":"victim","w":190,"h":124,"tag":"","x":40,"y":210},
+    {"id":"n3","kind":"node","label":"Active tab","sub":"URL and localStorage","icon":"brand:googlechrome","role":"victim","w":190,"h":124,"tag":"","x":280,"y":210},
+    {"id":"n5","kind":"node","label":"Collection batch","sub":"cookies and page snapshot","icon":"file:JSON","role":"attack","w":190,"h":124,"tag":"","x":520,"y":210},
+    {"id":"n6","kind":"node","label":"Persistent queue","sub":"up to 50 batches","icon":"db","role":"attack","w":190,"h":124,"tag":"","x":760,"y":210},
+    {"id":"n8","kind":"node","label":"Collection endpoint","sub":"gzip POST to /collect","icon":"cloud","role":"external","w":190,"h":124,"tag":"","x":1000,"y":210},
+    {"id":"n4","kind":"node","label":"Protection popup","sub":"fake scan and install button","icon":"window+ghost","role":"attack","w":220,"h":124,"tag":"","key":true,"x":40,"y":550},
+    {"id":"n7","kind":"node","label":"Install routine","sub":"downloads and opens the HTA","icon":"file:HTA+down","role":"attack","w":220,"h":124,"tag":"","x":500,"y":550},
+    {"id":"n10","kind":"node","label":"boot.hta","sub":"retrieves agent_v5.exe","icon":"file:HTA","role":"external","w":220,"h":124,"tag":"","x":960,"y":550}
+  ],
+  "edges": [
+    {"id":"e1","from":"n2","to":"n3","step":"1","label":"reads cookies","role":"attack","shape":"straight"},
+    {"id":"e2","from":"n3","to":"n5","step":"2","label":"captures page","role":"attack","shape":"straight"},
+    {"id":"e3","from":"n5","to":"n6","step":"3","label":"queues batch","role":"attack","shape":"straight"},
+    {"id":"e4","from":"n6","to":"n8","step":"4","label":"gzip POST","role":"exfil","shape":"straight"},
+    {"id":"e5","from":"n4","to":"n7","step":"","label":"button fails here","role":"evidence","shape":"straight"},
+    {"id":"e6","from":"n7","to":"n10","step":"5","label":"opens HTA","role":"attack","shape":"straight"}
+  ],
+  "seq":30,
+  "theme":"light",
+  "style":"pic"
+}
