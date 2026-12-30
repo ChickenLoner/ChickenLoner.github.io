@@ -1,6 +1,7 @@
 [
   {
     "title": "UtensilMenace",
+    "released": "2025-06-27",
     "description": "You have been tasked with investigating the PC belonging to the CEO of your company. He told you that he created an account for his son on this PC, and that his son downloaded a game. However, the game did not show up when he tried to open it, so he believes that his son may have downloaded malware. Can you unravel this incident?",
     "platform": "Blue Team Labs Online",
     "link": "https://blueteamlabs.online/home/investigation/utensilmenace-b6d7f47023",
@@ -19,6 +20,7 @@
   },
   {
     "title": "WorkFromHome",
+    "released": "2025-06-30",
     "description": "Zero Divine-Unit's Security Operations Center detected a sudden spike of outbound remote-access traffic and privileged log-ons originating from a single Windows 10 workstation in the development network. The timing matched a peculiar internal chat in which a junior developer repeatedly asked a senior colleague for elevated credentials, prompting the SOC to quarantine the host and capture a full forensic image for review. As part of Zero Divine-Unit's DFIR team, you now possess that image, the complete senior-junior chat transcript, and concise IT-meeting notes collected during the response. Your mission is to reconstruct the sequence of events, determine any data or credential exposure, and distill actionable remediation and hardening recommendations for leadership.",
     "platform": "CyberDefenders",
     "link": "https://cyberdefenders.org/blueteam-ctf-challenges/workfromhome/",
@@ -52,6 +54,7 @@
   },
   {
     "title": "ResourcePacks",
+    "released": "2025-07-07",
     "description": "Manuel, an enthusiastic gamer, recently installed popular Minecraft resource packs on his new computer after classmates shared download links with him. Soon after, he noticed system slowdowns, unexpected pop-ups, and malfunctioning applications. You have been asked to investigate how a suspicious file infiltrated the machine, whether it created hidden persistence mechanisms, and assess any impact on personal data or overall system stability.",
     "platform": "CyberDefenders",
     "link": "https://cyberdefenders.org/blueteam-ctf-challenges/resourcepacks/",
@@ -85,6 +88,7 @@
   },
   {
     "title": "YARA Trap",
+    "released": "2025-08-25",
     "description": "Wowza Enterprise recently deployed a secure malware analysis portal on an isolated workstation, accessible only to internal threat analysts. Promoted as part of a critical infrastructure environment, the portal was secretly configured as a honeypot to detect insider threats. Unexpected behaviors were observed on the system, including rule submissions triggering unexplained command activity and the creation of unfamiliar files. Security teams suspect the portal's functionality was exploited to gain deeper access, potentially enabling the attacker to establish persistence and escalate privileges within the isolated environment. Your task is to investigate the forensic artifacts provided to uncover how the attacker gained access, what actions they performed, and whether they established any mechanisms to maintain long-term control over the system.",
     "platform": "CyberDefenders",
     "link": "https://cyberdefenders.org/blueteam-ctf-challenges/yara-trap/",
@@ -117,6 +121,7 @@
   },
   {
     "title": "Spooler - APT28",
+    "released": "2025-11-03",
     "description": "The SOC team was notified by the IT department regarding a potentially compromised workstation recently reassigned to a new government employee named Keela. Upon receiving the workstation, Keela reported unusually slow performance and suspected the system had not been properly cleaned before being handed over. The IT team initiated a routine cleanup but identified indicators of suspicious activity suggesting that the machine, and possibly the department's website may have been previously compromised. As a forensics investigator, you have been provided with a disk image of Keela's workstation. Your task is to perform a comprehensive investigation to uncover any signs of malicious activity, reconstruct the timeline of events, and assess the scope and impact of the potential compromise.",
     "platform": "CyberDefenders",
     "link": "https://cyberdefenders.org/blueteam-ctf-challenges/spooler-apt28/",
@@ -143,6 +148,7 @@
   },
   {
     "title": "Perfect Survey",
+    "released": "2025-11-17",
     "description": "The Wowza Sport website recently came under a suspected cyberattack. Internal stakeholders believe that a rival competitor may be behind the incident. On the day of the attack, monitoring systems detected a sudden and abnormal surge in incoming web requests, overwhelming the company's online services. Your task is to investigate the compromised web server, which also functions as the domain controller for the Wowza Sport environment. You are expected to analyze logs, identify the source and method of the attack, and assess the potential impact on both the website and the organization's Active Directory infrastructure.",
     "platform": "CyberDefenders",
     "link": "https://cyberdefenders.org/blueteam-ctf-challenges/perfect-survey/",
@@ -174,6 +180,7 @@
   },
   {
     "title": "LFI Escalation",
+    "released": "2025-12-29",
     "description": "IT staff reported unusual behavior on a workstation running a web application, triggered by an antivirus detection of a suspicious file. Early indicators suggest the website may have served as the entry point. Your task is to investigate the full scope of the compromise, tracing how the attacker gained access, what actions they performed, and how they established persistence on the system.",
     "platform": "CyberDefenders",
     "link": "https://cyberdefenders.org/blueteam-ctf-challenges/lfi-escalation/",
@@ -205,6 +212,7 @@
   },
   {
     "title": "KioskExpo7",
+    "released": "2026-01-05",
     "description": "On October 18, 2025, Wowza Enterprise hosted their first-ever cybersecurity conference. To streamline registration, the IT team configured several laptops in Windows Kiosk mode to display a QR-code registration page for attendee self-service. After the event concluded, the security team detected suspicious outbound connections originating from one of the kiosk devices KioskExpo7. Surveillance footage revealed a suspicious individual spending an unusually long time interacting with that particular terminal. You have been provided with a KAPE triage image from the compromised kiosk. Your mission is to reconstruct the complete attack timeline, identify the breakout and escalation techniques used, and assess the full scope and impact of the compromise.",
     "platform": "CyberDefenders",
     "link": "https://cyberdefenders.org/blueteam-ctf-challenges/kioskexpo7/",
@@ -240,6 +248,7 @@
   },
   {
     "title": "RoastToRoot",
+    "released": "2026-01-26",
     "description": "After compromising a Linux server within the environment, the threat actor was able to pivot deeper into the network and ultimately gain access to the domain controller. From there, they deployed ransomware across the Wowza Enterprise infrastructure, resulting in widespread system outages and the loss of all recoverable backups. Fortunately, network traffic from the first day of the intrusion, specifically communications between the compromised Linux host and the domain controller, was captured and preserved. Your task is to analyze this evidence to determine how the breach occurred, identify the attacker's actions and access path, and provide clear, actionable lessons learned for the organization to strengthen its security posture and prevent similar incidents in the future.",
     "platform": "CyberDefenders",
     "link": "https://cyberdefenders.org/blueteam-ctf-challenges/roasttoroot/",
@@ -277,6 +286,7 @@
   },
   {
     "title": "RaaS Unfold - RansomHub",
+    "released": "2026-02-09",
     "description": "The incident response team was tasked by Wowza Unlimited's parent company to investigate the attack. They obtained the hash of the ransomware responsible for encrypting all files. This hash can help determine the ransomware's capabilities and identify its operator. Your job is to find all relevant information related to this ransomware. This is critical for helping leadership decide whether to pay the ransom or alert the authorities.",
     "platform": "CyberDefenders",
     "link": "https://cyberdefenders.org/blueteam-ctf-challenges/raas-unfold-ransomhub/",
@@ -301,6 +311,7 @@
   },
   {
     "title": "Recruiter - Hanoi Op",
+    "released": "2026-03-16",
     "description": "Wowza Enterprise operates a public job application portal that allows interested candidates to submit their personal information and CVs. The HR team regularly reviews submitted resumes and schedules interviews with suitable candidates. During a routine CV review, Patinthida, an HR specialist at Wowza Enterprise, noticed something unusual. One candidate had submitted their resume as a ZIP archive. Upon extracting and opening the contents, a PDF file was launched from an unexpected and unfamiliar location on the workstation. Alarmed by this behavior, Patinthida immediately shut down her workstation and contacted the IT team for assistance. Your task is to investigate what occurred on this workstation, reconstruct the sequence of events, and determine whether Wowza Enterprise experienced a potential security breach.",
     "platform": "CyberDefenders",
     "link": "https://cyberdefenders.org/blueteam-ctf-challenges/recruiter-hanoi-op/",
@@ -328,6 +339,7 @@
   },
   {
     "title": "CodeFreeze",
+    "released": "2026-05-11",
     "description": "Caspery, a senior developer working remotely for Wowza Enterprise, reported that his git commit commands were taking unusually long to complete. Several days later, the Threat Intelligence team discovered Caspery's credentials and API keys leaked on a dark web forum. The data included sensitive information from Wowza's internal systems. The Incident Response plan was immediately activated. A forensic team was dispatched to acquire an image of Caspery's workstation. Your mission is to conduct an analysis on the forensic image to identify the root cause of the breach. Time is critical, the data is already compromised and actively being traded on dark web marketplaces.",
     "platform": "CyberDefenders",
     "link": "https://cyberdefenders.org/blueteam-ctf-challenges/codefreeze/",
@@ -357,6 +369,7 @@
   },
   {
     "title": "Satisfaction",
+    "released": "2026-05-25",
     "description": "Wowza Innotech hosted an onsite customer meetup at their headquarters. Each session concluded with attendees completing a satisfaction survey on an internal workstation accessible only within the building's network. During one session, a customer noticed the survey page redirected them to a suspicious external site prompting a file download. They reported it immediately to the IT and Incident Response (IR) team. Initial triage confirmed the survey workstation had been compromised. Internal interviews revealed that one attendee had a heated disagreement with staff over product performance, an individual with a history of misusing technology when upset. Given the timing, the IR team suspected the compromise occurred during the meeting itself, likely by someone physically present on the network. Fortunately, the network operations team had been capturing traffic during the event for monitoring purposes. This packet capture was handed over for deeper analysis.",
     "platform": "CyberDefenders",
     "link": "https://cyberdefenders.org/blueteam-ctf-challenges/satisfaction/",
@@ -377,6 +390,7 @@
   },
   {
     "title": "Penumbra",
+    "released": "2026-08-03",
     "description": "Wowza Technology has suffered another breach, and this time security awareness training was not enough to stop it. The victim is Patricia Kyrielight, a document controller responsible for files tied to a classified government project still under development. Because her role gives her broad access to sensitive design and infrastructure documentation, compromising her workstation was enough to expose the inner workings of the project. The incident came to light when an endpoint security alert flagged unauthorized remote-access software running on Patricia's machine, a direct violation of company policy. A closer look revealed far more than a policy breach: the attacker had already established persistence early in the day, then returned hours later for a hands-on session while Patricia was away from her desk. During that session they searched her files, pulled confidential material from her cloud-synced storage, and worked methodically to erase their tracks before disconnecting. You have been handed a triage image of the affected workstation. Reconstruct the intrusion from initial access through exfiltration, account for the attacker's anti-forensic activity, and determine the full extent of what was accessed and taken.",
     "platform": "CyberDefenders",
     "link": "https://cyberdefenders.org/blueteam-ctf-challenges/penumbra/",
@@ -393,7 +407,7 @@
     "rating": 2.8,
     "rating_scale": 3,
     "rating_as_of": "2026-08",
-    "is_retired": false,
+    "is_retired": true,
     "image": "./assets/labs/penumbra.webp",
     "tactics": [
       "Initial Access",
@@ -409,6 +423,7 @@
   },
   {
     "title": "CodeFreeze 2",
+    "released": "2026-09-09",
     "description": "The intrusion began with a senior engineer on Wowza Enterprise's development team. As the incident response team worked to contain the compromise, it became clear the attacker's reach had not ended with that single account. Johnny Tronus, a data scientist on the marketing team, used a dedicated virtual machine to process the company's sales data. When news of the breach spread, he recalled a recent email exchange with the compromised engineer and the file he had been persuaded to download from it. Suspecting his own machine might be affected, he escalated to the incident response team without delay. IR moved quickly to contain and triage the VM, captured a full image, and passed it down the chain for investigation. That image is now in your hands. Work through the evidence to reconstruct the attack from start to finish: how the actor first gained access, the actions they took on the host, the mechanisms they used to maintain their foothold, and the sensitive data they ultimately put at risk.",
     "platform": "CyberDefenders",
     "link": "https://cyberdefenders.org/blueteam-ctf-challenges/codefreeze-2/",
@@ -422,6 +437,9 @@
     "is_retired": false,
     "latest": true,
     "image": "./assets/labs/codefreeze2.webp",
+    "rating": 2.6,
+    "rating_scale": 3,
+    "rating_as_of": "2026-12",
     "tactics": [
       "Initial Access",
       "Execution",
@@ -436,6 +454,7 @@
   },
   {
     "title": "WorkFromHome (HTB)",
+    "released": "2025-11-13",
     "description": "Wowza Enterprise (Wowza Inc.) has hired you to investigate an incident involving a workstation used by Otello John, which is believed to have been compromised by a threat actor. The attacker reportedly changed the desktop wallpaper to a questionable image. The IT team has already provided you with initial information, and it is your duty to report back your findings.",
     "platform": "HackTheBox",
     "link": "https://app.hackthebox.com/sherlocks/WorkFromHome?tab=play_sherlock",
@@ -455,6 +474,7 @@
   },
   {
     "title": "Liberty",
+    "released": "2026-03-12",
     "description": "Liberty launched a massive project with a budget exceeding $100 million, with the goal of granting true freedom to humanity One day, a system administrator discovered a shared folder configured with “Full Control” permissions granted to “Everyone”, raising concerns about a potential security incident. You have been tasked with investigating evidence collected from the affected endpoint to determine what occurred. Threat Intelligence has previously identified that an employee’s credentials were harvested by a RedLine Stealer, which is suspected to have been used for initial access to this system.",
     "platform": "HackTheBox",
     "link": "https://app.hackthebox.com/sherlocks/Liberty?tab=play_sherlock",
@@ -474,6 +494,7 @@
   },
   {
     "title": "JobApplicant",
+    "released": "2026-05-21",
     "description": "Wowza Grand College has opened a job application portal by creating a website for applicants to upload their resumes for HR to review. Recently, the SOC team observed suspicious enrollments to a certificate template in their ADCS infrastructure. The team began collecting evidence from the compromised domain controller to investigate the cause of the unauthorized certificate enrollments.",
     "platform": "HackTheBox",
     "link": "https://app.hackthebox.com/sherlocks/JobApplicant",

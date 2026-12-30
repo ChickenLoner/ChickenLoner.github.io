@@ -19,6 +19,7 @@ Ask for any missing fields not provided in the user's message:
 | `link` | Direct URL to the lab. **Optional** — omit the field entirely if there is nowhere to point yet (see "Labs with no link") |
 | `tags` | Array of topic tags, e.g. `["Endpoint Forensics", "Windows Forensics"]` |
 | `difficulty` | `"easy"`, `"medium"`, or `"hard"` (author-set difficulty) |
+| `released` | Public release date, `YYYY-MM-DD` — home lab cards sort on it, newest first |
 | `is_retired` | `true` or `false` — default `false` for a newly launched lab |
 | `image` | Cover image path `"./assets/labs/<filename>.png"` — ask if file exists |
 | `tactics` | Optional MITRE ATT&CK tactics array — skip if not applicable |
@@ -78,6 +79,7 @@ If the cover image doesn't exist, note it to the user and use the placeholder pa
   "link": "<link>",
   "tags": [...],
   "type": "lab",
+  "released": "<YYYY-MM-DD>",
   "difficulty": "<difficulty>",
   "is_retired": false,
   "latest": true,
@@ -131,8 +133,7 @@ render-time merge and would override the frozen value. See "Lab Ratings" in `arc
    generator at build time.
 6. **Home presentation (optional):** the home Labs tab is rebuilt from `data/labs.json`. It lists
    CyberDefenders, HackTheBox and Blue Team Labs Online labs; CTF-event labs feed the CTF count. If
-   this lab needs a custom topic line, add its title to `data/display.json` → `home.labs.topics`; to
-   control its position add it to `home.labs.order`; to force the **New** marker add it to
+   this lab needs a custom topic line, add its title to `data/display.json` → `home.labs.topics`; card order comes from `released`, not from this file; to force the **New** marker add it to
    `home.labs.new`. Otherwise the generator falls back to the first three tags and the data order.
 
 ## Step 4 — Register in metadata script (CyberDefenders only)

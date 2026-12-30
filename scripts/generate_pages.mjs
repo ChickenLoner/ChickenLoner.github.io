@@ -125,7 +125,9 @@ function numberWord(n) {
 const score5 = (lab) => lab && lab.rating ? lab.rating / (lab.rating_scale || 5) * 5 : 0;
 const ratingText = (lab) => {
   if (!lab || !lab.rating) return '';
-  return '★ ' + score5(lab).toFixed(1);
+  // Native 3-point ratings read harshly when rescaled, so show them as-is.
+  if (lab.rating_scale === 3) return `★ ${lab.rating.toFixed(1)}/3`;
+  return `★ ${score5(lab).toFixed(1)}/5`;
 };
 
 function certCode(name) {
@@ -338,23 +340,17 @@ function homeLabsPanel() {
   const rated = labs.filter((l) => l.type === 'lab' && l.rating);
   const avg = rated.length ? (rated.reduce((sum, l) => sum + score5(l), 0) / rated.length).toFixed(1) : '';
 
-  const orderedTitles = display.home?.labs?.order ?? [];
   const topics = display.home?.labs?.topics ?? {};
   const newLabs = new Set(display.home?.labs?.new ?? []);
-  const byTitle = new Map(labs.filter((l) => l.type === 'lab' && mainPlatforms.has(l.platform)).map((l) => [l.title, l]));
-  const orderedLabs = [];
-  const used = new Set();
-  for (const title of orderedTitles) {
-    const lab = byTitle.get(title);
-    if (lab && !used.has(lab)) { orderedLabs.push(lab); used.add(lab); }
-  }
-  for (const lab of byTitle.values()) {
-    if (!used.has(lab)) orderedLabs.push(lab);
-  }
+  // Newest release first. `released` is an ISO date, so strings compare correctly; undated labs sink.
+  const orderedLabs = labs
+    .filter((l) => l.type === 'lab' && mainPlatforms.has(l.platform))
+    .sort((a, b) => (b.released ?? '').localeCompare(a.released ?? ''));
 
   const labCards = orderedLabs.map((lab) => {
     const isNew = newLabs.has(lab.title) || (!lab.rating && lab.latest);
-    const metaRight = isNew ? '<span>New</span>' : `<span><b>${esc(ratingText(lab))}</b></span>`;
+    const rating = `<b>${esc(ratingText(lab) || '★ N/A')}</b>`;
+    const metaRight = isNew ? `<span>New ${rating}</span>` : `<span>${rating}</span>`;
     const diff = (lab.difficulty || '').toLowerCase();
     const diffLabel = { easy: 'Easy', medium: 'Medium', hard: 'Hard' }[diff] || (diff ? diff[0].toUpperCase() + diff.slice(1) : '');
     const diffClass = { easy: 'lvl-beginner', medium: 'lvl-intermediate', hard: 'lvl-advanced' }[diff] || 'lvl-intermediate';
