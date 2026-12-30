@@ -21,6 +21,8 @@ Ask for any missing fields (don't ask for fields already provided in the user's 
 | `badge` | Path like `"./assets/badges/<slug>.png"` — ask if file exists or needs copying |
 | `url` | Credly/credential verification URL — empty string `""` if not yet available |
 
+Setting `status` to `"Expired"` renders a grey text-only tile marked **Expired**, with no logo or link, because issuers can forbid logo use after a cert lapses.
+
 ### Valid categories
 - `Offensive Security` — pen testing, red team, exploit dev
 - `Blue Team & Detection` — SOC, SIEM, detection engineering, threat hunting

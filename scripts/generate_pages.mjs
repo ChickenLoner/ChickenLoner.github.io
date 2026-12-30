@@ -396,15 +396,20 @@ function certTile(cert) {
   const classes = ['bt', issuer.class];
   if (certFeatured.includes(code)) classes.push('is-featured');
   if (code === certBig) classes.push('is-big');
+  // Issuers can forbid logo use once a cert lapses (EC-Council does), so expired tiles are text only.
+  const expired = cert.status === 'Expired';
+  if (expired) classes.push('is-expired');
   const tag = linked ? 'a' : 'div';
   const href = linked ? ` href="${esc(certHref(cert))}"` : '';
-  const topLink = linked
+  const topLink = expired
+    ? ''
+    : linked
     ? '<span aria-hidden="true">↗</span>'
     : '<span class="bt-nolink">NO LINK</span>';
   const issuerLabel = esc(issuer.short).replace(/\.com$/, '<wbr>.com');
   const imgClass = `bt-img${cert.issuer === 'HackTheBox' ? ' plate' : ''}`;
   const full = certFullName(cert);
-  return `<${tag} class="${classes.join(' ')}"${href}><div class="bt-top"><span class="bt-issuer">${issuerLabel}</span>${topLink}</div><img class="${imgClass}" src="${esc(assetUrl(cert.badge))}" alt="${esc(code)} badge" loading="lazy"><div><div class="bt-name">${esc(code)}</div>${code === certBig && full ? `<div class="bt-full">${esc(full)}</div>` : ''}</div></${tag}>`;
+  return `<${tag} class="${classes.join(' ')}"${href}><div class="bt-top"><span class="bt-issuer">${issuerLabel}</span>${topLink}</div>${expired ? `<div class="bt-code">${esc(code)}</div>` : `<img class="${imgClass}" src="${esc(assetUrl(cert.badge))}" alt="${esc(code)} badge" loading="lazy">`}<div><div class="bt-name">${expired ? 'Expired' : esc(code)}</div>${code === certBig && full ? `<div class="bt-full">${esc(full)}</div>` : ''}</div></${tag}>`;
 }
 
 function placementRank(item) {
