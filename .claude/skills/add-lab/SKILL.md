@@ -18,7 +18,7 @@ Ask for any missing fields not provided in the user's message:
 | `platform` | `"Blue Team Labs Online"`, `"HackTheBox"`, `"CyberDefenders"`, or a CTF event name |
 | `link` | Direct URL to the lab. **Optional** — omit the field entirely if there is nowhere to point yet (see "Labs with no link") |
 | `tags` | Array of topic tags, e.g. `["Endpoint Forensics", "Windows Forensics"]` |
-| `difficulty` | `"easy"`, `"medium"`, or `"hard"` (author-set difficulty) |
+| `difficulty` | `"easy"`, `"medium"`, or `"hard"` (set by the platform, not the author) |
 | `released` | Public release date, `YYYY-MM-DD` — home lab cards sort on it, newest first |
 | `is_retired` | `true` or `false` — default `false` for a newly launched lab |
 | `image` | Cover image path `"./assets/labs/<filename>.png"` — ask if file exists |

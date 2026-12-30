@@ -130,6 +130,19 @@ const ratingText = (lab) => {
   return `★ ${score5(lab).toFixed(1)}/5`;
 };
 
+const PLATFORM_ICONS = {
+  CyberDefenders: '/assets/issuers/cyberdefenders.png',
+  HackTheBox: '/assets/issuers/hackthebox.png',
+  'Blue Team Labs Online': '/assets/platforms/btlo-icon.png',
+};
+
+function levelPill(level, who) {
+  const key = level.toLowerCase();
+  const label = key[0].toUpperCase() + key.slice(1);
+  const cls = { easy: 'lvl-beginner', medium: 'lvl-intermediate', hard: 'lvl-advanced' }[key] || 'lvl-intermediate';
+  return `<span class="lvl ${cls}">${esc(who ? `${who}: ${label}` : label)}</span>`;
+}
+
 function certCode(name) {
   const override = display.certifications?.codeOverrides?.[name];
   if (override) return override;
@@ -334,7 +347,7 @@ function homeLabsPanel() {
     const count = p.name === 'CTF challenges'
       ? ctfLabs.length
       : labs.filter((l) => l.type === 'lab' && l.platform === p.name).length;
-    return `<a class="platform-chip" href="${esc(p.href)}"><b>${count}</b><span>${esc(p.name)}</span>${p.small ? `<small>${esc(p.small)}</small>` : ''}</a>`;
+    return `<a class="platform-chip" href="${esc(p.href)}"><b>${count}</b><span class="plat">${PLATFORM_ICONS[p.name] ? `<img src="${PLATFORM_ICONS[p.name]}" alt="" width="20" height="20" loading="lazy">` : ''}${esc(p.name)}</span>${p.small ? `<small>${esc(p.small)}</small>` : ''}</a>`;
   }).join('\n        ');
 
   const rated = labs.filter((l) => l.type === 'lab' && l.rating);
@@ -351,15 +364,16 @@ function homeLabsPanel() {
     const isNew = newLabs.has(lab.title) || (!lab.rating && lab.latest);
     const rating = `<b>${esc(ratingText(lab) || '★ N/A')}</b>`;
     const metaRight = isNew ? `<span>New ${rating}</span>` : `<span>${rating}</span>`;
-    const diff = (lab.difficulty || '').toLowerCase();
-    const diffLabel = { easy: 'Easy', medium: 'Medium', hard: 'Hard' }[diff] || (diff ? diff[0].toUpperCase() + diff.slice(1) : '');
-    const diffClass = { easy: 'lvl-beginner', medium: 'lvl-intermediate', hard: 'lvl-advanced' }[diff] || 'lvl-intermediate';
+    const player = lab.player_difficulty;
+    const bar = !lab.difficulty ? ''
+      : !player ? levelPill(lab.difficulty)
+      : `<span class="lvl-split">${levelPill(lab.difficulty, 'Platform')}${levelPill(player, 'Players')}</span>`;
     const desc = topics[lab.title] || (lab.tags ?? []).slice(0, 3).join(' · ');
     return `<a class="item" href="${esc(labHref(lab))}">
-          <div class="item-row meta"><span>${esc(lab.platform)}</span>${metaRight}</div>
+          <div class="item-row meta"><span class="plat">${PLATFORM_ICONS[lab.platform] ? `<img src="${PLATFORM_ICONS[lab.platform]}" alt="" width="16" height="16" loading="lazy">` : ''}${esc(lab.platform)}</span>${metaRight}</div>
           <h3 class="ttl">${esc(lab.title)}</h3>
           <p class="desc">${esc(desc)}</p>
-          ${diffLabel ? `<span class="lvl ${diffClass}">${esc(diffLabel)}</span>` : ''}
+          ${bar}
         </a>`;
   }).join('');
 
