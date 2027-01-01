@@ -1,0 +1,134 @@
+{
+ "nodes": [
+  {
+   "id": "1",
+   "kind": "node",
+   "label": "Find a router",
+   "sub": "Web server says Boa",
+   "icon": "globe",
+   "role": "infra",
+   "x": 40,
+   "y": 40,
+   "w": 225,
+   "h": 136,
+   "badge": "1"
+  },
+  {
+   "id": "2",
+   "kind": "node",
+   "label": "Read its config",
+   "sub": "Password is inside",
+   "icon": "key",
+   "role": "infra",
+   "x": 370,
+   "y": 40,
+   "w": 225,
+   "h": 136,
+   "badge": "2"
+  },
+  {
+   "id": "3",
+   "kind": "node",
+   "label": "Log in",
+   "sub": "CAPTCHA fetched by name",
+   "icon": "user",
+   "role": "infra",
+   "x": 700,
+   "y": 40,
+   "w": 225,
+   "h": 136,
+   "badge": "3"
+  },
+  {
+   "id": "4",
+   "kind": "node",
+   "label": "Inject command",
+   "sub": "System command page",
+   "icon": "terminal",
+   "role": "infra",
+   "x": 700,
+   "y": 250,
+   "w": 225,
+   "h": 136,
+   "badge": "4"
+  },
+  {
+   "id": "5",
+   "kind": "node",
+   "label": "Run loader",
+   "sub": "Downloads every build",
+   "icon": "cloud",
+   "role": "infra",
+   "x": 370,
+   "y": 250,
+   "w": 225,
+   "h": 136,
+   "badge": "5"
+  },
+  {
+   "id": "6",
+   "kind": "node",
+   "label": "Bot stays",
+   "sub": "Saved as sysd",
+   "icon": "server",
+   "role": "infra",
+   "x": 40,
+   "y": 250,
+   "w": 225,
+   "h": 136,
+   "badge": "6"
+  }
+ ],
+ "edges": [
+  {
+   "id": "e1",
+   "from": "1",
+   "to": "2",
+   "step": "",
+   "label": "",
+   "role": "normal",
+   "shape": "elbow"
+  },
+  {
+   "id": "e2",
+   "from": "2",
+   "to": "3",
+   "step": "",
+   "label": "",
+   "role": "normal",
+   "shape": "elbow"
+  },
+  {
+   "id": "e3",
+   "from": "3",
+   "to": "4",
+   "step": "",
+   "label": "",
+   "role": "normal",
+   "shape": "elbow"
+  },
+  {
+   "id": "e4",
+   "from": "4",
+   "to": "5",
+   "step": "",
+   "label": "",
+   "role": "normal",
+   "shape": "elbow",
+   "dash": true
+  },
+  {
+   "id": "e5",
+   "from": "5",
+   "to": "6",
+   "step": "",
+   "label": "",
+   "role": "normal",
+   "shape": "elbow",
+   "dash": true
+  }
+ ],
+ "theme": "light",
+ "style": "card",
+ "exportStyle": "fleet"
+}

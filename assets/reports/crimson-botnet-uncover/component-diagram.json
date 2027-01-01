@@ -1,0 +1,128 @@
+{
+ "nodes": [
+  {
+   "id": "a",
+   "kind": "node",
+   "label": "Panel users",
+   "sub": "SSH login and web API",
+   "icon": "user",
+   "role": "external",
+   "x": 40,
+   "y": 40,
+   "w": 225,
+   "h": 136
+  },
+  {
+   "id": "b",
+   "kind": "node",
+   "label": "Telegram bot",
+   "sub": "UDP floods, 30 seconds",
+   "icon": "cloud",
+   "role": "external",
+   "x": 40,
+   "y": 230,
+   "w": 225,
+   "h": 136
+  },
+  {
+   "id": "c",
+   "kind": "node",
+   "label": "Command server",
+   "sub": "Accounts and attack queue",
+   "icon": "server",
+   "role": "infra",
+   "x": 380,
+   "y": 135,
+   "w": 225,
+   "h": 136
+  },
+  {
+   "id": "d",
+   "kind": "node",
+   "label": "Bot",
+   "sub": "On infected devices",
+   "icon": "terminal",
+   "role": "infra",
+   "x": 720,
+   "y": 135,
+   "w": 225,
+   "h": 136
+  },
+  {
+   "id": "e",
+   "kind": "node",
+   "label": "Flood target",
+   "sub": "Not observed",
+   "icon": "globe",
+   "role": "external",
+   "x": 1060,
+   "y": 40,
+   "w": 225,
+   "h": 136
+  },
+  {
+   "id": "f",
+   "kind": "node",
+   "label": "New devices",
+   "sub": "Random address scan",
+   "icon": "monitor",
+   "role": "external",
+   "x": 1060,
+   "y": 230,
+   "w": 225,
+   "h": 136
+  }
+ ],
+ "edges": [
+  {
+   "id": "e1",
+   "from": "a",
+   "to": "c",
+   "step": "",
+   "label": "",
+   "role": "normal",
+   "shape": "elbow"
+  },
+  {
+   "id": "e2",
+   "from": "b",
+   "to": "c",
+   "step": "",
+   "label": "",
+   "role": "normal",
+   "shape": "elbow"
+  },
+  {
+   "id": "e3",
+   "from": "c",
+   "to": "d",
+   "step": "",
+   "label": "",
+   "role": "normal",
+   "shape": "elbow"
+  },
+  {
+   "id": "e4",
+   "from": "d",
+   "to": "e",
+   "step": "",
+   "label": "",
+   "role": "normal",
+   "shape": "elbow",
+   "dash": true
+  },
+  {
+   "id": "e5",
+   "from": "d",
+   "to": "f",
+   "step": "",
+   "label": "",
+   "role": "normal",
+   "shape": "elbow",
+   "dash": true
+  }
+ ],
+ "theme": "light",
+ "style": "card",
+ "exportStyle": "fleet"
+}

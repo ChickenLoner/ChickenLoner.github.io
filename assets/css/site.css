@@ -333,6 +333,7 @@ a.bt:hover{transform:translateY(-3px)}
 .has-copy .code-label{right:84px}
 .prose figure{margin:0 0 26px}
 .prose figure img{display:block;max-width:100%;height:auto;margin:0 auto;border-radius:12px;border:1px solid var(--line);background:var(--soft)}
+.prose figure.evidence-placeholder svg{display:block;width:100%;height:auto;margin:0 auto;border-radius:12px;border:1px solid var(--line);background:var(--soft)}
 .prose figcaption{margin-top:8px;font-size:14px;color:var(--muted-2);text-align:center}
 .prose figcaption b{font:600 12px var(--mono);color:var(--ink);margin-right:6px}
 
@@ -435,6 +436,17 @@ td code,.ioc{font:13px var(--mono);overflow-wrap:anywhere;color:var(--text)}
 }
 @media (max-width:640px){
   .wrap{padding:0 18px}
+  .art-hero{padding-top:28px}
+  .art-hero h1{font-size:29px;line-height:1.12;overflow-wrap:anywhere}
+  .art-hero .dek{font-size:17px;line-height:1.55}
+  .art-hero .kind{gap:6px;overflow:hidden}
+  .art-hero .pill{height:24px;padding:0 8px;font-size:10px}
+  .art-meta{gap:8px 16px;font-size:12px}
+  .facts{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .facts div{padding:12px}
+  .facts dd{overflow-wrap:anywhere}
+  .header-right>.btn{display:none}
+  .cover-band{padding-top:24px}
   .list-main{padding:32px 18px 56px}
   .tabs,.filters{width:100%}
   .tabs{top:8px}
