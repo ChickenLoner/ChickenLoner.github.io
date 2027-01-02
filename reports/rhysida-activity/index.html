@@ -26,7 +26,7 @@
   "description": "The threat actor used the same staging server for mass IIS2Bleed scanning and Rhysida deployment on VMware ESXi.",
   "image": "https://chicken0248.fyi/assets/reports/rhysida-activity/cover.png",
   "mainEntityOfPage": "https://chicken0248.fyi/reports/rhysida-activity/",
-  "datePublished": "2027-01-04",
+  "datePublished": "2027-01-02",
   "author": {
     "@type": "Person",
     "name": "Warawut Manosong"
@@ -61,10 +61,10 @@
       <div class="kind"><span class="pill pill-ink">THREAT RESEARCH</span><span class="pill pill-dark">Ransomware</span><span class="pill pill-tlp">TLP:CLEAR</span></div>
       <h1>Rhysida-Linked Activity: Mass IIS Targeting, Data Theft and Ransomware Deployment</h1>
       <p class="dek">The threat actor used the same staging server for mass IIS2Bleed scanning and Rhysida deployment on VMware ESXi.</p>
-      <div class="art-meta"><span><b>January 4, 2027</b></span><span>12 min read</span><span>Warawut Manosong (Chicken0248)</span></div>
+      <div class="art-meta"><span><b>January 2, 2027</b></span><span>12 min read</span><span>Warawut Manosong (Chicken0248)</span></div>
       <dl class="facts facts-dark">
         <div><dt>Platform</dt><dd>Ransomware</dd></div>
-        <div><dt>Date of report</dt><dd>January 4, 2027</dd></div>
+        <div><dt>Date of report</dt><dd>January 2, 2027</dd></div>
         <div><dt>Prepared by</dt><dd>Warawut Manosong (Chicken0248)</dd></div>
         <div><dt>Classification</dt><dd>TLP:CLEAR</dd></div>
       </dl>
@@ -204,6 +204,10 @@ LAUNCH &lt;host B&gt; 55 cfg=&lt;path&gt; PID=&lt;process ID&gt;</code></pre><fi
 <p>Both ESXi builds contain <code>Rhysida-0.3</code>, the same two Tor addresses and the ransom note name <code>CriticalBreachDetected</code>. On Windows, <code>OBF.ps1</code> writes <code>CriticalBreachDetected.pdf</code> to each directory it processes. I recovered the PDF from a byte array embedded in the script.</p>
 <p>The note tells employees that the IT department scheduled a penetration test. In the same document, the threat actor warns management of financial and reputational damage.</p>
 <figure id="ransom-note"><a href="/assets/reports/rhysida-activity/rhysida-note-redacted.png" target="_blank" rel="noopener"><img src="/assets/reports/rhysida-activity/rhysida-note-redacted.png" alt="Rhysida ransom note with the contact details and access code removed" width="460" height="651" loading="lazy"></a><figcaption><b>Figure 3.</b> <code>CriticalBreachDetected.pdf</code> as embedded in the Windows encryptor. Contact details and the access code have been redacted. <a href="/assets/reports/rhysida-activity/rhysida-note-redacted.png" target="_blank" rel="noopener">View full size</a></figcaption></figure>
+<h3 id="related-activity">Related Activity</h3>
+<p><a href="https://www.lupovis.io/blog/dealership-domain-admin-to-rhysida-ransomware-kill-chain">Lupovis published a separate Rhysida investigation on January 1, 2027</a>. Its evidence came from two Linux servers at <code>89.39.66[.]231</code> and <code>89.39.66[.]234</code>. The files described an intrusion at a US car dealership group, where the threat actor had full domain control. The same servers held tooling and output for other victims in those weeks. Lupovis did not establish the initial access path.</p>
+<p>The report describes Chisel tunnelling, credential dumping including <code>krbtgt</code>, and uploads to an Azure Blob Storage container named <code>exfil</code>. The threat actor kept access with two SYSTEM scheduled tasks on the domain controller. On Windows, the threat actor used compiled locker binaries and launched Rhysida through services, whole-drive runs, every user profile over SMB and a Group Policy startup script. A script counted <code>.rhysida</code> files, but Lupovis could not confirm encryption completed on every target. In this case, I recorded a PowerShell encryptor, VMware ESXi hosts and two ESXi builds.</p>
+<p>The staging servers in Lupovis’s report sit in the same <code>/24</code> range as the staging server I reviewed, and both investigations cover activity in December 2026. The shared ransomware, overlapping tools and timing warrant further comparison. They do not establish that one operator ran both intrusions. None of the seven SHA-256 hashes Lupovis published matched any of the 2,616 complete file hashes I checked, including the three file indicators above.</p>
 </section>
 
 <section id="indicators" aria-labelledby="indicators-h">
