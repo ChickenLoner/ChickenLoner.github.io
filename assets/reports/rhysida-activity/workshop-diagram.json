@@ -1,0 +1,118 @@
+{
+  "theme": "light",
+  "style": "card",
+  "exportStyle": "fleet",
+  "seq": 12,
+  "nodes": [
+    {
+      "id": "n1",
+      "kind": "title",
+      "x": 40,
+      "y": 30,
+      "w": 912,
+      "h": 43,
+      "icon": "title",
+      "role": "infra",
+      "label": "Rhysida deployment on Windows and ESXi",
+      "sub": ""
+    },
+    {
+      "id": "n2",
+      "x": 40,
+      "y": 207,
+      "w": 240,
+      "h": 140,
+      "kind": "node",
+      "label": "Staging server",
+      "sub": "Remote deployment scripts",
+      "icon": "server",
+      "role": "infra"
+    },
+    {
+      "id": "n3",
+      "x": 376,
+      "y": 107,
+      "w": 240,
+      "h": 140,
+      "kind": "node",
+      "label": "Windows",
+      "sub": "SMB file transfer",
+      "icon": "monitor",
+      "role": "victim"
+    },
+    {
+      "id": "n4",
+      "x": 376,
+      "y": 307,
+      "w": 240,
+      "h": 140,
+      "kind": "node",
+      "label": "VMware ESXi",
+      "sub": "SCP file transfer",
+      "icon": "server",
+      "role": "victim"
+    },
+    {
+      "id": "n5",
+      "x": 712,
+      "y": 107,
+      "w": 240,
+      "h": 140,
+      "kind": "node",
+      "label": "PowerShell encryptor",
+      "sub": "OBF.ps1 processes files",
+      "icon": "terminal",
+      "role": "attack"
+    },
+    {
+      "id": "n6",
+      "x": 712,
+      "y": 307,
+      "w": 240,
+      "h": 140,
+      "kind": "node",
+      "label": "Rhysida locker",
+      "sub": "Targets VM datastores",
+      "icon": "lock",
+      "role": "attack"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "from": "n2",
+      "to": "n3",
+      "label": "",
+      "shape": "elbow",
+      "role": "normal",
+      "step": ""
+    },
+    {
+      "id": "e2",
+      "from": "n2",
+      "to": "n4",
+      "label": "",
+      "shape": "elbow",
+      "role": "normal",
+      "step": ""
+    },
+    {
+      "id": "e3",
+      "from": "n3",
+      "to": "n5",
+      "label": "WMI",
+      "shape": "straight",
+      "role": "normal",
+      "step": ""
+    },
+    {
+      "id": "e4",
+      "from": "n4",
+      "to": "n6",
+      "label": "SSH",
+      "shape": "straight",
+      "role": "normal",
+      "step": ""
+    }
+  ]
+}

@@ -1,0 +1,150 @@
+{
+  "theme": "light",
+  "style": "card",
+  "exportStyle": "fleet",
+  "seq": 16,
+  "nodes": [
+    {
+      "id": "n1",
+      "kind": "title",
+      "x": 40,
+      "y": 30,
+      "w": 960,
+      "h": 67,
+      "icon": "title",
+      "role": "infra",
+      "label": "Rhysida attack chain",
+      "sub": "Solid arrows show observed activity. Dashed arrows show inferred links."
+    },
+    {
+      "id": "n2",
+      "x": 40,
+      "y": 128,
+      "w": 250,
+      "h": 140,
+      "kind": "node",
+      "label": "IIS2Bleed",
+      "sub": "ASP.NET keys recovered",
+      "icon": "key",
+      "role": "victim",
+      "badge": "1"
+    },
+    {
+      "id": "n3",
+      "x": 40,
+      "y": 492,
+      "w": 250,
+      "h": 140,
+      "kind": "node",
+      "label": "ViewState",
+      "sub": "Forged payloads prepared",
+      "icon": "doc",
+      "role": "artifact",
+      "badge": "2"
+    },
+    {
+      "id": "n4",
+      "x": 395,
+      "y": 310,
+      "w": 250,
+      "h": 140,
+      "kind": "node",
+      "label": "Network access",
+      "sub": "Chisel reverse tunnels",
+      "icon": "server",
+      "role": "infra",
+      "badge": "3"
+    },
+    {
+      "id": "n5",
+      "x": 750,
+      "y": 128,
+      "w": 250,
+      "h": 140,
+      "kind": "node",
+      "label": "Credential theft",
+      "sub": "DCSync and NTDS dumps",
+      "icon": "lock",
+      "role": "artifact",
+      "badge": ""
+    },
+    {
+      "id": "n6",
+      "x": 750,
+      "y": 310,
+      "w": 250,
+      "h": 140,
+      "kind": "node",
+      "label": "Data theft",
+      "sub": "SQL backups sent to Azure",
+      "icon": "cloud",
+      "role": "external",
+      "badge": ""
+    },
+    {
+      "id": "n7",
+      "x": 750,
+      "y": 492,
+      "w": 250,
+      "h": 140,
+      "kind": "node",
+      "label": "Ransomware",
+      "sub": "Windows and VMware ESXi",
+      "icon": "bug",
+      "role": "attack",
+      "badge": ""
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "from": "n2",
+      "to": "n3",
+      "label": "Validation keys",
+      "shape": "elbow",
+      "role": "normal",
+      "step": "",
+      "dash": false
+    },
+    {
+      "id": "e2",
+      "from": "n3",
+      "to": "n4",
+      "label": "",
+      "shape": "elbow",
+      "role": "normal",
+      "step": "",
+      "dash": true
+    },
+    {
+      "id": "e3",
+      "from": "n4",
+      "to": "n5",
+      "label": "",
+      "shape": "elbow",
+      "role": "normal",
+      "step": "",
+      "dash": true
+    },
+    {
+      "id": "e4",
+      "from": "n4",
+      "to": "n6",
+      "label": "",
+      "shape": "elbow",
+      "role": "normal",
+      "step": "",
+      "dash": true
+    },
+    {
+      "id": "e5",
+      "from": "n4",
+      "to": "n7",
+      "label": "",
+      "shape": "elbow",
+      "role": "normal",
+      "step": "",
+      "dash": true
+    }
+  ]
+}
