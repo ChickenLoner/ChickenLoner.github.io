@@ -8,6 +8,7 @@
      5. Copy buttons   pre.has-copy gets a Copy button
      6. Review meta    [data-review-field] filled from /data/reviews.json
      7. Theme accent   ?theme=blue or localStorage 'c0248-theme' adds .theme-blue
+     8. Text size      A buttons on article pages, saved in localStorage 'c0248-text'
 */
 (function () {
   'use strict';
@@ -21,6 +22,47 @@
     if (q) localStorage.setItem('c0248-theme', q);
     if ((q || localStorage.getItem('c0248-theme')) === 'blue') document.documentElement.classList.add('theme-blue');
   } catch (e) {}
+
+  /* 8. Text size --------------------------------------------------------- */
+  var prose = $('.prose');
+  if (prose) {
+    var root = document.documentElement;
+    var box = document.createElement('div');
+    box.className = 'text-size';
+    box.setAttribute('role', 'group');
+    box.setAttribute('aria-label', 'Text size');
+    box.innerHTML = '<span aria-hidden="true">Text size</span>';
+    var sizes = [['sm', 'Small text'], ['md', 'Default text'], ['lg', 'Large text']];
+    var setSize = function (v) {
+      root.classList.toggle('text-sm', v === 'sm');
+      root.classList.toggle('text-lg', v === 'lg');
+      $$('button', box).forEach(function (b) { b.setAttribute('aria-pressed', b.value === v ? 'true' : 'false'); });
+    };
+    sizes.forEach(function (s) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.value = s[0];
+      b.textContent = 'A';
+      b.setAttribute('aria-label', s[1]);
+      b.addEventListener('click', function () {
+        setSize(b.value);
+        try { localStorage.setItem('c0248-text', b.value); } catch (e) {}
+      });
+      box.appendChild(b);
+    });
+    // Sidebar on wide screens; the sidebar is hidden at 1000px and below.
+    var side = $('.art-body > aside');
+    var narrow = window.matchMedia('(max-width:1000px)');
+    var place = function () {
+      if (side && !narrow.matches) side.insertBefore(box, side.firstChild);
+      else prose.insertBefore(box, prose.firstChild);
+    };
+    place();
+    if (narrow.addEventListener) narrow.addEventListener('change', place);
+    var saved = null;
+    try { saved = localStorage.getItem('c0248-text'); } catch (e) {}
+    setSize(saved === 'sm' || saved === 'lg' ? saved : 'md');
+  }
 
   /* 1. Tabs ---------------------------------------------------------------- */
   $$('[role="tablist"]').forEach(function (list) {
